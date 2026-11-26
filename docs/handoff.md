@@ -61,7 +61,7 @@ Written Tue 17 Nov 2026, 11:52 Eastern, by the setup session.
   session): eternal-ring-decomp `main` 1361528..a375f83 (33 commits, 15 source / doc files, no binary or game data);
   ringsmith unchanged at cffeaf4 (nothing new committed; ER-102 + ER-103's work in progress stays local). Push 3, Mon 23 Nov 2026, 12:17 Eastern (DISP-03, LuciDin's yes for after the current cards):
   eternal-ring-decomp 937cbc0..48fa4e2 (64 commits), ringsmith cffeaf4..98b7f3c (4 commits: ER-102 + ER-103, ER-030, ER-104); history
-  checked (source / doc files only, no binary or large blobs).
+  checked (source / doc files only, no binary or large blobs). Push 4, Thu 26 Nov 2026, 16:45 Eastern (DISP-06, LuciDin's yes in the DISP-06 session: "Let's push any pending commits to our githubs"): eternal-ring-decomp de596dc..555b876 (350 commits), ringsmith 98b7f3c..2c15a9f (14 commits, ER-036 to ER-139's design); history checked first (both fast-forwards; only .md / .json / .c / .py / Makefile and .md / .py / .patch / .bat / .ps1 / one .cpp; no binary diffs, no game-data extensions, no NUL bytes or long byte arrays in the blobs, no secret-like strings; largest blobs the docs and `text_00150878.c`, under 330 KB). Only `main` pushed; the `claude/*` and `er-*` branches stay local.
 - **The port repository is GPL-3.0 and holds the local PS2Recomp patches** (LuciDin, Sun 22 Nov 2026; settles ER-019's
   licence question). Whether "GPL-3.0-only" or "-or-later" is not decided (open; `LICENSE` is the plain GPL-3.0 text).
 
