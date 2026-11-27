@@ -76,10 +76,16 @@ No `.lit8`, `.rdata`, `.gcc_except_table`, `.ctors` / `.dtors` or `.spad` sectio
 - `.reginfo` `ri_gprmask` = `0xB00001FE` (`$at`, `$v0`-`$t0`, `$gp`, `$sp`, `$ra`), exactly the registers crt0
   uses, and `ri_cprmask` all 0. The compiled objects added nothing to the mask. Why is **not known** (perhaps the
   compiled objects carry no `.reginfo`); it does not affect the split.
-- **VU microcode:** the four `.DVP.overlay` sections are VU microprograms assembled by `ee-dvp-as` (DVP is the
-  binutils name for the VU / VIF units). `.DVP.ovlytab` gives their load copies in `.vudata` (`0x003527A0`,
-  `0x00352EB0`, `0x00353420`, `0x00353900`) and VU addresses `0x2000`, `0x1000`, `0x0`, `0x3000`. `.vutext` is empty.
-  The overlay sections are not loaded (address 0); they repeat the `.vudata` copies for the debugger (Unconfirmed).
+- **VU microcode:** the game's four VU1 microprograms (assembled by `ee-dvp-as`; DVP is the binutils name for the
+  VU / VIF units) are the load copies in `.vudata` that `.DVP.ovlytab` names (`0x003527A0`, `0x00352EB0`,
+  `0x00353420`, `0x00353900`, for VU addresses `0x2000`, `0x1000`, `0x0`, `0x3000`). `.vutext` is empty.
+  **Corrected by ER-139 / ER-257 (Thu 26 Nov 2026):** the four `.DVP.overlay..*` sections do not hold the code.
+  They are not loaded (address 0) and hold filler only: `..0x2000` is 1,760 bytes of `0x72`, the other three are
+  all `0x00` (1,336 / 1,184 / 1,168 bytes). Their sizes equal the programs' (220 / 167 / 148 / 146 instruction pairs
+  x 8 bytes). The code is in the `.vudata` copies: each starts right after a VIFcode `MPG` (`0x4A`) whose NUM
+  (220, 167, 148, 146) and IMM (`0x400`, `0x200`, `0x0`, `0x600`, x 8 = the VU address) agree with the table
+  (checked on `SLUS_200.15` by ER-257's `C:\rs\recomp\work_er257\scripts\ovl_check.py`; listings: Recomp
+  `docs/vu1_recomp_design.md` section 1). The earlier reading "copies for the debugger" was wrong.
 - **No other code modules:** the ELF has one `PT_LOAD`; `ERDATA.BIN` holds no ELF header and not a single
   word-aligned `jr $ra`, so it holds no uncompressed EE code (compressed code cannot be ruled out). The IOP side is
   nine IRX modules plus `IOPRP165.IMG` (see 2.5).
@@ -516,7 +522,8 @@ Not verified:
 - The four-digit `PsII` tags = runtime library release numbers.
 
 Unconfirmed readings: listed inline above (the compiler build, flags, SDK release mapping, "FS" = FromSoftware,
-libvu0 present, SDK libraries built with `-G 0`, DVP overlay sections as debugger copies).
+libvu0 present, SDK libraries built with `-G 0`). The former reading "DVP overlay sections as debugger copies" is
+withdrawn: they hold filler (section 2.3, ER-257).
 
 Unofficial labels: the test-function names `wrap_12f7e0`, `update_1257e8`, `pack_12d3b8` and the variable names
 `D_gp_5328`, `D_gp_52D0`, `vec4` in `C:\rs\toolchain\tests\er002_shapes.c`.

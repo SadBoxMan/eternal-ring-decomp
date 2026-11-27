@@ -2612,11 +2612,11 @@
     {
       "code": "ER-257",
       "title": "VU1 run capture + offline replay (ER-139 build 1)",
-      "status": "Queued",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": ""
+      "notes": "DONE Thu 26 Nov 2026 (Recomp e624ebc, spike 29): er139_vu1_capture patch (default off) + er139_vu1_replay; 3 scenes, 29,185 runs replay 0 diffs in as-shipped/LTCG/AVX2/LTCG+AVX2 x SPEEDUPS 1/0/check; Q1 uploads = the 4 .vudata copies; Q2 0x0000/0x3000 never ran; Q3 640/1,488/2,221 runs per frame (save room/corridor/cutscene), VU1 34.7/82.9/139.7 ms per frame; LTCG VU1 10-12% faster, identical; toolchain.md 2.3 fixed"
     },
     {
       "code": "ER-258",
