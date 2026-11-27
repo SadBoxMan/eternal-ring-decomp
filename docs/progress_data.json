@@ -2689,6 +2689,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": ""
+    },
+    {
+      "code": "ER-267",
+      "title": "The failing upstream VU1 test (optional, port)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Sonnet or Opus, medium",
+      "waits_on": "",
+      "notes": ""
     }
   ]
 }
