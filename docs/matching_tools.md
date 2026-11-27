@@ -1485,6 +1485,21 @@ func_001CCF60 same size (40 words) -> 4 words long, func_001CD1D0 6 -> 4 words l
 on m2c's context (`void value not ignored`, `invalid type argument of`, an undeclared `X`), with or without the
 flag. Nothing to relay or place.
 
+### 6.27 `text_00150878` rerun under ruling 3.25 (ER-262 with ER-265, Fri 27 Nov 2026)
+
+Written by ER-265 (Opus 5.5, medium). No tool change. Worktree `C:\rs\wt\er265` (main `81fe5fa`, the whole build
+`-fstrict-aliasing`), `--file text_00150878 --plain --tag ER-262 --gcc-timeout 30 --par 4 --label rs7`; run and
+drafts (game code, not in git): `C:\rs\wt\er265_runs\rs7\`.
+
+| File (label) | Asm functions | Plain MATCH | Same size 1-2 / 3-8 / 9+ | Size differs | No compile | Time |
+|---|---|---|---|---|---|---|
+| `text_00150878` (`rs6` -> `rs7`) | 959 | **4**: func_00157F38 (global base, store order), func_00158D40 (offset store order; 16 words in `rs6`, 10 at ER-162's rescore), func_00196468, func_001C0B28 | 1 / 9 / 163 | 476 | 306 | 1,773 s |
+
+All 4 placed (commit `6a39c6d`, make regress PASS, 476 bytes). Near misses of the run (same size): func_00164120 2
+words; func_001516E8 4 (11 at ER-162's rescore: frame array typed `f32`), func_00151670 4, func_001539A8 4,
+func_00164068 5, func_001A0C60 5, func_001C8600 5, func_001C6720 7, func_001C6F90 / func_001C8758 3. Not worked by
+hand (the weekly bar); func_0015C020 (ER-162: needs a fresh draft) is not among them.
+
 ## 7. Not verified
 
 - ER-175 / ER-180 (6.21): func_0013C4E0 (new plain MATCH) is not placed, so not proven by `make regress`. The
