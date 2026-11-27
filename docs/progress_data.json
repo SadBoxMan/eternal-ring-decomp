@@ -2698,6 +2698,24 @@
       "model": "Sonnet or Opus, medium",
       "waits_on": "",
       "notes": ""
+    },
+    {
+      "code": "ER-268",
+      "title": "Hand tries in text_00150878 from rs7 (the rest of ER-262)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-269",
+      "title": "Closer drafts from ER-265's rescore, by hand",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
     }
   ]
 }
