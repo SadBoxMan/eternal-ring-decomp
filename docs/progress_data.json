@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-11-27",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -2621,11 +2621,11 @@
     {
       "code": "ER-258",
       "title": "VU1 recompiler runtime + exact helpers (ER-139 build 2)",
-      "status": "Queued",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "ER-257",
-      "notes": ""
+      "notes": "Done Fri 27 Nov 2026 (Recomp 2c8e3c0 + ae2f685, spike 30): patch 22 er139_vu1_recomp_rt; shared exact helpers the interpreter calls (Q6 ruled yes); tests 0 differences; captures replay 0 differences under 0 / 1 / check; bail-out tests pass; phase-1 benchmark 5.0x: go for ER-259"
     },
     {
       "code": "ER-259",
