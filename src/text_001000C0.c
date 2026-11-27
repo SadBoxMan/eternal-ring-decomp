@@ -197,7 +197,46 @@ void func_00101740(void) {
     D_001FF890[0x208] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001017B0);
+extern s32 func_001C16C0(s32, void *, s32, s32);
+extern s32 func_001772E8(void *);
+extern s32 func_001653E0(void *);
+extern void *D_0035B8D4;
+extern void *D_0035B8E0;
+extern void *D_0035B8DC;
+extern void *D_0035B8EC;
+extern void *D_0035B8D0;
+extern void *D_0035B8E8;
+
+/* ER-265: ER-188's draft rescored under ruling 3.25, redrafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+void func_001017B0(void *arg0) {
+    s32 sp[32];
+    s32 temp_2;
+    s32 var_3;
+    void **var_2;
+    void *var_4;
+
+    func_001C16C0(4, arg0, 0, 1);
+    temp_2 = *(s32 *)((char *)arg0 + 4);
+    var_4 = arg0 + 0x10;
+    if (temp_2 > 0) {
+        var_3 = temp_2;
+        var_2 = sp;
+        do {
+            *var_2 = var_4;
+            var_3 -= 1;
+            var_4 += 0x10;
+            var_2 += 1;
+        } while (var_3 != 0);
+    }
+    func_001772E8(arg0 + *(s32 *)((char *)(sp[0]) + 4));
+    func_001653E0(arg0 + *(s32 *)((char *)(sp[1]) + 4));
+    D_0035B8D4 = arg0 + *(s32 *)((char *)(sp[2]) + 4);
+    D_0035B8E0 = arg0 + *(s32 *)((char *)(sp[3]) + 4);
+    D_0035B8DC = arg0 + *(s32 *)((char *)(sp[4]) + 4);
+    D_0035B8EC = arg0 + *(s32 *)((char *)(sp[5]) + 4);
+    D_0035B8D0 = arg0 + *(s32 *)((char *)(sp[6]) + 4);
+    D_0035B8E8 = arg0 + *(s32 *)((char *)(sp[7]) + 4);
+}
 
 /* Unofficial layout of D_001FF390 (a camera / view work area, a reading): fields named by offset; the struct form
    (not char-array offsets) gives the game's base register, a symbol plus field offset. fc and bits are read by
@@ -239,7 +278,8 @@ typedef struct {
     float xE4;
     float xE8;
     float xEC;
-    char padF0[0xC];
+    char padF0[8];
+    char *xF8;
     char *fc;
     u8 x100;
     u8 x101;
@@ -1941,7 +1981,33 @@ void func_00125A00(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00125A38);
+/* ER-265: ER-198's draft (er198_runs A_125A38_v4), MATCH once the build is -fstrict-aliasing (ruling 3.25; 12 words
+   under -fno-strict-aliasing). The .rodata vector copied as extern const (recipes 2.49). Names, types and offsets
+   are Unconfirmed readings. */
+
+extern const Vec4 D_003543B0;
+extern char *D_0035B8F0;
+extern void func_00115700(void *, void *, void *);
+
+void func_00125A38(void) {
+    Vec4 v = D_003543B0;
+    s32 n;
+    s32 i;
+    char *b;
+    char *p;
+
+    n = *(u16 *)D_0035B8F0;
+    b = D_0035B8A0;
+    p = b + 0x180;
+    for (i = 1; i < n; i++) {
+        *(u16 *)(p + 0xEA) |= 0x40;
+        *(f32 *)(p + 0x94) += 1600.0f;
+        p += 0x180;
+    }
+    p = D_0035B8A0 + 0x180;
+    *(s32 *)((char *)D_0035B848 + 4) = (s32)func_001139C8(*(s32 *)((char *)D_0035B848 + 4), p);
+    func_00115700(p, *(void **)(p + 0xEC), &v);
+}
 
 extern char *D_0035B8A8;
 
@@ -1968,7 +2034,6 @@ void func_00125AF0(void) {
 }
 
 extern const Vec4 D_003543A0;
-extern void func_00115700(void *, void *, void *);
 
 /* ER-223 (from ER-214 / ER-216's draft): 0x182 passes of func_00115700 over the 0x180-byte records with the const
    vector D_003543A0 (recipes 2.49), then two func_001139C8 calls. The store into D_0035B848's record is written
@@ -2021,7 +2086,23 @@ void func_00125CC0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00125D00);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00125EA0);
+extern void *func_001139C8(s32, void *);
+extern void func_00115AC8(void *, void *);
+extern void func_00115670(void *, void *, s32);
+
+/* ER-265: ER-244's draft (er244_runs s240 f5ea0 a.c), MATCH under ruling 3.25 (3 words before the flag). The
+   D_0035B848 record written through S848 as func_00125790; names Unconfirmed. */
+void func_00125EA0(void) {
+    char buf[0x80]; /* ruling 3.13: unused, only sizes the frame (0x80 bytes of locals) */
+    char *p;
+
+    p = D_0035B8A0 + 0x180;
+    ((S848 *)D_0035B848)->x4 = (s32)func_001139C8(((S848 *)D_0035B848)->x4, p);
+    func_00115AC8(p, *(void **)(p + 0x134));
+    p = D_0035B8A0 + 0x300;
+    func_00115670(p, *(void **)(p + 0xEC), 0x3C0000);
+    ((S848 *)D_0035B848)->x4 = (s32)func_001139C8(((S848 *)D_0035B848)->x4, p);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00125F18);
 
@@ -2054,7 +2135,52 @@ void func_00126190(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00126250);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00126338);
+extern s32 D_0035B824;
+extern void (*D_0032F210[])(void);
+extern f32 D_002059F0[];
+extern void func_0012AA70(s16);
+extern void func_001BCE20(u16, void *, void *);
+/* ER-265: ER-240's draft (er244_runs s240 in), const dropped, MATCH under ruling 3.25 as plain extern int D_0035B810 (5 words
+   under -fno-strict-aliasing, where only an extern const matched: recipes 2.50). D_001FF390 read through G390
+   (xF8, bits). Names, types and offsets are Unconfirmed readings. */
+void func_00126338(void) {
+    s32 buf[8]; /* ruling 3.13: unused, only sizes the frame (0x20 bytes of locals) */
+
+    D_0032F210[D_0035B824]();
+    if (D_001FF890[0x26C] == 0) {
+        if (((s16 *)D_00210370)[0] != 0) {
+            func_0012AA70(((s16 *)D_00210370)[1]);
+            ((s16 *)D_00210370)[0] = 0;
+            ((s16 *)D_00210370)[1] = 0;
+        }
+        if (D_001FF890[0x214] == 0) {
+            if ((D_0035B828 & 1) && (D_0035B82C & 1) && *(s16 *)(D_001FF890 + 0x26E) != 0) {
+                func_0012AA70(*(s16 *)(D_001FF890 + 0x26E));
+            }
+            if ((D_0035B828 & 0x4000) && (D_0035B82C & 0x4000)) {
+                if (D_001FF390.bits[0x20] != 0xFF) {
+                    if (*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x6C) != 0) {
+                        func_001BCE20(*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x6C), D_001FF390.xF8, &D_001FF390);
+                    } else {
+                        D_001FF390.bits[0x22] = 0;
+                        D_001FF890[0x214] = 1;
+                        D_001FF890[0x21B] = 2;
+                    }
+                } else if (D_001FF390.xF8 != NULL) {
+                    if (*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x6C) != 0) {
+                        func_001BCE20(*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x6C), D_001FF390.xF8, &D_001FF390);
+                    }
+                }
+            }
+        }
+    }
+    if (((u8 *)D_0035B8F0)[0x121] != 0) {
+        D_002059F0[0x2C] = 640.0f;
+        D_002059F0[0x2D] = 640.0f;
+        D_002059F0[0x2A] = (D_001FF340[5] + 3.1415927f) * 0.25f
+                           + (f32)(u32)(D_0035B810 & 0x7FFF) * 3.1415927f * 0.000030517578f;
+    }
+}
 
 void func_00126510(void) {
 }
@@ -2102,7 +2228,6 @@ void func_00126EB0(void) {
 }
 
 extern const Vec4 D_003543C0;
-extern const Vec4 D_003543B0;
 extern s32 func_001E9C70();
 
 /* ER-094: ER-063's draft; the three vector constants are const (they sit in .rodata): only then does the scheduler
@@ -2184,8 +2309,6 @@ extern void func_00110948(s32, s32, s32);
 extern void func_001109C8(s32, s32, s32);
 extern void func_001198E8(void);
 extern void (*D_0032F3A0[])(void);
-extern s32 D_0035B824;
-extern char *D_0035B8F0;
 
 /* ER-183: from the m2c draft by hand. func_001107F8 declared s32 (it ends in a tail j to func_00104548, which
    returns 0x105): with void the D_0035B8F0 reload after the call takes $v0 where the game has $v1 (4 words). Names,
@@ -4548,10 +4671,75 @@ void func_00132480(char *arg0, char *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001325E8);
+extern f32 D_001FF474[];
+extern f32 D_0035B9D4[];
+extern f32 D_0035B9D8[];
+extern float func_00130CE0(char *arg0, f32 fparg0);
+
+/* ER-265: ER-198's hand draft (er198_runs A_1325E8h), MATCH under ruling 3.25 (28 words before, 18 at ER-251's
+   diagnostic). Names, types and offsets are Unconfirmed readings. */
+void func_001325E8(char *arg0, char *arg1) {
+    float m[16];
+    float v[4];
+    float step;
+    float lo;
+    float hi;
+    float pi;
+    float pi2;
+    float a;
+    s32 f;
+    s32 b0;
+    s32 b1;
+
+    if (D_0035B830 & 0x4000) {
+        *(s16 *)(arg0 + 0x6E) = 0;
+    }
+    if (*(s16 *)(arg0 + 0x6E) == 0) {
+        *(s16 *)(arg0 + 0x6E) += 1;
+        *(f32 *)(arg0 + 0x38) = 500.0f;
+        *(f32 *)(arg0 + 0x30) = 0.0f;
+        *(f32 *)(arg0 + 0x34) = 0.0f;
+        *(f32 *)(arg0 + 0x3C) = 0.0f;
+    }
+    step = 10.0f;
+    if (D_0035B830 & 0x8000) {
+        step = 1.0f;
+    }
+    lo = D_0035B9D4[0];
+    hi = D_0035B9D8[0];
+    func_0012F550(D_0035B830, 0x800, 0x400, (f32 *)(arg0 + 0x30), step, lo, hi, 0);
+    func_0012F550(D_0035B830, 0x100, 0x200, (f32 *)(arg0 + 0x34), step, lo, hi, 0);
+    func_0012F550(D_0035B830, 0x10, 0x40, (f32 *)(arg0 + 0x38), step, lo, hi, 0);
+    pi2 = 6.2831855f;
+    a = D_001FF340[5] + pi2;
+    pi = 3.1415927f;
+    v[0] = *(f32 *)(arg0 + 0x30);
+    v[1] = *(f32 *)(arg0 + 0x34);
+    v[2] = *(f32 *)(arg0 + 0x38);
+    v[3] = 0.0f;
+    func_001D7820(m, D_001F5780, a - (f32)(s32)(a / pi2) * pi2 - pi);
+    func_001C9F60(arg1 + 0x90, m, v);
+    f = D_0035B830 & 0x1000;
+    *(f32 *)(arg1 + 0x90) += D_001FF340[0];
+    *(f32 *)(arg1 + 0x94) += D_001FF474[0];
+    *(f32 *)(arg1 + 0x98) += D_001FF340[2];
+    *(f32 *)(arg1 + 0xA4) = D_001FF340[5] + *(f32 *)(arg0 + 0x3C);
+    if (f) {
+        func_00130CE0(arg0, 1.0f);
+    }
+    while (3.1415927f < *(f32 *)(arg1 + 0xA4)) {
+        *(f32 *)(arg1 + 0xA4) -= 6.2831855f;
+    }
+    while (*(f32 *)(arg1 + 0xA4) < -3.1415927f) {
+        *(f32 *)(arg1 + 0xA4) += 6.2831855f;
+    }
+    if (D_0035B830 & D_0035B834 & 0x2000) {
+        func_00131000(arg0, func_00132278);
+    }
+}
 
 extern s32 func_00132938(void *);
-extern void func_001325E8(s8 *, void *);
+extern void func_001325E8(char *, char *);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 s32 func_00132890(s8 *arg0) {
@@ -4680,7 +4868,6 @@ extern f32 D_0035B9E4;
 extern s32 func_0012F8C8(void **arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, f32 fparg0);
 extern void func_00130848(char *a0, float a);
 extern float func_00130AD0(char *arg0, float fparg0, float fparg1);
-extern float func_00130CE0(char *arg0, f32 fparg0);
 
 /* ER-198: by hand from the m2c draft; an explicit `return;` after the switch gives the game's sibling `j func_00130AD0` (recipes 2.22, plain C); arg1 read as char * (the file's `extern void func_00132E80(void);` must become `(char *, char *)` or be dropped); names, types and offsets are Unconfirmed readings. */
 

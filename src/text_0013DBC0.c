@@ -1226,7 +1226,32 @@ void func_00140C18(s8 **arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00140D00);
+extern void func_001CA078(void *, void *, void *);
+extern void func_0012EBB0(float *out, float *src);
+extern void func_00140B88(s8 *arg0, void *arg1);
+
+/* ER-265: ER-188's draft rescored under ruling 3.25, redrafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+void func_00140D00(s8 *arg0, void *arg1) {
+    f32 sp[20]; /* sp[12..15] never used: ruling 3.13 (that part only sizes the frame) */
+
+    if (*(s16 *)((char *)arg0 + 0x6E) == 0) {
+        func_001C9B18(&sp[8], arg0 + 0xA0);
+        sp[4] = 0;
+        (*(f32 *)&sp[5]) = 1.0f;
+        sp[6] = 0;
+        sp[7] = 0;
+        func_001CA078(sp, &sp[4], &sp[8]);
+        func_0012EBB0(&sp[16], sp);
+        *(f32 *)((char *)arg0 + 0x30) = (f32) *(f32 *)((char *)arg1 + 0xA4);
+        *(f32 *)((char *)arg0 + 0x34) = sp[17];
+        *(f32 *)((char *)arg1 + 0xA4) = sp[17];
+        *(s16 *)((char *)arg0 + 0x6E) = (s16) ((u16) *(s16 *)((char *)arg0 + 0x6E) + 1);
+    }
+    func_0012E820(arg1 + 0xA0, -1.5707964f, 10.0f);
+    if (*(s16 *)((char *)arg0 + 0x6C) >= 0x15) {
+        func_00131000(arg0, func_00140B88);
+    }
+}
 
 extern void func_00140FB8(s8 *, void *);
 extern void func_00140E00(s8 *, s32);
@@ -1276,7 +1301,6 @@ void func_00140F10(s8 *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00140FB8);
 
 extern double fabs(double);
-extern void func_00140B88(s8 *arg0, void *arg1);
 extern void func_0012CB70(float *, char *, char *);
 extern float func_00130758(char *);
 extern void func_00130180(float *, char *, float *);
