@@ -2047,6 +2047,44 @@ ELF is byte-identical, so there is nothing to run); func_0014C840 and func_0014D
 no longer exist. Rulings used: none (test builds only). Unofficial: `W64`, `d`, `p`, `e`, `t`, `v`. Unconfirmed: the
 float-vector and union readings, the `s32` base in func_00140250.
 
+### 2.65 Every parked draft rescored under ruling 3.25 (ER-265 + ER-262, Fri 27 Nov 2026; Confirmed by `make regress`, 10 functions)
+
+Branch `er-265-rescore` (worktree `C:\rs\wt\er265`), commit `6a39c6d`: **10 functions, 2,364 bytes**, no new drafting
+except one m2c rerun for plain forms. Scratch (our C, tables, scripts; game code, outside git): `C:\rs\wt\er265_runs\`
+(`rescore.py` the rescorer, `tall\rescore.csv` every file scored, `best_all.csv` / `rescore_table.csv` the best per
+function, `place\` the placed C, `rs7\` ER-262's run, `rx1\` the plain rerun).
+
+**The rescore.** `rescore.py` walks the draft folders of ER-188 (`rs0`, `rc0`, `rsm`), ER-189, ER-198, ER-223,
+ER-225 (`rs6`, `rc6`, `rsm6`), ER-240 / ER-244 (`s240`), ER-251 and ER-256 for every `.c` file that defines a still
+unplaced function (3,442 files), rewrites the include paths of the removed worktrees to their `_runs` copies and runs
+`tools/cmpfunc.py` on each (30 s timeout, process tree killed; none hit it). Best per function (1,423 functions):
+**11 MATCH**, 265 same size, 784 size differs, 363 with no file that compiles; 19 same-size drafts closer than their
+best before. 3 of the 11 (func_00134F70, func_00137A10, func_00137CE0 in `text_001343E8`) matched before and still
+wait for the S3 cut (ER-238).
+
+| Lesson | Proved by |
+|---|---|
+| **A flag change makes every parked draft worth one cheap rescore**: functions of the ER-188 / ER-198 / ER-225 / ER-240 lists match as drafted under the flag (25, 12, 17, 140 (size), 7, 13 (size), 27 (size) words before), with no change to the drafts | func_001017B0, func_00125A38, func_00125EA0, func_001325E8, func_00140D00, func_00196468, func_001C0B28 (+ func_00126338 below) |
+| **func_00126338 no longer needs `extern const`** (2.50): with `-fstrict-aliasing` the `int` load of D_0035B810 does not anti-depend on the stores after it (other types), which was what the `const` bought; plain `extern int D_0035B810` (the file's own line) MATCHes, so the open question about the `const` falls away | func_00126338 |
+| **A raw m2c draft that matches is placed through a fresh `m2c_bulk --plain` run of the function**: ER-188's `rc0` / `rsm` drafts use m2c's macros; a named-function run on the current tool (`rx1`) gave plain files that MATCH | func_001017B0, func_00140D00 |
+
+Placement edits: `text_001000C0`'s `G390` gets `char *xF8;` at 0xF8 (`padF0[0xC]` split as `padF0[8]`, same layout;
+Unofficial name) and func_00126338's `x160` / `x162` are `bits[0x20]` / `bits[0x22]` of the file's type; the later
+`extern void func_001325E8(s8 *, void *);` takes the definition's `(char *, char *)` (only its address is passed).
+Rulings used: **3.13** (func_00125EA0 `char buf[0x80]`, func_00126338 `s32 buf[8]`, func_00140D00 `sp[12..15]` of
+its frame array), **3.25**. func_00125A38 and func_00125EA0 came off ER-242's Thursday / Friday list (LuciDin, Fri 27
+Nov 2026, in the ER-265 session). Readings (Unconfirmed): all names, types and offsets of the drafts (m2c's `temp_*` /
+`var_*`, the frame arrays, `S848`).
+
+**Closer, not matched** (same size; before -> after; best files in `rescore_table.csv`): func_0019D090 8 -> 3,
+func_00133FC0 20 -> 4, func_0013F748 8 -> 5, func_0014E450 11 -> 5 (ruling 3.17's function), func_00145FE8 11 -> 7,
+**func_0014C840 26 -> 8** (ER-188's `rsm` m2c draft, ER-266's function; func_0014D930 32 -> 14, same draft folder). Unchanged:
+func_0013AA28 2, func_0013D088 2, func_001C8600 / func_001C8758 2, func_001C9B18 / func_001C9B28 2, func_001C6F90 3,
+func_00151670 4.
+
+Not verified: the 363 functions whose drafts do not compile were not looked at (m2c context errors, as before); the
+closer drafts were not worked by hand.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.

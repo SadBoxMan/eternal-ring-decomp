@@ -1276,7 +1276,23 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00157CF0);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00157E40);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00157F38);
+extern s32 D_00330638[];
+extern void func_0012F540(s32 arg0, s32 arg1);
+
+/* ER-262: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+void func_00157F38(void *arg0, void **arg1, void *arg2) {
+    s32 temp_3;
+    s32 *gb0 = (s32 *)D_00330638;
+
+    temp_3 = arg2 + 0xC;
+    gb0[1] = temp_3;
+    gb0[6] = temp_3;
+    func_0012F540((s32) D_00330638, 2);
+    *(f32 *)((char *)(*arg1) + 0x15C) = (f32) *(f32 *)((char *)arg2 + 0xC);
+    if (D_0035B830 & D_0035B834 & 0x4000) {
+        func_00157B50(arg0, (s32) func_00157B60);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00157FD8);
 
@@ -1406,7 +1422,19 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00158CF0);
 void func_00158D38(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00158D40);
+extern float D_001F0380[];
+
+/* ER-262: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+void func_00158D40(void *arg0) {
+    s32 temp_3;
+
+    *(s32 *)((char *)arg0 + 0xC) = 0x3C;
+    temp_3 = (s32) ((*(f32 *)((char *)arg0 + 0x24) * 4096.0f) / 6.2831855f) & 0xFFF;
+    *(s32 *)((char *)arg0 + 0x50) = temp_3;
+    *(f32 *)((char *)arg0 + 0x70) = (f32) (D_001F0380[temp_3] * 100.0f);
+    *(f32 *)((char *)arg0 + 0x78) = (f32) (D_001F0380[temp_3 + 0x400] * 100.0f);
+    *(s8 *)((char *)arg0 + 2) = 1;
+}
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec4A;
 extern const Vec4A D_00354D70;
@@ -1490,7 +1518,6 @@ void func_00159830(char *a0) {
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001598A8);
 
 extern void *func_001E9B0C(void *, s32, s32);
-extern float D_001F0380[];
 extern float D_001FF180[];
 extern void func_001D7450(void *, float *);
 
@@ -5043,7 +5070,18 @@ void func_00196458(void *arg0) {
     func_00113238(*(s32 *)((char *)(*(void **)((char *)arg0 + 0x24)) + 4), 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00196468);
+/* ER-262: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+void func_00196468(void *arg0, f32 fparg0) {
+    void *temp_3;
+    void *temp_4;
+
+    temp_3 = *(void **)((char *)arg0 + 0x24);
+    temp_4 = *(void **)((char *)temp_3 + 4);
+    *(f32 *)((char *)temp_3 + 0x14) = (f32) (*(f32 *)((char *)arg0 + 0x54) - fparg0);
+    if (*(u16 *)((char *)temp_4 + 0xE8) & 1) {
+        func_001132B0(temp_4);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00196498);
 
@@ -7876,7 +7914,29 @@ s32 func_001C0A60(f32 fparg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C0A90);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C0B28);
+/* ER-262: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+void func_001C0B28(void *arg0) {
+    s32 temp_2;
+    s32 temp_2_2;
+
+    temp_2 = func_001BE700(*(s32 *)((char *)arg0 + 8), *(s32 *)((char *)arg0 + 0x10));
+    if (temp_2 != 0) {
+        *(f32 *)((char *)temp_2 + 0x90) = (f32) (*(f32 *)((char *)temp_2 + 0x90) + *(f32 *)((char *)arg0 + 0x18));
+        *(f32 *)((char *)temp_2 + 0x94) = (f32) (*(f32 *)((char *)temp_2 + 0x94) + *(f32 *)((char *)arg0 + 0x20));
+        *(f32 *)((char *)temp_2 + 0x98) = (f32) (*(f32 *)((char *)temp_2 + 0x98) + *(f32 *)((char *)arg0 + 0x28));
+        if (*(s32 *)((char *)arg0 + 0x38) & 0xF) {
+            func_001132B0((void *) temp_2);
+        }
+        temp_2_2 = *(s32 *)((char *)arg0 + 0x30) - 1;
+        *(s32 *)((char *)arg0 + 0x30) = temp_2_2;
+        if (temp_2_2 == 0) {
+            goto block_4;
+        }
+    } else {
+block_4:
+        *(s32 *)arg0 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C0BB8);
 
