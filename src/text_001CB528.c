@@ -329,7 +329,116 @@ fail:
     return slot;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001CB528", func_001CC348);
+extern s32 func_001D3378(s32);
+
+/* ER-248: by hand (ER-246's draft); plain C with the file's -fedge-lcm (ruling 3.23); names, types and offsets are Unconfirmed readings. The 0xC / 0x4C0 address fields read as pointers and the 0x14 size read twice: an int load is then not killed by the 0x4C0 store (type-based aliasing, ruling 3.25), so gcse keeps one load of the size, whose pseudo outranks the D_0035C554 base at allocation; i reused for the DMA id (ER-246) */
+s32 func_001CC348(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    char *p = D_0035C554;
+    char *b;
+    s32 i;
+    s32 slot;
+    s32 m;
+    u32 v;
+    s32 w;
+    s32 size;
+    u32 a;
+    u32 chunk = 0x100000;
+    s32 buf;
+
+    s32 r;
+
+    for (i = 0; i < 0x10; i++, p += 0x20) {
+        if (*(s32 *)p == 0) {
+            slot = i;
+            break;
+        }
+    }
+    if (i >= 0x10) {
+        return -2;
+    }
+    if (arg0 == -1) {
+        arg0 = slot;
+    } else if ((u32)arg0 >= 0x11) {
+        return -1;
+    }
+    *(s16 *)(p + 0x18) = arg0;
+    *(s8 *)(p + 0x1B) = arg5;
+    while (arg2 & 0xF) {
+        arg2++;
+    }
+    *(s32 *)(p + 0x10) = arg2;
+    *(s32 *)p = func_001D3308(arg2);
+    m = func_001D3308(*(s32 *)(p + 0x10));
+    *(s32 *)(p + 4) = m;
+    if (*(s32 *)p == 0 || m == 0) {
+        goto fail;
+    }
+    if ((u32)(*(s32 *)p + *(s32 *)(p + 0x10)) > 0x1FFFFF || (u32)(m + *(s32 *)(p + 0x10)) > 0x1FFFFF) {
+        goto fail;
+    }
+    func_001CB918(*(s32 *)p, arg1, *(s32 *)(p + 0x10));
+    while (func_001CBA08() == 0) {
+    }
+    func_001CB808(1, 0x1070, *(s32 *)(p + 4), *(s32 *)p, *(s32 *)(p + 0x10));
+    while (arg4 & 0xF) {
+        arg4++;
+    }
+    size = arg4;
+    b = D_0035C554;
+    *(s32 *)(p + 0x14) = size;
+    if (*(char **)(p + 0xC) == 0) {
+        *(char **)(p + 0xC) = *(char **)(b + 0x4C0);
+    }
+    if (*(char **)(p + 0xC) >= *(char **)(b + 0x4C0)) {
+        *(char **)(b + 0x4C0) = *(char **)(p + 0xC) + *(s32 *)(p + 0x14);
+    }
+    a = (u32)*(char **)(p + 0xC);
+    if ((s32)(0x1E7FBF - a) < *(s32 *)(p + 0x14)) {
+        goto fail;
+    }
+    do {
+        chunk >>= 1;
+        buf = func_001D3308(chunk);
+    } while (buf == 0);
+    while (size > 0) {
+        if (chunk < size) {
+            D_01B73E20[2] = chunk;
+        } else {
+            D_01B73E20[2] = size;
+        }
+        D_01B73E20[0] = arg3;
+        D_01B73E20[1] = buf;
+        D_01B73E20[3] = 0;
+        func_001CB808(1, 0x80, *(s8 *)(p + 0x1A), 1);
+        i = func_001D0520(D_01B73E20, 1);
+        if (i == 0) {
+            func_001D3378(buf); func_001CC9B0(slot); return -1;
+        }
+        while (func_001D0500(i) >= 0) {
+        }
+        r = func_001CB808(1, 0x90, *(s8 *)(p + 0x1A), 0, buf, a, D_01B73E20[2]);
+        if (r != D_01B73E20[2]) {
+            func_001D3378(buf); func_001CC9B0(slot); return -1;
+        }
+        arg3 += r;
+        a += r;
+        size -= r;
+    }
+    func_001CB808(1, 0x80, *(s8 *)(p + 0x1A), 1);
+    func_001D3378(buf);
+    if (*(s32 *)(p + 0x1C) != 0) {
+        w = *(s32 *)p;
+    } else {
+        w = *(s32 *)(p + 4);
+    }
+    if (func_001CB808(1, 0x1010, *(s16 *)(p + 0x18), *(u32 *)(p + 0xC), w, *(s8 *)(p + 0x1B)) != 0) {
+fail:
+        func_001CC9B0(slot);
+        return -1;
+    }
+    func_001D03E0(0);
+    return slot;
+}
 
 /* ER-237: by hand; plain C with the file's -fedge-lcm (ruling 3.23); names, types and offsets are Unconfirmed readings. The 0x4C0 block reads D_0035C554 in both arms (the game loads it on each path) */
 s32 func_001CC6A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
