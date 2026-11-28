@@ -460,7 +460,30 @@ void func_001459A8(char *arg0, char *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00145120", func_00145D08);
+extern void func_001463F0(void *, void *);
+extern void func_0012B218(void *, int);
+extern s32 func_00131088(void *);
+
+/* ER-122: by hand (ER-148's draft); plain C; names, types and offsets are Unconfirmed readings. The 0x190 angle is wrapped into (-pi, pi] through arg1's 0xE0 pointer, read again in every expression: under type-based aliasing (ruling 3.25) the float stores do not kill the pointer load, so gcse keeps one load and a copy of it for the second loop (the game's daddu $v0, $a1) */
+void func_00145D08(char *arg0, char *arg1) {
+    if (*(s8 *)(arg0 + 0xD) != 0) {
+        func_001463F0(arg0, arg1);
+        *(s8 *)(*(char **)(arg1 + 0xE0) + 0x768) = 1;
+    } else {
+        *(s8 *)(*(char **)(arg1 + 0xE0) + 0x768) = 0;
+    }
+    func_0012B218(arg0, 2);
+    func_0012B218(arg0, 1);
+    if (func_00131088(arg0) == (s32)func_00145578) {
+        while (3.1415927f < *(f32 *)(*(char **)(arg1 + 0xE0) + 0x190)) {
+            *(f32 *)(*(char **)(arg1 + 0xE0) + 0x190) -= 6.2831855f;
+        }
+        while (*(f32 *)(*(char **)(arg1 + 0xE0) + 0x190) < -3.1415927f) {
+            *(f32 *)(*(char **)(arg1 + 0xE0) + 0x190) += 6.2831855f;
+        }
+    }
+    *(s8 *)(arg0 + 0xF) = 0;
+}
 
 extern void func_0012CB70(float *, char *, char *);
 extern void func_00130930(float *, float *);
@@ -739,7 +762,6 @@ void func_001464E0(void **arg0) {
     }
 }
 
-extern s32 func_00131088(void *);
 extern f32 func_0012E6B8(f32, f32);
 extern f32 func_001304C8(char *, char *, f32);
 extern void func_0012D388(char *, f32);
@@ -1781,7 +1803,6 @@ void func_001488A0(char *arg0) {
     }
 }
 
-extern void func_0012B218(void *, int);
 
 /* ER-054: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00148AB8(void *arg0) {
