@@ -3369,9 +3369,11 @@ s32 func_001776D8(s32 arg0, s32 arg1, char *arg2) {
 
 extern s32 D_0035C348[];
 
-/* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
-void func_00177730(s32 arg0, s32 arg1) {
-    func_001E9D08(D_01ADEDB0, D_0035C348);
+/* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings.
+   ER-161: the third parameter is passed on to func_001E9D08 in $a2 untouched, as func_001776D8 does with its own
+   (the game's callers load $a2 before the call, e.g. D_0035C358 in func_00178C60); its type is Unconfirmed. */
+void func_00177730(s32 arg0, s32 arg1, char *arg2) {
+    func_001E9D08(D_01ADEDB0, D_0035C348, arg2);
     func_00177858(arg0, arg1, D_01ADEDB0);
 }
 
