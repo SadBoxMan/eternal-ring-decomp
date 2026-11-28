@@ -2570,7 +2570,7 @@
       "status": "Waiting",
       "track": "recomp",
       "model": "Opus xhigh design, then high",
-      "waits_on": "LuciDin Q1 (ER-144)",
+      "waits_on": "parked (LuciDin 28 Nov: Hardware default once proven)",
       "notes": ""
     },
     {
