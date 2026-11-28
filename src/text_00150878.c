@@ -8824,7 +8824,7 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C6E00);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C6E30);
 
-extern s32 D_0035C3E4;
+extern volatile s32 D_0035C3E4; /* ruling 3.26 (ER-263): see func_001C6F90 */
 extern s32 D_0035C3EC;
 extern void func_001C87C0(void *);
 
@@ -8839,9 +8839,17 @@ s32 func_001C6F50(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C6F90);
-
 extern s32 D_0035C3DC;
+extern volatile s32 D_0035C3E8; /* ruling 3.26 (ER-263) */
+/* ER-263: plain C but for the two flag globals: D_0035C3E4 and D_0035C3E8 are declared volatile (ruling 3.26, LuciDin, Sat 28 Nov 2026: narrowly, for these named flags). A volatile store waits on every earlier memory insn, which puts the 0x35C3E4 store between the epilogue's two loads as in the game; plain globals give 3 words. Reading (Unconfirmed): flags shared with an interrupt handler; the function waits for func_001CEBE8 to move on first. */
+void func_001C6F90(s32 arg0) {
+    while (func_001CEBE8(0) == arg0) {
+    }
+    D_0035C3E4 = 1;
+    D_0035C3DC = 0;
+    D_0035C3E8 = 0;
+}
+
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_001C6FD0(void) {
