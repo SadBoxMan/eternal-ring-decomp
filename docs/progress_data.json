@@ -1550,11 +1550,11 @@
     {
       "code": "ER-139",
       "title": "Recomp: VU1 static recompilation",
-      "status": "Queued",
+      "status": "Done",
       "track": "port",
       "model": "Opus high (build; design done at xhigh)",
       "waits_on": "the build cards ER-139a (capture + replay), b (runtime + helpers), c (generator); one recomp card at a time",
-      "notes": "Design done Thu 26 Nov 2026 (Recomp 2c15a9f, docs/vu1_recomp_design.md, spike 28): one pipeline state per block start in all four programs, so timing resolves at translation time except XGKICK lengths and loop counts; generator in tools/recomp/vu1recomp/, exact helpers, bail-out into the interpreter, PS2X_VU1_RECOMP 1/0/check; generated C++ outside git. Expected (Unconfirmed) VU1 4-6x (phase 1), 8-10x (phase 2)."
+      "notes": "Done Sat 28 Nov 2026: design (2c15a9f) + build ER-257 / ER-258 / ER-259; VU1 recompiler on by default; save room 27 -> 56-60 FPS, corridor 12 -> 30, beach 8-10 -> 20"
     },
     {
       "code": "ER-140",
@@ -2713,6 +2713,33 @@
       "title": "Closer drafts from ER-265's rescore, by hand",
       "status": "Queued",
       "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-270",
+      "title": "Garbled polygons at the beach (port)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-271",
+      "title": "Print ER-259's VU1 counters (optional)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Sonnet or Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-272",
+      "title": "Profile the port after the VU1 recompiler",
+      "status": "Queued",
+      "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
       "notes": ""
