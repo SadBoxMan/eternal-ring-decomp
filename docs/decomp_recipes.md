@@ -2166,6 +2166,31 @@ them), func_00130848 `(char *, f32)`, and the same-file callees as defined. Read
 and offset of the placed C (`char *` parameters, the `s8` / `u8` flag bytes, the callback slots at 0xC0-0xE0).
 Unofficial: the local `p`.
 
+### 2.68 `text_00150878`: rs7 near misses by hand, operand and store orders (ER-268, Sat 28 Nov 2026; Confirmed by `make regress`, 4 functions)
+
+Branch `er-268` (worktree `C:\rs\wt\er268`), commit `c8f7cef`: **4 functions, 1,044 bytes** (func_00164120 116,
+func_001516E8 276, func_001539A8 352, func_001A0C60 300), all from ER-262's rs7 m2c drafts (`C:\rs\wt\er265_runs\rs7\c`)
+under ruling 3.25, no narrow ruling. Model: Opus 5.5, medium. Scratch (our C, dumps; outside git): `C:\rs\wt\er268_runs\t\`
+(`p*.c` the placed forms, `v*.c` the tries).
+
+| Lesson | Proved by |
+|---|---|
+| **An `addu` whose operands come out reversed (`$v0 = idx*4 + base` against the game's `$v1 = base + idx*4`) is fixed by a block-local base pointer**: `{ char *p = D_X; f(*(s32 *)(p + (*(s32 *)(p + 0x60) << 2) + 0x20), ...); }` (or the index in its own local) gives the base as the first operand and the sum its register; every spelling as one address expression (array index, `+ 0x20` first or last, `(s32 *)` arithmetic) keeps m2c's order | func_00164120 (2 words to MATCH) |
+| **A store that may alias a load (both `f32` under ruling 3.25) cannot move above it**: m2c wrote `sp[7] = 0` before `sp[6] = p[2]`; the game's `sw $zero, 0x1C` comes after the `p[2]` load, so the source writes the zero store last (as an `int` store it would leave the alias set and float free: 11 words) | func_001516E8 (4 words to MATCH) |
+| **A callee parameter declared `s8` makes the caller sign-extend an `s32` it passes** (`sll` / `sra`); the game passes func_001516E8's `arg1` straight through, so func_0012B540's third parameter is `s32` in this file too (as in `text_001000C0.c`; the file's other two callers pass constants and still match) | func_001516E8 |
+| **gcc loads a compare's left operand first**: m2c's `x74 < x6C` loads 0x74 first; the game loads 0x6C first, so `x6C > x74` | func_001539A8 (4 words to MATCH) |
+| **Independent stores are worth permuting by script** (each try is one cmpfunc): func_001A0C60's two zero stores to D_00248880 (x4 before x1C) and three stores of one float (sp[10], sp[9], sp[8], the reverse of the game's output order) matched in 1 of 12 orders | func_001A0C60 (5 words to MATCH) |
+
+Readings (Unconfirmed): every name, type and offset of the placed C; func_0012B540's `s32` third parameter.
+Unofficial: the locals' names (`p`, `t`, `n`, `o`, `id`, `f`, `w`).
+
+**Parked:**
+
+| Function | Cause |
+|---|---|
+| func_00151670 | 4 words, 2.66's cause stands (local-alloc ties the product to pi, the game's to D_0035BF34). Tried: the product re-read per compare, `t` loaded first then scaled, `pi * D` order, `t /= 180` apart, `return` forms (early `return 1`, `return a && b`, nested `if`), pi in a local, `extern const f32 D_0035BF34`: none moves it (best files `C:\rs\wt\er268_runs\t\v670_*.c`) |
+| func_00164068 | 5 words: a register swap at `D_00340960[24] = -1; D_0035C4A8 = D_00340960;`. The `-dl` dump: the address (`lui` + `lo_sum`, tied: 5 references) outranks the `-1` (2 references) in local-alloc and takes `$v0`; the game gives `-1` `$v0`, the address `$v1`, in the same sched1 order. Not found in 16 forms (a pointer local, the global store first, a `-1` local, `0xFFFFFFFF`, `char *` offsets, the pointer read back through D_0035C4A8, D_0035C1D0's store moved) (`v068_*.c`) |
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.

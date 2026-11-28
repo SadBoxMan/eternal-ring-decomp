@@ -197,7 +197,34 @@ s32 func_00151658(void **arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00151670);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001516E8);
+extern s32 func_0012B540(void *, s32, s32, s32);
+extern void *func_0012C360(void *, s32, s32, s32, void *);
+extern void func_00130590(void *, void *, void *);
+
+/* ER-268: from ER-262's rs7 m2c draft; names, types and offsets are Unconfirmed readings. sp[7] = 0 is written after
+   the p[2] load (an f32 store that may alias it under ruling 3.25 waits for it): the game's order. */
+void func_001516E8(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
+    f32 sp[8];
+    f32 f;
+    s32 id;
+    char *o;
+    f32 *p;
+
+    id = arg2 & 0xFFFF;
+    o = *arg0;
+    func_0012B540(o, 0, arg1, 0);
+    p = *(f32 **)((char *)arg0 + 0x130);
+    sp[4] = p[0]; sp[5] = p[1] + 50.0f; sp[6] = p[2]; sp[7] = 0;
+    func_00130590(sp, *(char **)(o + 0xE0) + 0xC10, &sp[4]);
+    if (id == 0x97) {
+        sp[1] = *(f32 *)(o + 0xA4);
+    } else {
+        f = sp[1] + 6.2831855f;
+        sp[1] = (f - ((f32)(s32)(f / 6.2831855f) * 6.2831855f)) - 3.1415927f;
+    }
+    func_0012C360(arg0, id, arg3, *(char **)(o + 0xE0) + 0xC10, sp);
+    func_00151640(arg0, 0);
+}
 
 extern void func_00151810(s8 *, void *);
 
@@ -223,7 +250,7 @@ extern const f32 D_0035BFB0;
 f32 func_001528E0(void **arg0);
 extern const f32 D_0035BFAC;
 extern s32 func_0012BA30(void *, s32, s32);
-extern s32 func_0012B540(void *, s32, s8, s32);
+extern s32 func_0012B540(void *, s32, s32, s32);
 extern const f32 D_0035BFB4;
 extern void func_001520F0();
 
@@ -645,7 +672,49 @@ void func_00153910(void *arg0, s32 arg1) {
     *(u8 *)((char *)arg0 + 0x5A) = (u8) (*(u8 *)((char *)arg0 + 0x5A) | 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001539A8);
+extern f32 D_0035C05C;
+extern f32 D_0035C060;
+extern f32 D_0035C064;
+extern int func_0012E568(int, int);
+extern void func_001C9B18(s32, void *);
+extern f32 func_0012E6B8(f32, f32);
+extern void func_0012C3E8(void *, s32, s32, s32, f32, f32);
+extern void func_00153E88(void *arg0, s32 arg1);
+extern void func_00153B08();
+extern void func_00153CC0(void *a0);
+
+/* ER-268: from ER-262's rs7 m2c draft; names, types and offsets are Unconfirmed readings. The compares are written
+   x6C > x74 (m2c: x74 < x6C): gcc loads the left operand first, and the game loads 0x6C first. */
+void func_001539A8(void *arg0, s32 arg1) {
+    f32 sp[4];
+    f32 f;
+
+    switch (*(s16 *)((char *)arg0 + 0x6E)) {
+    case 0:
+        func_00153E88(arg0, (s32)func_00153B08);
+        *(s16 *)((char *)arg0 + 0x6C) = 0;
+        *(s16 *)((char *)arg0 + 0x74) = func_0012E568((s32)D_0035C05C, (s32)D_0035C060);
+        *(s16 *)((char *)arg0 + 0x6E) = *(s16 *)((char *)arg0 + 0x6E) + 1;
+        /* fallthrough */
+    case 1:
+        if (*(s16 *)((char *)arg0 + 0x6C) > *(s16 *)((char *)arg0 + 0x74)) {
+            func_00153E88(arg0, (s32)func_00153CC0);
+            *(s16 *)((char *)arg0 + 0x6C) = 0;
+            *(s16 *)((char *)arg0 + 0x6E) = *(s16 *)((char *)arg0 + 0x6E) + 1;
+            *(s16 *)((char *)arg0 + 0x74) = (s32)D_0035C064;
+        }
+        return;
+    case 2:
+        if (*(s16 *)((char *)arg0 + 0x6C) > *(s16 *)((char *)arg0 + 0x74)) {
+            func_001C9B18((s32)sp, (char *)arg1 + 0x90);
+            sp[1] -= 45.0f;
+            f = func_0012E6B8(0.0f, 30.0f);
+            func_0012C3E8(arg0, 0xAF, 0, (s32)sp, f, func_0012E6B8(0.0f, 0.0f));
+            *(s16 *)((char *)arg0 + 0x6E) = 0;
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153B08);
 
@@ -2514,7 +2583,32 @@ void func_001640C8(void) {
     *(s32 *)((char *)D_0035C4A8 + 0x6C) = (s32) (*(s32 *)((char *)D_0035C4A8 + 0x6C) + 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00164120);
+extern void *D_0035C4A8;
+extern u8 D_001FF8AC[];
+extern s32 func_001CD680(s32, s16);
+
+/* ER-268: from ER-262's rs7 m2c draft; names, types and offsets are Unconfirmed readings. The final call reads its
+   base through a local (p): the addu then takes the base as its first operand, as the game. */
+void func_00164120(void) {
+    s32 t;
+    s32 n;
+
+    if (*(s32 *)((char *)D_0035C4A8 + 0x60) != -1) {
+        n = *(s32 *)((char *)D_0035C4A8 + 0x64);
+        t = (D_001FF8AC[0] * 4) - 1;
+        *(s32 *)((char *)D_0035C4A8 + 0x68) = t;
+        if (n != 0) {
+            *(s32 *)((char *)D_0035C4A8 + 0x68) = t - n * 4;
+        }
+        if (*(s32 *)((char *)D_0035C4A8 + 0x68) <= 0) {
+            *(s32 *)((char *)D_0035C4A8 + 0x68) = 1;
+        }
+        {
+            char *p = D_0035C4A8;
+            func_001CD680(*(s32 *)(p + (*(s32 *)(p + 0x60) << 2) + 0x20), *(s16 *)(p + 0x68));
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00164198);
 
@@ -5556,7 +5650,40 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A0960);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A0C08);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A0C60);
+extern void *func_001E9B0C(void *, s32, s32);
+extern s32 D_00248880[];
+extern f32 func_001A0D90(void *arg0);
+extern f32 func_001A0C08(void *arg0);
+extern void func_0017CC28(f32 *arg0, s32 arg1, f32 s);
+extern void func_001CA048(void *, void *, f32);
+extern s32 func_00158AD8(s32, s32, void *, void *, void *, void *);
+
+/* ER-268: from ER-262's rs7 m2c draft; names, types and offsets are Unconfirmed readings. The two zero stores and
+   the three f stores are written in the order that gives the game's schedule (x4 before x1C; sp[10], sp[9], sp[8]). */
+void func_001A0C60(char *arg0, f32 w) {
+    f32 sp[16];
+    f32 f;
+
+    func_001E9B0C(sp, 0, 0x10);
+    sp[3] = 1.0f;
+    func_001E9B0C(&sp[4], 0, 0x10);
+    sp[7] = 1.0f;
+    func_001E9B0C(&sp[8], 0, 0x10);
+    sp[11] = 1.0f;
+    func_001E9B0C(&sp[12], 0, 0x10);
+    D_00248880[0] = 1;
+    sp[15] = 128.0f;
+    D_00248880[1] = 0;
+    D_00248880[7] = 0;
+    f = func_001A0D90(arg0);
+    f = f * func_001A0C08(arg0);
+    sp[10] = f;
+    sp[9] = f;
+    sp[8] = f;
+    func_0017CC28(&sp[12], 3, 1.0f);
+    func_001CA048(&sp[12], &sp[12], w);
+    func_00158AD8(0x59, 9, arg0 + 0x50, arg0 + 0x60, &sp[8], &sp[12]);
+}
 
 /* ER-184: by hand from the m2c draft (run er171s0; the early exit written first, recipes 2.42); names and types Unconfirmed. */
 f32 func_001A0D90(void *arg0) {
