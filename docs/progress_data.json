@@ -11,7 +11,7 @@
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 1426,
+          "done": 1428,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 178308,
+          "done": 178932,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -2684,11 +2684,11 @@
     {
       "code": "ER-266",
       "title": "Redraft func_0014C840 / func_0014D930 under the flag (ER-118)",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Started Sat 28 Nov 2026 17:37 Eastern by DISP-07 on LuciDin's word; worktree C:/rs/wt/er266"
+      "notes": "Done Sat 28 Nov 2026: func_0014C840 (296 B) and func_0014D930 (328 B) placed, 624 bytes, make regress PASS; plain C, store order by ordersearch; recipes 2.67; branch er-266 commit 7a87b80"
     },
     {
       "code": "ER-267",
