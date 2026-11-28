@@ -2085,6 +2085,69 @@ func_00151670 4.
 Not verified: the 363 functions whose drafts do not compile were not looked at (m2c context errors, as before); the
 closer drafts were not worked by hand.
 
+### 2.66 The parked register and scheduler corners read from the compiler's source (ER-248 + ER-122 + ER-204 + ER-263 + ER-161, Sat 28 Nov 2026; Confirmed by `make regress`, 9 functions)
+
+Branch `er-fable-1` (worktree `C:\rs\wt\erfable`), commits `4828605`, `3dcf3cf`, `1e7a6b2`, `b551042`, `60ffcf4`,
+`b9afa89`, `d9ff5d1`, `6435312`, `4d991c1`, `f02d93b`: **9 functions, 4,584 bytes** (func_001CC348 852, func_001CB528
+548, func_00146598 748, func_0014E450 436, func_0014D3F8 276, func_00145FE8 752, func_00147F78 660, func_00145D08 252,
+func_001C6F90 60), and func_00177730's third parameter. Model: Fable 5.2, high. Scratch (our C, dumps, notes; game
+code, outside git): `C:\rs\wt\erfable_runs\` (`NOTES.md` the running notes, `tools\sc.py` the scorer with a
+per-compile timeout, one folder per function). The mechanisms below were read in the toolchain's source
+(`C:\rs\toolchain\src-lf\ee\gcc`: `global.c`, `local-alloc.c`, `gcse.c`, `flow.c`, `loop.c`, `sibcall.c`, `calls.c`,
+`reload1.c`, `haifa-sched.c`, `config/mips/mips.c`) and then checked on the functions.
+
+| Lesson | Proved by |
+|---|---|
+| **A field read twice with a store between is one load when the store is in another alias set (ruling 3.25); that changes who wins a register.** func_001CC348's `0xC` / `0x4C0` address fields read as `char *` and the `0x14` size read in both places it is used (no `n` local): the pointer store does not kill the int load, gcse's PRE keeps one load of the size, and its reaching pseudo (2 sets + 2 uses = 4 references) outranks the D_0035C554 base in `global.c` (priority = floor_log2(refs) * refs / live length), so the base takes `$a0` and the size `$v1` as in the game (7 words to MATCH). With a local for the size, or `u32` fields, the size has 3 references and loses | func_001CC348 |
+| **A register copy the game keeps right after a load (`daddu $v0, $a1, $zero`, then one loop on each register) is PRE's reaching-register copy: the source reads the same memory twice.** func_00145D08 wraps `arg1->xE0->x190` into (-pi, pi] with the `0xE0` pointer read again in every expression; the float stores do not kill the pointer load under 3.25, so the second loop's load becomes a copy of the first. Plain `while` loops, no helper function, no `goto` (19 words to MATCH; ER-148's question to LuciDin about a helper is moot) | func_00145D08 |
+| **A type reading can free a scheduler chain.** func_001CB528's `D_01B73440[0] = 0` as an `int` store may alias the `b`-relative stores around it (unknown base), which chains `0x4CC` store -> table clear -> `0x4BC` / `0x4C0` stores and lifts the table address's priority over the `0x5010` constant. With the table read as pointers (`extern void *D_01B73440[]`; `f32[]` and `char *[]` also match) the clear leaves the int alias set, the chain goes, the two insns tie on priority and the constant wins on forward dependences (2 against 1): `li 0x5010` first, as the game (ER-249's 2 words to MATCH) | func_001CB528 |
+| **`const` on one `.sdata` float and not on its neighbour can decide a load order.** In func_00146598's clamp `else` block the plain (non-const) D_0035BD28 load is depended on by the `0x30` float store after it, which gives it 3 forward dependences, the same as the pi literal (whose register is set again later): the tie falls to insn order and the game's load comes first. With `const` the load has 2 and the literal goes first. D_0035BD2C stays `const` (ER-119's success-branch reading) | func_00146598 |
+| **The sibling-call pass takes a call only if its block runs straight into the return label** (`sibcall.c`: the block's single successor must be the exit block or the last block, and that last block may hold only labels, notes and a USE). A `return;` right after the call jumps to the return label (the game's tail `j`); a `break` out of a `switch` jumps to the switch's own end label, a block of its own, so the call stays `jal` + epilogue. func_0014E450 needs exactly that: case 3 `{ call; return; }`, case 4 `{ call; } break;`. Ruling 3.17's `do { } while (0)` and ruling 3.14's `&` are not needed there. Other things that stop a sibling call (read, not all tried): the call inside a loop statement, a call through a cast or pointer (`fndecl` is null), a call nested in another call's argument, a non-zero `frame_offset`, ADDRESSOF / alloca / varargs, and any insn after the call in its block (for example the callee's value copied into a pseudo: the `#if 0` in `sibcall.c`) | func_0014E450 |
+| **A wrapper's parameter order follows the callee it forwards to when the registers cannot tell.** func_0014F2E0 forwards `(..., arg2, f, arg3)` to func_0012B890, whose float sits before its last int; with func_0014F2E0 declared the same way (`char *, s8, s32, f32, s32`: the registers are identical, the definition and its other caller still match) func_0014E450's argument moves come out in the game's order (the float move before the last int, which takes the delay slot) | func_0014E450, func_0014F2E0, func_0014EAD0 |
+| **local-alloc ties an insn's output to the first operand that is a block-local pseudo dying there** (`combine_regs`; a pseudo set in several blocks has `reg_qty` < 0 and is never tied). (1) A conversion written out in each arm of a choice (`if (d > 200.0f) r = A * pi / 180; else if (d < -200.0f) r = B * pi / 180; else r = C * pi / 180;`) gives every arm its own load, tied to its own product, and leaves `r` (set in three blocks) untied; cross-jumping merges the three tails after allocation (recipes 2.59). One variable chosen first and converted once has its product tied to pi instead (15 words to MATCH). (2) Two fields scaled by one factor: `{ f32 k = K; x90 *= k; x98 *= k; }` loads both fields before either store, so each product ties to its own load and the factor keeps its own register (ER-100's 4 words to MATCH) | func_0014D3F8, func_00147F78 |
+| **PRE inserts its edge copies in expression-index order, and the index is the order of first appearance in the function** (`gcse.c` `pre_edge_insert`). In func_001CB918 the game has `lui %hi(D_01B73E20)` before the D_0035C554 load in the `0x4000` arm, so the tail writes the D_01B73E20 address first: `D_01B73E20[1] = D_0035C554->x4C8; D_01B73E20[0] = D_01B73E30[1]; ...` (the left side of an assignment is expanded before the right), with no temporary for the `0x4C8` read (11 words to 1 instruction short, below) | func_001CB918, func_001CBA08 (scratch) |
+| **A scheduler tie that needs a store to wait on every earlier memory insn is a volatile store** (ruling 3.26, new): func_001C6F90's `D_0035C3E4 = 1` goes between the epilogue's two loads only at sched2 priority 5, and stores to different symbols never depend on each other (`base_alias_check`); with D_0035C3E4 and D_0035C3E8 `volatile` it matches, and the two placed users of D_0035C3E4 still match | func_001C6F90 |
+| **Two m2c drafts needed only statement pairs swapped** once every parked draft was rescored (2.65): func_00145FE8's `x94 = -D_0035BCA4` before `xB0 = D_0035BCF0`, and `x28` before `x2C` at the exit (7 words to MATCH); its macros were written out by script | func_00145FE8 |
+
+Compiler facts read on the way (each explains a parked cause below):
+
+- `mips.c` `mips_r5900_lengthen_loops` pads a backward conditional branch with nops while the label is 6 or fewer
+  insns back; `reorg` then takes one nop into the delay slot in each of its two passes and drops it again while
+  another nop still precedes it: 3 nops leave 1 pad, 2 leave none, 5 leave 3 (func_001CC348's loop).
+- `flow.c` `split_edge` puts an edge's new block right before the successor's label, that is after a
+  NOTE_INSN_LOOP_BEG: with `-fedge-lcm` an insertion on the edge into a loop makes `loop.c` call the loop "phony"
+  and skip it (no invariant is moved out). `gcse.c` runs one pass (`MAX_PASSES 1`).
+- `reload1.c` gives a constant that got no hard register a spill register at each use, and hands the spill
+  registers out round-robin (`last_spill_reg`): in func_001CAB10 `$v0` and `$a1` alternate.
+- haifa: one memory-unit insn a cycle next to the ALU ones; a float constant load (`li.s`) is a memory-unit insn.
+
+Rulings used: **3.23**, **3.25**, **3.26** (new, func_001C6F90). No narrow ruling (3.13 / 3.14 / 3.18) was needed.
+Declarations aligned at placement (only addresses are taken through them): the later externs of func_00146598 and
+func_0014E450 take the definitions' `(char *, char *)`; func_0014D3F8's earlier extern takes `(void **, char *)`;
+func_00147F78's earlier `extern void` becomes `extern f32` (it returns func_00130758's value; its callers
+func_00147100, func_001474C8 and func_00147A28 still match). func_0014D3F8's home is `text_0014C840.c`.
+
+Readings (Unconfirmed): every name, type and offset of the placed C; `char *` for func_001CC348's `0xC` / `0x4C0`
+fields (the file's other functions read them as `u32` and match); D_01B73440 as a table of pointers; D_0035BD28
+not `const` beside a `const` D_0035BD2C; func_0014F2E0's parameter order; func_00177730's `char *` third parameter;
+the two flags as volatile (ruling 3.26's reading: shared with an interrupt handler); the `DEG2RAD`-style macro.
+Unofficial: the locals' names (`p`, `b`, `d`, `r`, `k`, `m`, `v`, `o`, `s`, `q`, m2c's `temp_` / `var_` in
+func_00145FE8).
+
+**Parked (best files in `C:\rs\wt\erfable_runs\`, game code not in git):**
+
+| Function | Cause |
+|---|---|
+| func_001CB918 | 1 instruction short, 59 / 60 equal with registers (`b918\w0.c`; ER-246's same-size draft was 11 words): only the loop's pad `nop` before `bnez` is missing. The game's rounding loop is 4 insns at the pad pass (3 nops, 1 left) with its base `addiu $v1, $s1, %lo(D_01B73E30)` before the loop label; ours has the base inside the loop then (5 insns, 2 nops, none left) and `reorg` only afterwards redirects the branch past it. The loop pass skips the loop ("phony": the edge-LCM insns sit after its LOOP_BEG note), and a base written before the loop is merged with the entry's base by cse (same extended block). The game's sched1 order (`sw` before `andi`, the `andi` in `$v0`) says the base still died inside the loop at sched1: that fits a PRE of the base's `lo_sum` (a copy left in the loop, deleted as a no-op move after allocation), which one gcse pass cannot do while the `high` part is set in the loop. Not found in plain C: about 40 loop and guard forms |
+| func_001CBA08 | 1 instruction short, 79 / 80 equal with registers (`b918\ba08_x1.c`; 39 / 45 words before): the same loop, the same cause |
+| func_001CAB10 | 0x6F8 against 0x704, 429 / 449 register-blind (ER-192's draft, unchanged). New reading: the state constants and some compare-tree constants get no hard register and are reloaded at each use into `$v0` / `$a1` round-robin; ours and the game agree on every such choice up to +0x1A0, and the first difference is the 0xFE node of the switch's compare tree at +0x1B4 (game `li $v0, 0xFE`, ours `li $a1, 0xFE`). From there the rotation is one step off, which gives every later difference (case 0x65's -3 in `$a1`, case 0x6F's -2 in `$v0` so that its store cross-jumps into case 0x82's tail, case 0x83's -2 in `$a1`, the 3 missing instructions). One reload more or less before that node: not found (exit tests nested / as a switch / operands swapped, 0xFE / 0xFD spelled unsigned, `x168` / `x16C` in locals: the rotation does not move) |
+| func_001C8600 | 2 words: sched1's table read again: the `x0` store is `[arg0] = $a1` (arg1's copy combined away, so the store carries REG_DEAD `$a1`: weight 0) and the last arg0 store in insn order carries REG_DEAD arg0 (weight 0); both are ready together and insn order picks `x0`. The game's order needs the `x0` store not to kill arg1, or a second death on the `xC` store; cse folds every zero-in-a-variable spelling |
+| func_001C8758 | 2 words, ER-162's cause stands (the `xC` load's third forward dependence through `mfhi $v0`); not moved |
+| func_0019D090 | 2 words (`e263\d090_best.c`), ER-162's cause stands; not worked |
+| func_00151670 | 4 words: local-alloc must rank pi above [D_0035BF34, product]; sched1 issues the three memory-unit insns D_0035BF34, pi, 180 by priority, so pi lives 3 steps and loses; not found |
+| func_00178C60 | same size 0xE18, 370 words under 3.25 (394 before), 735 / 902 register-blind (`ordersearch score`); the four record groups in every order: no gain; about 94 difference clusters, not worked further |
+| func_001C4838 | already placed (ER-164, ruling 3.19); ER-263's "4 words" is its form without 3.19, not tried |
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -2252,5 +2315,11 @@ Standing rulings; each applies until LuciDin changes it.
 | **Accepted** (option A of 2.64; LuciDin: "Yes, rule A") | The whole build uses type-based alias analysis: `CFLAGS` changes `-fno-strict-aliasing` to `-fstrict-aliasing` (this gcc's `-O2` default), which **withdraws 3.6** and makes 3.24's per-file line for `text_00150878` redundant (ER-264 removes it). Evidence (ER-256, 2.64): with the flag everywhere only func_0012DB88 and func_00140A20 differ (65 bytes); with their two spellings the whole ELF is byte-identical under both settings; 3.6's own evidence, func_0013DBC0, is identical under the flag; a test build placing 10 parked functions (3,664 bytes) stays byte-identical under it. Order of landing (ER-264): the two spellings first (neutral under 3.6), then the flag, then the 10 file by file, `make regress` at each step. **Landed by ER-264** (Thu 26 Nov 2026): commits `b3639b9` (spellings), `52443c5` (flag), `c4c9408`, `e166b89`, `1174d0c` (the 10), regress PASS at each |
 | **Accepted** (sub-question) | A **union type** for a memory slot the code uses both as a 64-bit value and as a pointer (`typedef union { s64 d; void *p; } W64;` for func_00140A20; the name and fields are Unofficial): a type reading, like 3.15's vector type, not a matching trick. Used so far: func_00140A20 (ER-264, commit `b3639b9`) |
 
-No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes): park such functions with a
+### 3.26 ER-263: volatile on two named flag globals (Sat 28 Nov 2026, 16:37 Eastern, LuciDin in the ER-248 batch session)
+
+| Ruling | Item |
+|---|---|
+| **Accepted, narrowly** (asked as a ruling question with its evidence; LuciDin: "Accept, narrowly") | `volatile` on a named flag global where it is the only form that matches and every placed user of that global still matches: `extern volatile s32 D_0035C3E4;` and `extern volatile s32 D_0035C3E8;` in `text_00150878` for func_001C6F90 (2.66: the `D_0035C3E4 = 1` store goes between the epilogue's two loads only as a volatile store; 3 words without, over 120 shapes tried by ER-162 and ER-263). Evidence: MATCH with it; func_001C6F50 and func_001C6FD0 (the placed users of D_0035C3E4) still match. Reading (Unconfirmed): flags shared with an interrupt handler (the function first waits for func_001CEBE8 to move on). This extends 3.16 (hardware registers) to these two globals only; any other variable needs its own question. Each use carries a comment naming this ruling. Used so far: func_001C6F90 (ER-263, 2.66) |
+
+No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.

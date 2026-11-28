@@ -460,7 +460,30 @@ void func_001459A8(char *arg0, char *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00145120", func_00145D08);
+extern void func_001463F0(void *, void *);
+extern void func_0012B218(void *, int);
+extern s32 func_00131088(void *);
+
+/* ER-122: by hand (ER-148's draft); plain C; names, types and offsets are Unconfirmed readings. The 0x190 angle is wrapped into (-pi, pi] through arg1's 0xE0 pointer, read again in every expression: under type-based aliasing (ruling 3.25) the float stores do not kill the pointer load, so gcse keeps one load and a copy of it for the second loop (the game's daddu $v0, $a1) */
+void func_00145D08(char *arg0, char *arg1) {
+    if (*(s8 *)(arg0 + 0xD) != 0) {
+        func_001463F0(arg0, arg1);
+        *(s8 *)(*(char **)(arg1 + 0xE0) + 0x768) = 1;
+    } else {
+        *(s8 *)(*(char **)(arg1 + 0xE0) + 0x768) = 0;
+    }
+    func_0012B218(arg0, 2);
+    func_0012B218(arg0, 1);
+    if (func_00131088(arg0) == (s32)func_00145578) {
+        while (3.1415927f < *(f32 *)(*(char **)(arg1 + 0xE0) + 0x190)) {
+            *(f32 *)(*(char **)(arg1 + 0xE0) + 0x190) -= 6.2831855f;
+        }
+        while (*(f32 *)(*(char **)(arg1 + 0xE0) + 0x190) < -3.1415927f) {
+            *(f32 *)(*(char **)(arg1 + 0xE0) + 0x190) += 6.2831855f;
+        }
+    }
+    *(s8 *)(arg0 + 0xF) = 0;
+}
 
 extern void func_0012CB70(float *, char *, char *);
 extern void func_00130930(float *, float *);
@@ -545,7 +568,106 @@ void func_00145FA8(void *arg0, f32 fparg0, s32 arg1, f32 fparg1) {
     *(s32 *)((char *)arg0 + 0x20) = (s32) ((arg1 == 0) ? var_3 : var_2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00145120", func_00145FE8);
+extern f32 D_0035BC98;
+extern f32 D_0035BC9C;
+extern f32 D_0035BCA0;
+extern f32 D_0035BCA4;
+extern f32 D_0035BCA8;
+extern f32 D_0035BCAC;
+extern s32 func_0012B890(void **, s32, s32, s32, s16, f32, s32);
+extern s32 func_0012BA30(void *, s32, s32);
+extern s32 func_0012C128(void *, void *);
+extern float func_00130758(char *);
+extern void func_001308B8(char *, float, float);
+extern f32 func_00130B18(char *, f32, f32, f32);
+void func_001462D8(void **arg0, s32 arg1, s32 arg2);
+void func_00146350(void **arg0, s32 arg1, s32 arg2);
+
+/* ER-122: from the m2c draft (ER-188's rsm run), macros written out; plain C; names (m2c's temp_ / var_), types and offsets are Unconfirmed readings. A four-state handler; the two field pairs are stored in the order that matches (0x94 before 0xB0 at the end of state 1, 0x28 before 0x2C at the exit) */
+s32 func_00145FE8(char *arg0, char *arg1) {
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 var_f20;
+    s32 temp_20;
+    s32 temp_3;
+    s32 var_18;
+    s32 var_21;
+    u16 temp_19;
+
+    var_21 = 0;
+    temp_20 = *(s32 *)(arg0 + 0x2C) + 1;
+    *(s32 *)(arg0 + 0x2C) = temp_20;
+    temp_19 = *(u16 *)((char *)*(void **)(arg1 + 0xE0) + 0x8C);
+    var_18 = *(s32 *)(arg0 + 0x28);
+    temp_f0 = func_00130378(arg1 + 0x90, *(s32 *)(arg0 + 0x130)) + 6.2831855f;
+    temp_f20 = (temp_f0 - ((f32) (s32) (temp_f0 / 6.2831855f) * 6.2831855f)) - 3.1415927f;
+    temp_f22 = func_00130758(arg0);
+    switch (var_18) {
+    case 0:
+        *(s32 *)(arg0 + 0x90) = 0;
+        var_18 = 1;
+        *(f32 *)(arg0 + 0x94) = 0.0f;
+        *(s32 *)(arg0 + 0x98) = 0;
+        *(s32 *)(arg0 + 0x9C) = 0;
+        /* fallthrough */
+    case 1:
+        temp_f20_2 = 0.3f;
+        func_0012E820(arg1 + 0xA4, temp_f20, 10.0f);
+        func_00130B18(arg0, *(f32 *)(arg0 + 0x4C) * D_0035BC98, 0.0f, D_0035BC9C);
+        func_0012B890((void **) arg0, 0, (s32) (u8) *(s32 *)(arg0 + 0x20), temp_20, 6, temp_f20_2, 0);
+        if (func_0012B890((void **) arg0, 1, (s32) (u8) *(s32 *)(arg0 + 0x24), temp_20, 6, temp_f20_2, 0) != 0) {
+            var_f20 = D_0035BCA0;
+            temp_f21 = *(f32 *)(arg0 + 0x4C) * D_0035BC9C;
+            if (func_0012FB90(0, arg0, arg1 + 0x90) != 0) {
+                if (temp_f22 < *(f32 *)(arg0 + 0x48)) {
+                    var_f20 = -var_f20;
+                }
+            } else if (func_0012C128(arg1, arg0 + 0x80) == 0) {
+                var_f20 = -var_f20;
+            }
+            var_18 = 2;
+            func_001308B8(arg0, temp_f21, var_f20);
+            *(f32 *)(arg0 + 0x94) = -D_0035BCA4;
+            *(f32 *)(arg0 + 0xB0) = D_0035BCF0;
+        }
+        break;
+    case 2:
+        temp_3 = *(s32 *)(arg0 + 0x20);
+        switch (temp_3) {
+        case 10:
+            func_001462D8((void **) arg0, (s32) arg1, (s32) temp_19);
+            break;
+        case 11:
+            func_00146350((void **) arg0, (s32) arg1, (s32) temp_19);
+            break;
+        }
+        func_00130BF8(arg0, D_0035BCA8);
+        temp_f1 = *(f32 *)(arg0 + 0x94) + *(f32 *)(arg0 + 0xB0);
+        *(f32 *)(arg0 + 0x94) = temp_f1;
+        if (func_0012D9B8(arg0, temp_f1) != 0) {
+            func_0012F9C0((void **) arg0, 4);
+            var_18 = 3;
+        }
+        break;
+    case 3:
+        func_00130BF8(arg0, D_0035BCAC);
+        if (func_0012BA30(arg1, 1, *(s32 *)(arg0 + 0x24)) != 0) {
+            func_0012F9C0((void **) arg0, 4);
+            var_21 = 1;
+        }
+        break;
+    }
+    if (var_18 != 2) {
+        func_00130CE0(arg0, 25.0f);
+    }
+    *(s32 *)(arg0 + 0x28) = var_18;
+    *(s32 *)(arg0 + 0x2C) = temp_20;
+    return var_21;
+}
 
 extern void func_0012FE48(void **, s32, s32, void *, void *);
 
@@ -640,7 +762,67 @@ void func_001464E0(void **arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00145120", func_00146598);
+extern f32 func_0012E6B8(f32, f32);
+extern f32 func_001304C8(char *, char *, f32);
+extern void func_0012D388(char *, f32);
+extern f32 D_0035BCF8;
+extern f32 D_0035BD20;
+extern f32 D_0035BD24;
+extern f32 D_0035BD28;
+extern const f32 D_0035BD2C;
+
+/* ER-119 / ER-122: by hand from the asm; names, types and offsets are Unconfirmed readings. Each limit is written out in its comparison (ER-119, recipes 2.26). D_0035BD2C is read as const and D_0035BD28 is not: in the clamp's else block the plain load then waits on nothing but is depended on by the 0x30 store (same float alias set), which ties sched2's forward-dependence count with the pi literal's and leaves the game's load order (ruling 3.25; Unconfirmed reading of the two declarations) */
+void func_00146598(char *arg0, char *arg1) {
+    f32 lim, w, r, a;
+
+    func_0012F8C8((s8 *)arg0, 1, *(s16 *)(arg0 + 0x6C), 0xF, 1, 0.2f);
+    if (*(s16 *)(arg0 + 0x6C) >= 0x1F) {
+        if (func_00131140(arg0, func_00146C20, func_00146C20, func_001469B8, func_00146888, 0) != 0) {
+            if (func_00131088(arg0) == (s32)func_001469B8) {
+                func_0012F9C0((void **)arg0, 3);
+            }
+            return;
+        }
+    }
+    if (*(s16 *)(arg0 + 0x6E) == 0) {
+        *(s32 *)(arg0 + 0x10) = func_0012E568(0x78, 0x12C);
+        *(f32 *)(arg0 + 0x30) = func_0012E6B8(D_0035BD28 * 3.1415927f / 180.0f, D_0035BD2C * 3.1415927f / 180.0f);
+        *(s16 *)(arg0 + 0x6E) += 1;
+    }
+    if (func_0012FB90(0, arg0, arg1 + 0x90) != 0) {
+        w = *(f32 *)(arg0 + 0x30) + func_001304C8(arg1, arg0 + 0x80, D_0035BD20 * 3.1415927f / 180.0f);
+        *(f32 *)(arg0 + 0x30) = w;
+        if (w < -(D_0035BD2C * 3.1415927f / 180.0f)) {
+            w = -(D_0035BD2C * 3.1415927f / 180.0f);
+        } else if (D_0035BD2C * 3.1415927f / 180.0f < w) {
+            w = D_0035BD2C * 3.1415927f / 180.0f;
+        }
+        *(f32 *)(arg0 + 0x30) = w;
+    } else {
+        lim = D_0035BD28 * 3.1415927f / 180.0f;
+        w = *(f32 *)(arg0 + 0x30) * D_0035BD24;
+        *(f32 *)(arg0 + 0x30) = w;
+        if (lim <= w) {
+            r = w;
+        } else if (w <= -lim) {
+            r = w;
+        } else {
+            r = (w < 0.0f) ? -lim : lim;
+        }
+        *(f32 *)(arg0 + 0x30) = r;
+    }
+    *(f32 *)(arg1 + 0xA4) += *(f32 *)(arg0 + 0x30);
+    while (3.1415927f < *(f32 *)(arg1 + 0xA4)) {
+        *(f32 *)(arg1 + 0xA4) -= 6.2831855f;
+    }
+    while (*(f32 *)(arg1 + 0xA4) < -3.1415927f) {
+        *(f32 *)(arg1 + 0xA4) += 6.2831855f;
+    }
+    func_0012D388(arg1, D_0035BCF8);
+    if (--*(s32 *)(arg0 + 0x10) < 0) {
+        func_00131000(arg0, func_001464E0);
+    }
+}
 
 extern void func_00130CE0(char *a0, float a1);
 extern void *func_0012C360(void *a0, s32 a1, s32 a2, s32 a3, void *a4);
@@ -833,8 +1015,7 @@ void func_00146F10(s8 *arg0) {
     }
 }
 
-extern s32 func_00131088(void *);
-extern void func_00146598(void **, void *);
+extern void func_00146598(char *, char *);
 
 /* ER-054: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00146F60(s8 *arg0) {
@@ -907,7 +1088,7 @@ extern f32 D_0035BD4C;
 extern u32 func_0012E750(s32 arg0, s32 arg1);
 s32 func_00147EC0(void *arg0);
 extern void func_00147F20(void *, float);
-extern void func_00147F78(char *, f32);
+extern f32 func_00147F78(char *, f32);
 s32 func_00148210(char *a0);
 void func_00148330(char *a0);
 extern void func_001474C8();
@@ -1162,7 +1343,6 @@ extern f32 D_0035BD5C;
 extern f32 D_0035BD6C;
 extern f32 D_0035BD74;
 extern f32 D_0035BD78;
-extern float func_00130758(char *);
 extern void func_00147CF8(char *);
 extern f32 func_001302C8(void *);
 
@@ -1328,10 +1508,75 @@ void func_00147F20(void *arg0, float f) {
     *(s8 *)((char *)arg0 + 0xF) = a;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00145120", func_00147F78);
+extern f32 D_0035BD30;
+extern f32 D_0035BD34;
+extern float D_0035BD40;
+extern float D_001F5780[];
+extern void func_001D7820(float *, float *, float);
+extern void func_001C9F60(void *, void *, void *);
+extern float func_0012D568(float *, float);
+
+/* ER-122: by hand from the m2c draft; plain C; names, types and offsets are Unconfirmed readings. Returns func_00130758's value. The first sum has its own local; the 0x90 / 0x98 scale reads its factor into a local, so both fields are loaded before either is stored and each product ties to its own load (local-alloc ties an output to a dying first operand) */
+f32 func_00147F78(char *arg0, f32 arg1) {
+    f32 m[16];
+    f32 v[4];
+    f32 o[4];
+    char *p;
+    f32 *q;
+    f32 a;
+    f32 d;
+    f32 s;
+    u16 t;
+
+    p = *(char **)arg0;
+    s = func_00130378(p + 0x90, *(s32 *)(arg0 + 0x130)) + 6.2831855f;
+    a = ((s - ((f32)(s32)(s / 6.2831855f) * 6.2831855f)) - 3.1415927f) - (*(f32 *)(arg0 + 0x4C) * 1.5707964f);
+    while (3.1415927f < a) {
+        a -= 6.2831855f;
+    }
+    while (a < -3.1415927f) {
+        a += 6.2831855f;
+    }
+    d = func_00130758(arg0);
+    *(s32 *)(arg0 + 0x2C) += 1;
+    switch (*(s32 *)(arg0 + 0x28)) {
+    case 0:
+        func_0012E820(p + 0xA4, a, 10.0f);
+        if (func_0012F8C8((s8 *)arg0, *(s8 *)(arg0 + 0xE), *(s32 *)(arg0 + 0x2C), 8, 1, 0.3f) != 0) {
+            *(s32 *)(arg0 + 0x28) += 1;
+        }
+        func_00130B60(arg0, D_0035BD40);
+        break;
+    case 1:
+        t = *(u16 *)(*(char **)(p + 0xE0) + 0x8C);
+        if (t == 0xC || t == 0x1D) {
+            func_0012E820(p + 0xA4, a, 10.0f);
+            func_001D7820(m, D_001F5780, a);
+            v[0] = 0.0f;
+            v[1] = 0.0f;
+            v[2] = D_0035BD30;
+            v[3] = 0.0f;
+            v[0] = ((arg1 < d) ? *(f32 *)(arg0 + 0x4C) : -*(f32 *)(arg0 + 0x4C)) * D_0035BD30;
+            func_001C9F60(o, m, v);
+            q = (f32 *)(arg0 + 0x90);
+            func_001CA018(q, (char *)q, (char *)o);
+            func_0012D568(q, D_0035BD34);
+        } else {
+            func_0012E820(p + 0xA4, a, 15.0f);
+            {
+                f32 k = D_0035BD3C;
+                *(f32 *)(arg0 + 0x90) *= k;
+                *(f32 *)(arg0 + 0x98) *= k;
+            }
+        }
+        *(f32 *)(p + 0x90) = *(f32 *)(p + 0x90) + *(f32 *)(arg0 + 0x90);
+        *(f32 *)(p + 0x98) = *(f32 *)(p + 0x98) + *(f32 *)(arg0 + 0x98);
+        break;
+    }
+    return d;
+}
 
 extern float sqrtf(float);
-extern float D_0035BD40;
 extern float D_0035BD50;
 
 s32 func_00148210(char *a0)
@@ -1386,7 +1631,6 @@ void func_00148360(s8 *arg0) {
     func_00131000(arg0, func_001483E8);
 }
 
-extern s32 func_0012B890(void **, s32, s32, s32, s16, f32, s32);
 extern void func_00148470(char *, char *);
 
 /* ER-054: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -1401,7 +1645,6 @@ void func_001483E8(void **arg0) {
 
 extern const f32 D_0035BD7C;
 extern const f32 D_0035BD80;
-extern s32 func_0012BA30(void *, s32, s32);
 extern void func_001C9FE8(void *, void *, void *);
 void func_001485A8(char *arg0, char *arg1);
 
@@ -1560,7 +1803,6 @@ void func_001488A0(char *arg0) {
     }
 }
 
-extern void func_0012B218(void *, int);
 
 /* ER-054: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00148AB8(void *arg0) {
@@ -1844,7 +2086,6 @@ void func_00149330(float *a0, float *a1, float lim) {
     *a1 = lim;
 }
 
-extern f32 func_0012E6B8(f32, f32);
 extern const f32 D_0035BDB8;
 extern const f32 D_0035BDBC;
 extern f32 D_0035BDC0;

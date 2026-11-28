@@ -83,10 +83,60 @@ void func_0014E3E8(void *arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0014E2E8", func_0014E450);
+extern f32 D_0035BEC8;
+extern s32 D_0035B828;
+extern s32 D_0035B82C;
+s32 func_0014F298(char *arg0, s8 arg1, s32 arg2, s32 arg3, f32 fparg0);
+s32 func_0014F2E0(char *arg0, s8 arg1, s32 arg2, f32 fparg0, s32 arg3);
+extern s32 func_0012F9C0(void **, s32);
+extern s32 func_0012B890(void **, s32, s32, s32, s16, f32, s32);
+extern s32 func_0012BA30(void *, s32, s32);
+extern void func_001C9B18(void *, void *);
+
+/* ER-122: by hand (ER-100 / ER-148's drafts); plain C; names, types and offsets are Unconfirmed readings. A five-state handler. Case 3 returns right after its call (the game's tail j) and case 4 leaves by break (the game's jal and epilogue): the sibling-call pass only takes a call whose block runs straight into the return label. func_0014F2E0 takes its float before its last int, as the func_0012B890 call inside it does (the registers are the same either way; this caller's argument order needs it) */
+void func_0014E450(char *arg0, char *arg1) {
+    switch (*(s16 *)(arg0 + 0x6E)) {
+    case 0:
+        func_0014F2E0(arg0, 8, 1, 1.0f, 0);
+        if (func_0014F298(arg0, 8, 1, 0, 1.0f) != 0) {
+            func_0012F9C0((void **)arg0, 3);
+            *(s8 *)(arg0 + 0xD) = 1;
+            *(s16 *)(arg0 + 0x6E) += 1;
+        }
+        break;
+    case 1:
+        if (func_0012BA30(arg1, 0, 8) != 0) {
+            *(s16 *)(arg0 + 0x6C) = 0;
+            *(s16 *)(arg0 + 0x6E) += 1;
+        }
+        break;
+    case 2:
+        func_0012B890((void **)arg0, 0, 9, *(s16 *)(arg0 + 0x6C), 4, 0.2f, 0);
+        if (func_0012B890((void **)arg0, 1, 9, *(s16 *)(arg0 + 0x6C), 4, 0.2f, 0) != 0) {
+            *(s8 *)(arg0 + 0xC) = 1;
+            *(s32 *)(arg0 + 0x90) = 0;
+            *(s16 *)(arg0 + 0x6E) += 1;
+            *(s32 *)(arg0 + 0x98) = 0;
+            *(s32 *)(arg0 + 0x9C) = 0;
+            *(f32 *)(arg0 + 0x94) = D_0035BEC8;
+        }
+        break;
+    case 3:
+        if (func_0012BA30(arg1, 1, 9) != 0) {
+            func_00131000(arg0, func_0014E608);
+            return;
+        }
+        break;
+    case 4:
+        if (D_0035B828 & D_0035B82C & 0x8000) {
+            func_001C9B18(arg1 + 0x90, arg0 + 0x80);
+            func_00131000(arg0, func_0014E450);
+        }
+        break;
+    }
+}
 
 void func_0014F490(char *arg0, f32 fparg0, f32 fparg1, f32 fparg2);
-s32 func_0014F298(char *arg0, s8 arg1, s32 arg2, s32 arg3, f32 fparg0);
 extern s32 func_0014EAD0(s8 *, s32);
 int func_0014F618(void *a0);
 extern s32 func_00131498();
@@ -140,9 +190,7 @@ void func_0014E740(s8 *arg0) {
     }
 }
 
-extern s32 func_0012F9C0(void **, s32);
 extern s32 func_0012FC38(void **, s32, s32, s32);
-extern s32 func_0012BA30(void *, s32, s32);
 
 /* ER-120: by hand from the m2c draft (helper agent); names, types and offsets are Unconfirmed readings. */
 void func_0014E7A8(char *arg0, char *arg1) {
@@ -245,7 +293,6 @@ void func_0014EA70(void *arg0) {
 }
 
 extern void func_00130CE0(char *, float);
-s32 func_0014F2E0(char *arg0, s8 arg1, s32 arg2, s32 arg3, f32 fparg0);
 f32 func_0014F550(void **arg0, s32 arg1);
 extern void func_00130180(float *, char *, float *);
 extern void func_001CA048(float *, float *, float);
@@ -271,7 +318,7 @@ s32 func_0014EAD0(s8 *arg0, s32 arg1) {
     p = *(char **)arg0;
     func_00130CE0((char *)arg0, 40.0f);
     *(s8 *)(arg0 + 0xC) = 0;
-    r = func_0014F2E0((char *)arg0, 1, 0xF, 1, 0.2f);
+    r = func_0014F2E0((char *)arg0, 1, 0xF, 0.2f, 1);
     if (r != 0) {
         f = func_0014F550((void **)arg0, arg1);
         v[0] = *(f32 *)(arg0 + 0x40) - *(f32 *)(p + 0x90);
@@ -351,7 +398,7 @@ void func_0014EC58(char *arg0, char *arg1) {
 
 extern s32 func_0014F210(void *arg0);
 extern void func_0014F5F8(s8 *);
-extern void func_0014E450(void **, void *);
+extern void func_0014E450(char *, char *);
 extern s32 func_0014F240(void *);
 
 /* ER-054: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -497,7 +544,6 @@ s32 func_0014F240(void *arg0) {
     return 1;
 }
 
-extern s32 func_0012B890(void **, s32, s32, s32, s16, f32, s32);
 
 /* ER-100: by hand from the m2c draft: arg1 is s8 (re-extended on entry), arg2 is narrowed at the call;
    names, types and offsets are Unconfirmed readings. */
@@ -511,7 +557,7 @@ s32 func_0014F298(char *arg0, s8 arg1, s32 arg2, s32 arg3, f32 fparg0) {
 
 /* ER-100: by hand from the m2c draft: arg1 is s8 (re-extended on entry), arg2 is narrowed at the call;
    names, types and offsets are Unconfirmed readings. */
-s32 func_0014F2E0(char *arg0, s8 arg1, s32 arg2, s32 arg3, f32 fparg0) {
+s32 func_0014F2E0(char *arg0, s8 arg1, s32 arg2, f32 fparg0, s32 arg3) {
     if (*(s8 *)(arg0 + 0xF) != arg1) {
         *(s8 *)(arg0 + 0xF) = arg1;
         *(s32 *)(arg0 + 0x2C) = 0;
@@ -807,7 +853,6 @@ void func_0014FBD0(char *arg0, char *arg1) {
 extern float func_001114E8(char *, float *);
 extern void func_0012D3B8(char *, f32, f32);
 extern s32 func_0012F8C8(s8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, f32 a5);
-extern void func_001C9B18(void *, void *);
 
 s32 func_0014FC68(char *arg0, char *arg1, char *arg2) {
     f32 v[4];
