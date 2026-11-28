@@ -1397,11 +1397,11 @@
     {
       "code": "ER-122",
       "title": "FP-tie three (Thu/Fri, xhigh or Fable)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
-      "model": "Opus xhigh / Fable",
+      "model": "Fable, high",
       "waits_on": "",
-      "notes": ""
+      "notes": "Fable matching batch (ER-248 + ER-122 + ER-204 + ER-263 + ER-161), local_c9c3dc78, started Sat 28 Nov 2026 15:09 Eastern by DISP-07 on LuciDin's word; branch er-fable-1"
     },
     {
       "code": "ER-123",
@@ -1748,11 +1748,11 @@
     {
       "code": "ER-161",
       "title": "func_00178C60 round 2",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
-      "model": "Opus, xhigh",
+      "model": "Fable, high",
       "waits_on": "",
-      "notes": ""
+      "notes": "Fable matching batch (ER-248 + ER-122 + ER-204 + ER-263 + ER-161), local_c9c3dc78, started Sat 28 Nov 2026 15:09 Eastern by DISP-07 on LuciDin's word; branch er-fable-1"
     },
     {
       "code": "ER-162",
@@ -2135,11 +2135,11 @@
     {
       "code": "ER-204",
       "title": "func_001CAB10 under ruling 3.21",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
-      "model": "Opus, xhigh",
+      "model": "Fable, high",
       "waits_on": "",
-      "notes": ""
+      "notes": "Fable matching batch (ER-248 + ER-122 + ER-204 + ER-263 + ER-161), local_c9c3dc78, started Sat 28 Nov 2026 15:09 Eastern by DISP-07 on LuciDin's word; branch er-fable-1"
     },
     {
       "code": "ER-205",
@@ -2531,11 +2531,11 @@
     {
       "code": "ER-248",
       "title": "Register-allocation corners in text_001CB528 (Thursday / Friday)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
-      "model": "Opus xhigh, or Fable",
+      "model": "Fable, high",
       "waits_on": "Thursday / Friday",
-      "notes": ""
+      "notes": "Fable matching batch (ER-248 + ER-122 + ER-204 + ER-263 + ER-161), local_c9c3dc78, started Sat 28 Nov 2026 15:09 Eastern by DISP-07 on LuciDin's word; branch er-fable-1"
     },
     {
       "code": "ER-249",
@@ -2639,11 +2639,11 @@
     {
       "code": "ER-260",
       "title": "VU1 fast flag paths + SIMD lanes (optional)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "ER-259",
-      "notes": ""
+      "notes": "Started Sat 28 Nov 2026 by LuciDin from DISP-07's card (local_2acfe894, Opus high); holds the recomp build slot"
     },
     {
       "code": "ER-262",
@@ -2657,11 +2657,11 @@
     {
       "code": "ER-263",
       "title": "Six scheduler corners in text_00150878 (Thursday / Friday)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
-      "model": "Fable",
+      "model": "Fable, high",
       "waits_on": "Thursday / Friday",
-      "notes": ""
+      "notes": "Fable matching batch (ER-248 + ER-122 + ER-204 + ER-263 + ER-161), local_c9c3dc78, started Sat 28 Nov 2026 15:09 Eastern by DISP-07 on LuciDin's word; branch er-fable-1"
     },
     {
       "code": "ER-264",
