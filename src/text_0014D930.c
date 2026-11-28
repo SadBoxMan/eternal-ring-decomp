@@ -16,7 +16,55 @@ INCLUDE_SDATA("asm/nonmatchings/text_0014D930", D_0035BEBC);
 INCLUDE_SDATA("asm/nonmatchings/text_0014D930", D_0035BEC0);
 INCLUDE_SDATA("asm/nonmatchings/text_0014D930", D_0035BEC4);
 
-INCLUDE_ASM("asm/nonmatchings/text_0014D930", func_0014D930);
+extern void func_00130848(char *, f32);
+extern void func_00131000(char *, void *);
+extern void func_0014DA78(void);
+extern void func_0014DAC8(char *, char *);
+extern void func_0014DC98(char *, char *);
+extern void func_0014DDD8(void *);
+extern void func_0014DEB8(void *, s32);
+extern void func_0014DEC8(void *, s32);
+extern void func_0014DED8(void *, s32);
+extern void func_0014DF08(char *, char *);
+extern void func_0014E118(void);
+extern void func_0014E120(s8 *);
+extern void func_0014E150(s8 *);
+extern void func_0014E160(s8 *);
+
+/* ER-266: by hand from ER-188's m2c draft under ruling 3.25; the callback store order found by
+ * tools/ordersearch.py climb plus one swap. Names, types and offsets are Unconfirmed readings. */
+void func_0014D930(char *arg0) {
+    char *p;
+
+    *(s32 *)(arg0 + 0x44) = 0;
+    *(s32 *)(arg0 + 0x48) = 0;
+    *(s32 *)(arg0 + 0x4C) = 0;
+    *(s32 *)(arg0 + 0x14) = 0;
+    *(s8 *)(*(char **)(*(char **)arg0 + 0xE0) + 0x3A8) = 1;
+    *(s8 *)(*(char **)(*(char **)arg0 + 0xE0) + 0x268) = 1;
+    *(s8 *)(*(char **)(*(char **)arg0 + 0xE0) + 0x308) = 1;
+    *(s8 *)(*(char **)(*(char **)arg0 + 0xE0) + 0x1C8) = 1;
+    *(void **)(arg0 + 0xC4) = func_0014E150;
+    *(void **)(arg0 + 0xC8) = func_0014E150;
+    *(void **)(arg0 + 0xC0) = func_0014DF08;
+    *(void **)(arg0 + 0xD8) = func_0014E118;
+    *(f32 *)(arg0 + 0xE4) = 1e6f;
+    *(void **)(arg0 + 0xE0) = func_0014E120;
+    *(void **)(arg0 + 0xCC) = func_0014E160;
+    *(u8 *)(arg0 + 0x5A) |= 8;
+    func_00130848(arg0, 0.0f);
+    p = *(char **)arg0;
+    if (*(f32 *)(p + 0x124) == 0.0f) {
+        *(f32 *)(p + 0x124) = 100.0f;
+    }
+    if (*(f32 *)(*(char **)arg0 + 0x12C) == 0.0f) {
+        *(f32 *)(*(char **)arg0 + 0x12C) = 1500.0f;
+    }
+    func_00131000(arg0, func_0014DA78);
+    func_0014DEB8(arg0, (s32)func_0014DAC8);
+    func_0014DEC8(arg0, (s32)func_0014DC98);
+    func_0014DED8(arg0, (s32)func_0014DDD8);
+}
 
 void func_0014DA78(void) {
 }

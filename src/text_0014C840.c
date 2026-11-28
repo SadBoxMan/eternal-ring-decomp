@@ -22,7 +22,45 @@ INCLUDE_DATA("asm/nonmatchings/text_0014C840", D_0032FFB0);
 INCLUDE_DATA("asm/nonmatchings/text_0014C840", D_0032FFC0);
 INCLUDE_DATA("asm/nonmatchings/text_0014C840", D_0032FFD0);
 
-INCLUDE_ASM("asm/nonmatchings/text_0014C840", func_0014C840);
+extern void func_0012B1B8(void *, s32, s32, s8);
+extern void func_0012F978(void *, s32, s8);
+extern void func_0014D098(char *, void *);
+extern void func_0014D338(void **);
+extern void func_0014D380(void *, s32);
+extern s32 func_0014D890(void *);
+extern void func_0014D8E8(void *, s32);
+extern void func_0014D650(s8 *, s32);
+
+/* ER-266: by hand from ER-188's m2c draft under ruling 3.25; the callback stores in offset order (found by
+ * tools/ordersearch.py climb). Names, types and offsets are Unconfirmed readings. */
+void func_0014C840(char *arg0) {
+    char *p = *(char **)arg0;
+
+    *(s8 *)(arg0 + 0xD) = -1;
+    *(f32 *)(arg0 + 0x80) = -650.0f;
+    *(f32 *)(arg0 + 0x88) = 3500.0f;
+    *(s8 *)(arg0 + 0xF) = 0;
+    *(s32 *)(arg0 + 0x48) = 0;
+    *(s32 *)(arg0 + 0x4C) = 0;
+    *(s32 *)(arg0 + 0x40) = 0;
+    *(s32 *)(arg0 + 0x84) = 0;
+    *(void **)(arg0 + 0xC0) = func_0014D098;
+    *(void **)(arg0 + 0xC4) = func_0014D338;
+    *(void **)(arg0 + 0xC8) = func_0014D338;
+    *(void **)(arg0 + 0xCC) = func_0014D380;
+    *(f32 *)(p + 0x12C) = 700.0f;
+    func_0012B1B8(p, 0, 1, 2);
+    func_0012B1B8(*(void **)arg0, 0x15, 0x18, 2);
+    func_0012B1B8(*(void **)arg0, 0x1A, 0x1D, 2);
+    func_0012F978(*(void **)arg0, 6, 4);
+    func_0012F978(*(void **)arg0, 7, 4);
+    *(s8 *)(*(char **)(*(char **)arg0 + 0xE0) + 0x1028) = 1;
+    *(s8 *)(*(char **)(*(char **)arg0 + 0xE0) + 0xD08) = 1;
+    *(s8 *)(*(char **)(*(char **)arg0 + 0xE0) + 0x308) = 1;
+    *(u8 *)(arg0 + 0x5A) |= 8;
+    func_0014D890(arg0);
+    func_0014D8E8(arg0, (s32)func_0014D650);
+}
 
 extern s32 func_0012B890(void **, s32, s32, s32, s16, f32, s32);
 extern s32 func_0012D9B8(void *, f32);
