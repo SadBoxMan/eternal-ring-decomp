@@ -2138,8 +2138,8 @@ func_00145FE8).
 
 | Function | Cause |
 |---|---|
-| func_001CB918 | 1 instruction short, 59 / 60 equal with registers (`b918\w0.c`; ER-246's same-size draft was 11 words): only the loop's pad `nop` before `bnez` is missing. The game's rounding loop is 4 insns at the pad pass (3 nops, 1 left) with its base `addiu $v1, $s1, %lo(D_01B73E30)` before the loop label; ours has the base inside the loop then (5 insns, 2 nops, none left) and `reorg` only afterwards redirects the branch past it. The loop pass skips the loop ("phony": the edge-LCM insns sit after its LOOP_BEG note), and a base written before the loop is merged with the entry's base by cse (same extended block). The game's sched1 order (`sw` before `andi`, the `andi` in `$v0`) says the base still died inside the loop at sched1: that fits a PRE of the base's `lo_sum` (a copy left in the loop, deleted as a no-op move after allocation), which one gcse pass cannot do while the `high` part is set in the loop. Not found in plain C: about 40 loop and guard forms |
-| func_001CBA08 | 1 instruction short, 79 / 80 equal with registers (`b918\ba08_x1.c`; 39 / 45 words before): the same loop, the same cause |
+| func_001CB918 | 1 instruction short, 59 / 60 equal with registers (`b918\w0.c`; ER-246's same-size draft was 11 words): only the loop's pad `nop` before `bnez` is missing. The game's rounding loop is 4 insns at the pad pass (3 nops, 1 left) with its base `addiu $v1, $s1, %lo(D_01B73E30)` before the loop label; ours has the base inside the loop then (5 insns, 2 nops, none left) and `reorg` only afterwards redirects the branch past it. The loop pass skips the loop ("phony": the edge-LCM insns sit after its LOOP_BEG note), and a base written before the loop is merged with the entry's base by cse (same extended block). The game's sched1 order (`sw` before `andi`, the `andi` in `$v0`) says the base still died inside the loop at sched1: that fits a PRE of the base's `lo_sum` (a copy left in the loop, deleted as a no-op move after allocation), which one gcse pass cannot do while the `high` part is set in the loop. Not found in plain C: about 40 loop and guard forms; ER-282 (2.69): two gcse passes do not do it either, nor 18 more forms |
+| func_001CBA08 | 1 instruction short, 79 / 80 equal with registers (`b918\ba08_x1.c`; 39 / 45 words before): the same loop, the same cause (ER-282, 2.69) |
 | func_001CAB10 | 0x6F8 against 0x704, 429 / 449 register-blind (ER-192's draft, unchanged). New reading: the state constants and some compare-tree constants get no hard register and are reloaded at each use into `$v0` / `$a1` round-robin; ours and the game agree on every such choice up to +0x1A0, and the first difference is the 0xFE node of the switch's compare tree at +0x1B4 (game `li $v0, 0xFE`, ours `li $a1, 0xFE`). From there the rotation is one step off, which gives every later difference (case 0x65's -3 in `$a1`, case 0x6F's -2 in `$v0` so that its store cross-jumps into case 0x82's tail, case 0x83's -2 in `$a1`, the 3 missing instructions). One reload more or less before that node: not found (exit tests nested / as a switch / operands swapped, 0xFE / 0xFD spelled unsigned, `x168` / `x16C` in locals: the rotation does not move) |
 | func_001C8600 | 2 words: sched1's table read again: the `x0` store is `[arg0] = $a1` (arg1's copy combined away, so the store carries REG_DEAD `$a1`: weight 0) and the last arg0 store in insn order carries REG_DEAD arg0 (weight 0); both are ready together and insn order picks `x0`. The game's order needs the `x0` store not to kill arg1, or a second death on the `xC` store; cse folds every zero-in-a-variable spelling |
 | func_001C8758 | 2 words, ER-162's cause stands (the `xC` load's third forward dependence through `mfhi $v0`); not moved |
@@ -2190,6 +2190,49 @@ Unofficial: the locals' names (`p`, `t`, `n`, `o`, `id`, `f`, `w`).
 |---|---|
 | func_00151670 | 4 words, 2.66's cause stands (local-alloc ties the product to pi, the game's to D_0035BF34). Tried: the product re-read per compare, `t` loaded first then scaled, `pi * D` order, `t /= 180` apart, `return` forms (early `return 1`, `return a && b`, nested `if`), pi in a local, `extern const f32 D_0035BF34`: none moves it (best files `C:\rs\wt\er268_runs\t\v670_*.c`) |
 | func_00164068 | 5 words: a register swap at `D_00340960[24] = -1; D_0035C4A8 = D_00340960;`. The `-dl` dump: the address (`lui` + `lo_sum`, tied: 5 references) outranks the `-1` (2 references) in local-alloc and takes `$v0`; the game gives `-1` `$v0`, the address `$v1`, in the same sched1 order. Not found in 16 forms (a pointer local, the global store first, a `-1` local, `0xFFFFFFFF`, `char *` offsets, the pointer read back through D_0035C4A8, D_0035C1D0's store moved) (`v068_*.c`) |
+
+### 2.69 The rounding loop's pad `nop`: two scratch compilers ruled out, no plain-C shape (ER-282, Sat 28 Nov 2026; diagnostic only, nothing placed)
+
+Branch `er-282` (worktree `C:\rs\wt\er282`), docs only. Model: Opus 5.5, high. Scratch (our C, dumps, scripts;
+outside git): `C:\rs\wt\er282_runs\` (`NOTES.md` the full notes; `gccx\` the scratch cc1). func_001CB918 and
+func_001CBA08 stay parked 1 instruction short (2.66's drafts, unchanged).
+
+**The scratch cc1** (as ER-162's, 2.63; never the build's compiler): a copy of `b-gcc-r1` relinked with two patched
+sources, each switched by an environment variable and stock when unset: `gcse.c` `MAX_PASSES` from
+`ERX_GCSE_PASSES`, and `flow.c` `split_edge` putting a new block before a `NOTE_INSN_LOOP_BEG` that precedes the
+successor's label (`ERX_SPLIT_LOOPBEG`). The control (nothing set) builds the whole ELF byte-identical, before and
+after the second rebuild. The variables reach cc1 only when set inside the MSYS2 bash; set from Git Bash in front
+of `gcc.exe` they were silently lost.
+
+| Test | The two drafts | Placed C functions (1,426), whole build |
+|---|---|---|
+| `MAX_PASSES 2` (and 3, drafts only) | identical to 1 pass: gcse's pass 2 does nothing ("0 substs, 0 insns created") | **5 change**, each one instruction longer: func_00129900 (`text_001000C0`), func_001BF198, func_001BF7C8, func_001BFA50 (`text_00150878`), func_001CC348 (`text_001CB528`). So the original compiler did not run two gcse passes |
+| the edge block before `LOOP_BEG` | the loop is no longer phony and loop.c hoists the base, but cse2 makes it a copy of the entry base (`move $4, $7`) and sched1 puts the `andi` before the `sw`: not the game | **2 change**: func_001CB528, func_001CC348 |
+| `-fno-edge-lcm` (scratch compile flag) | 58 / 76 words, far worse | not run (ruling 3.23 stands) |
+
+Why two passes cannot help (read in `gcse.c` and the dumps): pass 1's PRE replaces the loop's redundant `high` by a
+copy in place (`pre_delete`: `r114 = r152`), and the loop's `lo_sum (r114, D_01B73E30)` follows it in the same
+block. gcse's copy propagation is global only (a copy is propagated only when it is available at the block's
+entry), so pass 2 still sees a `lo_sum` of a register set in the loop: not transparent, nothing to move.
+
+**What the game's loop needs** (reading; Unconfirmed which compiler difference gives it): the game's preheader
+computes the base afresh (`addiu $3, $17, %lo(D_01B73E30)`, after the edge-LCM `lw D_0035C554` / `lui`), the loop
+uses `$3` and the join recomputes `$17`'s base again. That is edge-LCM PRE of the loop's `lo_sum` when its operand,
+at gcse time, is a register set outside the loop that is not the entry's high pseudo (PRE's own reaching register
+for the high would do): partially redundant (backedge only), inserted on the entry edge, with a copy left in the
+loop that dies at the `sw` (sched1's order) and is deleted after allocation. No pass of this gcc gives that operand:
+cse1's extended block ends at every label (`cse_end_of_basic_block`) and the loop label is entered by fall-through;
+`pre_delete` always leaves the copy in place; loop.c calls the loop phony; jump2's cross-jumping and the post-reload
+passes move nothing out of a loop head; live-range splitting is off (`toplev.c`, `flag_live_range = 0`). The second
+test above also confirms 2.66's sched1 reading: with the base live across the loop the `andi` goes first.
+
+**Plain C tried** (stock compiler; about 40 forms by the Fable batch before): func_001CB918, 14 loop forms (a goto
+loop with its guard, a goto loop testing at the top, `for (;;)` with a `break` at the top or at the bottom, a guard
+on the local and `do`-`while`, a pointer declared inside the loop body, `+= 1`, `x = x + 1` with `!= 0`, the
+increment in a `for` header, `while (++x & 0xF);`, a `(u32)` cast, stores [4] then [3]): 12 compile identical to
+the draft, the top-test goto and the store swap are worse. func_001CBA08, 4 of the same forms: 3 identical, the
+goto worse. Every spelling still writes the address as a symbol reference inside the loop, which is what fixes the
+result. Not found; parked with the cause above.
 
 ## 3. Rulings (LuciDin)
 

@@ -2828,11 +2828,11 @@
     {
       "code": "ER-282",
       "title": "func_001CB918 + func_001CBA08 pad nop (ER-248 f1)",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Started Sat 28 Nov 2026 17:37 Eastern by DISP-07 on LuciDin's word; worktree C:/rs/wt/er282"
+      "notes": "Done Sat 28 Nov 2026 (Opus high), diagnostic only, nothing placed: func_001CB918 + func_001CBA08 stay parked 1 instruction short. Scratch cc1 MAX_PASSES 2: drafts unchanged, 5 of 1,426 placed functions change (original did not run 2 passes); split_edge-before-LOOP_BEG test not the game either; 18 more plain-C forms not found. Recipes 2.69, branch er-282"
     },
     {
       "code": "ER-285",
