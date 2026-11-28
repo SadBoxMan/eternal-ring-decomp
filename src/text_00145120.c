@@ -1066,7 +1066,7 @@ extern f32 D_0035BD4C;
 extern u32 func_0012E750(s32 arg0, s32 arg1);
 s32 func_00147EC0(void *arg0);
 extern void func_00147F20(void *, float);
-extern void func_00147F78(char *, f32);
+extern f32 func_00147F78(char *, f32);
 s32 func_00148210(char *a0);
 void func_00148330(char *a0);
 extern void func_001474C8();
@@ -1486,10 +1486,75 @@ void func_00147F20(void *arg0, float f) {
     *(s8 *)((char *)arg0 + 0xF) = a;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00145120", func_00147F78);
+extern f32 D_0035BD30;
+extern f32 D_0035BD34;
+extern float D_0035BD40;
+extern float D_001F5780[];
+extern void func_001D7820(float *, float *, float);
+extern void func_001C9F60(void *, void *, void *);
+extern float func_0012D568(float *, float);
+
+/* ER-122: by hand from the m2c draft; plain C; names, types and offsets are Unconfirmed readings. Returns func_00130758's value. The first sum has its own local; the 0x90 / 0x98 scale reads its factor into a local, so both fields are loaded before either is stored and each product ties to its own load (local-alloc ties an output to a dying first operand) */
+f32 func_00147F78(char *arg0, f32 arg1) {
+    f32 m[16];
+    f32 v[4];
+    f32 o[4];
+    char *p;
+    f32 *q;
+    f32 a;
+    f32 d;
+    f32 s;
+    u16 t;
+
+    p = *(char **)arg0;
+    s = func_00130378(p + 0x90, *(s32 *)(arg0 + 0x130)) + 6.2831855f;
+    a = ((s - ((f32)(s32)(s / 6.2831855f) * 6.2831855f)) - 3.1415927f) - (*(f32 *)(arg0 + 0x4C) * 1.5707964f);
+    while (3.1415927f < a) {
+        a -= 6.2831855f;
+    }
+    while (a < -3.1415927f) {
+        a += 6.2831855f;
+    }
+    d = func_00130758(arg0);
+    *(s32 *)(arg0 + 0x2C) += 1;
+    switch (*(s32 *)(arg0 + 0x28)) {
+    case 0:
+        func_0012E820(p + 0xA4, a, 10.0f);
+        if (func_0012F8C8((s8 *)arg0, *(s8 *)(arg0 + 0xE), *(s32 *)(arg0 + 0x2C), 8, 1, 0.3f) != 0) {
+            *(s32 *)(arg0 + 0x28) += 1;
+        }
+        func_00130B60(arg0, D_0035BD40);
+        break;
+    case 1:
+        t = *(u16 *)(*(char **)(p + 0xE0) + 0x8C);
+        if (t == 0xC || t == 0x1D) {
+            func_0012E820(p + 0xA4, a, 10.0f);
+            func_001D7820(m, D_001F5780, a);
+            v[0] = 0.0f;
+            v[1] = 0.0f;
+            v[2] = D_0035BD30;
+            v[3] = 0.0f;
+            v[0] = ((arg1 < d) ? *(f32 *)(arg0 + 0x4C) : -*(f32 *)(arg0 + 0x4C)) * D_0035BD30;
+            func_001C9F60(o, m, v);
+            q = (f32 *)(arg0 + 0x90);
+            func_001CA018(q, (char *)q, (char *)o);
+            func_0012D568(q, D_0035BD34);
+        } else {
+            func_0012E820(p + 0xA4, a, 15.0f);
+            {
+                f32 k = D_0035BD3C;
+                *(f32 *)(arg0 + 0x90) *= k;
+                *(f32 *)(arg0 + 0x98) *= k;
+            }
+        }
+        *(f32 *)(p + 0x90) = *(f32 *)(p + 0x90) + *(f32 *)(arg0 + 0x90);
+        *(f32 *)(p + 0x98) = *(f32 *)(p + 0x98) + *(f32 *)(arg0 + 0x98);
+        break;
+    }
+    return d;
+}
 
 extern float sqrtf(float);
-extern float D_0035BD40;
 extern float D_0035BD50;
 
 s32 func_00148210(char *a0)
