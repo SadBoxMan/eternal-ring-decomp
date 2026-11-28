@@ -2738,11 +2738,11 @@
     {
       "code": "ER-272",
       "title": "Profile the port after the VU1 recompiler",
-      "status": "Queued",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": ""
+      "notes": "Done Sat 28 Nov 2026 (Recomp acc99f1, spike 32): per-frame split of game / GS thread in 4 spots; next levers ranked: ER-260, parallel GS (ER-252 / ER-144), LTCG ER-254, XGKICK path"
     }
   ]
 }
