@@ -2869,6 +2869,15 @@
       "model": "Opus, xhigh",
       "waits_on": "",
       "notes": "Fable batch follow-up (Sat 28 Nov 2026); see handoff row and recipes 2.66"
+    },
+    {
+      "code": "ER-287",
+      "title": "func_001CB918 + func_001CBA08 vs another gcc source (optional)",
+      "status": "Waiting",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "a second EE toolchain source",
+      "notes": "ER-282 follow-up 1; recipes 2.69"
     }
   ]
 }
