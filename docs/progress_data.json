@@ -2824,6 +2824,51 @@
       "model": "Opus, high",
       "waits_on": "ER-280",
       "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+    },
+    {
+      "code": "ER-282",
+      "title": "func_001CB918 + func_001CBA08 pad nop (ER-248 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Fable batch follow-up (Sat 28 Nov 2026); see handoff row and recipes 2.66"
+    },
+    {
+      "code": "ER-285",
+      "title": "Four text_00150878 ties left (ER-263 f1, optional)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Fable (batch only)",
+      "waits_on": "",
+      "notes": "Fable batch follow-up (Sat 28 Nov 2026); see handoff row and recipes 2.66"
+    },
+    {
+      "code": "ER-283",
+      "title": "func_001CAB10 reload at +0x1B4 (ER-204 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, xhigh or Fable",
+      "waits_on": "",
+      "notes": "Fable batch follow-up (Sat 28 Nov 2026); see handoff row and recipes 2.66"
+    },
+    {
+      "code": "ER-286",
+      "title": "Sweep with recipes 2.66 shapes (ER-122 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Fable batch follow-up (Sat 28 Nov 2026); see handoff row and recipes 2.66"
+    },
+    {
+      "code": "ER-284",
+      "title": "func_00178C60 round 3 (ER-161 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, xhigh",
+      "waits_on": "",
+      "notes": "Fable batch follow-up (Sat 28 Nov 2026); see handoff row and recipes 2.66"
     }
   ]
 }
