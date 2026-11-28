@@ -1595,11 +1595,11 @@
     {
       "code": "ER-144",
       "title": "Recomp: GPU GS renderer (EX)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus high/xhigh",
       "waits_on": "",
-      "notes": ""
+      "notes": "Design started Sat 28 Nov 2026 14:45 Eastern by DISP-07 (local_5539afc4, Opus xhigh, reads only; exact compute-shader GS renderer, see handoff Decided)"
     },
     {
       "code": "ER-145",
