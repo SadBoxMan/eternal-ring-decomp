@@ -2567,10 +2567,10 @@
     {
       "code": "ER-252",
       "title": "Band-parallel CPU rasteriser, identical output (after ER-139 / ER-144)",
-      "status": "Queued",
+      "status": "Waiting",
       "track": "recomp",
       "model": "Opus xhigh design, then high",
-      "waits_on": "ER-139; ER-144 may make it moot",
+      "waits_on": "LuciDin Q1 (ER-144)",
       "notes": ""
     },
     {
@@ -2770,6 +2770,60 @@
       "model": "Opus, high",
       "waits_on": "ER-260",
       "notes": "ER-270 follow-up b: varying vertex values still float-interpolated and truncated; read PCSX2's scale and conversion first"
+    },
+    {
+      "code": "ER-276",
+      "title": "GS compute renderer a: exactness groundwork (CPU)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "ER-260",
+      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+    },
+    {
+      "code": "ER-277",
+      "title": "GS compute renderer b: Vulkan host, non-draw commands",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "ER-276",
+      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+    },
+    {
+      "code": "ER-278",
+      "title": "GS compute renderer c: exact pixel kernel on the GPU",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "ER-277",
+      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+    },
+    {
+      "code": "ER-279",
+      "title": "GS compute renderer d: passes, binning, page tracker",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "ER-278",
+      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+    },
+    {
+      "code": "ER-280",
+      "title": "GS compute renderer e: GS-thread integration, live proof",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "ER-279",
+      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+    },
+    {
+      "code": "ER-281",
+      "title": "GS compute renderer f: hardware-float path (optional)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "ER-280",
+      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
     }
   ]
 }
