@@ -2684,11 +2684,11 @@
     {
       "code": "ER-266",
       "title": "Redraft func_0014C840 / func_0014D930 under the flag (ER-118)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": ""
+      "notes": "Started Sat 28 Nov 2026 17:37 Eastern by DISP-07 on LuciDin's word; worktree C:/rs/wt/er266"
     },
     {
       "code": "ER-267",
@@ -2702,11 +2702,11 @@
     {
       "code": "ER-268",
       "title": "Hand tries in text_00150878 from rs7 (the rest of ER-262)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": ""
+      "notes": "Started Sat 28 Nov 2026 17:37 Eastern by DISP-07 on LuciDin's word; worktree C:/rs/wt/er268"
     },
     {
       "code": "ER-269",
@@ -2828,11 +2828,11 @@
     {
       "code": "ER-282",
       "title": "func_001CB918 + func_001CBA08 pad nop (ER-248 f1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Fable batch follow-up (Sat 28 Nov 2026); see handoff row and recipes 2.66"
+      "notes": "Started Sat 28 Nov 2026 17:37 Eastern by DISP-07 on LuciDin's word; worktree C:/rs/wt/er282"
     },
     {
       "code": "ER-285",
