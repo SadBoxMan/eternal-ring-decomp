@@ -1361,11 +1361,11 @@
     {
       "code": "ER-118",
       "title": "strict-aliasing pair in the five files (ruling)",
-      "status": "Waiting",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
-      "waits_on": "ER-106",
-      "notes": ""
+      "waits_on": "",
+      "notes": "Done Sat 28 Nov 2026 by ER-266 (func_0014C840, func_0014D930 placed under ruling 3.25)"
     },
     {
       "code": "ER-119",
