@@ -1599,7 +1599,7 @@
       "track": "port",
       "model": "Opus high/xhigh",
       "waits_on": "",
-      "notes": "Design started Sat 28 Nov 2026 14:42 Eastern by DISP-07 (local_5539afc4, Opus xhigh, reads only; exact compute-shader GS renderer, see handoff Decided)"
+      "notes": "Design done Sat 28 Nov 2026 (Recomp 72837c4 + 273db3b, docs/gs_compute_design.md): Vulkan 1.3 compute on the GS thread; integer-exact soft-float reference path + proven hardware-float path from one shared kernel; tile-binned passes with a page tracker; exact texture page cache model; census of 13 captures (CT32 frames, Z24/Z32, T8/T4/CT32 textures, tristrips + sprites, no hazards); recommends ER-144 over ER-252. Build not started: cards ER-144a-f proposed (Opus high)."
     },
     {
       "code": "ER-145",
