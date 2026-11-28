@@ -2720,11 +2720,11 @@
     {
       "code": "ER-270",
       "title": "Garbled polygons at the beach (port)",
-      "status": "Queued",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": ""
+      "notes": "Sat 28 Nov 2026: cause = GS backend float Gouraud truncation (constant vertex alpha 128 -> 127) let the beach panorama's alpha-test cut-out pass in a dot pattern; fixed by patch 24 er270_gs_exact_constant (default on, PS2X_GS_EXACT_CONSTANT=0 = original); replays + check mode proven; LuciDin: dotted box gone. Recomp 275483f, spike 33."
     },
     {
       "code": "ER-271",
