@@ -125,7 +125,7 @@ void func_0014CC10(void **arg0) {
     }
 }
 
-extern void func_0014D3F8(void **, s32);
+extern void func_0014D3F8(void **, char *);
 
 /* ER-054: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_0014CC68(void **arg0) {
@@ -374,7 +374,38 @@ void func_0014D3D0(void **arg0) {
 void func_0014D3F0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0014C840", func_0014D3F8);
+extern f32 D_0035BE40;
+extern f32 D_0035BE44;
+extern f32 D_0035BE48;
+extern f32 D_0035BE54;
+extern f32 D_0035BE58;
+extern void func_0012CB70(f32 *, char *, char *);
+extern void func_0012EA28(void *, f32, f32, f32);
+extern f32 func_0012CE88(void *, s32);
+extern void func_0012D3B8(char *, f32, f32);
+
+/* ER-122: by hand from the m2c draft; plain C; names, types and offsets are Unconfirmed readings. The degrees-to-radians conversion is written out in each arm of the three-way choice (as a DEG2RAD(x)-style macro would expand, recipes 2.26): each arm's product is then tied to its own load and r stays apart; gcc merges the three tails after register allocation (recipes 2.59) */
+void func_0014D3F8(void **arg0, char *arg1) {
+    f32 sp[8];
+    f32 d;
+    f32 r;
+
+    func_0012B890(arg0, 1, 0, *(s32 *)((char *)arg0 + 0x28), 0x14, 0.2f, 1);
+    func_00130CE0((char *)arg0, 40.0f);
+    func_0012CB70(sp, arg1, *(char **)((char *)arg0 + 0x130));
+    d = sp[2] - *(f32 *)((char *)arg0 + 0x40);
+    if (d > 200.0f) {
+        r = D_0035BE40 * 3.1415927f / 180.0f;
+    } else if (d < -200.0f) {
+        r = D_0035BE44 * 3.1415927f / 180.0f;
+    } else {
+        r = D_0035BE48 * 3.1415927f / 180.0f;
+    }
+    sp[4] = 0.0f;
+    func_0012EA28(&sp[4], d, 0.1f, D_0035BE54);
+    func_0012D3B8(arg1, func_0012CE88(arg0, 1) * D_0035BE58, sp[4]);
+    func_0012E820((char *)arg0 + 0x4C, r, 10.0f);
+}
 
 extern s32 func_0012FB90(s32, char *, char *);
 extern void func_001CA018(float *, char *, char *);
@@ -414,7 +445,6 @@ void func_0014D650(s8 *arg0, s32 arg1) {
 extern f32 D_0035BE50;
 extern f32 D_0035BE68;
 extern s32 func_0012B540(void *, s32, s8, s32);
-extern void func_0012EA28(void *, f32, f32, f32);
 
 /* ER-100: by hand from the m2c draft; names, types and offsets are Unconfirmed readings. */
 void func_0014D6B0(void **arg0, void *arg1) {
