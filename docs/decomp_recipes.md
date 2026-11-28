@@ -2148,6 +2148,24 @@ func_00145FE8).
 | func_00178C60 | same size 0xE18, 370 words under 3.25 (394 before), 735 / 902 register-blind (`ordersearch score`); the four record groups in every order: no gain; about 94 difference clusters, not worked further |
 | func_001C4838 | already placed (ER-164, ruling 3.19); ER-263's "4 words" is its form without 3.19, not tried |
 
+### 2.67 ER-118's two strict-aliasing functions: only the callback store order (ER-266, Sat 28 Nov 2026; Confirmed by `make regress`, 2 functions)
+
+Branch `er-266` (worktree `C:\rs\wt\er266`), commit `7a87b80`: **func_0014C840 (296 bytes, `text_0014C840.c`) and
+func_0014D930 (328 bytes, `text_0014D930.c`), 624 bytes**, plain C, no narrow ruling. Model: Opus 5.5, medium.
+Scratch (our C, logs; outside git): `C:\rs\wt\er266_runs\` (`r0\` the rescored ER-188 drafts, `c840\`, `d930\`).
+
+| Lesson | Proved by |
+|---|---|
+| **Under ruling 3.25 the rest of these two m2c drafts was already right; only the order of the callback-pointer stores was not.** ER-188's `rsm` drafts (8 and 14 words) written out in plain C gave 8 and 16 words; `ordersearch climb` over the store block matched func_0014C840 in 134 compiles (the four stores in offset order 0xC0, 0xC4, 0xC8, 0xCC) and left func_0014D930 at 4 words (two callbacks' registers swapped), which one swap of the 0xCC / 0xD8 lines matched (0xC4, 0xC8, 0xC0, 0xD8, then the 0xE4 float, 0xE0, 0xCC). A climb moves one line a step, so a swap of two lines far apart is worth one direct try when the diff shows two values exchanged | func_0014C840, func_0014D930 |
+| **The store's pointer type does not matter here**: `*(void **)` and the callee's own function-pointer type (`void (**)(char *, void *)`, as m2c wrote) both MATCH func_0014C840; all the stores share one base and differ in offset, so alias sets do not decide their order | `c840\typed.c` |
+| **Both still need the flag**: the placed C under `--cflags=-fno-strict-aliasing` is 26 and 18 words off, ER-100 / ER-118's counts, so 3.25 is what placed them (ER-118's ruling question is settled) | `cmpfunc --cflags=-fno-strict-aliasing` on `c840\a_os\best.c`, `d930\b.c` |
+
+Declarations added above each function (only addresses are taken, or the calls match the definitions further down
+the file): func_0012B1B8 `(void *, s32, s32, s8)` and func_0012F978 `(void *, s32, s8)` (as other files declare
+them), func_00130848 `(char *, f32)`, and the same-file callees as defined. Readings (Unconfirmed): every name, type
+and offset of the placed C (`char *` parameters, the `s8` / `u8` flag bytes, the callback slots at 0xC0-0xE0).
+Unofficial: the local `p`.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
