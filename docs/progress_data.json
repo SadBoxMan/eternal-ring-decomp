@@ -2752,6 +2752,24 @@
       "model": "Opus, medium",
       "waits_on": "ER-260",
       "notes": ""
+    },
+    {
+      "code": "ER-274",
+      "title": "Run 2 presented-latch mismatch (ER-270 a)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-270 follow-up a: one presented latch in gs_20261128_145024_2 differs from live, end memory matches; not from patch 24"
+    },
+    {
+      "code": "ER-275",
+      "title": "GS-exact fixed-point Gouraud DDA (ER-270 b, optional)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "ER-260",
+      "notes": "ER-270 follow-up b: varying vertex values still float-interpolated and truncated; read PCSX2's scale and conversion first"
     }
   ]
 }
