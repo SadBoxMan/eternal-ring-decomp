@@ -416,7 +416,40 @@ s32 func_0013D550(void **a0) {
     return v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013C510", func_0013D5D0);
+extern s32 func_0014FDF8();
+extern void func_0013D7D8(void **);
+extern void func_001501D8(void *);
+extern void func_0013D820(void);
+extern void func_0013D7A8(void *);
+extern void func_0013D440(void **);
+extern void func_0013D688(void **, void *);
+
+/* ER-286: from ER-188's m2c draft, the store order found by ordersearch (recipes 2.70); names, types and offsets are
+   Unconfirmed readings. */
+void func_0013D5D0(void **arg0) {
+    f32 temp_f1;
+    f32 var_f2;
+
+    var_f2 = 350.0f;
+    *(f32 *)((char *)arg0 + 0x44) = 0.0f;
+    *(s8 *)((char *)arg0 + 0xF) = 0;
+    temp_f1 = *(f32 *)(*(char **)arg0 + 0x12C);
+    *(s32 *)((char *)arg0 + 0x28) = 0;
+    *(s32 *)((char *)arg0 + 0x2C) = 0;
+    if (temp_f1 != *(f32 *)((char *)arg0 + 0x44)) {
+        var_f2 = temp_f1;
+    }
+    *(f32 *)((char *)arg0 + 0x4C) = (f32) (var_f2 * 6.2831855f);
+    *(void **)((char *)arg0 + 0xD0) = func_0014FDF8;
+    *(void **)((char *)arg0 + 0xC4) = func_0013D7D8;
+    *(void **)((char *)arg0 + 0xC8) = func_0013D7D8;
+    *(void **)((char *)arg0 + 0xE0) = func_001501D8;
+    *(void **)((char *)arg0 + 0xCC) = func_0013D820;
+    *(void **)((char *)arg0 + 0xC0) = func_0013D7A8;
+    *(f32 *)((char *)arg0 + 0x48) = var_f2;
+    func_0013D440(arg0);
+    func_00131000((s8 *) arg0, func_0013D688);
+}
 
 extern s32 func_0012FAE8(void *, int, int, int, float);
 extern void func_0013D828(void *);
