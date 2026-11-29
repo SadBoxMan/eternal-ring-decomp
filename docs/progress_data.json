@@ -2774,11 +2774,11 @@
     {
       "code": "ER-276",
       "title": "GS compute renderer a: exactness groundwork (CPU)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+      "notes": "Started Sat 28 Nov 2026 19:27 Eastern by DISP-07 on LuciDin's word (local_bff18133, Opus high)"
     },
     {
       "code": "ER-277",
@@ -2855,11 +2855,11 @@
     {
       "code": "ER-286",
       "title": "Sweep with recipes 2.66 shapes (ER-122 f1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Fable batch follow-up (Sat 28 Nov 2026); see handoff row and recipes 2.66"
+      "notes": "Started Sat 28 Nov 2026 19:27 Eastern by DISP-07 on LuciDin's word (local_c498acb8, Opus high, worktree C:/rs/wt/er286)"
     },
     {
       "code": "ER-284",
