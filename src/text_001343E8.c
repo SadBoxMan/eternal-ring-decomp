@@ -826,20 +826,21 @@ extern void func_001375E8(s8 *arg0);
 extern void func_00137658(void **);
 extern void func_00137750(s8 *arg0);
 
-/* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
-void func_00137428(s8 **arg0) {
-    (void)&arg0; /* ruling 3.14 */
+/* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: s32,
+   returning func_00131140's value, which keeps the call a jal (Unconfirmed reading; LuciDin's go, Sat 28 Nov 2026, in
+   the ER-286 session; recipes 2.70). */
+s32 func_00137428(s8 **arg0) {
     if (*(s16 *)((char *)arg0 + 0x6E) == 0) {
         func_00130848(arg0, 0.0f);
         *(s16 *)((char *)arg0 + 0x6E) = (s16) ((u16) *(s16 *)((char *)arg0 + 0x6E) + 1);
     }
     func_0012F8C8((void **) arg0, 0, (s32) *(s16 *)((char *)arg0 + 0x6C), 0x3C, 1, 0.05f);
     func_00130CE0((s8 *) arg0, 50.0f);
-    func_00131140((s8 *) arg0, func_001374C8, func_001375E8, func_00137658, func_00137750, NULL);
+    return func_00131140((s8 *) arg0, func_001374C8, func_001375E8, func_00137658, func_00137750, NULL);
 }
 
 extern void func_001378D8(s8 *, f32 fparg0);
-extern void func_00137428(s8 **arg0);
+extern s32 func_00137428(s8 **arg0);
 
 /* ER-189: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_001374C8(s8 *arg0, void *arg1) {
