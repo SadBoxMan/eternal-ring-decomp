@@ -1861,7 +1861,33 @@ void func_0015ACF8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015AE00);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015B070);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb with restarts
+   (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0015B070(void *arg0) {
+    f32 temp_f11;
+    f32 temp_f4;
+    f32 temp_f5;
+    f32 temp_f9;
+    s32 temp_3;
+
+    temp_f9 = (*(f32 *)((char *)arg0 + 0x20));
+    temp_3 = (*(s32 *)((char *)arg0 + 0x50));
+    temp_f11 = (*(f32 *)((char *)arg0 + 0x30));
+    temp_f4 = (f32) (temp_3 - (*(s32 *)((char *)arg0 + 0x54)));
+    temp_f5 = ((*(f32 *)((char *)arg0 + 0x34)) - temp_f11) / (f32) temp_3;
+    (*(f32 *)((char *)arg0 + 0x34)) = temp_f11;
+    (*(s32 *)((char *)arg0 + 0x64)) = (s32) ((s32) ((temp_f9 * 4096.0f) / 6.2831855f) & 0xFFF);
+    (*(f32 *)((char *)arg0 + 0x38)) = temp_f11;
+    (*(f32 *)((char *)arg0 + 0x3C)) = 1.0f;
+    (*(s32 *)((char *)arg0 + 0xC)) = temp_3;
+    (*(f32 *)((char *)arg0 + 0x7C)) = temp_f5;
+    (*(f32 *)((char *)arg0 + 0x84)) = (f32) (((*(f32 *)((char *)arg0 + 0x84)) - (*(f32 *)((char *)arg0 + 0x40))) / temp_f4);
+    (*(s32 *)((char *)arg0 + 0x68)) = (s32) ((s32) (((*(f32 *)((char *)arg0 + 0x24)) * 4096.0f) / 6.2831855f) & 0xFFF);
+    (*(f32 *)((char *)arg0 + 0x88)) = (f32) (((*(f32 *)((char *)arg0 + 0x88)) - (*(f32 *)((char *)arg0 + 0x44))) / temp_f4);
+    (*(f32 *)((char *)arg0 + 0x8C)) = (f32) (((*(f32 *)((char *)arg0 + 0x8C)) - (*(f32 *)((char *)arg0 + 0x48))) / temp_f4);
+    (*(s8 *)((char *)arg0 + 2)) = 0;
+    (*(f32 *)((char *)arg0 + 0x20)) = (f32) -temp_f9;
+}
 
 void func_0015B178(void) {
 }
@@ -2135,7 +2161,22 @@ void func_0015D250(void *arg0) {
 void func_0015D280(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015D288);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the 0x30 store written last (recipes 2.71's register
+   weight) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0015D288(void *arg0) {
+    f32 temp_f1;
+    f32 temp_f2;
+
+    temp_f2 = (*(f32 *)((char *)arg0 + 0x34));
+    (*(s32 *)((char *)arg0 + 0xC)) = 2;
+    (*(s8 *)((char *)arg0 + 2)) = 1;
+    (*(u8 *)((char *)arg0 + 3)) = (u8) ((*(u8 *)((char *)arg0 + 3)) & (*D_00248880 | ~1));
+    temp_f1 = ((*(f32 *)((char *)arg0 + 0x30)) - temp_f2) * 0.5f;
+    (*(f32 *)((char *)arg0 + 0x88)) = temp_f2;
+    (*(f32 *)((char *)arg0 + 0x8C)) = temp_f1;
+    (*(f32 *)((char *)arg0 + 0x38)) = temp_f2;
+    (*(f32 *)((char *)arg0 + 0x30)) = temp_f2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015D2E0);
 
@@ -4389,7 +4430,23 @@ void func_001822C0(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00182310);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00182358);
+extern const Vec4A D_00355BD0;
+extern const Vec4A D_00355BE0;
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; func_00189360's form: two cleared vectors and two .rodata
+   copies in a Vec4A frame (rulings 3.15, 3.18) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00182358(void *arg0) {
+    Vec4A v[4]; /* filled and never read: the game makes these stores (ruling 3.18) */
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355BD0;
+    v[3] = D_00355BE0;
+    *(s32 *)((char *)arg0 + 0x18) = 1;
+    *(s32 *)((char *)arg0 + 4) = 0xC9;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001823F0);
 
@@ -4669,8 +4726,6 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001891C8);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00189200);
 
-extern const Vec4A D_00355BD0;
-extern const Vec4A D_00355BE0;
 
 /* ER-239: drafted with m2c (ER-225's run rs6); matches once func_001E9B0C returns `void *` (recipes 2.56). The four
    vectors are filled and never read: the game makes these stores (ruling 3.18). Vec4A is ruling 3.15's type; names
