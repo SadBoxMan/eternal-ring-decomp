@@ -729,7 +729,15 @@ void func_00153CC0(void *a0) {
 void func_00153CC8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153CD0);
+/* ER-286: from ER-225's m2c draft by hand: the callback at 0x2C takes both parameters (the game leaves arg1 in $a1
+   and calls through $a2; m2c passed the pointer itself) (recipes 2.70). Names, types and offsets are Unconfirmed
+   readings. */
+void func_00153CD0(char *arg0, char *arg1) {
+    void (*f)(void *, char *) = *(void (**)(void *, char *))(arg0 + 0x2C);
+    *(s32 *)(arg0 + 0x28) += 1;
+    f(arg0, arg1);
+    func_001536A0(arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153D10);
 
@@ -1743,7 +1751,20 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015B8D8);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015BA28);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015BAA8);
+extern s32 D_00248884[];
+
+/* ER-286: from ER-225's m2c draft by hand, the statement order found by ordersearch (recipes 2.70); names, types and
+   offsets are Unconfirmed readings. */
+void func_0015BAA8(char *arg0) {
+    f32 f;
+
+    f = *(f32 *)(arg0 + 0x20);
+    *(s32 *)(arg0 + 0xC) = D_00248884[0];
+    *(s8 *)(arg0 + 2) = 0;
+    *(f32 *)(arg0 + 0x8C) = 6.2831855f - *(f32 *)(arg0 + 0x88);
+    *(f32 *)(arg0 + 0x80) = f;
+    *(f32 *)(arg0 + 0x20) = -f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015BAE0);
 
@@ -1881,7 +1902,14 @@ void func_0015C6C0(void *arg0) {
     *(f32 *)((char *)arg0 + 0x7C) = (f32) (temp_f1 / (f32) ((s32) (temp_3 + (temp_3 >> 0x1F)) >> 1));
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015C700);
+/* ER-286: from ER-225's m2c draft by hand, each field read in its own expression, the order found by ordersearch (recipes 2.70); names, types and
+   offsets are Unconfirmed readings. */
+void func_0015C700(char *arg0) {
+    *(f32 *)(arg0 + 0x30) += *(f32 *)(arg0 + 0x74);
+    *(f32 *)(arg0 + 0x38) += *(f32 *)(arg0 + 0x74);
+    *(f32 *)(arg0 + 0x34) += *(f32 *)(arg0 + 0x78);
+    *(f32 *)(arg0 + 0x78) -= *(f32 *)(arg0 + 0x7C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015C740);
 
@@ -6925,7 +6953,18 @@ void func_001B5E68(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B5EB0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B6288);
+/* ER-286: from ER-225's m2c draft by hand, the store order found by ordersearch (recipes 2.70); names, types and
+   offsets are Unconfirmed readings. */
+void func_001B6288(char *arg0) {
+    func_0017CF10(arg0, 96.0f);
+    func_0017D328(arg0);
+    *(s32 *)(arg0 + 0xC) |= 0x10000;
+    *(s8 *)(arg0 + 0x78) = 1;
+    *(s32 *)(arg0 + 4) = 0xC8;
+    *(s32 *)(arg0 + 0x14) = 0;
+    *(s32 *)(arg0 + 0x18) = 0;
+    *(s32 *)(arg0 + 0x10) = 0xC8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B62E8);
 
