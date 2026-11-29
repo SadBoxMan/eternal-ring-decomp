@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -2900,11 +2900,11 @@
     {
       "code": "ER-290",
       "title": "Recipes 2.70 parked short list (ER-286 f2)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "ER-286 follow-up 2; func_0013D088 needs a ruling"
+      "notes": "Started Sun 29 Nov 2026 17:23 Eastern by DISP-07 on LuciDin's word (local_fc48ddca, Opus high, worktree C:/rs/wt/er290)"
     },
     {
       "code": "ER-291",
