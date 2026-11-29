@@ -382,7 +382,19 @@ void func_00152580(void *arg0, void *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00152628);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00152778);
+extern void func_00158480(s32, void *, void *, s32, f32, f32);
+extern f32 D_0035BF68;
+extern f32 D_0035BF6C;
+extern f32 D_0035BF70;
+
+/* ER-286: from ER-188's m2c draft by hand: arg0 is unused (m2c dropped it), buf only sizes the game's 0x20 frame
+   (ruling 3.13; the frame also keeps the call a jal, recipes 2.70). Names, types and offsets are Unconfirmed
+   readings. */
+void func_00152778(void *arg0, char *arg1) {
+    f32 buf[4]; /* ruling 3.13: unused, only sizes the frame */
+
+    func_00158480(2, arg1 + 0x90, arg1 + 0xA0, (s32)D_0035BF70, D_0035BF68, D_0035BF6C);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001527B0);
 
@@ -7425,7 +7437,30 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BAD68);
 void func_001BADC8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BADD0);
+extern s32 func_001BAEE0(void *);
+
+/* ER-286: from ER-225's m2c draft by hand: the 0xEA copy before the 0x150 store (ordersearch perm), the non-zero arm
+   first (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001BADD0(char *arg0, char *arg1) {
+    void (*f)(char *);
+
+    *(u16 *)(arg1 + 2) = (u16) (*(u16 *)(arg1 + 2) & 0xFFFB);
+    *(u16 *)(arg1 + 0xEA) = (u16) *(u16 *)(*(char **)(arg1 + 0xFC) + 0x38);
+    *(s16 *)(arg1 + 0x150) = 0;
+    *(u8 *)(arg0 + 0x5A) = (u8) (*(u8 *)(arg0 + 0x5A) & 0x7F);
+    func_001321D8(arg0);
+    if (func_001BAEE0(arg0) != 0) {
+        f = *(void (**)(char *))(arg0 + 0xE0);
+        if (f != NULL) {
+            f(arg0);
+        }
+    } else {
+        f = *(void (**)(char *))(arg0 + 0xDC);
+        if (f != NULL) {
+            f(arg0);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BAE58);
 
