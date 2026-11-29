@@ -109,8 +109,8 @@ void func_001CA9A8(P1C0 *arg0) {
     } while (i < 16);
 }
 
-/* ER-185: drafted with m2c (tools/m2c_bulk.py, ER-179 run), rewritten by hand; names, types and offsets are Unconfirmed readings. */
-void func_001CAA58(s32 arg0) {
+/* ER-185: drafted with m2c (tools/m2c_bulk.py, ER-179 run), rewritten by hand; names, types and offsets are Unconfirmed readings. ER-286: s32 as its caller declares it (text_001000C0); returning the callee's value keeps the call a jal (recipes 2.70). */
+s32 func_001CAA58(s32 arg0) {
     R1C0 *p;
 
     D_01B72600[0xE00] = 0;
@@ -127,8 +127,7 @@ void func_001CAA58(s32 arg0) {
         p->x180 = 0;
         p++;
     } while ((s32)p < (s32)(D_01B72600 + 0xE00));
-    (void)&arg0; /* ruling 3.14 */
-    func_001D6308(arg0);
+    return func_001D6308(arg0);
 }
 
 /* ER-185: drafted with m2c (tools/m2c_bulk.py, ER-179 run), rewritten by hand; names, types and offsets are Unconfirmed readings. */

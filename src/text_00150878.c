@@ -983,27 +983,27 @@ extern float func_00130378(char *, s32);
 extern float func_0012E7B0(float a, float b);
 extern s32 func_0012DA68(void **, f32, f32, s32, s32);
 
-/* ER-171: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+/* ER-171: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_00154CA8(s8 *arg0, void *arg1) {
     f32 temp_f0;
     f32 temp_f0_2;
     s32 temp_2;
 
-    (void)&arg0; /* ruling 3.14 */
     if (*(s16 *)((char *)arg0 + 0x6E) == 0) {
         *(f32 *)((char *)arg0 + 0x30) = (f32) *(f32 *)((char *)arg1 + 0xA4);
         *(s16 *)((char *)arg0 + 0x6E) = (s16) ((u16) *(s16 *)((char *)arg0 + 0x6E) + 1);
         *(s32 *)((char *)arg0 + 0x10) = 0;
     }
-    if ((func_00131140(arg0, &func_00155820, &func_00154DD8, &func_00154DD8, &func_00154DD8, NULL) == 0) && (func_0012B7C0((void **) arg0, 3U, 0xC, (s32) *(s16 *)((char *)arg0 + 0x6C), 6, 0, 0.3f) != 0)) {
-        temp_f0 = func_00130378(arg1 + 0x90, *(s32 *)((char *)arg0 + 0x130)) + 6.2831855f;
-        temp_f0_2 = func_0012E7B0((temp_f0 - ((f32) (s32) (temp_f0 / 6.2831855f) * 6.2831855f)) - 3.1415927f, *(f32 *)((char *)arg0 + 0x30));
-        temp_2 = *(s32 *)((char *)arg0 + 0x10) + 1;
-        *(f32 *)((char *)arg0 + 0x34) = temp_f0_2;
-        *(s32 *)((char *)arg0 + 0x10) = temp_2;
-        if (func_0012DA68((void **) arg0, *(f32 *)((char *)arg0 + 0x30), temp_f0_2, temp_2, 0x28) != 0) {
-            func_00131000(arg0, &func_00154DD8);
-        }
+    if (func_00131140(arg0, &func_00155820, &func_00154DD8, &func_00154DD8, &func_00154DD8, NULL) != 0 || func_0012B7C0((void **) arg0, 3U, 0xC, (s32) *(s16 *)((char *)arg0 + 0x6C), 6, 0, 0.3f) == 0) {
+        return;
+    }
+    temp_f0 = func_00130378(arg1 + 0x90, *(s32 *)((char *)arg0 + 0x130)) + 6.2831855f;
+    temp_f0_2 = func_0012E7B0((temp_f0 - ((f32) (s32) (temp_f0 / 6.2831855f) * 6.2831855f)) - 3.1415927f, *(f32 *)((char *)arg0 + 0x30));
+    temp_2 = *(s32 *)((char *)arg0 + 0x10) + 1;
+    *(f32 *)((char *)arg0 + 0x34) = temp_f0_2;
+    *(s32 *)((char *)arg0 + 0x10) = temp_2;
+    if (func_0012DA68((void **) arg0, *(f32 *)((char *)arg0 + 0x30), temp_f0_2, temp_2, 0x28) != 0) {
+        func_00131000(arg0, &func_00154DD8);
     }
 }
 
@@ -2352,17 +2352,19 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00161FC8);
 void func_001634A0(void *arg0);
 extern void func_001634D8(void *);
 
-/* ER-137: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+/* ER-137: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_00162108(void *arg0) {
     u32 temp_3;
     u32 temp_5;
 
-    (void)&arg0; /* ruling 3.14 */
     temp_5 = *(u32 *)((char *)arg0 + 0x50);
     temp_3 = *(u32 *)((char *)arg0 + 0xC);
     if ((u32) (*(s32 *)((char *)arg0 + 0x54) + temp_5) < temp_3) {
         func_001634A0(arg0);
-    } else if (temp_5 >= temp_3) {
+    } else {
+        if (temp_5 < temp_3) {
+            return;
+        }
         if (temp_3 == temp_5) {
             *(f32 *)((char *)arg0 + 0x74) = (f32) (*(f32 *)((char *)arg0 + 0x74) / 3.0f);
             *(f32 *)((char *)arg0 + 0x78) = (f32) (*(f32 *)((char *)arg0 + 0x78) / 3.0f);
@@ -2470,14 +2472,13 @@ extern void func_001CCAB0(s32);
 extern void func_001D03E0(s32);
 
 /* ER-153: by hand from the m2c draft. func_001D03E0 is a kernel syscall stub (syscall 0x64, FlushCache: Unconfirmed
-   name) returning nothing, read as void (the s32 reading puts the last D_0035C4A8 load in $v1). buf: rulings 3.13 and
-   3.14: an unused address-taken array that gives the game's 0x30 frame (0x10 bytes of locals at sp+0) and its
-   jal + epilogue for the last call (a sibling j without it; a scalar local is optimised away). Names Unconfirmed. */
+   name) returning nothing, read as void (the s32 reading puts the last D_0035C4A8 load in $v1). buf: ruling 3.13: an
+   unused array that gives the game's 0x30 frame (0x10 bytes of locals at sp+0); the frame also keeps the last call a
+   jal + epilogue (recipes 2.70: the address-taken form, ruling 3.14, is not needed). Names Unconfirmed. */
 void func_001636A0(void) {
     s32 buf[4];
     char *p;
 
-    (void)&buf; /* rulings 3.13, 3.14 */
     p = (char *)((D_0035B878 & 0xFFFFFF00) + 0x100);
     func_001C16C0(2, (s32)p, 0, 1);
     func_001D03E0(0);
@@ -2769,23 +2770,23 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00165018);
 
 extern void func_00165080(s32, s32);
 
-/* ER-137: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+/* ER-137: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_00165080(s32 arg0, s32 arg1) {
     void *temp_6;
 
-    (void)&arg0; /* ruling 3.14 */
-    if (arg0 < 0x3F) {
-        temp_6 = (arg0 << 7) + ((char *)D_003409E0);
-        if (*(s8 *)temp_6 != 0) {
-            if (arg1 == 0) {
-                *(s8 *)temp_6 = 0;
-                *(s32 *)((char *)temp_6 + 0x28) = 0;
-                *(s16 *)((char *)temp_6 + 0x30) = 0;
-                func_001CD8D8(*(s16 *)((char *)temp_6 + 0x36));
-            } else {
-                *(s32 *)((char *)temp_6 + 0x28) = 0;
-                *(s8 *)((char *)temp_6 + 1) = 0x64;
-            }
+    if (arg0 >= 0x3F) {
+        return;
+    }
+    temp_6 = (arg0 << 7) + ((char *)D_003409E0);
+    if (*(s8 *)temp_6 != 0) {
+        if (arg1 == 0) {
+            *(s8 *)temp_6 = 0;
+            *(s32 *)((char *)temp_6 + 0x28) = 0;
+            *(s16 *)((char *)temp_6 + 0x30) = 0;
+            func_001CD8D8(*(s16 *)((char *)temp_6 + 0x36));
+        } else {
+            *(s32 *)((char *)temp_6 + 0x28) = 0;
+            *(s8 *)((char *)temp_6 + 1) = 0x64;
         }
     }
 }
