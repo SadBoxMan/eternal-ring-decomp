@@ -5575,7 +5575,29 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00198618);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00198728);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001989A8);
+extern const Vec4A D_00355F00;
+extern void func_001A6BA0(void *, s32);
+
+/* ER-286: from ER-225's m2c draft by hand, the D_00355F00 copy moved first (ordersearch climb, recipes 2.70); the two
+   stack vectors as the file's Vec4A (ruling 3.15). Names, types and offsets are Unconfirmed readings. */
+void func_001989A8(char *arg0) {
+    Vec4A v[2];
+    char *t;
+
+    v[0] = D_00355F00;
+    *(s32 *)(arg0 + 0x18) = 0;
+    *(s32 *)(arg0 + 0x1C) = 0;
+    v[1] = D_00355BE0;
+    *(s32 *)(arg0 + 4) = 0x3C;
+    func_001A6BA0(arg0, 0x3C);
+    D_00248880[0] = 1;
+    D_00248880[7] = 0;
+    t = (char *)D_00248880 + 0x1C;
+    D_00248880[1] = 0;
+    *(u8 *)(t + 2) |= 0x10;
+    func_00113238(*(s32 *)((char *)func_00158AD8(0x8A, 0xA, arg0 + 0x50, arg0 + 0x60, &v[0], &v[1]) + 4), 0);
+    func_0017D900(arg0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00198A70);
 
@@ -9268,7 +9290,19 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C64F8);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C6530);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C6660);
+void *func_001C69D8(void *, s64, s64, s64, s64, s64, s64, s64, u32, u32);
+s32 func_001C6A60(void *, s64, s64);
+s32 func_001C6AE0(void *, s64, s64, s64);
+
+/* ER-286: from ER-188's m2c draft by hand: the packet pointer is a pass-through first parameter that m2c dropped
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+s32 func_001C6660(void *arg0, char *arg1, char *arg2) {
+    return func_001C6AE0(func_001C6A60(func_001C6AE0(func_001C6A60(func_001C69D8(arg0, 6, 0, 1, 0, 0, 0, 1, 0, 0),
+                                                                   *(s32 *)arg2, *(s32 *)(arg2 + 4)),
+                                                     *(s32 *)arg1, *(s32 *)(arg1 + 4), 0),
+                                       *(s32 *)arg2 + *(s32 *)(arg2 + 8), *(s32 *)(arg2 + 4) + *(s32 *)(arg2 + 0xC)),
+                         *(s32 *)arg1 + *(s32 *)(arg1 + 8), *(s32 *)(arg1 + 4) + *(s32 *)(arg1 + 0xC), 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C6720);
 
