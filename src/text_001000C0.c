@@ -1992,7 +1992,46 @@ void func_001257E8(void) {
     *(s32 *)((char *)D_0035B848 + 4) = func_001139C8(*(s32 *)((char *)D_0035B848 + 4), D_0035B8A0 + 0x1200);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00125818);
+/* ER-290: by hand; names, types and offsets are Unconfirmed readings. Indexed loops over the 0x180-byte records at
+   D_0035B8A0 (one index skipped between groups); loop.c's strength reduction and decrement-and-branch give the game's
+   pointer step and bgez counters (recipes 2.71; m2c's pointer loops keep a copy of D_0035B8A0). */
+void func_00125818(void) {
+    s32 i;
+
+    for (i = 1; i < 23; i++) {
+        *(u16 *)(D_0035B8A0 + i * 0x180 + 2) |= 1;
+    }
+    for (i = 24; i < 38; i++) {
+        *(u16 *)(D_0035B8A0 + i * 0x180 + 2) |= 1;
+    }
+    for (i = 39; i < 73; i++) {
+        *(u16 *)(D_0035B8A0 + i * 0x180 + 2) |= 1;
+    }
+    for (i = 74; i < 109; i++) {
+        *(u16 *)(D_0035B8A0 + i * 0x180 + 2) |= 1;
+    }
+    for (i = 110; i < 148; i++) {
+        *(u16 *)(D_0035B8A0 + i * 0x180 + 2) |= 1;
+    }
+    for (i = 149; i < 159; i++) {
+        *(u16 *)(D_0035B8A0 + i * 0x180 + 2) |= 1;
+    }
+    for (i = 160; i < 170; i++) {
+        *(u16 *)(D_0035B8A0 + i * 0x180 + 2) |= 1;
+    }
+    for (i = 171; i < 193; i++) {
+        *(u16 *)(D_0035B8A0 + i * 0x180 + 2) |= 1;
+    }
+    for (i = 194; i < 221; i++) {
+        *(u16 *)(D_0035B8A0 + i * 0x180 + 2) |= 1;
+    }
+    for (i = 222; i < 249; i++) {
+        *(u16 *)(D_0035B8A0 + i * 0x180 + 2) |= 1;
+    }
+    for (i = 250; i < 257; i++) {
+        *(u16 *)(D_0035B8A0 + i * 0x180 + 2) |= 1;
+    }
+}
 
 /* ER-014. 33 records of 0x180 bytes from offset 0xA80 (Unconfirmed). */
 void func_00125A00(void) {
