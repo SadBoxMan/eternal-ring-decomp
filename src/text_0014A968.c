@@ -377,11 +377,10 @@ extern s32 func_0012DA68(void **, f32, f32, s32, s32);
 
 /* ER-100: by hand; names, types and offsets are Unconfirmed readings. func_0012DA68 declared floats-first
    as everywhere (ER-181, recipes 2.39); `case 2:` beside the default (ruling 3.9); the
-   address-taken local only stops the sibling call (ruling 3.14: the game has jal where plain C gives a tail j). */
+   early return keeps the last call a jal, as the game (recipes 2.70). */
 void func_0014B528(void **arg0, char *arg1) {
     f32 t;
     f32 g;
-    (void)&g; /* ruling 3.14 */
 
     switch (*(s16 *)((char *)arg0 + 0x6E)) {
     case 0:
@@ -408,7 +407,10 @@ void func_0014B528(void **arg0, char *arg1) {
     default:
         break;
     }
-    if (*(s16 *)((char *)arg0 + 0x6E) == 2 && func_0014BC88(arg0) == 0) {
+    if (*(s16 *)((char *)arg0 + 0x6E) != 2) {
+        return;
+    }
+    if (func_0014BC88(arg0) == 0) {
         func_00131000((char *)arg0, func_0014B338);
     }
 }
@@ -752,22 +754,22 @@ extern void func_0014C630(void **);
 s32 func_0014C760(void **arg0, s32 arg1);
 extern void func_0014C110(void **, void *);
 
-/* ER-100: by hand from the m2c draft; names, types and offsets are Unconfirmed readings. The address-taken
-   parameter only stops the sibling call (ruling 3.14: the game has jal where plain C gives a tail j). */
+/* ER-100: by hand from the m2c draft; names, types and offsets are Unconfirmed readings. The early
+   return keeps the last calls jal, as the game (recipes 2.70). */
 void func_0014C110(void **arg0, void *arg1) {
-    (void)&arg0; /* ruling 3.14 */
 
     switch (*(s16 *)((char *)arg0 + 0x6E)) {
     case 0:
-        if (func_0012B890(arg0, 0, 0xA, *(s16 *)((char *)arg0 + 0x6C), 0x28, 0.2f, 0) != 0) {
-            if (*(u16 *)(*(char **)((char *)arg1 + 0xE0) + 0xB2C) == 1) {
-                func_0012F9C0(arg0, 3);
-                func_0014C630(arg0);
-            } else if (func_0012BA30(arg1, 0, 0xA) != 0) {
-                *(s16 *)((char *)arg0 + 0x6C) = 0;
-                *(s16 *)((char *)arg0 + 0x74) = func_0012E568(0x3C, 0xB4);
-                *(s16 *)((char *)arg0 + 0x6E) += 1;
-            }
+        if (func_0012B890(arg0, 0, 0xA, *(s16 *)((char *)arg0 + 0x6C), 0x28, 0.2f, 0) == 0) {
+            return;
+        }
+        if (*(u16 *)(*(char **)((char *)arg1 + 0xE0) + 0xB2C) == 1) {
+            func_0012F9C0(arg0, 3);
+            func_0014C630(arg0);
+        } else if (func_0012BA30(arg1, 0, 0xA) != 0) {
+            *(s16 *)((char *)arg0 + 0x6C) = 0;
+            *(s16 *)((char *)arg0 + 0x74) = func_0012E568(0x3C, 0xB4);
+            *(s16 *)((char *)arg0 + 0x6E) += 1;
         }
         break;
     case 1:

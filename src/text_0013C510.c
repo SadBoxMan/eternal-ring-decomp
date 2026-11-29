@@ -117,23 +117,23 @@ void func_0013C750(void **arg0, char *arg1) {
     return;
 }
 
-/* ER-189: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+/* ER-189: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_0013C9A8(s8 *arg0) {
     s32 temp_3;
 
-    (void)&arg0; /* ruling 3.14 */
     if (*(s16 *)((char *)arg0 + 0x6E) == 0) {
         func_0013D480(arg0, 2);
         *(s32 *)((char *)arg0 + 0x10) = 0;
         *(s16 *)((char *)arg0 + 0x6E) = (s16) ((u16) *(s16 *)((char *)arg0 + 0x6E) + 1);
     }
-    if (func_00131140(arg0, func_0013C750, func_0013C6D8, func_0013C6D8, func_0013C6D8, NULL) == 0) {
-        func_0012B930(arg0, 0, 1, (s32) *(s16 *)((char *)arg0 + 0x6C), 0x78, 0.1f, 1);
-        temp_3 = *(s32 *)((char *)arg0 + 0x10) + 1;
-        *(s32 *)((char *)arg0 + 0x10) = temp_3;
-        if (temp_3 >= 0x259) {
-            func_00131000(arg0, func_0013C658);
-        }
+    if (func_00131140(arg0, func_0013C750, func_0013C6D8, func_0013C6D8, func_0013C6D8, NULL) != 0) {
+        return;
+    }
+    func_0012B930(arg0, 0, 1, (s32) *(s16 *)((char *)arg0 + 0x6C), 0x78, 0.1f, 1);
+    temp_3 = *(s32 *)((char *)arg0 + 0x10) + 1;
+    *(s32 *)((char *)arg0 + 0x10) = temp_3;
+    if (temp_3 >= 0x259) {
+        func_00131000(arg0, func_0013C658);
     }
 }
 
@@ -416,7 +416,40 @@ s32 func_0013D550(void **a0) {
     return v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013C510", func_0013D5D0);
+extern s32 func_0014FDF8();
+extern void func_0013D7D8(void **);
+extern void func_001501D8(void *);
+extern void func_0013D820(void);
+extern void func_0013D7A8(void *);
+extern void func_0013D440(void **);
+extern void func_0013D688(void **, void *);
+
+/* ER-286: from ER-188's m2c draft, the store order found by ordersearch (recipes 2.70); names, types and offsets are
+   Unconfirmed readings. */
+void func_0013D5D0(void **arg0) {
+    f32 temp_f1;
+    f32 var_f2;
+
+    var_f2 = 350.0f;
+    *(f32 *)((char *)arg0 + 0x44) = 0.0f;
+    *(s8 *)((char *)arg0 + 0xF) = 0;
+    temp_f1 = *(f32 *)(*(char **)arg0 + 0x12C);
+    *(s32 *)((char *)arg0 + 0x28) = 0;
+    *(s32 *)((char *)arg0 + 0x2C) = 0;
+    if (temp_f1 != *(f32 *)((char *)arg0 + 0x44)) {
+        var_f2 = temp_f1;
+    }
+    *(f32 *)((char *)arg0 + 0x4C) = (f32) (var_f2 * 6.2831855f);
+    *(void **)((char *)arg0 + 0xD0) = func_0014FDF8;
+    *(void **)((char *)arg0 + 0xC4) = func_0013D7D8;
+    *(void **)((char *)arg0 + 0xC8) = func_0013D7D8;
+    *(void **)((char *)arg0 + 0xE0) = func_001501D8;
+    *(void **)((char *)arg0 + 0xCC) = func_0013D820;
+    *(void **)((char *)arg0 + 0xC0) = func_0013D7A8;
+    *(f32 *)((char *)arg0 + 0x48) = var_f2;
+    func_0013D440(arg0);
+    func_00131000((s8 *) arg0, func_0013D688);
+}
 
 extern s32 func_0012FAE8(void *, int, int, int, float);
 extern void func_0013D828(void *);

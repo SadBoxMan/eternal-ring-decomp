@@ -2234,6 +2234,53 @@ the draft, the top-test goto and the store swap are worse. func_001CBA08, 4 of t
 goto worse. Every spelling still writes the address as a symbol reference inside the loop, which is what fixes the
 result. Not found; parked with the cause above.
 
+### 2.70 Early returns retire ruling 3.14; the rescored drafts' store orders, pointer fields and dropped parameters (ER-286, Sat 28 Nov 2026; Confirmed by `make regress`, 46 functions placed, 28 rewritten)
+
+Branch `er-286` (worktree `C:\rs\wt\er286`), commits `e869d1e`, `118f8a1`, `853cc36`, `e4c0f5e`, `47e4175`, `dcc78b1`,
+`d0b87cd`, `1d0119e`, `57ca7c0`: **ruling 3.14 has no uses left** (all 28 rewritten, the functions still match) and
+**46 parked functions placed, 6,184 bytes** (commit `e4c0f5e`'s message says 296 bytes for its four; they are 268).
+Model: Opus 5.5, high. Scratch (our C, scripts, notes; outside git): `C:\rs\wt\er286_runs\` (`NOTES.md`; `v\` the
+3.14 variants; `r0\`, `r1\` the rescored drafts of ER-265's `best_all.csv`; `c8350\` the clone family; `tools\`).
+
+| Lesson | Proved by |
+|---|---|
+| **A `return;` anywhere in a function keeps a call that ends an `if` arm a `jal`.** Read in the source: every CODE_LABEL starts a basic block (`flow.c` count_basic_blocks); `jump.c` (lines 3797-3811) redirects a jump to the last of a run of consecutive labels but stops at NOTE_INSN_FUNCTION_END, which `function.c` (line 6243) emits before the return label; `sibcall.c` takes a call only if its block's single successor is the exit block or the last block. With no `return;` the return label is unused and deleted, the if-end labels collapse into the last block and every tail call becomes a sibling `j`. With a `return;` the return label stays, the last if-end label is a block of its own before it, and a call ending an `if` arm or a `switch` case stays `jal` + epilogue. A call that is the function's last top-level statement, or is followed by `return;`, is still a sibling call. So m2c's nested guard `if (c) { ... call(); }` written as `if (!c) return; ... if (d) call();` gives the game's code with no `(void)&arg0` (25 functions; one level of guard is enough, a second level makes the last call top-level again) | func_00134618, func_00136D88, func_001374C8, func_00133F28, func_0013C9A8, func_0013F3B0, func_00140E00, func_001417E8, func_00141E20, func_00141EE8, func_00143C10, func_00147018, func_001485A8, func_00148BE0, func_00148D28, func_00148FF8, func_00149EE8, func_0014A0B8, func_0014A238, func_0014A500, func_0014B528, func_0014C110, func_00154CA8, func_00162108, func_00165080 |
+| **A returned call value is never a sibling call** (the copy of the value is not skipped: the `#if 0` in `sibcall.c`; recipes line 109). For a last unconditional call: func_001CAA58 as `s32` (its caller in `text_001000C0` already declares it so) with `return func_001D6308(arg0);`; func_00137428 as `s32` returning func_00131140's value (no caller evidence: LuciDin's go in the ER-286 session) | func_001CAA58, func_00137428 |
+| **A frame-sizing local already stops the sibling call** (`frame_offset`): func_001636A0's ruling-3.13 `s32 buf[4]` needs no `(void)&buf`; func_00152778's game frame (16 spare bytes, ruling 3.13) is what makes its call a `jal` | func_001636A0, func_00152778 |
+| **A rescored draft is worth a statement-order search before anything else.** Callback-slot and field-init stores match in one `ordersearch perm` (or a `climb` for long blocks); the second store of a shared callback usually goes right after the first. In the func_0017CF10 / func_0017D328 family the byte store at `0x78`, written last, comes out first | func_0013B748, func_00133FC0, func_00144E68, func_001CA370, func_00119F30, func_001621A8, func_0015BAA8, func_001B6288, func_001348B8, func_0013D5D0, func_00181A58, func_001822C0, func_001B1960, func_001989A8, func_001BADD0 |
+| **A field load that the game issues ahead of an `int` store is read through a pointer type** (2.66 (d)): the func_0017D968 family's `0x70` argument read as `(s32)*(char **)(p + 0x70)` leaves the `s32` alias set of the `D_00248880` store; with the `0x4` field read again after the first `if` (no flag local, m2c's `var_2`) and a store-order perm, 23 clones match | func_00188350 and 22 more (commit `853cc36`) |
+| **A float zero held in an FP register and a constant shared by several stores come from locals**: `f32 z = 0.0f;` gives the game's `mtc1 $zero, $f1` + `swc1`, `s32 n = 1;` one register for the three stores of 1 | func_00186D70, func_0019A408 |
+| **m2c drops a pass-through first parameter and misreads arguments**: the GS packet pointer (func_001C6660), an unused `arg0` (func_00152778), 96.0f passed as an int to func_0017CF10, a callback called with itself instead of `(arg0, arg1)` (func_00153CD0: the game leaves arg1 in `$a1` and calls through `$a2`) | func_001C6660, func_00152778, func_00181A58, func_00153CD0 |
+| **One loop counter for index and argument**: m2c's goto loop with `var_5 = var_17` is `for (i = 0; (bits & 1) && i < 8; i++)`; the game keeps `i` in one saved register and passes it | func_0012B7C0 |
+| **A sign function compares against the zero it returns**: `r = 0.0f; if (t != 0.0f) { if (t < 0.0f) r = -1.0f; else r = 1.0f; }` (or early returns); m2c's `r = 1.0f` before the `< 0` test makes a copy of the zero | func_00130420 |
+| **2.66 (b) again**: two fields scaled by one factor in a block-local `f32 k` match func_00152FB0's float block; its last 2 words are a call argument (below) | func_00152FB0 (scratch) |
+| **Fields read in each expression**: func_0015C700's `x30 += x74; x38 += x74; x34 += x78; x78 -= x7C;` (m2c's two temporaries give the wrong register ties) | func_0015C700 |
+| **Scratch files must declare callees as `src/` does**: an `M2C_UNK` (int-returning) func_0017D328 in a draft's protos header moved a constant from `$v0` to `$v1`; with `void` func_001B1960 matched | func_001B1960 |
+
+Rulings used: **3.13** (func_00152778, new use), **3.15** (func_001989A8's `Vec4A v[2]`, new use), **3.25**. Ruling
+**3.14: no uses left.** Declarations added above the placed functions (callees defined later in the same file, as
+their definitions say; `extern s32 func_00165170` / `func_001651C0` above the clones, which would otherwise be
+implicit `int` with a promoted float); `func_00158480` declared `void` as `text_00145120` does; func_0012B7C0's
+definition takes `u8 arg2` (the game masks it; other files declare `s32` and pass constants).
+
+Readings (Unconfirmed): every name, type and offset of the placed C; the `char *` reading of the clones' `0x70` field;
+func_001CAA58 / func_00137428 returning their callee's value; func_00153CD0's two-parameter callback; func_00152778's
+unused first parameter and `void` return; func_001CA370's `s32` parameters with `/ 2`. Unofficial: the locals' names
+(`p`, `t`, `f`, `g`, `k`, `z`, `n`, `r`, `a`, `i`, `v`).
+
+**Parked (best files in `C:\rs\wt\er286_runs\`):**
+
+| Function | Cause |
+|---|---|
+| func_00152FB0 | MATCH only with `extern void func_0012B238();` (unprototyped) called `(arg0, arg1)`: the game passes arg1 in `$a1`, but func_0012B238's definition (`text_001000C0`) takes one parameter and never reads `$a1`. **LuciDin: park** (Sat 28 Nov 2026, ER-286 session; no new ruling). Diff in `fp\func_00152FB0_unproto.diff` |
+| func_0013AA28 | 2 words, case 2's `D_0035BA9C` / `0x54` load order: `const` or not, a local for the constant (3 places), the compare's order (`aa28\`) |
+| func_0013D088 | 2 words, `x4C * func_001314C8()`'s output register: 7 spellings (`d088\`); also still needs a ruling for falling off the end (2.50) |
+| func_00125818 | 3 words: our reaching copy of `D_0035B8A0` (`daddu $a1, $v0`) where the game loads `$a1` directly; one base local is far worse (109 words) (`c5818\`) |
+| func_001BE770 | 6 words, the four `.sdata` loads' order (`q\e*.c`) |
+| func_001379A0, func_00143358, func_0013EB28 | 4, 4, 3 words: the second store of a shared callback (`0xC4`) must be the last insn before the tail `j` (its delay slot); climbs over the store blocks (`r0\*_os`, `r1\*_os`) |
+| func_001C6720 | 25 words: the game leaves `$a2`, `$t1` and one stack slot unset before func_001C69D8, so this caller saw another parameter list for it (`gs\c6720.c`) |
+| func_001300B0, func_00158680 | not worked (int zero stores read back as floats; a `$f20` / `$f21` swap) |
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -2324,19 +2371,20 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** | An unused local variable or array (func_00113C30, func_00113ED8: e.g. `float buf[16];`) whose only effect is the stack frame size, when nothing else in plain C gives the original frame and the rest of the function matches; read as a leftover from the original source (a removed or debug use). Each use carries a comment naming this ruling. Not a licence for other dead code: code that only steers register choice or scheduling, `volatile` keep-alives and `asm()` still need their own ruling. Used so far: func_00113C30 (ER-089, 2.23); three by ER-100 (2.24); func_001668E0, func_001668A8 (ER-095, 2.25: `char buf[0x80]`); func_00113ED8 (ER-115, 2.27); func_001198C0, func_00101ED0 (ER-125, 2.29); func_001033F0, func_00103470 (ER-149, 2.33); func_001636A0 (ER-153, 2.35: `s32 buf[4]`, with ruling 3.14's `(void)&buf`); func_0011C518 (ER-189, 2.46: `f32 buf[4]`); func_0013E410, func_0013D378 (ER-196 / ER-198, 2.47: `f32 buf[4]`) |
+| **Accepted, narrowly** | An unused local variable or array (func_00113C30, func_00113ED8: e.g. `float buf[16];`) whose only effect is the stack frame size, when nothing else in plain C gives the original frame and the rest of the function matches; read as a leftover from the original source (a removed or debug use). Each use carries a comment naming this ruling. Not a licence for other dead code: code that only steers register choice or scheduling, `volatile` keep-alives and `asm()` still need their own ruling. Used so far: func_00113C30 (ER-089, 2.23); three by ER-100 (2.24); func_001668E0, func_001668A8 (ER-095, 2.25: `char buf[0x80]`); func_00113ED8 (ER-115, 2.27); func_001198C0, func_00101ED0 (ER-125, 2.29); func_001033F0, func_00103470 (ER-149, 2.33); func_001636A0 (ER-153, 2.35: `s32 buf[4]`; its ruling-3.14 `(void)&buf` dropped by ER-286, 2.70: the frame alone stops the sibling call); func_0011C518 (ER-189, 2.46: `f32 buf[4]`); func_0013E410, func_0013D378 (ER-196 / ER-198, 2.47: `f32 buf[4]`); func_00152778 (ER-286, 2.70: `f32 buf[4]`, the game's 16 spare bytes) |
 
 ### 3.14 ER-100: an address-taken local that only stops a sibling call (Sun 22 Nov 2026, 16:40 Eastern, LuciDin in the ER-100 session)
 
 | Ruling | Item |
 |---|---|
 | **Accepted, narrowly** | `(void)&local;` (or `&` on an existing local or parameter), only where it is the sole blocker of a sibling call and the rest of the function matches: the game has `jal` + epilogue where plain C gives a tail `j`, because the compiler's Cygnus sibcall pass refuses sibcalls in a function that uses ADDRESSOF (2.24). Read as the original source taking some local's address. Each use carries the comment `ruling 3.14`. Used by ER-100: func_00149EE8, func_0014A500, func_0014A0B8, func_0014B528, func_00148BE0, func_00148D28, func_0014C110, func_001485A8; by ER-137: func_00162108, func_00165080 (`(void)&arg0`, drafted by `m2c_bulk.py`, 2.31); by ER-148: func_0014A238 (`(void)&arg0`, 2.32); by ER-154: func_00134618, func_00136D88, func_00137428 (`(void)&arg0`, drafted by `m2c_bulk.py`, 2.34); by ER-153: func_001636A0 (`(void)&buf` on ruling 3.13's array, 2.35); by ER-164: func_0013F3B0 (`(void)&arg0`, drafted by `m2c_bulk.py`, 2.38); by ER-165: func_001417E8 (`(void)&arg0`, drafted by `m2c_bulk.py`, 2.39); by ER-171: func_00154CA8, func_00133F28 (`(void)&arg0`, drafted by `m2c_bulk.py`, 2.40); by ER-185: func_001CAA58 (`(void)&arg0`, drafted by `m2c_bulk.py`, 2.44); by ER-189: func_0013C9A8, func_001374C8, func_00140E00 (drafted by `m2c_bulk.py`), func_00141E20, func_00143C10 (by hand) (`(void)&arg0`, 2.46) |
+| **No uses left** (ER-286, Sat 28 Nov 2026, recipes 2.70) | All 28 uses rewritten, every function still matches: 25 with an early `return;` (a `return;` keeps the return label, so a call that ends an `if` arm stays `jal`); func_001636A0 needs only its ruling-3.13 array; func_001CAA58 and func_00137428 as `s32` returning their last call's value (func_00137428's reading: LuciDin's go in the ER-286 session). The ruling stays on record; a new use would need a function where none of these shapes applies |
 
 ### 3.15 ER-095: a 16-byte aligned float vector type (Sun 22 Nov 2026, about 17:35 Eastern, LuciDin in the DISP-03 session)
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** | `__attribute__((aligned(16)))` on a 4-float vector type (func_00158DC0: `typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec4A;` for `D_00354D70`), as a data layout: Sony's libvu0.h declares `sceVu0FVECTOR` as `float[4]` with `aligned (16)`, so the original source plausibly used such a type. Not for steering code generation; any other attribute needs its own ruling. Each use carries a comment naming this ruling. (A plain two-`s64` struct also matched; the float vector is the kept reading, Unconfirmed.) Used so far: func_00158DC0 (ER-095, 2.25); func_00189360, func_00191E10, func_001A5DE0 (ER-239, 2.57: `Vec4A v[4]` frames, the file's typedef) |
+| **Accepted, narrowly** | `__attribute__((aligned(16)))` on a 4-float vector type (func_00158DC0: `typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec4A;` for `D_00354D70`), as a data layout: Sony's libvu0.h declares `sceVu0FVECTOR` as `float[4]` with `aligned (16)`, so the original source plausibly used such a type. Not for steering code generation; any other attribute needs its own ruling. Each use carries a comment naming this ruling. (A plain two-`s64` struct also matched; the float vector is the kept reading, Unconfirmed.) Used so far: func_00158DC0 (ER-095, 2.25); func_00189360, func_00191E10, func_001A5DE0 (ER-239, 2.57: `Vec4A v[4]` frames, the file's typedef); func_001989A8 (ER-286, 2.70: `Vec4A v[2]`) |
 
 ### 3.16 ER-132: volatile reads and writes of hardware registers (Sun 22 Nov 2026, about 18:50 Eastern, LuciDin in the DISP-03 session)
 

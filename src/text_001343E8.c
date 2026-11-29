@@ -22,20 +22,20 @@ extern void func_00134070(s8 *arg0);
 extern void func_00134090(void);
 extern void func_00131000(char *, void *);
 
-/* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+/* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_00134618(void *arg0, s32 arg1) {
     s32 temp_2;
     s8 *temp_16;
 
-    (void)&arg0; /* ruling 3.14 */
     temp_16 = *(s8 **)((char *)arg0 + 0xE8);
-    if (temp_16 != NULL) {
-        temp_2 = func_00131088(temp_16);
-        if ((temp_2 == func_00134070) || (temp_2 == func_00134090)) {
-            if (*(s32 *)((char *)temp_16 + 0x2C) != arg1) {
-                *(s32 *)((char *)temp_16 + 0x2C) = arg1;
-                func_00131000(temp_16, func_00134090);
-            }
+    if (temp_16 == NULL) {
+        return;
+    }
+    temp_2 = func_00131088(temp_16);
+    if ((temp_2 == func_00134070) || (temp_2 == func_00134090)) {
+        if (*(s32 *)((char *)temp_16 + 0x2C) != arg1) {
+            *(s32 *)((char *)temp_16 + 0x2C) = arg1;
+            func_00131000(temp_16, func_00134090);
         }
     }
 }
@@ -125,7 +125,32 @@ void func_00134790(char *arg0, char *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_001348B8);
+extern void func_00135540(void *);
+extern void func_00135570(s8 *);
+extern void func_001355B8(s8 *);
+extern s32 func_00135740(s8 *, void *);
+extern void func_0012B1B8(void *, s32, s32, s8);
+extern void func_00134958(void **, void *);
+
+/* ER-286: from ER-188's m2c draft, the store order found by ordersearch (recipes 2.70); names, types and offsets are
+   Unconfirmed readings. */
+void func_001348B8(s8 *arg0) {
+    char *temp_2;
+
+    *(s8 *)((char *)arg0 + 0xF) = 0;
+    *(s8 *)((char *)arg0 + 0xE) = 0;
+    *(void **)((char *)arg0 + 0xC0) = func_00135540;
+    *(void **)((char *)arg0 + 0xC4) = func_00135570;
+    *(void **)((char *)arg0 + 0xC8) = func_00135570;
+    *(void **)((char *)arg0 + 0xF8) = func_001355B8;
+    *(void **)((char *)arg0 + 0xD0) = func_00135740;
+    func_0012B1B8(*(void **)arg0, 0xE, 0x1C, 2);
+    temp_2 = *(char **)arg0;
+    if (*(f32 *)(temp_2 + 0x12C) == 0.0f) {
+        *(f32 *)(temp_2 + 0x12C) = 1500.0f;
+    }
+    func_00131000(arg0, func_00134958);
+}
 
 extern s32 func_00131140(char *, void *, void *, void *, void *, void *);
 extern s32 func_0012E568(s32, s32);
@@ -743,19 +768,19 @@ extern void func_00136E18(void **, s32, void *);
 extern s32 D_0032FE10[];
 extern s32 D_0032FE00[];
 
-/* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+/* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_00136D88(void **arg0) {
     void *temp_16;
 
-    (void)&arg0; /* ruling 3.14 */
     temp_16 = *arg0;
-    if (*(u8 *)((char *)temp_16 + 0x148) == 1) {
-        if (*(u16 *)((char *)(*(void **)((char *)temp_16 + 0xE0)) + 0xDAC) == 0xA) {
-            func_00136E18(arg0, 0x15, D_0032FE10);
-        }
-        if (*(u16 *)((char *)(*(void **)((char *)temp_16 + 0xE0)) + 0xBCC) == 0x28) {
-            func_00136E18(arg0, 0x12, D_0032FE00);
-        }
+    if (*(u8 *)((char *)temp_16 + 0x148) != 1) {
+        return;
+    }
+    if (*(u16 *)((char *)(*(void **)((char *)temp_16 + 0xE0)) + 0xDAC) == 0xA) {
+        func_00136E18(arg0, 0x15, D_0032FE10);
+    }
+    if (*(u16 *)((char *)(*(void **)((char *)temp_16 + 0xE0)) + 0xBCC) == 0x28) {
+        func_00136E18(arg0, 0x12, D_0032FE00);
     }
 }
 
@@ -801,42 +826,43 @@ extern void func_001375E8(s8 *arg0);
 extern void func_00137658(void **);
 extern void func_00137750(s8 *arg0);
 
-/* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
-void func_00137428(s8 **arg0) {
-    (void)&arg0; /* ruling 3.14 */
+/* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: s32,
+   returning func_00131140's value, which keeps the call a jal (Unconfirmed reading; LuciDin's go, Sat 28 Nov 2026, in
+   the ER-286 session; recipes 2.70). */
+s32 func_00137428(s8 **arg0) {
     if (*(s16 *)((char *)arg0 + 0x6E) == 0) {
         func_00130848(arg0, 0.0f);
         *(s16 *)((char *)arg0 + 0x6E) = (s16) ((u16) *(s16 *)((char *)arg0 + 0x6E) + 1);
     }
     func_0012F8C8((void **) arg0, 0, (s32) *(s16 *)((char *)arg0 + 0x6C), 0x3C, 1, 0.05f);
     func_00130CE0((s8 *) arg0, 50.0f);
-    func_00131140((s8 *) arg0, func_001374C8, func_001375E8, func_00137658, func_00137750, NULL);
+    return func_00131140((s8 *) arg0, func_001374C8, func_001375E8, func_00137658, func_00137750, NULL);
 }
 
 extern void func_001378D8(s8 *, f32 fparg0);
-extern void func_00137428(s8 **arg0);
+extern s32 func_00137428(s8 **arg0);
 
-/* ER-189: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+/* ER-189: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_001374C8(s8 *arg0, void *arg1) {
-    (void)&arg0; /* ruling 3.14 */
     if (*(s16 *)((char *)arg0 + 0x6E) == 0) {
         *(s8 *)((char *)arg0 + 8) = 0;
         *(s16 *)((char *)arg0 + 0x6E) = (s16) ((u16) *(s16 *)((char *)arg0 + 0x6E) + 1);
     }
     func_001378D8(arg0, 210.0f);
-    if (func_0012F8C8((void **) arg0, 9, (s32) *(s16 *)((char *)arg0 + 0x6C), 0x14, 0, 0.1f) != 0) {
-        if (*(u16 *)((char *)(*(void **)((char *)arg1 + 0xE0)) + 0x8C) == 0x23) {
-            func_0012F9C0((void **) arg0, 2);
+    if (func_0012F8C8((void **) arg0, 9, (s32) *(s16 *)((char *)arg0 + 0x6C), 0x14, 0, 0.1f) == 0) {
+        return;
+    }
+    if (*(u16 *)((char *)(*(void **)((char *)arg1 + 0xE0)) + 0x8C) == 0x23) {
+        func_0012F9C0((void **) arg0, 2);
+    }
+    if (*(s8 *)((char *)arg0 + 8) == 0) {
+        if (func_0012FC38((void **) arg0, 0, 0x1E, 0x55) != 0) {
+            *(s8 *)((char *)arg0 + 8) = 1;
         }
-        if (*(s8 *)((char *)arg0 + 8) == 0) {
-            if (func_0012FC38((void **) arg0, 0, 0x1E, 0x55) != 0) {
-                *(s8 *)((char *)arg0 + 8) = 1;
-            }
-        }
-        if (func_0012F938(arg1, 9) != 0) {
-            if (func_00131140(arg0, NULL, func_001375E8, func_00137658, func_00137750, func_00137428) == 0) {
-                func_00131020(arg0, 0x3C, func_001375E8, func_001374C8);
-            }
+    }
+    if (func_0012F938(arg1, 9) != 0) {
+        if (func_00131140(arg0, NULL, func_001375E8, func_00137658, func_00137750, func_00137428) == 0) {
+            func_00131020(arg0, 0x3C, func_001375E8, func_001374C8);
         }
     }
 }

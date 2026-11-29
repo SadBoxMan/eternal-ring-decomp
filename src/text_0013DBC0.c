@@ -698,28 +698,28 @@ void func_0013F3A0(void *arg0) {
 void func_0013F468(void *arg0);
 extern f32 func_0012E6B8(f32, f32);
 
-/* ER-164: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+/* ER-164: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_0013F3B0(void *arg0, s32 arg1) {
     f32 temp_f1;
     s16 temp_3;
 
-    (void)&arg0; /* ruling 3.14 */
     temp_3 = *(s16 *)((char *)arg0 + 0x6E);
-    if (temp_3 < 2) {
-        if (temp_3 == 0) {
-            func_0012FAA8(arg0);
-            func_0013F468(arg0);
-            *(f32 *)((char *)arg0 + 0x30) = func_0012E6B8(0.34906587f, 1.5707964f);
-            *(f32 *)((char *)arg0 + 0xB0) = (f32) 0.7f;
-            *(s16 *)((char *)arg0 + 0x6E) = (s16) ((u16) *(s16 *)((char *)arg0 + 0x6E) + 1);
-            *(f32 *)((char *)arg0 + 0x94) = 0.0f;
-        }
-        func_0012E820(arg1 + 0xA0, *(f32 *)((char *)arg0 + 0x30), 15.0f);
-        temp_f1 = *(f32 *)((char *)arg0 + 0x94) + *(f32 *)((char *)arg0 + 0xB0);
-        *(f32 *)((char *)arg0 + 0x94) = temp_f1;
-        if (func_0012D9B8(arg0, temp_f1) != 0) {
-            func_001321E8(arg0);
-        }
+    if (temp_3 >= 2) {
+        return;
+    }
+    if (temp_3 == 0) {
+        func_0012FAA8(arg0);
+        func_0013F468(arg0);
+        *(f32 *)((char *)arg0 + 0x30) = func_0012E6B8(0.34906587f, 1.5707964f);
+        *(f32 *)((char *)arg0 + 0xB0) = (f32) 0.7f;
+        *(s16 *)((char *)arg0 + 0x6E) = (s16) ((u16) *(s16 *)((char *)arg0 + 0x6E) + 1);
+        *(f32 *)((char *)arg0 + 0x94) = 0.0f;
+    }
+    func_0012E820(arg1 + 0xA0, *(f32 *)((char *)arg0 + 0x30), 15.0f);
+    temp_f1 = *(f32 *)((char *)arg0 + 0x94) + *(f32 *)((char *)arg0 + 0xB0);
+    *(f32 *)((char *)arg0 + 0x94) = temp_f1;
+    if (func_0012D9B8(arg0, temp_f1) != 0) {
+        func_001321E8(arg0);
     }
 }
 
@@ -1267,9 +1267,8 @@ extern f32 D_0035BB8C;
 extern f32 D_0035BBB4;
 extern s32 func_0012FB90(void *arg0, s32 *arg1, f32 *arg2);
 
-/* ER-189: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
+/* ER-189: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_00140E00(s8 *arg0, s32 arg1) {
-    (void)&arg0; /* ruling 3.14 */
     *(s8 *)((char *)arg0 + 0xF) = 1;
     func_0012F8C8(arg0, 1, (s32) *(s16 *)((char *)arg0 + 0x6C), 0xA, 1, 0.1f);
     *(f32 *)((char *)arg0 + 0x48) = (f32) (*(f32 *)((char *)(*(void **)((char *)arg0 + 0x130)) + 4) - 120.0f);
@@ -1277,10 +1276,11 @@ void func_00140E00(s8 *arg0, s32 arg1) {
     func_00130CE0((s8 *) arg0, 15.0f);
     func_00130B18((s8 *) arg0, *(f32 *)((char *)arg0 + 0x44), D_0035BB8C, D_0035BB90);
     *(f32 *)((char *)arg0 + 0x44) = (f32) (*(f32 *)((char *)arg0 + 0x44) * D_0035BBB4);
-    if (func_00131140((s8 *) arg0, func_00140FB8, NULL, NULL, NULL, func_00140F10) == 0) {
-        if (func_0012FB90(NULL, (s32 *) arg0, arg1 + 0x90) != 0) {
-            func_00131000((s8 *) arg0, func_00140F10);
-        }
+    if (func_00131140((s8 *) arg0, func_00140FB8, NULL, NULL, NULL, func_00140F10) != 0) {
+        return;
+    }
+    if (func_0012FB90(NULL, (s32 *) arg0, arg1 + 0x90) != 0) {
+        func_00131000((s8 *) arg0, func_00140F10);
     }
 }
 
@@ -1424,15 +1424,17 @@ void func_00141748(s8 *arg0) {
 
 extern void func_001418B8();
 
-/* ER-165: drafted with m2c (tools/m2c_bulk.py --plain), func_0012F9C0 declared s32 (recipes 2.36); names, types and offsets are Unconfirmed readings. */
+/* ER-165: drafted with m2c (tools/m2c_bulk.py --plain), func_0012F9C0 declared s32 (recipes 2.36); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_001417E8(void *arg0) {
-    (void)&arg0; /* ruling 3.14 */
     if (*(s16 *)((char *)arg0 + 0x6E) == 0) {
         func_0012F9C0(arg0, 3);
         *(s16 *)((char *)arg0 + 0x6E) = (s16) ((u16) *(s16 *)((char *)arg0 + 0x6E) + 1);
     }
     func_0012F8C8(arg0, 0xF, *(s16 *)((char *)arg0 + 0x6C), 0xA, 1, 0.2f);
-    if ((func_00131140(arg0, &func_001418B8, &func_001418B8, NULL, NULL, &func_00141748) == 0) && (*(s16 *)((char *)arg0 + 0x6C) >= 0x1F)) {
+    if (func_00131140(arg0, &func_001418B8, &func_001418B8, NULL, NULL, &func_00141748) != 0) {
+        return;
+    }
+    if (*(s16 *)((char *)arg0 + 0x6C) >= 0x1F) {
         func_00131140(arg0, &func_001418B8, &func_001418B8, &func_001418B8, &func_00141748, &func_00141748);
     }
 }
@@ -1444,18 +1446,18 @@ extern s32 func_00131140(char *, void *, void *, void *, void *, void *);
 extern void func_001418B8();
 
 /* ER-189: m2c draft by hand: the counter test written `--x74 < 0` on an s16 (the game's sll / bgez; m2c's `& 0x8000` is
-   longer), ruling 3.14 for the last call's jal. Names, types and offsets are Unconfirmed readings. */
+   longer), the early return keeps the last call a jal (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
 void func_00141E20(s8 *arg0) {
-    (void)&arg0; /* ruling 3.14 */
-    if (func_00131140(arg0, func_001418B8, func_001418B8, NULL, NULL, NULL) == 0) {
-        func_0012F8C8((void **) arg0, 0x10, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0xA, 0, 0.2f);
-        if ((*(s16 *)((char *)arg0 + 0x6E)) == 0) {
-            (*(u16 *)((char *)arg0 + 0x74)) = func_0012E568(0xF, 0x28);
-            (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
-        }
-        if (--(*(s16 *)((char *)arg0 + 0x74)) < 0) {
-            func_00131140(arg0, func_001418B8, func_001418B8, func_001418B8, func_00141748, func_00141748);
-        }
+    if (func_00131140(arg0, func_001418B8, func_001418B8, NULL, NULL, NULL) != 0) {
+        return;
+    }
+    func_0012F8C8((void **) arg0, 0x10, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0xA, 0, 0.2f);
+    if ((*(s16 *)((char *)arg0 + 0x6E)) == 0) {
+        (*(u16 *)((char *)arg0 + 0x74)) = func_0012E568(0xF, 0x28);
+        (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+    }
+    if (--(*(s16 *)((char *)arg0 + 0x74)) < 0) {
+        func_00131140(arg0, func_001418B8, func_001418B8, func_001418B8, func_00141748, func_00141748);
     }
 }
 
@@ -1466,40 +1468,40 @@ void func_00142058();
 INCLUDE_RODATA("asm/nonmatchings/text_0013DBC0", D_00354968);
 INCLUDE_RODATA("asm/nonmatchings/text_0013DBC0", D_00354970);
 
-/* ER-198: by hand from the m2c draft; abs value in double (recipes 2.46), the 0xC result in the else arm (assigned after the compare), s16 counter --x74 < 0, ruling 3.14 for the last call jal; the double literal 1.7453293f takes the place of D_00354978 (0x3FFBECDE60000000, ruling 3.10: its INCLUDE_RODATA must go; masked compare only, make regress judges); func_00142058 needs a prototype above (defined later), a reading; names, types and offsets are Unconfirmed readings. */
+/* ER-198: by hand from the m2c draft; abs value in double (recipes 2.46), the 0xC result in the else arm (assigned after the compare), s16 counter --x74 < 0, the early return keeps the last call a jal (recipes 2.70); the double literal 1.7453293f takes the place of D_00354978 (0x3FFBECDE60000000, ruling 3.10: its INCLUDE_RODATA must go; masked compare only, make regress judges); func_00142058 needs a prototype above (defined later), a reading; names, types and offsets are Unconfirmed readings. */
 void func_00141EE8(s8 *arg0) {
     f32 f;
     double d;
     s32 r;
 
-    (void)&arg0; /* ruling 3.14 */
-    if (func_00131140(arg0, func_001418B8, func_001418B8, NULL, NULL, NULL) == 0) {
-        if (*(s16 *)(arg0 + 0x6E) == 0) {
-            *(s32 *)(arg0 + 0x10) = -1;
-            *(s16 *)(arg0 + 0x6E) += 1;
+    if (func_00131140(arg0, func_001418B8, func_001418B8, NULL, NULL, NULL) != 0) {
+        return;
+    }
+    if (*(s16 *)(arg0 + 0x6E) == 0) {
+        *(s32 *)(arg0 + 0x10) = -1;
+        *(s16 *)(arg0 + 0x6E) += 1;
+    }
+    f = func_00130258(arg0);
+    d = f;
+    if (d < 0.0) {
+        d = 0.0 - d;
+    }
+    if (d > 1.7453293f) {
+        r = 0xE;
+        if (f > 0.0f) {
+            r = 0xD;
         }
-        f = func_00130258(arg0);
-        d = f;
-        if (d < 0.0) {
-            d = 0.0 - d;
-        }
-        if (d > 1.7453293f) {
-            r = 0xE;
-            if (f > 0.0f) {
-                r = 0xD;
-            }
-        } else {
-            r = 0xC;
-        }
-        if (r != *(s32 *)(arg0 + 0x10)) {
-            *(s16 *)(arg0 + 0x6C) = 0;
-            *(s32 *)(arg0 + 0x10) = r;
-            *(u16 *)(arg0 + 0x74) = func_0012E568(0x1E, 0xB4);
-        }
-        if (func_0012F8C8(arg0, *(s32 *)(arg0 + 0x10), *(s16 *)(arg0 + 0x6C), 0xF, 0, 0.3f) != 0) {
-            if (--*(s16 *)(arg0 + 0x74) < 0) {
-                func_00131140(arg0, func_001418B8, func_001418B8, func_001418B8, func_00142058, func_00141748);
-            }
+    } else {
+        r = 0xC;
+    }
+    if (r != *(s32 *)(arg0 + 0x10)) {
+        *(s16 *)(arg0 + 0x6C) = 0;
+        *(s32 *)(arg0 + 0x10) = r;
+        *(u16 *)(arg0 + 0x74) = func_0012E568(0x1E, 0xB4);
+    }
+    if (func_0012F8C8(arg0, *(s32 *)(arg0 + 0x10), *(s16 *)(arg0 + 0x6C), 0xF, 0, 0.3f) != 0) {
+        if (--*(s16 *)(arg0 + 0x74) < 0) {
+            func_00131140(arg0, func_001418B8, func_001418B8, func_001418B8, func_00142058, func_00141748);
         }
     }
 }
@@ -2038,9 +2040,8 @@ extern void func_00143D00(s8 *arg0);
 extern void func_00143D88(s8 *, s32);
 
 /* ER-189: m2c draft by hand: the counter test written `--x74 < 0` on an s16 (the game's sll / bgez; m2c's `& 0x8000` is
-   longer), ruling 3.14 for the last call's jal. Names, types and offsets are Unconfirmed readings. */
+   longer), the early return keeps the last call a jal (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
 void func_00143C10(s8 *arg0) {
-    (void)&arg0; /* ruling 3.14 */
     if ((*(s16 *)((char *)arg0 + 0x6E)) == 0) {
         (*(u16 *)((char *)arg0 + 0x74)) = func_0012E568(0x1E, 0xB4);
         (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
@@ -2050,10 +2051,11 @@ void func_00143C10(s8 *arg0) {
             func_00131000((char *) arg0, func_00143D88);
         }
     }
-    if (func_00131140((char *) arg0, func_00143710, NULL, NULL, func_00143D00, func_001433C0) == 0) {
-        if (--(*(s16 *)((char *)arg0 + 0x74)) < 0) {
-            func_00131020((char *) arg0, 0x50, func_001435C8, func_00143D88);
-        }
+    if (func_00131140((char *) arg0, func_00143710, NULL, NULL, func_00143D00, func_001433C0) != 0) {
+        return;
+    }
+    if (--(*(s16 *)((char *)arg0 + 0x74)) < 0) {
+        func_00131020((char *) arg0, 0x50, func_001435C8, func_00143D88);
     }
 }
 
@@ -2370,7 +2372,30 @@ void func_00144E48(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00144E68);
+extern f32 D_0035BC90;
+extern void func_00144F90(u8 *);
+extern void func_00144F18(void *, void *);
+extern void func_00145038(char *, char *);
+extern void func_00144F10(void);
+
+/* ER-286: from ER-188's m2c draft (rescored by ER-265), the store order found by ordersearch (recipes 2.70); names,
+   types and offsets are Unconfirmed readings. */
+void func_00144E68(s8 *arg0) {
+    char *p;
+
+    if (func_00131430(*(void **)(arg0 + 0xEC), 0x19) != 0) {
+        p = *(char **)arg0;
+        *(void **)(arg0 + 0xC4) = func_00144F90;
+        *(void **)(arg0 + 0xC8) = func_00144F90;
+        *(void **)(arg0 + 0xC0) = func_00144F18;
+        *(void **)(arg0 + 0xCC) = func_00145038;
+        if (*(f32 *)(p + 0x130) == 0.0f) {
+            *(f32 *)(p + 0x130) = D_0035BC90;
+        }
+        *(f32 *)(**(char ***)(arg0 + 0xEC) + 0x130) = *(f32 *)(*(char **)arg0 + 0x130);
+        func_00131000((char *)arg0, func_00144F10);
+    }
+}
 
 void func_00144F10(void) {
 }

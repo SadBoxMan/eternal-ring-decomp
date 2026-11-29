@@ -7,7 +7,32 @@ INCLUDE_SDATA("asm/nonmatchings/text_0013B748", D_0035BAB8);
 INCLUDE_SDATA("asm/nonmatchings/text_0013B748", D_0035BABC);
 INCLUDE_SDATA("asm/nonmatchings/text_0013B748", D_0035BAC0);
 
-INCLUDE_ASM("asm/nonmatchings/text_0013B748", func_0013B748);
+extern f32 D_0035BABC;
+extern void func_0013C318(void);
+extern void func_0013C320(void **);
+extern void func_0013C390(void *, s32);
+extern void func_0013C438(void **, s32);
+extern void func_00131000(char *, void *);
+extern void func_0013B7E0(s8 *);
+
+/* ER-286: from ER-188's m2c draft (rescored by ER-265), the store order found by ordersearch (recipes 2.70); names,
+   types and offsets are Unconfirmed readings. */
+void func_0013B748(void **arg0) {
+    char *p;
+
+    *(f32 *)((char *)arg0 + 0x4C) = 1.0f;
+    p = *(char **)arg0;
+    *(void **)((char *)arg0 + 0xC0) = func_0013C318;
+    *(void **)((char *)arg0 + 0xC4) = func_0013C320;
+    *(void **)((char *)arg0 + 0xC8) = func_0013C320;
+    *(void **)((char *)arg0 + 0xCC) = func_0013C390;
+    if (*(f32 *)(p + 0x12C) == 0.0f) {
+        *(f32 *)(p + 0x12C) = 3000.0f;
+    }
+    *(s8 *)((char *)arg0 + 0x156) = (s32)D_0035BABC;
+    func_0013C438(arg0, 0);
+    func_00131000((char *)arg0, func_0013B7E0);
+}
 
 extern s32 func_0012F8C8(s8 *, s32, s32, s32, s32, f32);
 extern int func_00131140(char *, void *, void *, void *, void *, void *);
