@@ -2774,11 +2774,11 @@
     {
       "code": "ER-276",
       "title": "GS compute renderer a: exactness groundwork (CPU)",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Started Sat 28 Nov 2026 19:27 Eastern by DISP-07 on LuciDin's word (local_bff18133, Opus high)"
+      "notes": "Patch 26 er276_gs_kernel (diagnostic, off by default): soft float 355 G cases 0 diffs; kernel = Software on 29 captures (377/377 pairs, check 0) and 9.6 M fuzz prims; Q2: 64 stale reads (title sprite, all in the stale lead); 13 new captures. Recomp 84f957f, spike 35"
     },
     {
       "code": "ER-277",
