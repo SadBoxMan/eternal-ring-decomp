@@ -1476,7 +1476,32 @@ void func_001585C8(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00158680);
+/* ER-290: by hand from ER-188's m2c draft; names, types and offsets are Unconfirmed readings. k holds the difference
+   and then the scale (one register, the game's $f21: recipes 2.71). */
+void func_00158680(char *arg0) {
+    f32 sp[4];
+    f32 r;
+    f32 d;
+    f32 k;
+    char *v;
+    s32 n;
+
+    v = arg0 + 0x10;
+    n = *(s32 *)(arg0 + 0x30);
+    r = (*(f32 *)(arg0 + 8) * (f32)(n - *(s32 *)(arg0 + 0xC))) / (f32)n;
+    d = func_00111480((float *)D_001FF340, v);
+    if (d < r) {
+        k = r - d;
+        k = (*(f32 *)(arg0 + 4) * k) / r;
+        func_001CA018(sp, D_001FF340, v);
+        func_001D73D0(sp, sp);
+        func_001CA048(sp, sp, k);
+        func_001C9FE8(D_001FF340, D_001FF340, sp);
+        if (*(s32 *)(arg0 + 0xC) < 0x15) {
+            *(f32 *)(arg0 + 4) *= 0.8f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00158788);
 
