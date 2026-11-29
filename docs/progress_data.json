@@ -2882,11 +2882,11 @@
     {
       "code": "ER-288",
       "title": "Port stopped at the Agetec logo (ER-260 run 2; only if it recurs)",
-      "status": "Waiting",
+      "status": "Queued",
       "track": "port",
       "model": "Opus, medium",
-      "waits_on": "a recurrence",
-      "notes": "ER-260 follow-up a; game thread 100% busy before any VU1 run; log C:/rs/recomp/work_er260/logs/r2_stderr.txt"
+      "waits_on": "",
+      "notes": "Recurred Sun 29 Nov 2026 in ER-276's run 1c (black after the attract loop's second Agetec logo, ~196 s); ask LuciDin first"
     },
     {
       "code": "ER-289",
