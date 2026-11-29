@@ -9350,7 +9350,16 @@ s32 func_001C6660(void *arg0, char *arg1, char *arg2) {
                          *(s32 *)arg1 + *(s32 *)(arg1 + 8), *(s32 *)(arg1 + 4) + *(s32 *)(arg1 + 0xC), 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C6720);
+void *func_001C6A90(void *, s64, s64, s64, s32, s64);
+
+/* ER-290: from ER-286's draft (gs\c6720.c) by hand; names, types and offsets are Unconfirmed readings. The colour's
+   top byte goes to func_001C6A90's 32-bit arg4 with no zero-extension (recipes 2.71). */
+s32 func_001C6720(void *arg0, char *arg1, u32 arg2) {
+    return func_001C6AE0(func_001C6A90(func_001C6AE0(func_001C69D8(arg0, 6, 0, 0, 0, 0, 0, 1, 0, 0), *(s32 *)arg1,
+                                                     *(s32 *)(arg1 + 4), 0),
+                                       arg2 & 0xFF, (arg2 >> 8) & 0xFF, (arg2 >> 0x10) & 0xFF, arg2 >> 0x18, 0),
+                         *(s32 *)arg1 + *(s32 *)(arg1 + 8), *(s32 *)(arg1 + 4) + *(s32 *)(arg1 + 0xC), 0);
+}
 
 /* ER-113: by hand from the m2c draft; names and types Unconfirmed. */
 u64* func_001C67D0(u64 *arg0, s64 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
@@ -9403,9 +9412,10 @@ s32 func_001C6A60(void *arg0, s64 arg1, s64 arg2) {
     return func_001C6880(arg0, 3, ((u64) (arg1 << 0x20) >> 0x20) | ((u64) (arg2 << 0x20) >> 0x10));
 }
 
-/* ER-113: from the m2c draft; OR terms written in parameter order (a GS register packer). Names and types Unconfirmed. */
-void* func_001C6A90(void *arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64 arg5) {
-    return func_001C6880(arg0, 1, ((u64) (arg1 << 0x20) >> 0x20) | ((u64) (arg2 << 0x20) >> 0x18) | ((u64) (arg3 << 0x20) >> 0x10) | ((u64) (arg4 << 0x20) >> 8) | (arg5 << 0x20));
+/* ER-113: from the m2c draft; OR terms written in parameter order (a GS register packer). Names and types Unconfirmed.
+   ER-290: arg4 is 32-bit (its caller func_001C6720 passes the colour's top byte unextended; these bytes are the same). */
+void* func_001C6A90(void *arg0, s64 arg1, s64 arg2, s64 arg3, s32 arg4, s64 arg5) {
+    return func_001C6880(arg0, 1, ((u64) (arg1 << 0x20) >> 0x20) | ((u64) (arg2 << 0x20) >> 0x18) | ((u64) (arg3 << 0x20) >> 0x10) | ((u64) ((s64) arg4 << 0x20) >> 8) | (arg5 << 0x20));
 }
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
