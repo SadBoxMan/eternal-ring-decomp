@@ -2639,11 +2639,11 @@
     {
       "code": "ER-260",
       "title": "VU1 fast flag paths + SIMD lanes (optional)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "ER-259",
-      "notes": "Started Sat 28 Nov 2026 by LuciDin from DISP-07's card (local_2acfe894, Opus high); holds the recomp build slot"
+      "notes": "Done Sat 28 Nov 2026 (Recomp af1bfb4, spike 34): patch 25 er260_vu1_fast, SSE2 fast paths proven equal (exhaustive 2^32 domains, 132 M random, 10 captures, 92k bail-outs, live check 3.1 M runs: 0 differences); translated VU1 2.8-3.0x; corridor 30 -> 40 FPS, beach 20 -> 30; default on (LuciDin's yes)"
     },
     {
       "code": "ER-262",
