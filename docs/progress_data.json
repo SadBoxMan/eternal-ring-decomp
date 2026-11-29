@@ -2885,7 +2885,7 @@
       "status": "Queued",
       "track": "port",
       "model": "Opus, medium",
-      "waits_on": "",
+      "waits_on": "ER-276 (build slot); LuciDin 29 Nov: after ER-276",
       "notes": "Recurred Sun 29 Nov 2026 in ER-276's run 1c (black after the attract loop's second Agetec logo, ~196 s); ask LuciDin first"
     },
     {
