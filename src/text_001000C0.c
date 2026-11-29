@@ -1475,7 +1475,31 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00119D10);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00119DF0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00119F30);
+extern void *func_001E9B0C(void *, s32, s32);
+extern void func_001C9B28(void *, void *);
+extern char D_001FF410[];
+
+/* ER-286: from ER-188's m2c draft (rescored by ER-265), the store order found by ordersearch (recipes 2.70); names,
+   types and offsets are Unconfirmed readings. */
+void func_00119F30(void) {
+    f32 sp[8];
+    char *p;
+
+    func_001E9B0C(sp, 0, 0x10);
+    sp[3] = 1.0f;
+    func_001E9B0C(&sp[4], 0, 0x10);
+    func_001C9B18(D_001FF410, sp);
+    func_001C9B18(D_001FF410 + 0x10, sp);
+    func_001C9B28(D_001FF410 + 0x20, &sp[4]);
+    func_001C9B28(D_001FF410 + 0x30, &sp[4]);
+    p = D_001FF410 - 0x80;
+    *(s16 *)(p + 0xC8) = 0;
+    *(s32 *)(p + 0xE8) = 0;
+    *(s8 *)(p + 0x100) = 0;
+    *(s16 *)(p + 0xCE) = 0;
+    *(s16 *)(p + 0xCC) = 0;
+    *(f32 *)(p + 0xF4) = 200.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00119FE0);
 
@@ -2614,7 +2638,21 @@ s32 func_0012B6B0(void **arg0, s32 arg1, s32 arg2, f32 fparg0, s32 arg3) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012B7C0);
+s32 func_0012B890(void **arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, f32 fparg0, s32 arg5);
+
+/* ER-286: m2c's goto loop written as a for loop with one counter for the index and the argument (the game keeps it
+   in one saved register). arg2 is u8 here (the game masks it; other files declare it s32 and pass constants).
+   Names, types and offsets are Unconfirmed readings. */
+s32 func_0012B7C0(void **arg0, u32 arg1, u8 arg2, s32 arg3, s16 arg4, s32 arg5, f32 fparg0) {
+    s32 r = 0;
+    s32 i;
+
+    for (i = 0; (arg1 & 1) && i < 8; i++) {
+        arg1 >>= 1;
+        r |= func_0012B890(arg0, i, arg2, arg3, arg4, fparg0, arg5);
+    }
+    return r;
+}
 
 /* ER-125: drafted with m2c (tools/m2c_bulk.py --plain), the 0xFF store made u8 by hand; names, types and offsets are
    Unconfirmed readings. */
@@ -4005,7 +4043,28 @@ f32 func_001303A8(char *arg0, void *arg1) {
     return func_0012E7B0((a - (f32)(s32)(a / 6.2831855f) * 6.2831855f) - 3.1415927f, *(f32 *)(arg0 + 0xA4));
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00130420);
+/* ER-286: from ER-188's m2c draft by hand: the sign test written as if / else inside the non-zero arm, so the
+   `< 0` compare still sees the zero register the function returns (recipes 2.70). Names, types and offsets are
+   Unconfirmed readings. */
+f32 func_00130420(void *arg0, void *arg1) {
+    f32 sp[4];
+    f32 a;
+    f32 t;
+    f32 r;
+
+    func_001CA018(sp, arg1, (char *)arg0 + 0x90);
+    a = func_001E41B8(sp[0], sp[2]) + 6.2831855f;
+    t = func_0012E7B0((a - ((f32)(s32)(a / 6.2831855f) * 6.2831855f)) - 3.1415927f, *(f32 *)((char *)arg0 + 0xA4));
+    r = 0.0f;
+    if (t != 0.0f) {
+        if (t < 0.0f) {
+            r = -1.0f;
+        } else {
+            r = 1.0f;
+        }
+    }
+    return r;
+}
 
 
 /* ER-034. Returns s or -s by the sign of func_0012E7B0(angle from a0 + 0x90 to a1, wrapped into [-pi, pi), +0xA4)
@@ -5109,7 +5168,27 @@ void func_00133F28(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00133FC0);
+extern void func_00134298(void *);
+extern void func_001342C8(void **);
+extern void func_00134310(s8 *);
+extern void func_0012B1B8(void *, s32, s32, s8);
+extern void func_00134070(s8 *);
+
+/* ER-286: from ER-188's m2c draft (rescored by ER-265), the store order found by ordersearch (recipes 2.70); names,
+   types and offsets are Unconfirmed readings. */
+void func_00133FC0(s8 *arg0) {
+    *(u8 *)(arg0 + 0x5A) |= 2;
+    *(s32 *)(arg0 + 0x2C) = 0;
+    *(void **)(arg0 + 0xC4) = func_001342C8;
+    *(void **)(arg0 + 0xC8) = func_001342C8;
+    *(void **)(arg0 + 0xF8) = func_00134310;
+    *(void **)(arg0 + 0xC0) = func_00134298;
+    *(s8 *)(*(char **)(*(char **)arg0 + 0xE0) + 0x128) = 1;
+    func_0012F978(*(void **)arg0, 0, 2);
+    func_0012B1B8(*(void **)arg0, 0x16, 0x20, 2);
+    func_0012B540(*(void **)arg0, 1, 0xA, 1);
+    func_00131000((char *)arg0, func_00134070);
+}
 
 extern void func_00134070(s8 *);
 

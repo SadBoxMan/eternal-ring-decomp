@@ -4,7 +4,28 @@ INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA0F0);
 
 INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA170);
 
-INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA370);
+extern s32 D_01B31D80[];
+extern char D_01B325D0[];
+
+/* ER-286: from ER-188's m2c draft (rescored by ER-265), the store order found by ordersearch (recipes 2.70); names,
+   types and offsets are Unconfirmed readings. */
+void func_001CA370(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+    s32 *g = D_01B31D80;
+
+    g[4] = (arg0 + arg4) - arg6 / 2;
+    g[6] = arg2;
+    g[5] = (arg1 / 2 + arg5) - arg7 / 2;
+    g[14] = 0xFF;
+    g[7] = arg3 / 2;
+    g[8] = arg8;
+    g[13] = 0xFF;
+    g[12] = 0xFF;
+    if (arg2 < 0x10) {
+        g[6] = 0x10;
+    }
+    g[19] = 0;
+    g[0] = (s32)D_01B325D0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA408);
 

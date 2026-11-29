@@ -2374,7 +2374,18 @@ void func_00162108(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001621A8);
+/* ER-286: from ER-188's m2c draft (rescored by ER-265), the store order found by ordersearch (recipes 2.70); names,
+   types and offsets are Unconfirmed readings. */
+void func_001621A8(void *arg0) {
+    f32 f;
+
+    f = *(f32 *)((char *)arg0 + 0x20);
+    *(s8 *)((char *)arg0 + 2) = 1;
+    *(s32 *)((char *)arg0 + 0x54) += 1;
+    *(f32 *)((char *)arg0 + 0x20) = -f;
+    *(f32 *)((char *)arg0 + 0x80) = f;
+    *(s32 *)((char *)arg0 + 0xC) = *(s32 *)((char *)arg0 + 0x50) + 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001621E0);
 
