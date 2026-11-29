@@ -3347,7 +3347,41 @@ float func_0012D7C0(char *a0, float a, float max) {
     return len;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012D8B8);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+f32 func_0012D8B8(char *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    f32 sp[12];
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 var_f3;
+    s8 *temp_16;
+    void *temp_4;
+
+    sp[5] = 0;
+    temp_16 = (*(s8 **)((char *)arg0 + 0));
+    (*(f32 *)&sp[8]) = -fparg0;
+    (*(f32 *)&sp[10]) = -fparg1;
+    sp[7] = 0;
+    sp[9] = sp[5];
+    sp[11] = sp[5];
+    *(f32 *)((s8 *)sp + 0x10) = fparg0;
+    (*(f32 *)&sp[6]) = fparg1;
+    func_0012C778(temp_16);
+    func_001C9F60(sp, temp_16 + 0x50, &sp[8]);
+    temp_4 = arg0 + 0x90;
+    func_001C9FE8(temp_4, temp_4, sp);
+    temp_f1 = (*(f32 *)((char *)arg0 + 0x90));
+    temp_f0 = (*(f32 *)((char *)arg0 + 0x98));
+    var_f3 = sqrtf((temp_f1 * temp_f1) + (temp_f0 * temp_f0));
+    if (fparg2 < var_f3) {
+        temp_f2 = fparg2 / var_f3;
+        (*(f32 *)((char *)arg0 + 0x90)) = (f32) ((*(f32 *)((char *)arg0 + 0x90)) * temp_f2);
+        var_f3 = fparg2;
+        (*(f32 *)((char *)arg0 + 0x98)) = (f32) ((*(f32 *)((char *)arg0 + 0x98)) * temp_f2);
+    }
+    return var_f3;
+}
 
 /* ER-183's draft (B\func_0012D9B8_best.c), placed by ER-264 under ruling 3.25 (recipes 2.64); names, types and
    offsets are Unconfirmed readings. */

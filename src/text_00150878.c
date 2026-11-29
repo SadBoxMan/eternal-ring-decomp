@@ -1575,7 +1575,22 @@ void func_00159230(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00159238);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00159290);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+void func_00159290(void *arg0) {
+    f32 temp_f1;
+    f32 temp_f2;
+
+    (*(f32 *)((char *)arg0 + 0x14)) = (f32) ((*(f32 *)((char *)arg0 + 0x14)) - 64.0f);
+    temp_f1 = (*(f32 *)((char *)arg0 + 0x38)) + 0.2f;
+    temp_f2 = (*(f32 *)((char *)arg0 + 0x48)) - 2.0f;
+    (*(f32 *)((char *)arg0 + 0x38)) = temp_f1;
+    (*(f32 *)((char *)arg0 + 0x34)) = temp_f1;
+    (*(f32 *)((char *)arg0 + 0x30)) = temp_f1;
+    (*(f32 *)((char *)arg0 + 0x48)) = temp_f2;
+    (*(f32 *)((char *)arg0 + 0x44)) = temp_f2;
+    (*(f32 *)((char *)arg0 + 0x40)) = temp_f2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001592E0);
 
@@ -6126,7 +6141,27 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A2F58);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A3190);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A33B8);
+extern const Vec4A D_00355D90;
+extern const Vec4A D_00355DA0;
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+void func_001A33B8(s32 arg0, f32 fparg0) {
+    s32 sp[12];
+
+    func_001E9B0C(sp, 0, 0x10);
+    *(f32 *)((s8 *)sp + 0xC) = 1.0f;
+    (*(s32 *)((char *)D_00248880 + 0)) = 1;
+    *(Vec4A *)&sp[4] = D_00355DA0;
+    *(Vec4A *)&sp[8] = D_00355D90;
+    (*(s32 *)((char *)D_00248880 + 4)) = 0;
+    (*(s32 *)((char *)D_00248880 + 0x1C)) = 0;
+    *(s32 *)((s8 *)sp + 0x0) = 0;
+    *(s32 *)((s8 *)sp + 0x4) = 0;
+    *(s32 *)((s8 *)sp + 0x8) = 0;
+    func_001CA048((f32 *) &sp[8], (f32 *) &sp[8], fparg0);
+    func_00158AD8(0x96, 0xA, arg0 + 0x50, sp, &sp[4], &sp[8]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A3490);
 

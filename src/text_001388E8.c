@@ -28,7 +28,36 @@ INCLUDE_SDATA("asm/nonmatchings/text_001388E8", D_0035BA64);
 INCLUDE_DATA("asm/nonmatchings/text_001388E8", D_0032FE68);
 INCLUDE_DATA("asm/nonmatchings/text_001388E8", D_0032FE78);
 
-INCLUDE_ASM("asm/nonmatchings/text_001388E8", func_001388E8);
+extern void func_0012F978(void *arg0, s32 arg1, s8 arg2);
+extern void func_00131000(char *, void *);
+extern void func_001389B8(s8 *arg0);
+extern void func_00139050(s8 *arg0);
+extern void func_001390E8(void *arg0);
+extern void func_001390F8(void *arg0, s32 arg1);
+extern void func_00139170(void **, void *);
+extern void func_00139488(void *arg0, void *arg1);
+extern void func_00139C98(void *arg0, s32 arg1);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+void func_001388E8(s8 *arg0) {
+    (*(void (**)(s8 *))((char *)arg0 + 0xC4)) = func_00139050;
+    (*(s8 *)((char *)arg0 + 0xC)) = 1;
+    (*(s8 *)((char *)arg0 + 0xB)) = 0;
+    (*(s8 *)((char *)arg0 + 0xD)) = 0;
+    (*(s8 *)((char *)arg0 + 0xE)) = 0;
+    (*(s32 *)((char *)arg0 + 0x44)) = 0;
+    (*(void (**)(s8 *))((char *)arg0 + 0xC8)) = func_00139050;
+    (*(void (**)(void *))((char *)arg0 + 0xF8)) = func_001390E8;
+    (*(void (**)(void *, void *))((char *)arg0 + 0xC0)) = func_00139488;
+    (*(void (**)(void *, s32))((char *)arg0 + 0xCC)) = func_001390F8;
+    func_0012F978((*(void **)((char *)arg0 + 0)), 0x11, 2);
+    func_0012F978((*(void **)((char *)arg0 + 0)), 0x10, 2);
+    func_0012F978((*(void **)((char *)arg0 + 0)), 0x12, 2);
+    (*(s8 *)((char *)((*(void **)((char *)((*(void **)((char *)arg0 + 0))) + 0xE0))) + 0xA88)) = 1;
+    func_00131000(arg0, func_001389B8);
+    func_00139C98(arg0, (s32) func_00139170);
+}
 
 extern void * func_00139B38(s8 *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5);
 extern void func_00138D50(s8 *, void *);
@@ -50,7 +79,6 @@ extern void func_001389B8();
 extern void func_00138CB0();
 extern void func_00138D50();
 extern s32 func_00139AF8(s8 *);
-extern void func_00131000(char *, void *);
 
 /* ER-072: two jump tables (5 entries each) by hand from the m2c draft. A state handler (a reading): counts down
    +0x14 each frame and steps the state at +0x6E; state 2 switches on func_00139AF8's choice to leave for
@@ -177,12 +205,9 @@ void func_00138D50(s8 *arg0, void *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001388E8", func_00138E90);
 
-extern void func_00139C98(void *arg0, s32 arg1);
 extern void func_00139450(void **);
 extern s32 func_0014FF38(void *arg0, s32 arg1);
-extern void func_00139170(void **, void *);
 extern void func_00138CB0(s8 *, void *);
-extern void func_001389B8(s8 *arg0);
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00139050(s8 *arg0) {
