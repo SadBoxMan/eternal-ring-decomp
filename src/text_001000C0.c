@@ -3985,7 +3985,23 @@ void func_00130040(void *arg0, char *arg1, f32 a) {
     func_001C9F60(arg0, arg1 + 0x50, t);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001300B0);
+/* ER-290: by hand; names, types and offsets are Unconfirmed readings. ruling 3.18: a[0], a[2] and a[3] are stored and
+   never read (the game has those stores; a[1] is read back for b[1] and b[3]). */
+void func_001300B0(void *arg0, char *arg1, f32 x, f32 y) {
+    f32 a[4];
+    f32 b[4];
+
+    a[0] = x;
+    a[1] = 0;
+    a[2] = y;
+    a[3] = 0;
+    b[0] = -x;
+    b[1] = a[1];
+    b[2] = -y;
+    b[3] = a[1];
+    func_0012C778(arg1);
+    func_001C9F60(arg0, arg1 + 0x50, b);
+}
 
 /* ER-189: by hand (m2c lost the stack vector): {x, 0, z, 0} to func_0012C9D8, the first three arguments passed on.
    Names, types and offsets are Unconfirmed readings. */
