@@ -3979,7 +3979,24 @@ void func_0017DB98(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017DBE8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017DC30);
+extern s32 func_00165170(s16, s32, void *, f32);
+extern s32 func_001651C0(s16, s32, s32, f32);
+
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_0017DC30(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 0;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x1F4, 0x3C006C, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0x79U;
+        *(s32 *)(arg0 + 0x10) = 0x79;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017DCC0);
 
@@ -3997,7 +4014,21 @@ void func_0017E578(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017E5C8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017E610);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_0017E610(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 3;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        *(s32 *)(arg0 + 0x18) = 1;
+        *(u32 *)(arg0 + 4) = 0x3DU;
+        *(s32 *)(arg0 + 0x10) = 0x3D;
+        func_00165170(0x1FB, 0x3C006C, arg0 + 0x50, 2560.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017E6A8);
 
@@ -4318,7 +4349,21 @@ void func_00187F78(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00187FD8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00188020);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_00188020(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 2;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        *(s32 *)(arg0 + 0x18) = 1;
+        *(u32 *)(arg0 + 4) = 0x2DU;
+        *(s32 *)(arg0 + 0x10) = 0x2D;
+        func_00165170(0x1FB, 0x50006C, arg0 + 0x50, 2560.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001880B8);
 
@@ -4335,7 +4380,21 @@ void func_001882B8(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00188308);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00188350);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_00188350(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 3;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        *(s32 *)(arg0 + 0x18) = 1;
+        *(u32 *)(arg0 + 4) = 0x83U;
+        *(s8 *)(arg0 + 0x7B) = func_001651C0(0x1F7, 0x3C006C, (s32) (arg0 + 0x50), 2560.0f);
+        *(u32 *)(arg0 + 0x10) = *(u32 *)(arg0 + 4);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001883E8);
 
@@ -4407,7 +4466,19 @@ void func_001898F0(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00189948);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00189990);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_00189990(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 0;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        *(s32 *)(arg0 + 0x18) = 1;
+        *(u32 *)(arg0 + 4) = 0x169U;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00189A00);
 
@@ -4681,7 +4752,21 @@ void func_0018E180(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018E1C8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018E200);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_0018E200(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 3;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x1F4, 0x3C006C, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0x4B1U;
+        *(s32 *)(arg0 + 0x10) = 0x4B1;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018E290);
 
@@ -4699,7 +4784,21 @@ void func_0018EDF0(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018EE38);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018EE70);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_0018EE70(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 2;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        *(u32 *)(arg0 + 4) = 0x42U;
+        *(s32 *)(arg0 + 0x10) = 0x42;
+        *(s32 *)(arg0 + 0x18) = 1;
+        *(s8 *)(arg0 + 0x7B) = func_001651C0(0x218, 0x3C006C, (s32) (arg0 + 0x50), 2560.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018EF08);
 
@@ -4716,7 +4815,21 @@ void func_0018F170(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018F1C8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018F200);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_0018F200(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 2;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        *(u32 *)(arg0 + 4) = 0x79U;
+        *(s32 *)(arg0 + 0x10) = 0x79;
+        *(s32 *)(arg0 + 0x18) = 1;
+        func_00165170(0x1FB, 0x36006C, arg0 + 0x50, 2560.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018F298);
 
@@ -4752,7 +4865,21 @@ void func_001901A0(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001901F0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00190238);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_00190238(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 1;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x1FB, 0x2D006C, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0x33U;
+        *(s32 *)(arg0 + 0x10) = 0x33;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001902C8);
 
@@ -4771,7 +4898,21 @@ void func_00190688(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001906D8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00190720);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_00190720(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 1;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        *(s32 *)(arg0 + 0x18) = 1;
+        *(u32 *)(arg0 + 4) = 0x83U;
+        *(s8 *)(arg0 + 0x7B) = func_001651C0(0x1F7, 0x3C006C, (s32) (arg0 + 0x50), 2560.0f);
+        *(u32 *)(arg0 + 0x10) = *(u32 *)(arg0 + 4);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001907B8);
 
@@ -4810,7 +4951,21 @@ void func_001918B8(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00191908);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00191950);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_00191950(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 2;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        *(s32 *)(arg0 + 0x18) = 1;
+        *(u32 *)(arg0 + 4) = 0x8DU;
+        *(s32 *)(arg0 + 0x10) = 0x8D;
+        func_00165170(0x1FB, 0x3C006C, arg0 + 0x50, 2560.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001919E8);
 
@@ -5333,7 +5488,21 @@ void func_001984E8(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00198538);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00198580);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_00198580(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 0;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        *(s32 *)(arg0 + 0x18) = 1;
+        *(u32 *)(arg0 + 4) = 0x8DU;
+        *(s32 *)(arg0 + 0x10) = 0x8D;
+        func_00165170(0x1FB, 0x3C006C, arg0 + 0x50, 2560.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00198618);
 
@@ -6190,7 +6359,21 @@ void func_001ABB20(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001ABB70);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001ABBB8);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001ABBB8(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 0;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x1F4, 0x3C006C, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0xC9U;
+        *(s32 *)(arg0 + 0x10) = 0xC9;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001ABC48);
 
@@ -6208,7 +6391,21 @@ void func_001AC158(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AC1A8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AC1F0);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001AC1F0(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 0;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x1F4, 0x3C006C, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0xC9U;
+        *(s32 *)(arg0 + 0x10) = 0xC9;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AC280);
 
@@ -6227,7 +6424,21 @@ void func_001AC938(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AC988);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AC9D0);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001AC9D0(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 3;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        *(s32 *)(arg0 + 0x18) = 1;
+        *(u32 *)(arg0 + 4) = 0x8DU;
+        *(s32 *)(arg0 + 0x10) = 0x8D;
+        func_00165170(0x1FB, 0x3C006C, arg0 + 0x50, 2560.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001ACA68);
 
@@ -6249,7 +6460,21 @@ void func_001AD8F0(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AD948);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AD980);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001AD980(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 1;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x1FB, 0x2D006C, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0xB5U;
+        *(s32 *)(arg0 + 0x10) = 0xB5;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001ADA10);
 
@@ -6271,7 +6496,21 @@ void func_001AE440(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AE490);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AE4D8);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001AE4D8(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 2;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x1F4, 0x3C006C, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0x65U;
+        *(s32 *)(arg0 + 0x10) = 0x65;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AE568);
 
@@ -6394,7 +6633,21 @@ void func_001B0600(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B0650);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B0698);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001B0698(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 0;
+        func_0017D968(0xC, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x1F4, 0x34007F, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0xC9U;
+        *(s32 *)(arg0 + 0x10) = 0xC9;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B0728);
 
@@ -6440,7 +6693,21 @@ void func_001B2230(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B2280);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B22C8);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001B22C8(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 0;
+        func_0017D968(0xC, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x1779, 0x3C007F, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0xC9U;
+        *(s32 *)(arg0 + 0x10) = 0xC9;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B2358);
 
@@ -6458,7 +6725,21 @@ void func_001B2E28(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B2E78);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B2EC0);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001B2EC0(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 4;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x1775, 0x3C006C, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0xC9U;
+        *(s32 *)(arg0 + 0x10) = 0xC9;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B2F50);
 
@@ -6561,7 +6842,21 @@ void func_001B4DA8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B4DF8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B4E40);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001B4E40(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 5;
+        func_0017D968(0xC, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x1FB, 0x34007F, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0xC9U;
+        *(s32 *)(arg0 + 0x10) = 0xC9;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B4ED0);
 
@@ -6581,7 +6876,21 @@ void func_001B5298(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B52F0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B5338);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001B5338(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 2;
+        func_0017D968(0xE, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        *(s32 *)(arg0 + 0x18) = 1;
+        *(u32 *)(arg0 + 4) = 0xC9U;
+        *(s32 *)(arg0 + 0x10) = 0xC9;
+        func_00165170(0x1777, 0x50006C, arg0 + 0x50, 2560.0f);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B53D0);
 
@@ -6632,7 +6941,21 @@ void func_001B6610(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B6660);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B66A8);
+/* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
+   pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
+   (recipes 2.70). Names, types and offsets are Unconfirmed readings. */
+void func_001B66A8(char *arg0) {
+    if (*(u32 *)(arg0 + 4) == 0xA) {
+        *D_00248880 = 5;
+        func_0017D968(0xC, (s32) (arg0 + 0x50), (s32) (arg0 + 0x60), (s32)*(char **)(arg0 + 0x70), 0);
+    }
+    if (*(u32 *)(arg0 + 4) < 2U) {
+        func_00165170(0x209, 0x42007F, arg0 + 0x50, 2560.0f);
+        *(u32 *)(arg0 + 4) = 0xC9U;
+        *(s32 *)(arg0 + 0x10) = 0xC9;
+        *(s32 *)(arg0 + 0x18) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B6738);
 
