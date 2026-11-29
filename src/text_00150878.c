@@ -7823,7 +7823,21 @@ void func_001BADD0(char *arg0, char *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BAE58);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BAEE0);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; early returns for the flag (recipes 2.72). Names, types
+   and offsets are Unconfirmed readings. */
+s32 func_001BAEE0(void *arg0) {
+    f32 sp[4];
+    char *p;
+
+    p = *(char **)arg0;
+    func_001CA018(sp, p + 0x90, D_001FF340);
+    if (*(f32 *)(p + 0x110) < sp[0] * sp[0] + sp[2] * sp[2]) {
+        *(u16 *)(p + 2) |= 0x40;
+        return 1;
+    }
+    *(u16 *)(p + 2) &= 0xFFBF;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BAF58);
 
@@ -8325,7 +8339,22 @@ void func_001BE158(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BE178);
+/* no declaration for func_001BCE20 */
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; early returns in place of m2c's goto (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+void func_001BE178(void *arg0) {
+    if (*(s32 *)((char *)arg0 + 0x84) == 0) {
+        *(s32 *)((char *)arg0 + 0x84) = 1;
+        *(s32 *)((char *)arg0 + 0x88) = func_001BCE20(*(s32 *)((char *)arg0 + 8), 0);
+        if (*(s32 *)((char *)arg0 + 0x10) != 1) {
+            return;
+        }
+    } else if (func_001BCF48(*(s32 *)((char *)arg0 + 0x88)) != 0) {
+        return;
+    }
+    *(s32 *)arg0 = 0;
+}
 
 extern void func_0017BC40(void);
 

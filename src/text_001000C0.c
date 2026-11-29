@@ -901,7 +901,20 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010DD88);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010DFD0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E028);
+extern void func_001C9F60(void *, void *, void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; one scratchpad base pointer, the stores in address order
+   (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0010E028(void *arg0, s32 *arg1, void *arg2) {
+    s32 *p;
+
+    func_001D75C8((void *)0x70000000, arg1);
+    p = (s32 *)0x70000000;
+    p[0x30 / 4] = 0;
+    p[0x34 / 4] = 0;
+    p[0x38 / 4] = 0;
+    func_001C9F60(arg0, (void *)0x70000000, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E078);
 
@@ -1292,7 +1305,6 @@ typedef struct {
 } Anm;
 
 extern s32 func_00114450(void *, s32);
-extern void func_001C9F60(void *, void *, void *);
 
 /* ER-089: by hand from the asm (ER-063 / ER-086 drafts); names, types and offsets are Unconfirmed readings.
    One variable (id) is the part index and, in the i == n scan, the vertex pointer: the original's register
@@ -3132,7 +3144,17 @@ void func_0012C7B8(f32 *arg0, f32 *arg1) {
     func_001C9EE8(arg0, arg1, (s8 *) arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012C8D0);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the tail recursion written as a call, as the file's extern
+   types it (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0012C8D0(void *arg0, s32 arg1) {
+    func_0012C7B8(arg0, arg1);
+    if (*(void **)((char *)arg0 + 0x74) != NULL) {
+        func_0012C8D0(*(void **)((char *)arg0 + 0x74), arg1);
+    }
+    if (*(void **)((char *)arg0 + 0x70) != NULL) {
+        func_0012C8D0(*(void **)((char *)arg0 + 0x70), (s32)arg0);
+    }
+}
 
 extern void func_0012C778(char *);
 extern void func_0012CAD8(void *, void *, int);

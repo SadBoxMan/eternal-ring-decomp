@@ -210,7 +210,18 @@ s32 func_0013CC20(s8 *arg0) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013C510", func_0013CC68);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; else if, so both tail calls are sibling calls (recipes
+   2.70) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0013CC68(s8 *arg0) {
+    s32 temp_2;
+
+    temp_2 = func_00131088(arg0);
+    if (temp_2 == func_0013CAE8) {
+        func_00131000(arg0, (void *) temp_2);
+    } else if ((temp_2 == func_0013C6D8) && (func_00130780(arg0) >= 2)) {
+        func_00131000(arg0, func_0013CA60);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_0013C510", func_0013CCE8);
 
