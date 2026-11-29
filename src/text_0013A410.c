@@ -172,7 +172,18 @@ void func_0013B3A0(void *arg0) {
     *(void (**)(s8 *, s32))((char *)arg0 + 0xCC) = func_0013B2B0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013B3D0);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the null test written first (recipes 2.72). Names, types
+   and offsets are Unconfirmed readings. */
+void func_0013B3D0(void *arg0, void *arg1, f32 arg2) {
+    if (arg1 == NULL) {
+        if (*(void **)((char *)arg0 + 0x2C) == NULL) {
+            *(void **)((char *)arg0 + 0x2C) = (char *)arg0 + 0x80;
+        }
+    } else {
+        *(void **)((char *)arg0 + 0x2C) = arg1;
+    }
+    *(f32 *)((char *)arg0 + 0x44) = arg2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013B3F0);
 

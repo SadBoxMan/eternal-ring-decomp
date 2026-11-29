@@ -2281,7 +2281,28 @@ void func_00125C28(void) {
     *(s32 *)((char *)D_0035B848 + 4) = func_001139C8(*(s32 *)((char *)D_0035B848 + 4), D_0035B8A0 + 0x14700);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00125C60);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a 32-bit loop counter copied from the u16 count (recipes
+   2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00125C60(void) {
+    char *p;
+    s32 n;
+    u16 t;
+    u16 v;
+
+    t = *(u16 *)(D_0035B8F0 + 4);
+    p = D_0035B8A8;
+    if (t != 0) {
+        n = t;
+        do {
+            v = *(u16 *)p;
+            if (v == 0x2B || v == 0x2D || v == 0x34) {
+                *(u16 *)(p + 2) |= 0x80;
+            }
+            n--;
+            p += 0x180;
+        } while (n != 0);
+    }
+}
 
 /* ER-014. Types and offsets are Unconfirmed readings. */
 void func_00125CC0(void) {

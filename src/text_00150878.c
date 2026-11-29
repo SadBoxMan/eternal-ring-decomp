@@ -359,7 +359,13 @@ void func_00152548(s32 arg0, s32 arg1, s32 arg2) {
     func_001C9B18(arg0, (arg2 * 0x10) + D_00330240);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00152560);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the pointer read again for each store and an int
+   parameter, as the file's extern says (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00152560(void *arg0, s32 arg1) {
+    (*(char **)((char *)arg0 + 0xE0))[0x1668] = arg1;
+    (*(char **)((char *)arg0 + 0xE0))[0x15C8] = arg1;
+    (*(char **)((char *)arg0 + 0xE0))[0x1528] = arg1;
+}
 
 extern void func_0012DF30(void *, s32, s32, void *, f32 *, f32 fparg0);
 extern f32 D_00330228[];
@@ -1690,7 +1696,16 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00159748);
 void func_001597C8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001597D0);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the mask in a local, stores in the game's order (recipes
+   2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001597D0(void *arg0) {
+    s32 m;
+
+    m = ~1;
+    *(s8 *)((char *)arg0 + 2) = 1;
+    *(u8 *)((char *)arg0 + 3) &= *(u8 *)((char *)arg0 + 0x54) | m;
+    *(s32 *)((char *)arg0 + 0xC) = *(s32 *)((char *)arg0 + 0x50);
+}
 
 void func_00159800(void) {
 }
@@ -4143,7 +4158,13 @@ void func_0017D710(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017D730);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017D768);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; an int parameter (no sign extension) (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+void func_0017D768(void *arg0, s32 arg1) {
+    if (arg0 != NULL && arg1 >= *(s16 *)((char *)arg0 + 0x7E)) {
+        *(s16 *)((char *)arg0 + 0x7E) = arg1;
+    }
+}
 
 /* ER-098: by hand from the m2c draft (tools/m2c_bulk.py, recipes 2.20); names, types and offsets are Unconfirmed readings. */
 f32 func_0017D788(void **arg0, s32 arg1) {
