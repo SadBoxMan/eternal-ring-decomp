@@ -2750,7 +2750,7 @@
       "status": "Queued",
       "track": "recomp",
       "model": "Opus, medium",
-      "waits_on": "ER-260",
+      "waits_on": "",
       "notes": ""
     },
     {
@@ -2777,7 +2777,7 @@
       "status": "Queued",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "ER-260",
+      "waits_on": "",
       "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
     },
     {
@@ -2878,6 +2878,15 @@
       "model": "Opus, high",
       "waits_on": "a second EE toolchain source",
       "notes": "ER-282 follow-up 1; recipes 2.69"
+    },
+    {
+      "code": "ER-288",
+      "title": "Port stopped at the Agetec logo (ER-260 run 2; only if it recurs)",
+      "status": "Waiting",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "a recurrence",
+      "notes": "ER-260 follow-up a; game thread 100% busy before any VU1 run; log C:/rs/recomp/work_er260/logs/r2_stderr.txt"
     }
   ]
 }
