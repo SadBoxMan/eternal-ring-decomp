@@ -11,9 +11,21 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00100C30);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00100E00);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00100EC0);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; an empty body in the game's frame (ruling 3.13) (recipes
+   2.72). Names, types and offsets are Unconfirmed readings. */
+s32 func_00100EC0(s32 arg0, s32 arg1) {
+    s32 buf[32]; /* unused: only sizes the stack frame (ruling 3.13) */
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00100ED0);
+    return 1;
+}
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; an empty body in the game's frame (ruling 3.13) (recipes
+   2.72). Names, types and offsets are Unconfirmed readings. */
+s32 func_00100ED0(void) {
+    s32 buf[32]; /* unused: only sizes the stack frame (ruling 3.13) */
+
+    return 1;
+}
 
 extern void func_00101370(void);
 extern s32 func_001C1580(s32);
@@ -544,7 +556,15 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00106A38);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00107A60);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00107BE0);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; one base pointer for the two scratchpad stores (recipes
+   2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00107BE0(void) {
+    s32 *p;
+
+    p = (s32 *)0x70000000;
+    p[0x98 / 4] = 0x41;
+    p[0x9C / 4] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00107BF8);
 
@@ -1084,7 +1104,16 @@ s32 func_00111700(s32 arg0, s32 arg1, s32 arg2) {
     return func_00111740((s32 *) arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111740);
+extern void func_00111780(s32 *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the offset added to a char pointer (recipes 2.72). Names,
+   types and offsets are Unconfirmed readings. */
+s32 func_00111740(s32 *arg0, s32 arg1) {
+    if (arg1 != 0) {
+        func_00111780(arg0);
+    }
+    return (s32)((char *)arg0 + *arg0);
+}
 
 void func_00111778(void) {
 }

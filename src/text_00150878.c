@@ -1314,9 +1314,23 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00157458);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001575D8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001576C8);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; an empty body in the game's frame (ruling 3.13) (recipes
+   2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001576C8(void) {
+    s32 buf[4]; /* unused: only sizes the stack frame (ruling 3.13) */
+}
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001576D8);
+extern void func_00156678(char *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the flag local written as early returns (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+s32 func_001576D8(char *arg0) {
+    if (*(s32 *)(arg0 + 0x20) <= 0) {
+        func_00131000(arg0, func_00156678);
+        return 1;
+    }
+    return 0;
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00157708(void *arg0, s32 arg1) {
@@ -3294,7 +3308,11 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016AFB8);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016B438);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016B5D8);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; an empty body in the game's frame (ruling 3.13) (recipes
+   2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0016B5D8(void) {
+    s32 buf[16]; /* unused: only sizes the stack frame (ruling 3.13) */
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016B5E8);
 
@@ -4078,7 +4096,19 @@ s32 func_0017D640(void *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017D670);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the flag local written as early returns (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+s32 func_0017D670(f32 *arg0, f32 *arg1) {
+    f32 sp[4];
+    s32 r;
+
+    r = func_00121438(arg0, sp);
+    *arg1 = sp[0];
+    if (r == 0 || r == 2) {
+        return 1;
+    }
+    return 0;
+}
 
 typedef struct { s32 x0; char *x4; u16 x8; s32 xC; } SZ;
 /* ER-162: by hand (ER-153 draft); matches under ruling 3.24 (-fstrict-aliasing for this file), fields in offset order; names and types Unconfirmed. */
