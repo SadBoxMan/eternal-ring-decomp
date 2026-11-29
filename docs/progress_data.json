@@ -2891,11 +2891,11 @@
     {
       "code": "ER-289",
       "title": "Rest of ER-265's rescore with 2.70's shapes (ER-286 f1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "ER-286 follow-up 1"
+      "notes": "Started Sun 29 Nov 2026 18:22 Eastern by DISP-07 on LuciDin's word (local_55c68f75, Opus medium, worktree C:/rs/wt/er289)"
     },
     {
       "code": "ER-290",
