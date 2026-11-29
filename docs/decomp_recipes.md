@@ -2268,7 +2268,7 @@ func_001CAA58 / func_00137428 returning their callee's value; func_00153CD0's tw
 unused first parameter and `void` return; func_001CA370's `s32` parameters with `/ 2`. Unofficial: the locals' names
 (`p`, `t`, `f`, `g`, `k`, `z`, `n`, `r`, `a`, `i`, `v`).
 
-**Parked (best files in `C:\rs\wt\er286_runs\`):**
+**Parked (best files in `C:\rs\wt\er286_runs\`):** (ER-290, 2.71, placed all but func_0013AA28 and func_00152FB0)
 
 | Function | Cause |
 |---|---|
@@ -2280,6 +2280,39 @@ unused first parameter and `void` return; func_001CA370's `s32` parameters with 
 | func_001379A0, func_00143358, func_0013EB28 | 4, 4, 3 words: the second store of a shared callback (`0xC4`) must be the last insn before the tail `j` (its delay slot); climbs over the store blocks (`r0\*_os`, `r1\*_os`) |
 | func_001C6720 | 25 words: the game leaves `$a2`, `$t1` and one stack slot unset before func_001C69D8, so this caller saw another parameter list for it (`gs\c6720.c`) |
 | func_001300B0, func_00158680 | not worked (int zero stores read back as floats; a `$f20` / `$f21` swap) |
+
+### 2.71 Recipes 2.70's parked short list: sched1's register weight, indexed loops, a 32-bit parameter, ruling 3.27 (ER-290, Sun 29 Nov 2026; Confirmed by `make regress`, 9 functions)
+
+Branch `er-290` (worktree `C:\rs\wt\er290`), commits `9faf747`, `8ac9ee5`, `480dd65`, `3196ae8`, `298b328`, `88c2b7c`,
+`163726f`: **9 of 2.70's 11 parked functions placed, 2,168 bytes**, `make regress` PASS at every commit. Model: Opus 5.5,
+high. Scratch (our C, scripts, dumps, notes; outside git): `C:\rs\wt\er290_runs\` (`NOTES.md`; `trio\`, `d088\`,
+`c5818\`, `e770\`, `c6720\`, `b0b0\`, `p8680\`, `aa28\`).
+
+| Lesson | Proved by |
+|---|---|
+| **Before reload the scheduler prefers a store that ends its value register's life.** Read in `haifa-sched.c` (`rank_for_schedule`, `find_insn_reg_weight`) and the `-dS` dumps: before reload the ready list is ranked by priority, then `INSN_REG_WEIGHT` (sets minus `REG_DEAD` / `REG_UNUSED` notes: a store whose value register dies there weighs 0, other stores 1, lower first), then the last-insn class, the number of dependents, then the original order (luid); the r5900 issues two insns a cycle (`ISSUE_RATE` 2). After reload the weight is not used and sched2 keeps sched1's order. So of two stores of one shared value, the one written last goes with the "killers" and the first waits behind every other weight-1 store. The callback setters' game order (other callbacks, the zero stores, the shared callback's 0xC4 store last, in the tail `j`'s delay slot) comes from writing the zero stores first, then 0xC4, then 0xC8 and the other callbacks: `B4 C0 E0 zeros C4 C8 F8 CC` (func_0013EB28: the zeros, C4, then `2C = 1` (ends the shared 1), 5A, C8, C0, E0, CC). 2.70's climbs could not reach it (three lines move at once) | func_001379A0, func_00143358, func_0013EB28 |
+| **Loops over fixed-size records: write the index loop.** func_00125818's eleven `addiu -1` / `bgez` pointer loops over 0x180-byte records at `D_0035B8A0` are `for (i = a; i < b; i++) *(u16 *)(D_0035B8A0 + i * 0x180 + 2) \|= 1;`: loop.c's strength reduction and decrement-and-branch give the pointer step and the counters, with `D_0035B8A0` loaded once into its own register. m2c's pointer loops keep a GCSE copy of it (2.70's 3 words). A struct-array form matches too | func_00125818 |
+| **Plain C in address order** before anything else: func_001BE770's four `.sdata` words copied into `D_0034CBA0` read as an `s32` array match as written (ER-286's `s32 *` local gave 6 words, a `char *` array 3) | func_001BE770 |
+| **A missing zero-extension is a 32-bit parameter.** func_001C6720 passes the colour's top byte (`arg2 >> 24`, `u32`) to func_001C6A90 with no `andi 0xFF`: that parameter is 32-bit. func_001C6A90's definition (same file, its only caller) takes `s32 arg4` written `((u64) ((s64) arg4 << 0x20) >> 8)`, same bytes; with it func_001C6720 matches (the extra `andi` had also moved `$s0` / `$s1`). A type reading of our own definition, not a declaration that contradicts it | func_001C6720, func_001C6A90 |
+| **Two vectors in natural order**: func_001300B0's `a[1] = 0` stored with `sw $zero` and read back for `b[1]` / `b[3]` is plain `f32 a[4], b[4]` code in source order (ER-225's rc6 draft had another order); `a[0]`, `a[2]`, `a[3]` are stored and never read: ruling 3.18 | func_001300B0 |
+| **One float local for a difference and then a scale**: `k = r - d; k = x4 * k / r;` gives the game's single `$f21` (one expression: 9 words) | func_00158680 |
+| **A local reused in another block goes to global-alloc**: func_0013D088's product in `w` (also set in its `if` block) took `$f0` from the call result's copy preference; a block-local product was tied by local-alloc to the 0x4C load and swapped `$f1` / `$f2`; the product written inline matches, with `D_0035BACC` / `D_0035BAD0` as `extern const` (2.21: the two argument loads go ahead of the 0xA4 store). `void` loses the `ld $ra` in the beqz delay slot at +0x94, so the function stays `s32` and falls off the end after its switch: **ruling 3.27** (new), plus 3.20's bare `return;` in case 0 | func_0013D088 |
+
+Rulings used: **3.27** (new, func_0013D088), **3.20** (func_0013D088, new use), **3.18** (func_001300B0, new use), 3.25.
+Declarations added above the placed functions: the callbacks and callees each file defines later, as their definitions
+say; `extern const f32 D_0035BACC / D_0035BAD0` (only func_0013D088 uses them); `extern float func_00130CE0` and
+`func_00130AD0` as `text_001000C0` defines them.
+
+Readings (Unconfirmed): every name, type and offset of the placed C; the 0x180-byte record reading of `D_0035B8A0`;
+func_001C6A90's `s32 arg4`; func_0013D088's `s32` return and its `(void *, s32)` parameters (from the existing extern).
+Unofficial: the locals' names (`a`, `b`, `r`, `d`, `k`, `i`, `w`, `v`).
+
+**Parked (best files in `C:\rs\wt\er290_runs\`):**
+
+| Function | Cause |
+|---|---|
+| func_0013AA28 | 2 words, case 2. The game has the `D_0035BA9C` load first but the registers of the 0x54-first order (0x54 `$f0`, `D_0035BA9C` `$f2`, 0x94 `$f1`). Local-alloc runs on sched1's order and sched2 keeps it (the two loads tie at priority 9): plain C gives the registers with 0x54 first (2 words), a local `k = D_0035BA9C` gives the order and then `D_0035BA9C` `$f0`, 0x54 `$f1`, 0x94 `$f2` (5 words; `aa28\k1`-`k4`, `m1`-`m5`, `const` and non-`const`). No spelling found gives both |
+| func_00152FB0 | unchanged (2.70: LuciDin, park; an unprototyped func_0012B238 declaration) |
 
 ## 3. Rulings (LuciDin)
 
@@ -2402,7 +2435,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** | A local that the code fills and never reads, where the game's binary really contains those stores (func_001486F0: four stores `-x70, 1.0, -x78, 0` to a 16-byte local at `sp+0` before `func_0012C578`, which reads only `$a0`-`$a3`): gcc keeps dead stores to stack memory, so the C reproduces stores the original made. Reading (Unconfirmed): a leftover, or an argument dropped from the call. Not for stores the game does not have, nor for code that only steers registers or scheduling. Each use carries a comment naming this ruling. Used so far: func_001486F0 (ER-148, 2.32: `f32 s[4];`); func_00196F40 (ER-225, matching_tools 6.25: `f32 sp[4];` cleared by func_001E9B0C and `sp[3] = 1.0f`, never read); func_001037F8 (ER-229, 2.56: `Vec4 v;` filled from `.rodata` D_003540D0, never read; the second row below); func_00189360, func_00191E10 (ER-239, 2.57: `Vec4A v[4];` two vectors cleared by func_001E9B0C with `v[i].v[3] = 1.0f`, two copied from `.rodata`, never read) |
+| **Accepted, narrowly** | A local that the code fills and never reads, where the game's binary really contains those stores (func_001486F0: four stores `-x70, 1.0, -x78, 0` to a 16-byte local at `sp+0` before `func_0012C578`, which reads only `$a0`-`$a3`): gcc keeps dead stores to stack memory, so the C reproduces stores the original made. Reading (Unconfirmed): a leftover, or an argument dropped from the call. Not for stores the game does not have, nor for code that only steers registers or scheduling. Each use carries a comment naming this ruling. Used so far: func_001486F0 (ER-148, 2.32: `f32 s[4];`); func_00196F40 (ER-225, matching_tools 6.25: `f32 sp[4];` cleared by func_001E9B0C and `sp[3] = 1.0f`, never read); func_001037F8 (ER-229, 2.56: `Vec4 v;` filled from `.rodata` D_003540D0, never read; the second row below); func_00189360, func_00191E10 (ER-239, 2.57: `Vec4A v[4];` two vectors cleared by func_001E9B0C with `v[i].v[3] = 1.0f`, two copied from `.rodata`, never read); func_001300B0 (ER-290, 2.71: `f32 a[4];` a[0], a[2], a[3] stored and never read, a[1] read back) |
 | **Accepted** (applies 3.18, Tue 24 Nov 2026, 15:55 Eastern, LuciDin in the DISP-05 session) | The same for a local filled by a struct copy from `.rodata` and never read, where the game's binary has that copy's `ld` / `sd` to the stack: func_001037F8 (`text_001000C0`, ER-224 / ER-229: `Vec4 v; v = D_003540D0;`, copied to `0($sp)`, never loaded). Each use carries the comment `ruling 3.18`. |
 
 
@@ -2416,7 +2449,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** | An early `return;` with no value in a function that returns a value, when that is the only C shape that gives the original's path to the epilogue with no `$v0` set (func_0017D968: `if (p == NULL) { func_0017CF08(); return; }`, where `return NULL;` adds a word and declaring the same-file `void` func_0017CF08 as returning a value is not covered by 3.19). Old-style C that this gcc accepts with a warning; ruling 3.4's fall-off-the-end shape, but early. Each use carries the comment `ruling 3.20` and a `PORT NOTE`: the caller gets whatever is left in `$v0`, and a PC build returns that as-shipped value explicitly. Used so far: func_0017D968 (ER-184, 2.42); func_0013D378 (ER-198, 2.47) |
+| **Accepted, narrowly** | An early `return;` with no value in a function that returns a value, when that is the only C shape that gives the original's path to the epilogue with no `$v0` set (func_0017D968: `if (p == NULL) { func_0017CF08(); return; }`, where `return NULL;` adds a word and declaring the same-file `void` func_0017CF08 as returning a value is not covered by 3.19). Old-style C that this gcc accepts with a warning; ruling 3.4's fall-off-the-end shape, but early. Each use carries the comment `ruling 3.20` and a `PORT NOTE`: the caller gets whatever is left in `$v0`, and a PC build returns that as-shipped value explicitly. Used so far: func_0017D968 (ER-184, 2.42); func_0013D378 (ER-198, 2.47); func_0013D088 (ER-290, 2.71, with ruling 3.27) |
 
 ### 3.21 ER-192: -fedge-lcm for `text_001CA8D8` only (Tue 24 Nov 2026, about 12:10 Eastern, LuciDin in the ER-192 session)
 
@@ -2454,6 +2487,12 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted, narrowly** (asked as a ruling question with its evidence; LuciDin: "Accept, narrowly") | `volatile` on a named flag global where it is the only form that matches and every placed user of that global still matches: `extern volatile s32 D_0035C3E4;` and `extern volatile s32 D_0035C3E8;` in `text_00150878` for func_001C6F90 (2.66: the `D_0035C3E4 = 1` store goes between the epilogue's two loads only as a volatile store; 3 words without, over 120 shapes tried by ER-162 and ER-263). Evidence: MATCH with it; func_001C6F50 and func_001C6FD0 (the placed users of D_0035C3E4) still match. Reading (Unconfirmed): flags shared with an interrupt handler (the function first waits for func_001CEBE8 to move on). This extends 3.16 (hardware registers) to these two globals only; any other variable needs its own question. Each use carries a comment naming this ruling. Used so far: func_001C6F90 (ER-263, 2.66) |
+
+### 3.27 ER-290: a non-void function that falls off the end after a switch (Sun 29 Nov 2026, 17:56 Eastern, LuciDin in the ER-290 session)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (asked as a ruling question with its evidence; LuciDin: "Accept as 3.27") | Ruling 3.4's fall-off-the-end shape where the function's last statement is a `switch` (each case ends in a store, a `break` or a call) rather than a plain call, when that is the only C shape found that matches: func_0013D088 (`text_0013C510`, `s32` as the file's extern says; its caller in the file ignores the value; a `void` return loses the game's `ld $ra` in a branch delay slot, 1 word short). Same conditions and `PORT NOTE` as 3.4: the caller gets whatever is left in `$v0`, a PC build returns that as-shipped value explicitly. Each use carries the comment `ruling 3.27`. Used so far: func_0013D088 (ER-290, 2.71; it also uses 3.20 in case 0) |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
