@@ -681,7 +681,7 @@ void func_0010CBF8(void *arg0) {
     }
 }
 
-extern s32 func_001D75C8(s32, s32 *);
+extern void func_001D75C8(void *, void *);
 extern s32 D_001F5880[];
 extern s32 func_001D74E0(s32, s32, f32);
 extern s32 D_001F58C0[];
@@ -700,7 +700,127 @@ void func_0010CD98(void *arg0, s32 arg1, s32 arg2) {
     func_001D75C8(arg2, D_001F58C0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010CE20);
+extern void func_001CA018(void *, void *, void *);
+extern void func_001CA0C0(void *, void *);
+extern void func_001CA048(float *, float *, float);
+extern void func_001C9FE8(void *, void *, void *);
+extern void func_001C9B18(void *, void *);
+extern f32 D_0035B948[];
+extern float sqrtf(float);
+
+/* ER-289: from ER-188's m2c draft (rescored by ER-265 / ER-286); one local for the clamped ratio and 1 - ratio, and
+   func_001D75C8 declared void (recipes 2.72); names, types and offsets are Unconfirmed readings. */
+void func_0010CE20(void *arg0, f32 *arg1, f32 *arg2) {
+    f32 sp[20];
+    f32 *t;
+    f32 len;
+    f32 r;
+    f32 pi;
+    f32 tau;
+    f32 a;
+    f32 b;
+    f32 c;
+    f32 v;
+    f32 w;
+    f32 x;
+    f32 k;
+    f32 q;
+    s16 n;
+
+    if (*(u16 *)((char *)arg0 + 2) & 8) {
+        func_001CA018(sp, *(void **)((char *)arg0 + 0x140), (char *)arg0 + 0x90);
+        len = sqrtf(sp[0] * sp[0] + sp[1] * sp[1] + sp[2] * sp[2]);
+        if (sp[0] < D_0035B948[0]) {
+            v = -sp[0] * sp[0];
+        } else {
+            v = sp[0] * sp[0];
+        }
+        sp[0] = v;
+        if (sp[1] < D_0035B948[0]) {
+            w = -sp[1] * sp[1];
+        } else {
+            w = sp[1] * sp[1];
+        }
+        sp[1] = w;
+        if (sp[2] < D_0035B948[0]) {
+            x = -sp[2] * sp[2];
+        } else {
+            x = sp[2] * sp[2];
+        }
+        sp[2] = x;
+        func_001CA0C0(sp, sp);
+        func_001D75C8(&sp[4], D_001F5880);
+        r = len / *(f32 *)(*(char **)((char *)arg0 + 0x140) + 0xC);
+        if (r > 1.0f) {
+            r = 1.0f;
+        }
+        r = 1.0f - r;
+        pi = 3.1415927f;
+        tau = 6.2831855f;
+        func_001CA048(sp, sp, r);
+        a = *(f32 *)((char *)arg0 + 0xA0) + pi;
+        sp[4] += sp[0];
+        sp[5] += sp[0];
+        sp[6] += sp[0];
+        sp[8] += sp[1];
+        sp[9] += sp[1];
+        sp[10] += sp[1];
+        sp[12] += sp[2];
+        sp[13] += sp[2];
+        sp[14] += sp[2];
+        func_001D7778(arg1, D_001F5780, (a - (f32)(s32)(a / tau) * tau) - pi);
+        b = *(f32 *)((char *)arg0 + 0xA4) + pi;
+        func_001D7820(arg1, arg1, (b - (f32)(s32)(b / tau) * tau) - pi);
+        c = *(f32 *)((char *)arg0 + 0xA8) + pi;
+        func_001D76D0(arg1, arg1, (c - (f32)(s32)(c / tau) * tau) - pi);
+        func_001C9EE8(arg1, &sp[4], (char *)arg1);
+        func_001CA048(arg1, arg1, 1.0f / *(f32 *)((char *)arg0 + 0xB0));
+        t = arg1 + 4;
+        func_001CA048(t, t, 1.0f / *(f32 *)((char *)arg0 + 0xB4));
+        t = arg1 + 8;
+        func_001CA048(t, t, 1.0f / *(f32 *)((char *)arg0 + 0xB8));
+        func_001CA048(sp, (float *)(*(char **)((char *)arg0 + 0x140) + 0x10), r);
+        func_001D75C8(arg2, D_001F58C0);
+        func_001C9FE8(arg2, arg2, sp);
+        t = arg2 + 4;
+        func_001C9FE8(t, t, sp);
+        t = arg2 + 8;
+        func_001C9FE8(t, t, sp);
+        return;
+    }
+    n = *(s16 *)((char *)arg0 + 0x152);
+    if (n != 0) {
+        k = (f32)n * 0.03125f;
+        func_001D75C8(arg1, D_001F5880);
+        q = 1.0f - k;
+        func_001CA048(arg1, arg1, 1.0f / *(f32 *)((char *)arg0 + 0xB0));
+        t = arg1 + 4;
+        func_001CA048(t, t, 1.0f / *(f32 *)((char *)arg0 + 0xB4));
+        t = arg1 + 8;
+        func_001CA048(t, t, 1.0f / *(f32 *)((char *)arg0 + 0xB8));
+        arg2[0] = ((f32 *)D_001F58C0)[0] * q + k;
+        arg2[4] = ((f32 *)D_001F58C0)[4] * q + k;
+        arg2[8] = ((f32 *)D_001F58C0)[8] * q + k;
+        arg2[1] = ((f32 *)D_001F58C0)[1] * q;
+        arg2[5] = ((f32 *)D_001F58C0)[5] * q;
+        arg2[9] = ((f32 *)D_001F58C0)[9] * q;
+        arg2[2] = ((f32 *)D_001F58C0)[2] * q;
+        arg2[6] = ((f32 *)D_001F58C0)[6] * q;
+        arg2[10] = ((f32 *)D_001F58C0)[10] * q;
+        arg2[3] = ((f32 *)D_001F58C0)[3];
+        arg2[7] = ((f32 *)D_001F58C0)[7];
+        arg2[11] = ((f32 *)D_001F58C0)[11];
+        func_001C9B18(arg2 + 12, (char *)D_001F58C0 + 0x30);
+        return;
+    }
+    func_001D75C8(arg1, D_001F5880);
+    func_001D74E0(arg1, arg1, *(f32 *)((char *)arg0 + 0xB0));
+    t = arg1 + 4;
+    func_001D74E0(t, t, *(f32 *)((char *)arg0 + 0xB4));
+    t = arg1 + 8;
+    func_001D74E0(t, t, *(f32 *)((char *)arg0 + 0xB8));
+    func_001D75C8(arg2, D_001F58C0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010D340);
 
@@ -874,7 +994,6 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111480);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001114E8);
 
-extern void func_001CA018(void *, void *, void *);
 extern float func_001E41B8(float, float);
 
 /* ER-014. Types Unconfirmed; the return type (float) is a reading: the code is the same if nothing is returned. */
@@ -1104,7 +1223,6 @@ typedef struct {
 
 extern s32 func_00114450(void *, s32);
 extern void func_001C9F60(void *, void *, void *);
-extern void func_001C9B18(void *, void *);
 
 /* ER-089: by hand from the asm (ER-063 / ER-086 drafts); names, types and offsets are Unconfirmed readings.
    One variable (id) is the part index and, in the i == n scan, the vertex pointer: the original's register
@@ -1566,7 +1684,6 @@ extern float D_001FF180[];
 extern float D_001FF100[];
 /* ER-223: memset by shape (Unconfirmed); it returns its first argument in $v0 (asm/nonmatchings/sdk/libc). */
 extern void *func_001E9B0C(void *, s32, s32);
-extern void func_001CA048(float *, float *, float);
 extern void func_001D73D0(float *, float *);
 extern float func_001114E8(char *, float *);
 extern void func_001C9FE8(void *, void *, void *);
@@ -3051,7 +3168,6 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012CF90);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012D138);
 
-extern void func_001CA0C0(void *, void *);
 
 /* ER-125: from an m2c draft by hand (the local is four floats, not m2c's 64 words). Names and types Unconfirmed. */
 void func_0012D2D8(void *arg0, void *arg1) {
