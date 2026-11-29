@@ -505,13 +505,39 @@ void func_0013E990(void *arg0, void *arg1) {
     func_001C9FE8(p, p, q);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_0013EB28);
+void func_0013EFF8(s8 *arg0);
+void func_0013F068(s8 *arg0, s32 arg1);
+void func_0013F128(s32 *arg0, void *arg1);
+void func_0013F258(void *arg0);
+extern void func_0013EBA8(s8 **, void *);
+
+/* ER-290: by hand from m2c / ER-286's draft; the stores in a source order that sched1 turns into the game's (recipes 2.71:
+   a store that ends its register's life goes first, so the shared callback's first store waits behind the zero stores).
+   Names, types and offsets are Unconfirmed readings. */
+void func_0013EB28(s8 *arg0) {
+    *(s32 *)(arg0 + 0x20) = 0;
+    *(s32 *)(arg0 + 0x24) = 0;
+    *(s32 *)(arg0 + 0x28) = 1;
+    *(s8 *)(arg0 + 0xF) = 0;
+    *(s32 *)(arg0 + 0x90) = 0;
+    *(s32 *)(arg0 + 0x94) = 0;
+    *(s32 *)(arg0 + 0x98) = 0;
+    *(s32 *)(arg0 + 0x9C) = 0;
+    *(s8 *)(arg0 + 0x7) = 0;
+    *(void (**)(s8 *))(arg0 + 0xC4) = func_0013EFF8;
+    *(s32 *)(arg0 + 0x2C) = 1;
+    *(u8 *)(arg0 + 0x5A) = (*(u8 *)(arg0 + 0x5A) & 0xFC) | 0xC;
+    *(void (**)(s8 *))(arg0 + 0xC8) = func_0013EFF8;
+    *(void (**)(s32 *, void *))(arg0 + 0xC0) = func_0013F128;
+    *(void (**)(void *))(arg0 + 0xE0) = func_0013F258;
+    *(void (**)(s8 *, s32))(arg0 + 0xCC) = func_0013F068;
+    func_00131000((char *)arg0, func_0013EBA8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_0013EBA8);
 
 extern s32 func_0012FC38(void **, s32, s32, s32);
 extern s32 func_0012F938(void *arg0, s32 arg1);
-extern void func_0013EBA8(s8 **, void *);
 
 /* ER-251's draft (fee58\d.c; recipes 2.61: case 0's s16 increment and the arg1 + 0x90 float loads are scheduled as
    not aliasing only under type-based aliasing), placed by ER-264 under ruling 3.25 (recipes 2.64); names, types and
@@ -1882,7 +1908,30 @@ s32 func_001432D8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_001432E8);
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00143358);
+void func_00143EB8(void *arg0, void *arg1);
+void func_00143F10(char *arg0);
+void func_00143F18(s8 *arg0, void *arg1);
+void func_00143F70(void *arg0);
+void func_00143FC8(void *arg0, s32 arg1);
+void func_001433C0(s8 *arg0);
+
+/* ER-290: by hand from m2c / ER-286's draft; the stores in a source order that sched1 turns into the game's (recipes 2.71:
+   a store that ends its register's life goes first, so the shared callback's first store waits behind the zero stores).
+   Names, types and offsets are Unconfirmed readings. */
+void func_00143358(s8 *arg0) {
+    *(void (**)(void *, void *))(arg0 + 0xC0) = func_00143EB8;
+    *(void (**)(char *))(arg0 + 0xE0) = func_00143F10;
+    *(s32 *)(arg0 + 0x24) = 0;
+    *(s32 *)(arg0 + 0x2C) = 0;
+    *(s32 *)(arg0 + 0x28) = 0;
+    *(s32 *)(arg0 + 0x4C) = 0;
+    *(s32 *)(arg0 + 0x48) = 0;
+    *(void (**)(s8 *, void *))(arg0 + 0xC4) = func_00143F18;
+    *(void (**)(s8 *, void *))(arg0 + 0xC8) = func_00143F18;
+    *(void (**)(void *))(arg0 + 0xF8) = func_00143F70;
+    *(void (**)(void *, s32))(arg0 + 0xCC) = func_00143FC8;
+    func_00131000((char *)arg0, func_001433C0);
+}
 
 extern void func_00143710(s8 *, s32);
 extern void func_001435C8(s8 *, s32);
