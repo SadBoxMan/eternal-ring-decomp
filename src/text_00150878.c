@@ -8072,7 +8072,18 @@ void func_001BE6D8(s32 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BE700);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BE770);
+extern char *D_0035B8A0;
+extern char *D_0035B8A4;
+extern char *D_0035B8AC;
+extern s32 D_0034CBA0[];
+/* ER-290: by hand; names, types and offsets are Unconfirmed readings. The four .sdata words copied in address order
+   into an s32 array (ER-286's `s32 *` local: 6 words; a `char *` array: 3). */
+void func_001BE770(void) {
+    D_0034CBA0[1] = (s32)D_0035B8A0;
+    D_0034CBA0[2] = (s32)D_0035B8A4;
+    D_0034CBA0[3] = (s32)D_0035B8A8;
+    D_0034CBA0[4] = (s32)D_0035B8AC;
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_001BE7A0(s32 *arg0) {
