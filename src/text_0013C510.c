@@ -297,7 +297,111 @@ void func_0013D068(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013C510", func_0013D088);
+extern s32 func_0013D4A8(void **arg0);
+extern s32 func_0013D4D0(void **a0);
+extern float func_00130378(char *, s32);
+extern float func_0012E7B0(float, float);
+extern void func_00130848(char *, float);
+extern float func_00130AD0(char *, float, float);
+extern float func_00130CE0(char *, float);
+extern f32 func_001314C8(s32 arg0, s32 arg1);
+extern f32 D_0035BAC8;
+extern const f32 D_0035BACC;
+extern const f32 D_0035BAD0;
+extern f32 D_0035BAE0;
+extern f32 D_0035BAE4;
+
+/* ER-290: by hand from ER-202 / ER-286's draft; names, types and offsets are Unconfirmed readings. Case 1's product is
+   written inline and D_0035BACC / D_0035BAD0 are read as `const` (recipes 2.21's form, the loads go ahead of the 0xA4
+   store; a product local is a second block's pseudo and moves the registers: recipes 2.71). Falls off the end after
+   the switch with no return value (s32, as the extern above says; `void` loses the `ld $ra` in the beqz delay slot at
+   +0x94): ruling 3.27 (LuciDin, 29 Nov 2026). */
+s32 func_0013D088(void *arg0, s32 arg1) {
+    char *a = arg0;
+    char *b = (char *)arg1;
+    s32 t;
+    s32 st;
+    f32 x;
+    f32 r;
+    f32 lim;
+    f32 ad;
+    double d;
+    f32 w;
+    f32 v;
+
+    switch (*(u32 *)(a + 0x28)) {
+    case 0:
+        if (*(s8 *)(a + 0xF) != 2) {
+            func_0013D488(a, *(s8 *)(a + 0xF));
+            /* ruling 3.20: bare return in a non-void function. PORT NOTE: the caller gets whatever
+               func_0013D488 left in $v0; a PC build returns that as-shipped value explicitly. */
+            return;
+        }
+        t = func_00130780(a);
+        if (t != 0 && (t != 4 || func_00131088(a) == (s32)func_0013C9A8)) {
+            x = func_00130378(b + 0x90, *(s32 *)(a + 0x130)) + 6.2831855f;
+            r = func_0012E7B0((x - (f32)(s32)(x / 6.2831855f) * 6.2831855f) - 3.1415927f, *(f32 *)(b + 0xA4));
+            d = r;
+            if (d < 0.0) {
+                d = 0.0 - d;
+            }
+            ad = d;
+            st = 3;
+            if (!(ad <= 0.5235988f)) {
+                lim = (D_0035BAE0 * 3.1415927f) / 180.0f;
+                if (lim <= ad) {
+                    if (!(r > 0.0f)) {
+                        lim = -lim;
+                    }
+                    r = lim;
+                }
+                v = *(f32 *)(b + 0xA4);
+                *(f32 *)(a + 0x4C) = r;
+                *(s32 *)(a + 0x20) = 0x2E;
+                *(f32 *)(a + 0x48) = v;
+                func_0013D4D0((void **)a);
+                func_00130848(a, D_0035BAC8);
+                st = *(u32 *)(a + 0x28) + 1;
+            }
+            *(u32 *)(a + 0x28) = st;
+            *(s32 *)(a + 0x2C) = 0;
+        }
+        break;
+    case 1:
+        *(f32 *)(b + 0xA4) = *(f32 *)(a + 0x48);
+        *(f32 *)(b + 0xA4) += *(f32 *)(a + 0x4C) * func_001314C8(*(s32 *)(a + 0x2C), *(s32 *)(a + 0x20));
+        func_00130AD0(a, D_0035BACC, D_0035BAD0);
+        if (*(s32 *)(a + 0x2C) >= *(s32 *)(a + 0x20)) {
+            w = *(f32 *)(a + 0x48) + *(f32 *)(a + 0x4C);
+            *(u32 *)(a + 0x28) = 5;
+            *(f32 *)(b + 0xA4) = w;
+        }
+        break;
+    case 3:
+        func_00130848(a, D_0035BAC8);
+        func_0013D4D0((void **)a);
+        *(s32 *)(a + 0x2C) = 0;
+        *(u32 *)(a + 0x28) += 1;
+        break;
+    case 4:
+        func_00130CE0(a, D_0035BAE4);
+        func_00130AD0(a, D_0035BACC, D_0035BAD0);
+        if (*(s32 *)(a + 0x2C) >= 0x2E) {
+            *(u32 *)(a + 0x28) += 1;
+        }
+        break;
+    case 5:
+        func_0012F9C0(a, 2);
+        *(u32 *)(a + 0x28) += 1;
+    case 6:
+        if (func_0013D4A8((void **)a) != 0) {
+            *(u32 *)(a + 0x28) = 0;
+        }
+        break;
+    }
+    /* ruling 3.27: falls off the end after the switch with no return value. PORT NOTE: the caller gets whatever
+       is left in $v0; a PC build returns that as-shipped value explicitly. */
+}
 
 float func_0012CD08(void *a0, int idx, void *a2);
 extern float func_0012E820(char *, float, float);

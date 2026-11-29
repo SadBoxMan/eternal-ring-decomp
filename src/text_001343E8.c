@@ -939,7 +939,30 @@ void func_001378D0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_001378D8);
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_001379A0);
+void func_00138540(void *, void *);
+void func_001385E8(void *);
+void func_001385F8(s8 *);
+void func_00138690(void *);
+void func_001386A0(void *, s32);
+extern void func_00137A10(void **, void *);
+/* ER-290: by hand from m2c / ER-286's draft; the stores in a source order that sched1 turns into the game's (recipes 2.71:
+   a store that ends its register's life goes first, so the shared callback's first store waits behind the zero stores).
+   Names, types and offsets are Unconfirmed readings. */
+void func_001379A0(s8 *arg0) {
+    *(f32 *)(arg0 + 0xB4) = 0.6f;
+    *(void (**)(void *, void *))(arg0 + 0xC0) = func_00138540;
+    *(void (**)(void *))(arg0 + 0xE0) = func_001385E8;
+    *(s8 *)(arg0 + 0xE) = 0;
+    *(s8 *)(arg0 + 0xF) = 0;
+    *(s32 *)(arg0 + 0x28) = 0;
+    *(s32 *)(arg0 + 0x2C) = 0;
+    *(s32 *)(arg0 + 0x48) = 0;
+    *(void (**)(s8 *))(arg0 + 0xC4) = func_001385F8;
+    *(void (**)(s8 *))(arg0 + 0xC8) = func_001385F8;
+    *(void (**)(void *))(arg0 + 0xF8) = func_00138690;
+    *(void (**)(void *, s32))(arg0 + 0xCC) = func_001386A0;
+    func_00131000((char *)arg0, func_00137A10);
+}
 
 extern s32 func_00138800(void **arg0);
 extern void func_00138860(s8 *arg0, s32 arg1);
@@ -972,7 +995,6 @@ extern s32 func_001387C0(void *, f32 fparg0);
 extern s32 func_0012E568(s32, s32);
 extern s32 func_0012F938(void *arg0, s32 arg1);
 extern void func_00131000(char *, void *);
-extern void func_00137A10(void **, void *);
 
 /* ER-188: drafted with m2c (tools/m2c_bulk.py --plain), placed by ER-201; the frame array as s32 sp[8] (recipes 2.40); names, types and offsets are Unconfirmed readings. */
 void func_00138370(void **arg0, s8 *arg1) {
