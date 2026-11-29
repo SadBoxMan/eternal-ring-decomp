@@ -4166,7 +4166,17 @@ INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00355C20);
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00355C30);
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00181838);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00181A58);
+/* ER-286: from ER-188's m2c draft by hand (m2c dropped arg0 and passed 96.0f as an int), the store order found by
+   ordersearch (recipes 2.70); names, types and offsets are Unconfirmed readings. */
+void func_00181A58(char *arg0) {
+    func_0017CF10(arg0, 96.0f);
+    func_0017D328(arg0);
+    *(s32 *)(arg0 + 0x10) = 0x78;
+    *(s32 *)(arg0 + 4) = 1;
+    *(s32 *)(arg0 + 0x14) = 0;
+    *(s32 *)(arg0 + 0x18) = 0;
+    *(s8 *)(arg0 + 0x78) = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00181AA8);
 
@@ -4176,7 +4186,17 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00181CA8);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00181EF8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001822C0);
+/* ER-286: from ER-188's m2c draft by hand (m2c dropped arg0 and passed 96.0f as an int), the store order found by
+   ordersearch (recipes 2.70); names, types and offsets are Unconfirmed readings. */
+void func_001822C0(char *arg0) {
+    func_0017CF10(arg0, 96.0f);
+    func_0017D328(arg0);
+    *(s32 *)(arg0 + 0x10) = 0xC8;
+    *(s32 *)(arg0 + 4) = 1;
+    *(s32 *)(arg0 + 0x14) = 0;
+    *(s32 *)(arg0 + 0x18) = 0;
+    *(s8 *)(arg0 + 0x78) = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00182310);
 
@@ -4343,7 +4363,26 @@ void func_001866C8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001866F8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00186D70);
+/* ER-286: from ER-225's m2c draft by hand: the float zero and the 1 in locals (the game keeps 0.0 in $f1 and one $v0
+   for the three 1 stores), the byte store last and the store order found by ordersearch (recipes 2.70). Names,
+   types and offsets are Unconfirmed readings. */
+void func_00186D70(char *arg0) {
+    f32 z;
+    s32 n;
+
+    func_0017CF10(arg0, 96.0f);
+    func_0017D328(arg0);
+    z = 0.0f;
+    n = 1;
+    *(f32 *)(arg0 + 0x40) = 1.0f;
+    *(s32 *)(arg0 + 4) = n;
+    *(s32 *)(arg0 + 0x10) = n;
+    *(s32 *)(arg0 + 0x14) = 0;
+    *(s32 *)(arg0 + 0x18) = 0;
+    *(f32 *)(arg0 + 0x48) = z;
+    *(f32 *)(arg0 + 0x44) = z;
+    *(s8 *)(arg0 + 0x78) = n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00186DD8);
 
@@ -5612,7 +5651,26 @@ void func_0019A3E0(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019A408);
+/* ER-286: from ER-225's m2c draft by hand: the float zero and the 1 in locals (the game keeps 0.0 in $f1 and one $v0
+   for the three 1 stores), the byte store last and the store order found by ordersearch (recipes 2.70). Names,
+   types and offsets are Unconfirmed readings. */
+void func_0019A408(char *arg0) {
+    f32 z;
+    s32 n;
+
+    func_0017CF10(arg0, 96.0f);
+    func_0017D328(arg0);
+    z = 0.0f;
+    n = 1;
+    *(f32 *)(arg0 + 0x40) = 1.0f;
+    *(s32 *)(arg0 + 4) = n;
+    *(s32 *)(arg0 + 0x10) = n;
+    *(s32 *)(arg0 + 0x14) = 0;
+    *(s32 *)(arg0 + 0x18) = 0;
+    *(f32 *)(arg0 + 0x48) = z;
+    *(f32 *)(arg0 + 0x44) = z;
+    *(s8 *)(arg0 + 0x78) = n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019A470);
 
@@ -6699,7 +6757,16 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B1248);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B1578);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B1960);
+/* ER-286: from ER-188's m2c draft by hand (m2c dropped arg0 and passed 96.0f as an int), the store order found by
+   ordersearch (recipes 2.70); names, types and offsets are Unconfirmed readings. */
+void func_001B1960(char *arg0) {
+    func_0017CF10(arg0, 96.0f);
+    func_0017D328(arg0);
+    *(s32 *)(arg0 + 0x14) = 0;
+    *(s32 *)(arg0 + 4) = 1;
+    *(s32 *)(arg0 + 0x18) = 0;
+    *(s8 *)(arg0 + 0x78) = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B19A8);
 
