@@ -2795,7 +2795,7 @@
       "status": "Queued",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "ER-277",
+      "waits_on": "",
       "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
     },
     {
@@ -2941,6 +2941,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "ER-106 follow-up 2; docs/toolchain.md 5.2"
+    },
+    {
+      "code": "ER-295",
+      "title": "Hardware renderer first-start pipeline compile (ER-277 f1)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-277 follow-up b; ~90 s first start after a build"
     }
   ]
 }
