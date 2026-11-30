@@ -406,7 +406,7 @@ decomp.me site, psdevwiki.com, tcrf.net.
 | ISA / CPU defaults of the `ee` target (`-mips3`, R5900, EABI, single-float, 32-bit pointers) | **Confirmed** | e_flags, code; they are the target's defaults, so no flag is needed |
 | `-O2` | **Unconfirmed** (fits 3 of 3 functions; `-O1` does not) | section 3.2 |
 | `-G 8` (small data on) | **Unconfirmed** value; small data on is **Confirmed** (5,735 gp-relative accesses, `.sdata` / `.sbss` / `.lit4`) | `-G 0` gives different code |
-| `-fstrict-aliasing` | **In the build** (ruling `docs/decomp_recipes.md` 3.25, ER-264, Thu 26 Nov 2026; it withdrew ER-035's `-fno-strict-aliasing`, ruling 3.6, and made 3.24's per-file line for `text_00150878` redundant); this ee-gcc's `-O2` default, written out in `CFLAGS`. Reading (Unconfirmed): the game was built with the compiler's default | with two plain-C spellings (func_0012DB88's `0.0f` stores, func_00140A20's union access) the whole ELF is byte-identical under both settings, and 10 + 15 parked functions match only with it (recipes 2.63, 2.64); 3.6's evidence, func_0013DBC0, matches either way |
+| `-fstrict-aliasing` | **In the build** (ruling `docs/decomp_recipes.md` 3.25, ER-264, Thu 26 Nov 2026; it withdrew ER-035's `-fno-strict-aliasing`, ruling 3.6, and made 3.24's per-file line for `text_00150878` redundant); this ee-gcc's `-O2` default, written out in `CFLAGS`. Reading (Unconfirmed): the game was built with the compiler's default | with two plain-C spellings (func_0012DB88's `0.0f` stores, func_00140A20's union access) the whole ELF is byte-identical under both settings, and 10 + 15 parked functions match only with it (recipes 2.63, 2.64); 3.6's evidence, func_0013DBC0, matches either way (it needed the flag off only while edge LCM was on, 5.2) |
 | `-fno-edge-lcm` | **In the build** (ruling `docs/decomp_recipes.md` 3.11, ER-069, section 5.1); whether Sony passed it or its compiler predates the edge LCM is **Unconfirmed** | the game keeps loads after joins that this ee-gcc's default edge-based LCM removes; func_0012EEB0 matches only with it; the whole ELF stays byte-identical with it |
 | `-fomit-frame-pointer`, `-g` | **Unknown** | SSX Tricky's release flags (research.md §4) are a hypothesis only; `$fp` is used as a saved register (`s8`) in `main`, as MIPS GCC does at `-O` |
 | SDK libraries built with `-G 0` | **Unconfirmed** | 112 `lui $at; ori $at; mtc1` float constants (the no-small-data form of `li.s`) |
@@ -445,6 +445,81 @@ the same code. No compiler patch was needed, so `GCC_DIR` stays `ee-gcc-2.9-9911
 **Not understood yet:** func_00145D08's wrap loops (a field through a loaded pointer reloaded and stored on every
 pass, the pointer copied to `$v0` for the second loop) come out with neither setting in 4 source forms; with the
 flag `loop.c` keeps the field in a register in the loop. Not a counterexample (neither matches), but open.
+
+### 5.2 The alias model (ER-106, Sun 22 and Sun 29 Nov 2026; no ruling needed)
+
+ER-078 saw three alias effects in ER-031's files (recipes 2.22): (a) a global scalar does not alias a field reached
+through a pointer, (b) float and pointer / `s16` accesses do not alias, (c) two pointer arguments do not alias.
+**Result: (b) is the compiler's `-O2` default, strict aliasing, in the build since ruling 3.25; (a) is a source shape
+(a struct field or an index); (c) is not in the game, and `-fargument-noalias` is ruled out.** First pass on main
+f714a26 (22 Nov, before ruling 3.25), rechecked on ebeb762 (29 Nov). Scratch: `C:\rs\toolchain\er106\` (scripts
+`cmpflags2.sh`, `funcdiff.py`, `census_drafts.py`, `census_field.py`; results `census_a\`, `na2.txt`, `nag2.txt`);
+worktree `C:\rs\wt\er106`. Nothing in `src/`, the Makefile or the toolchain changed (scratch `CFLAGS` lines for the
+whole-ELF diagnostics were put back each time).
+
+**How this gcc decides that two memory accesses cannot alias (Confirmed in the source, b595ded tree).**
+`alias.c` `true_dependence` / `write_dependence_p` answer "no conflict" when one of these holds:
+
+| Test | When it fires | Effect |
+|---|---|---|
+| `DIFFERENT_ALIAS_SETS_P` | only with strict aliasing. The set comes from the access's type (`c-common.c` `c_get_alias_set`): `float`, each pointer type, `short`, `int` get their own sets (signed and unsigned share); `char`, a union member, a bit-field and a whole-struct access alias everything; a struct field gets the set of the field's type, not of the struct | (b) |
+| `RTX_UNCHANGING_P` read vs ordinary store | a `const` static or global (`expr.c`: `TREE_READONLY & TREE_STATIC`; a read through a pointer-to-const does not count) | recipes 2.21's `extern const` |
+| `base_alias_check` | two different symbols; a stack slot vs anything else; two different argument registers only with `-fargument-noalias` (arguments vs each other) or `-fargument-noalias-global` (also vs globals) | (c) |
+| `fixed_scalar_and_varying_struct_p` | a scalar at a fixed address (a global, `MEM_SCALAR_P`) vs a reference marked "in struct" at a varying address. `expr.c` marks a struct field (`COMPONENT_REF`), and an `INDIRECT_REF` whose address is a sum, i.e. an index `p[i]`; the cast form `*(float *)(p + 0x30)` is an `INDIRECT_REF` of a `NOP_EXPR` and is **not** marked; `*p` (no offset) is not either | (a) |
+
+`toplev.c` sets `flag_strict_aliasing = 1` at `-O2` (`gcc/ChangeLog`, 17 Aug 1998: "Enable -fstrict-aliasing for -O2
+and above").
+
+**(b): why ruling 3.6 once needed `-fno-strict-aliasing` (Confirmed): edge LCM.** func_0013DBC0 (the same C since
+ER-035, `2fd12a0`) reloads `*a0` after `*(float *)(q + 0x12C) = 2000.0f`, a store on one path only. The reload is
+partially redundant, so only the edge-based LCM (5.1) can delete it, and only if the float store does not kill it:
+
+| func_0013DBC0, masked compare (22 Nov tree) | `-fno-edge-lcm` (ruling 3.11) | `-fedge-lcm` (the build at ER-035) |
+|---|---|---|
+| `-fno-strict-aliasing` | MATCH | 1 word: the `jal` to func_0013E8C8, a `.text`-relative target in the file (reading: an earlier function changes size with edge LCM; not traced) |
+| `-fstrict-aliasing` | **MATCH** | 4 words: the reload `lw $v0, 0($s1)` replaced by a copy on the other edge |
+
+So the two rulings interact: once 3.11 was in, 3.6 had no evidence left, which ER-165 / ER-256 found independently
+(recipes 2.64) and ruling 3.25 settled. ER-106's census on the 22 Nov tree, m2c drafts compiled both ways (as ER-069):
+15 files (all but `text_001000C0` / `text_00150878`), 432 functions, 413 with a compiling draft (2,537 variants): 65
+change, 34 MATCH both ways, **3 only with strict aliasing** (func_0013F288, func_001431A0, func_00143230, all placed
+since), **0 only without**. Of the 8 drafts farther with the flag, 6 were one word farther, func_001CCF60 40 words off
+either way, and func_001387C0 matched both ways once its two stores were in the game's order (placed since). The
+same census over `text_001000C0` / `text_00150878` (1,613 functions, 9,083 variants) stopped at 4,750 variants when
+the session ended (23 Nov) and was not rerun: ruling 3.25 had settled the question.
+
+**(a) is a source shape (Confirmed by probe and census; recipes 2.56 / 2.60 found the struct-store half
+independently).** Probe with the build's flags, either aliasing setting: `*(float *)(a0 + 0x30) = v + 1;
+*(float *)(a0 + 0x34) = G * v;` keeps the load of the global `G` after the store; the struct field `a0->x30`, the
+index `((float *)a0)[12]` and `a0[12]` on a `float *` all load `G` first. Census of the 15 files with every draft's
+`M2C_FIELD` rewritten as an index (`((type *)p)[off / sizeof(type)]`), strict aliasing on both sides: **+4 MATCH, 0
+lost** (37 both ways), 14 closer, 3 farther. func_00142570, func_00144B28 and func_001493F8 matched with the index
+under either aliasing setting (all three placed since, by other cards); **func_0013AFC8 matches with the index form
+and the build's flags on ebeb762 too** (masked compare; 22 words with the cast form, 9 with the index form under
+`-fno-strict-aliasing`), still INCLUDE_ASM: a follow-up to place. The index spelling is plain C (no ruling, like the
+struct stores of 2.56). Reading (Unconfirmed): the original source used struct types for its objects.
+
+**(c) is not in the game; `-fargument-noalias` is ruled out (Confirmed).** Every `src/*.c` compiled with the build's
+flags (strict aliasing, the per-file `-fedge-lcm` of rulings 3.21 / 3.23) plus the candidate, `.s` assembled and
+compared per function, `.text`-relative addends masked (the script reproduces `build/src` byte for byte without a
+candidate):
+
+| Candidate, on ebeb762 | Placed C functions that change | Size |
+|---|---|---|
+| `-fargument-noalias` | **26** (incl. func_0012DB88, func_0013C750, func_0013EE58, func_00140B88, func_001459A8, func_0014FC68) | +8 bytes net: func_0013EE58, func_00140B88, func_00148EE8 +8 each, func_001459A8, func_0014FC68 -8 each |
+| `-fargument-noalias-global` | **114** | -48 bytes net (func_001BF260, for one, loses the game's reload of `8($a0)` after a store to `D_001FF100`) |
+
+The 8 bytes ER-078 saw on 22 Nov (whole ELF, `-fargument-noalias`) were func_00140B88 alone then: one extra
+instruction (an `arg1` float load and `arg0` stores reordered, `ld $ra` in both epilogues) plus the 8-byte alignment
+`nop`. The first moved symbol was func_00140C18 (at 0x00140C20, whole-ELF build on the 22 Nov tree); "func_00144308"
+was the first line of func_check's unsorted `MOVED` sample. func_0013D088, the function that suggested (c), was
+placed by ER-290 (29 Nov) under strict aliasing with no argument flag; on 22 Nov ER-106 had also matched it (masked)
+by writing case 0's stores `0x20`, `0x48`, `0x4C`: its "`arg1` vs `arg0`" words were store order plus type-based
+moves, not argument aliasing.
+
+Not verified: that the original build used the compiler's default aliasing (it fits; with `-fno-edge-lcm` few
+functions can tell); that its source used struct types (the effect is shown, not the source); run B of the census;
+the whole-ELF size of the two `-fargument-noalias` builds on ebeb762 (per-function words only).
 
 ## 6. What ER-003 (splat split) needs
 

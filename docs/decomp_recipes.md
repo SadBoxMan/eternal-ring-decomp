@@ -644,6 +644,13 @@ func_0013DF90 (6, 7 and 8 of the 11). Jump tables still open: func_0013AA28, fun
   9 -> 5 words with `-fstrict-aliasing`, which ruling 3.6's func_0013DBC0 forbids. The whole ELF built with
   `-fargument-noalias` is 8 bytes longer (first moved function func_00144308; not traced). Diagnostics only, nothing
   adopted.
+- **Settled by ER-106 (`docs/toolchain.md` 5.2) with ruling 3.25.** The type-based reorders are strict aliasing, the
+  compiler's `-O2` default (3.6 had needed the flag off only while edge LCM was on). Argument aliasing is not in the
+  game: `-fargument-noalias` changes 26 placed functions, `-global` 114; the 22 Nov 8 bytes were func_00140B88's extra
+  instruction plus alignment (first moved symbol func_00140C18, not func_00144308); func_0013D088 is placed without
+  it. The global-vs-field effect is C shape: a struct field (2.56) or an **index** (`((f32 *)p)[off / 4]`) is "in
+  struct" for `alias.c`, the cast `*(f32 *)(p + off)` is not; an m2c census with index-form fields gave +4 matches,
+  0 lost (func_0013AFC8 still matches that way, masked, and is still INCLUDE_ASM).
 
 **Parked (one-line causes; C in the dispatcher's notes folder `ER-078_087_c/`):**
 
