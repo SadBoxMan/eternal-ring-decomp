@@ -2909,11 +2909,11 @@
     {
       "code": "ER-291",
       "title": "Rescores with src callee declarations (ER-286 f3, optional)",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Started Mon 30 Nov 04:47 Eastern with ER-294 (local_4bb6f0da, Opus medium, worktree C:/rs/wt/er291)"
+      "notes": "m2c_bulk callee declarations as src/ has them (on by default, --no-src-decls); A/B 1,313 functions: +1 MATCH (func_00156A10), 0 lost; matching_tools 6.28"
     },
     {
       "code": "ER-292",
@@ -2936,11 +2936,11 @@
     {
       "code": "ER-294",
       "title": "m2c_bulk field-form option (ER-106 f2, optional)",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "With ER-291 (local_4bb6f0da)"
+      "notes": "m2c_bulk --field-form cast/index/struct (default cast); A/B: index 0/0, struct +7 MATCH 0 lost (6 plain); default open for LuciDin; matching_tools 6.28"
     },
     {
       "code": "ER-295",
