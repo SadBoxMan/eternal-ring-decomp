@@ -2091,7 +2091,32 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011C858);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011CB58);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011CE58);
+extern s32 D_001F5900 __attribute__((section(".data")));
+extern s32 D_001FF350 __attribute__((section(".data")));
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a 32-bit loop counter copied from the u16 count (recipes
+   2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0011CE58(void) {
+    s32 *var_16;
+    u16 temp_4;
+    s32 var_17;
+
+    temp_4 = (*(u16 *)((char *)D_0035B8F0 + 4));
+    var_16 = D_002488C0;
+    if (temp_4 != 0) {
+        var_17 = temp_4;
+        do {
+            if (!((*(u16 *)((char *)((*(void **)((char *)((*(s32 *)((char *)var_16 + 0))) + 0x11C))) + 0x1E4)) & 8)) {
+                (*(s32 **)((char *)var_16 + 0x130)) = &D_001F5900;
+                (*(s32 **)((char *)var_16 + 0x134)) = &D_001FF350;
+                func_001C9B18(var_16 + 68, &D_001F5900);
+                func_001C9B18(var_16 + 72, &D_001FF350);
+            }
+            var_17 -= 1;
+            var_16 += 96;
+        } while (var_17 != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011CEF8);
 
@@ -2916,7 +2941,22 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012B0D0);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012B180);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012B1B8);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; an int last parameter (the game does not sign-extend it;
+   this file's extern now says s32) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0012B1B8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 var_5;
+    s32 var_8;
+
+    var_5 = arg1;
+    if (arg2 >= var_5) {
+        var_8 = var_5 * 0xA0;
+        do {
+            var_5 += 1;
+            (*(s8 *)((char *)((var_8 + (*(s32 *)((char *)arg0 + 0xE0)))) + 0x8A)) = arg3;
+            var_8 += 0xA0;
+        } while (arg2 >= var_5);
+    }
+}
 
 extern void func_0012B240(void *, s32, s32, f32 fparg0);
 
@@ -5730,7 +5770,7 @@ void func_00133F28(void *arg0, s32 arg1) {
 extern void func_00134298(void *);
 extern void func_001342C8(void **);
 extern void func_00134310(s8 *);
-extern void func_0012B1B8(void *, s32, s32, s8);
+extern void func_0012B1B8(void *, s32, s32, s32);
 extern void func_00134070(s8 *);
 
 /* ER-286: from ER-188's m2c draft (rescored by ER-265), the store order found by ordersearch (recipes 2.70); names,

@@ -670,7 +670,22 @@ void func_00153428(void *arg0, f32 fparg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153440);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001534D8);
+extern s32 func_00131430(void *arg0, s32 arg1);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a for loop over the list with one && test (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+s32 func_001534D8(void *arg0) {
+    s32 n;
+    char *p;
+
+    n = 0;
+    for (p = *(char **)((char *)arg0 + 0xEC); p != NULL; p = *(char **)(p + 0xF0)) {
+        if (func_00131430(p, 0x30) != 0 && !(*(u8 *)(p + 0x5A) & 0x80)) {
+            n++;
+        }
+    }
+    return n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153538);
 
@@ -1717,7 +1732,24 @@ void func_00159578(char *a0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00159600);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00159748);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+void func_00159748(void *arg0) {
+    f32 temp_f1;
+
+    (*(s32 *)((char *)arg0 + 0xC)) = 0x3C;
+    (*(f32 *)((char *)arg0 + 0x70)) = (f32) (*(f32 *)((char *)arg0 + 0x30));
+    (*(f32 *)((char *)arg0 + 0x74)) = (f32) (*(f32 *)((char *)arg0 + 0x34));
+    (*(f32 *)((char *)arg0 + 0x78)) = (f32) (*(f32 *)((char *)arg0 + 0x28));
+    (*(f32 *)((char *)arg0 + 0x7C)) = func_001E3DE0((*(f32 *)((char *)arg0 + 0x20)));
+    (*(f32 *)((char *)arg0 + 0x80)) = func_001E3EC8((*(f32 *)((char *)arg0 + 0x20)));
+    (*(f32 *)((char *)arg0 + 0x84)) = func_001E3DE0((*(f32 *)((char *)arg0 + 0x24)));
+    (*(f32 *)((char *)arg0 + 0x88)) = func_001E3EC8((*(f32 *)((char *)arg0 + 0x24)));
+    temp_f1 = (*(f32 *)((char *)arg0 + 0x38));
+    (*(f32 *)((char *)arg0 + 0x34)) = temp_f1;
+    (*(f32 *)((char *)arg0 + 0x30)) = temp_f1;
+    (*(s8 *)((char *)arg0 + 2)) = 0;
+}
 
 void func_001597C8(void) {
 }
@@ -4082,7 +4114,28 @@ s32 func_0017CA10(char *arg0, char *arg1, f32 scale) {
     return n != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017CB10);
+extern void func_001BB750(void);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the s16 table entry, D_001FF890 in a pointer (its address
+   is used twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+s32 func_0017CB10(void *arg0, void *arg1, f32 fparg0) {
+    s32 temp_f1;
+    char *g;
+    u32 temp_4;
+
+    temp_4 = (u32) ((*(s32 *)((char *)arg0 + 0xC)) & 0x300) >> 8;
+    if (temp_4 == 1) {
+        func_0017D6F0((*(s32 *)((char *)arg0 + 0x70)), D_002029D0);
+    } else if (temp_4 == 2) {
+        func_0017D6B8((*(s32 *)((char *)arg0 + 0x70)), D_002029D0, arg1);
+    }
+    func_0017D6F0((*(s32 *)((char *)arg0 + 0x70)), D_00202A50);
+    func_001BB750();
+    temp_f1 = (s32) ((f32) *(s16 *)D_00202AD0 * fparg0);
+    g = (char *)D_001FF890;
+    *(u16 *)(g + 0x20E) += temp_f1;
+    return temp_f1 != 0;
+}
 
 extern s32 func_00120D08(void **, void *, s32);
 
