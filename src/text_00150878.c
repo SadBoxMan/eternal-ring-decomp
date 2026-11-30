@@ -3282,7 +3282,25 @@ void func_00165080(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001650E8);
+extern s32 func_00164CA0(void);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; returns func_00164CA0's value, as the file's extern (s32)
+   says; the 0x38 default chosen before the stores (recipes 2.72). Names, types and offsets are Unconfirmed
+   readings. */
+s32 func_001650E8(s32 arg0, s32 arg1) {
+    s32 t;
+
+    t = arg1 >> 16;
+    ((s8 *)D_0035C4C4)[1] = 0;
+    if (t == 0) {
+        t = 0x3C;
+    }
+    *(s16 *)((char *)D_0035C4C4 + 0xC) = arg1;
+    D_0035C4C4[0x2C / 4] = arg0;
+    *(s16 *)((char *)D_0035C4C4 + 0x38) = t;
+    ((s8 *)D_0035C4C4)[3] = 0;
+    return func_00164CA0();
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00165128);
 
