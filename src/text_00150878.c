@@ -3154,7 +3154,19 @@ void func_00165388(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00177858(arg0, arg1, buf);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001653E0);
+extern s32 D_01ADE610[];
+extern s32 D_0035C500;
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; an index loop over the table (recipes 2.71) (recipes
+   2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001653E0(s32 arg0) {
+    s32 i;
+
+    for (i = 0x7F; i >= 0; i--) {
+        D_01ADE610[i] = arg0 + i * 0x10;
+    }
+    D_0035C500 = arg0 + 0x800;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00165420);
 
@@ -4202,7 +4214,18 @@ void func_0017D710(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017D730);
+extern s32 D_0035C370;
+extern void *D_0034C320[];
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; an index loop with an int parameter (recipes 2.71)
+   (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0017D730(s32 arg0) {
+    s32 i;
+
+    for (i = 0; i < D_0035C370; i++) {
+        *(s16 *)((char *)D_0034C320[i] + 0x7A) = arg0;
+    }
+}
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; an int parameter (no sign extension) (recipes 2.72).
    Names, types and offsets are Unconfirmed readings. */
@@ -6235,7 +6258,27 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019EA50);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019EAD8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019EB60);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the null test returns first, the compare written t > 0
+   (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+f32 func_0019EB60(void *arg0) {
+    void **p;
+    char *q;
+    f32 t;
+    f32 v;
+
+    p = *(void ***)((char *)arg0 + 0x20);
+    if (p == NULL) {
+        return 1.0f;
+    }
+    q = *p;
+    t = *(f32 *)(q + 0x118);
+    if (t > 0.0f) {
+        v = t * 0.5f;
+    } else {
+        v = *(f32 *)(q + 0x114);
+    }
+    return v / 25.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019EBC0);
 

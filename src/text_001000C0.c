@@ -2566,7 +2566,16 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00127198);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001275B0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00127658);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the index read as a byte, the 0x214 store written first
+   (recipes 2.71) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00127658(void) {
+    f32 v;
+
+    v = *(f32 *)(*(char **)(D_0035B8A0 + 0x27C) + 4) + *(f32 *)((char *)D_001F0380 + (*(u8 *)&D_0035B810 << 6)) * 6.0f;
+    ((f32 *)D_0035B8A0)[133] = v;
+    ((f32 *)D_0035B8A0)[229] = v;
+    func_00115E48(0x3240, 0x80, 0x80, 0x13, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001276B0);
 
@@ -2974,7 +2983,23 @@ s32 func_0012BDA8(void *out, char *a1, float *pos) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012BEC8);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the clamp written with the lower test first, types as the
+   file's extern says (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+f32 func_0012BEC8(char *arg0, f32 arg1) {
+    f32 t;
+    f32 m;
+
+    t = *(f32 *)(arg0 + 0x84);
+    if (arg1 < t) {
+        arg1 = t;
+    } else {
+        m = t + *(f32 *)(*(char **)arg0 + 0x124);
+        if (m < arg1) {
+            arg1 = m;
+        }
+    }
+    return arg1;
+}
 
 /* ER-063 (parked by ER-034). Copies pos into v; if pos is farther than the radius at obj+0x12C from the point at
    a1+0x80 (func_001114E8: a distance), returns 1 and pulls v's x / z onto that radius; copies v to out when given

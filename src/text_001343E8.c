@@ -383,7 +383,17 @@ s32 func_00135740(s8 *arg0, void *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00135810);
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00135900);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the call before the pointer sum, types as the file's
+   extern says (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+f32 func_00135900(void *arg0, s32 arg1, f32 arg2) {
+    f32 r;
+    char *p;
+
+    r = func_00135958(arg0, arg2);
+    p = (char *)arg1 + 0x90;
+    func_001C9FE8(p, p, (char *)arg0 + 0x90);
+    return r;
+}
 
 extern float sqrtf(float);
 /* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
