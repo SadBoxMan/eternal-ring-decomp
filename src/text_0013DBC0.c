@@ -583,7 +583,7 @@ void func_0013EE58(char *arg0, char *arg1) {
     func_0013E990(arg0, arg1);
 }
 
-extern void func_0013F2D8(void *, s8);
+extern void func_0013F2D8(void *, s32);
 extern s32 func_0014FF38(void *arg0, s32 arg1);
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -685,7 +685,19 @@ void func_0013F288(void *arg0, s32 arg1, f32 fparg0) {
     *(f32 *)((char *)p + 0x58) = b + (*(f32 *)((char *)q + 0x48) - b) * fparg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_0013F2D8);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; an int parameter (no sign extension; this file's extern
+   now says s32, its callers pass constants), the pointer read again for each store (recipes 2.72). Names, types and
+   offsets are Unconfirmed readings. */
+void func_0013F2D8(void *arg0, s32 arg1) {
+    s8 t;
+
+    *(s8 *)((char *)arg0 + 0xF) = arg1;
+    t = arg1 != 0;
+    (*(char **)(*(char **)arg0 + 0xE0))[0x1C8] = t;
+    (*(char **)(*(char **)arg0 + 0xE0))[0x308] = t;
+    (*(char **)(*(char **)arg0 + 0xE0))[0x268] = t;
+    (*(char **)(*(char **)arg0 + 0xE0))[0x1668] = t;
+}
 
 extern void func_0013F368(s8 *arg0);
 extern void func_0013F3A0(void *arg0);
