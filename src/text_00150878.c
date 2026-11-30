@@ -1864,7 +1864,27 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015A6E0);
 void func_0015A7F8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015A800);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb with restarts
+   (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0015A800(void *arg0) {
+    f32 temp_f7;
+    f32 temp_f8;
+    s32 temp_3;
+
+    (*(s8 *)((char *)arg0 + 2)) = 0;
+    temp_f8 = (*(f32 *)((char *)arg0 + 0x30));
+    (*(f32 *)((char *)arg0 + 0x20)) = (f32) -(*(f32 *)((char *)arg0 + 0x20));
+    temp_3 = (*(s32 *)((char *)arg0 + 0x50));
+    (*(f32 *)((char *)arg0 + 0x70)) = (f32) (((*(f32 *)((char *)arg0 + 0x34)) - temp_f8) / (f32) temp_3);
+    (*(s32 *)((char *)arg0 + 0xC)) = temp_3;
+    temp_f7 = (f32) (temp_3 - (*(s32 *)((char *)arg0 + 0x54)));
+    (*(f32 *)((char *)arg0 + 0x84)) = (f32) (((*(f32 *)((char *)arg0 + 0x84)) - (*(f32 *)((char *)arg0 + 0x40))) / temp_f7);
+    (*(f32 *)((char *)arg0 + 0x88)) = (f32) (((*(f32 *)((char *)arg0 + 0x88)) - (*(f32 *)((char *)arg0 + 0x44))) / temp_f7);
+    (*(f32 *)((char *)arg0 + 0x8C)) = (f32) (((*(f32 *)((char *)arg0 + 0x8C)) - (*(f32 *)((char *)arg0 + 0x48))) / temp_f7);
+    (*(f32 *)((char *)arg0 + 0x34)) = temp_f8;
+    (*(f32 *)((char *)arg0 + 0x38)) = temp_f8;
+    (*(f32 *)((char *)arg0 + 0x4C)) = 128.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015A8B8);
 
@@ -4355,7 +4375,14 @@ void func_0017DB98(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017DBE8);
+extern void (*D_0034C0E0[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0017DBE8(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C0E0[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern s32 func_00165170(s16, s32, void *, f32);
 extern s32 func_001651C0(s16, s32, s32, f32);
@@ -4390,7 +4417,14 @@ void func_0017E578(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017E5C8);
+extern void (*D_0034C0F0[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0017E5C8(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C0F0[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -4499,7 +4533,14 @@ void func_00181210(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001812C8);
+extern void (*D_0034C100[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001812C8(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C100[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00181310);
 
@@ -4539,7 +4580,14 @@ void func_00181A58(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00181AA8);
+extern void (*D_0034C110[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00181AA8(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C110[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00181AF0);
 
@@ -4559,7 +4607,14 @@ void func_001822C0(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00182310);
+extern void (*D_0034C120[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00182310(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C120[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern const Vec4A D_00355BD0;
 extern const Vec4A D_00355BE0;
@@ -4791,7 +4846,14 @@ void func_00187F78(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00187FD8);
+extern void (*D_0034C168[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00187FD8(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C168[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -4822,7 +4884,14 @@ void func_001882B8(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00188308);
+extern void (*D_0034C170[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00188308(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C170[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -4906,7 +4975,14 @@ void func_001898F0(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00189948);
+extern void (*D_0034C190[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00189948(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C190[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -5305,7 +5381,14 @@ void func_001901A0(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001901F0);
+extern void (*D_0034C1E8[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001901F0(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C1E8[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -5338,7 +5421,14 @@ void func_00190688(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001906D8);
+extern void (*D_0034C1F8[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001906D8(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C1F8[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -5391,7 +5481,14 @@ void func_001918B8(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00191908);
+extern void (*D_0034C208[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00191908(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C208[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -5928,7 +6025,14 @@ void func_001984E8(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00198538);
+extern void (*D_0034C2A0[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00198538(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C2A0[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -6015,7 +6119,14 @@ void func_00199660(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00199718);
+extern void (*D_0034C2C0[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00199718(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C2C0[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00199760);
 
@@ -6879,7 +6990,14 @@ void func_001ABB20(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001ABB70);
+extern void (*D_0034C730[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001ABB70(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C730[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -6911,7 +7029,14 @@ void func_001AC158(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AC1A8);
+extern void (*D_0034C740[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001AC1A8(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C740[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -6944,7 +7069,14 @@ void func_001AC938(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AC988);
+extern void (*D_0034C750[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001AC988(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C750[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -7016,7 +7148,14 @@ void func_001AE440(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AE490);
+extern void (*D_0034C778[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001AE490(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C778[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -7153,7 +7292,14 @@ void func_001B0600(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B0650);
+extern void (*D_0034C790[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001B0650(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C790[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -7187,7 +7333,14 @@ void func_001B1198(char *arg0) {
     func_00165170(0x1F4, 0x3C006C, arg0 + 0x50, 2560.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B1200);
+extern void (*D_0034C7A0[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001B1200(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C7A0[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B1248);
 
@@ -7204,7 +7357,14 @@ void func_001B1960(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B19A8);
+extern void (*D_0034C7A8[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001B19A8(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C7A8[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B19F0);
 
@@ -7222,7 +7382,14 @@ void func_001B2230(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B2280);
+extern void (*D_0034C7B8[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001B2280(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C7B8[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -7254,7 +7421,14 @@ void func_001B2E28(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B2E78);
+extern void (*D_0034C810[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001B2E78(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C810[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -7371,7 +7545,14 @@ void func_001B4DA8(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B4DF8);
+extern void (*D_0034C838[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001B4DF8(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C838[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -7405,7 +7586,14 @@ void func_001B5298(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B52F0);
+extern void (*D_0034C848[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001B52F0(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C848[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -7481,7 +7669,14 @@ void func_001B6610(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B6660);
+extern void (*D_0034C850[])(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the state handler called through its table with one
+   argument (m2c passed the pointer twice) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001B6660(void *arg0) {
+    func_0017D2D0(arg0);
+    D_0034C850[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -7804,7 +7999,21 @@ s32 func_001B9918(void *arg0, f32 *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B9938);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B99B0);
+extern const Vec4A D_00356020;
+extern const Vec4A D_003560D0;
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; two .rodata vectors copied into a Vec4A frame (ruling
+   3.15) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001B99B0(void *arg0) {
+    Vec4A v[2];
+
+    v[0] = D_00356020;
+    D_00248880[0] = 0xA;
+    v[1] = D_003560D0;
+    D_00248880[1] = 0;
+    D_00248880[7] = 0;
+    *(s32 *)((char *)arg0 + 0x18) = func_00158AD8(0x22, 9, (char *)arg0 + 0x50, (char *)arg0 + 0x60, &v[0], &v[1]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B9A38);
 
