@@ -1671,7 +1671,47 @@ void func_00142118(char *arg0, char *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_001423E0);
+extern void func_00142570(void *arg0);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70), found by a return / break subset search (recipes 2.72). Names, types and offsets are
+   Unconfirmed readings. */
+void func_001423E0(void **arg0, void *arg1) {
+    f32 temp_f0;
+    s16 temp_17;
+
+    temp_17 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_17) {                              /* irregular */
+    case 0:
+        func_00130CE0((s8 *) arg0, 4.0f);
+        func_00142570(arg0);
+        func_0012F9C0(arg0, 2);
+        (*(s8 *)((char *)arg0 + 8)) = 0;
+        (*(s16 *)((char *)arg0 + 0x6C)) = 0;
+        (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        break;
+    case 1:
+        if ((func_0012F8C8(arg0, 9, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0xC, 0, 0.3f) != 0) && ((*(s8 *)((char *)arg0 + 8)) == 0) && (func_0012FC38(arg0, 0, 1, 0x3E7) != 0)) {
+            (*(s8 *)((char *)arg0 + 8)) = (s8) temp_17;
+        }
+        (*(f32 *)((char *)arg1 + 0x90)) = (f32) ((*(f32 *)((char *)arg1 + 0x90)) + (*(f32 *)((char *)arg0 + 0x90)));
+        (*(f32 *)((char *)arg1 + 0x98)) = (f32) ((*(f32 *)((char *)arg1 + 0x98)) + (*(f32 *)((char *)arg0 + 0x98)));
+        temp_f0 = (*(f32 *)((char *)arg0 + 0x94)) + (*(f32 *)((char *)arg0 + 0xB0));
+        (*(f32 *)((char *)arg0 + 0x94)) = temp_f0;
+        if (func_0012D9B8(arg0, temp_f0) != 0) {
+            (*(s16 *)((char *)arg0 + 0x6C)) = 0;
+            (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+            break;
+        }
+        break;
+    case 2:
+        if (func_0012F8C8(arg0, 0xA, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 4, 0, 0.35f) != 0) {
+            func_00131000((s8 *) arg0, func_00142118);
+            return;
+        }
+        break;
+    }
+}
 
 extern const f32 D_0035BC0C;
 extern const f32 D_0035BC10;

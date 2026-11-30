@@ -267,21 +267,57 @@ void func_00134BB0(s8 *arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00134DB0);
-
 extern s32 func_0012B930(char *, s32, s32, s32, s16, f32, s32);
+extern float func_00130D00(char *, float);
+extern void func_00134F70(s8 *, void *);
+extern void func_00135158();
+extern s32 func_00135810(s8 *, void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70), found by a return / break subset search (recipes 2.72). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00134DB0(s8 *arg0, void *arg1) {
+    s16 temp_3;
+
+    temp_3 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_3) {                               /* irregular */
+    case 0:
+        func_0012B6B0((void **) arg0, 0, 0xC, 0.5f, 1);
+        func_0012B930(arg0, 1, 0, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0xF, 0.1f, 1);
+        if (func_00130D00(arg0, 5.0f) <= 0.08726647f) {
+            (*(s8 *)((char *)arg0 + 0xE)) = 1;
+            (*(s32 *)((char *)arg0 + 0x90)) = 0;
+            (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+            (*(s32 *)((char *)arg0 + 0x94)) = 0;
+            (*(s32 *)((char *)arg0 + 0x98)) = 0;
+            (*(s32 *)((char *)arg0 + 0x9C)) = 0;
+            (*(s16 *)((char *)arg0 + 0x6C)) = 0;
+        } else {
+            (*(s8 *)((char *)arg0 + 0xE)) = 0;
+        }
+        func_00131140(arg0, func_00134BB0, func_00134BB0, NULL, NULL, func_00135158);
+        break;
+    case 1:
+        func_0012B930(arg0, 0, 1, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0xA, 0.25f, 1);
+        func_0012B930(arg0, 1, 1, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0xA, 0.25f, 1);
+        if (func_00135810(arg0, arg1) == 0) {
+            func_00131000(arg0, func_00135158);
+            break;
+        }
+        func_00131140(arg0, func_00134F70, func_00134F70, func_00134F70, NULL, func_00135158);
+        return;
+    }
+}
+
 s32 func_0012BA30(void *, s32, s32);
 extern void func_0012B540(void *, s32, s32, s32);
-extern s32 func_00135810(s8 *, void *);
 extern f32 func_00135958(void *arg0, f32 fparg0);
-extern void func_00135158();
 
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00134F70);
 
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00135158);
 
 extern s32 func_0012B890(void **arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, f32 fparg0, s32 arg5);
-extern float func_00130D00(char *, float);
 extern void func_00134958(void **, void *);
 
 /* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -1005,7 +1041,52 @@ INCLUDE_RODATA("asm/nonmatchings/text_001343E8", D_00354720);
 
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00137CE0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_001381D0);
+extern s32 func_0012FBE8(void **arg0, s32 arg1);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70), found by a return / break subset search (recipes 2.72). Names, types and offsets are
+   Unconfirmed readings. */
+void func_001381D0(s8 *arg0, void *arg1) {
+    s16 temp_3;
+
+    temp_3 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_3) {                               /* irregular */
+    case 0:
+        func_0012F9C0((void **) arg0, 1);
+        (*(s8 *)((char *)arg0 + 0xF)) = 1;
+        (*(s8 *)((char *)arg0 + 8)) = 0;
+        (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        /* fallthrough */
+    case 1:
+        if ((func_0012F8C8((void **) arg0, 0x10, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 8, 0, 0.3f) != 0) && ((u16) (*(u16 *)((char *)((*(void **)((char *)arg1 + 0xE0))) + 0x8C)) >= 0x14U)) {
+            if (func_00130780(arg0) == 0) {
+                func_0012F9C0((void **) arg0, 0);
+                (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+            } else {
+                (*(s16 *)((char *)arg0 + 0x6E)) = 3;
+            }
+            break;
+        }
+        func_00130CE0(arg0, 20.0f);
+        break;
+    case 2:
+        if ((*(s8 *)((char *)arg0 + 8)) == 0) {
+            if (((u32) ((*(u16 *)((char *)((*(void **)((char *)arg1 + 0xE0))) + 0x26C)) - 0x1E) < 0xEU) && (func_0012FBE8((void **) arg0, 0) != 0)) {
+                (*(s8 *)((char *)arg0 + 8)) = 1;
+            }
+        }
+        if (func_0012F938(arg1, 0x10) != 0) {
+            (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+            break;
+        }
+        break;
+    case 3:
+        (*(s8 *)((char *)arg0 + 0xF)) = 0;
+        (*(s8 *)((char *)arg0 + 0xE)) = 0;
+        func_00131000(arg0, func_00137A10);
+        return;
+    }
+}
 
 extern void func_00138370();
 extern s32 func_0012F9C0(void **, s32);

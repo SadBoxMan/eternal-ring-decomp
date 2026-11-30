@@ -73,7 +73,46 @@ void func_00150A30(s8 *arg0, void *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00150B08);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00150C00);
+extern s32 func_0012E3B0(void **, s32 *, s32);
+extern int func_0012E568(int, int);
+extern s32 func_0012F9C0(void **, s32);
+extern s32 func_00151670(void *);
+extern void func_001516E8(void **arg0, s32 arg1, s32 arg2, s32 arg3);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70), found by a return / break subset search (recipes 2.72). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00150C00(s8 *arg0, void *arg1) {
+    s16 temp_3;
+
+    func_00151330(arg0, (*(s16 *)((char *)arg0 + 0x6E)) != 0);
+    temp_3 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_3) {                               /* irregular */
+    case 0:
+        (*(s8 *)((char *)arg0 + 0xD)) = 1;
+        func_0012F9C0((void **) arg0, 3);
+        (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        /* fallthrough */
+    case 1:
+        if (func_0012B890((void **) arg0, 0, 8, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0x14, 0.1f, 0) != 0) {
+            if (func_0012BA30(arg1, 0, 8) != 0) {
+                (*(s16 *)((char *)arg0 + 0x6C)) = 0;
+                (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+                break;
+            }
+        } else {
+            break;
+        }
+        break;
+    case 2:
+        if (((*(s16 *)((char *)arg0 + 0x6C)) >= 0x79) || (func_00151670(arg0) != 0)) {
+            func_001516E8((void **) arg0, 9, 0x97, 0);
+            func_0012E3B0(arg0, (s32) func_00150B08, func_0012E568(0x14, 0x28));
+            return;
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00150D40);
 
@@ -83,7 +122,6 @@ extern void func_00130D68(char *arg0, f32 arg4, s32 arg1, s32 arg2, void *arg3);
 extern float func_0012E820(char *, float, float);
 extern f32 D_0035BF54;
 extern void func_00151040(void *, f32 fparg0);
-extern s32 func_0012F9C0(void **, s32);
 
 /* ER-225: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00150EF8(void **arg0, void *arg1) {
@@ -237,13 +275,73 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00151810);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00151998);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00151AA8);
+extern void func_00130FE0(void *, void *);
+extern s32 func_00131498(void);
+extern void func_00151B60(void **, void *);
+extern void func_00151D00(void **, void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70), found by a return / break subset search (recipes 2.72). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00151AA8(s8 *arg0, void *arg1) {
+    s16 temp_3;
+
+    temp_3 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_3) {                               /* irregular */
+    case 0:
+        (*(s16 *)((char *)arg0 + 0x74)) = func_0012E568(0x1E, 0x3C);
+        (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        break;
+    case 1:
+        if (func_0012BA30(arg1, 0, 0) != 0) {
+            if (func_00131498() >= 0x33) {
+                func_00130FE0(arg0, func_00151D00);
+                break;
+            }
+            func_00130FE0(arg0, func_00151B60);
+            return;
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00151B60);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00151D00);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00151E70);
+extern f32 D_0035BF88;
+extern s32 func_0012B7C0(void **, u32, s32, s32, s16, s32, f32 fparg0);
+extern s32 func_0012FA18(void *, s32, float);
+extern void func_00151F68(void **arg0, void *arg1);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70), found by a return / break subset search (recipes 2.72). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00151E70(s8 *arg0, void *arg1) {
+    s16 temp_17;
+
+    temp_17 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_17) {                              /* irregular */
+    case 0:
+        (*(s8 *)((char *)arg0 + 0xF)) = 0;
+        if (func_0012B7C0((void **) arg0, 5U, 0xC, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0x1E, 0, 0.2f) != 0) {
+            func_0012FA18(arg0, 3, D_0035BF88);
+            (*(s16 *)((char *)arg0 + 0x6C)) = 0;
+            (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        }
+        break;
+    case 1:
+        if ((*(s16 *)((char *)arg0 + 0x6C)) == 0x3F) {
+            func_0012FA18(arg0, 3, D_0035BF88);
+        }
+        if (func_0012BA30(arg1, 0, 0xC) != 0) {
+            (*(s8 *)((char *)arg0 + 0xF)) = (s8) temp_17;
+            func_00131000(arg0, func_00151F68);
+            return;
+        }
+        break;
+    }
+}
 
 extern const f32 D_0035BFA8;
 extern const f32 D_0035BFB0;
@@ -333,7 +431,6 @@ void func_001522B8(char *arg0, char *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001523B0);
 
-extern int func_0012E568(int, int);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 s32 func_001524D8(void) {
@@ -794,7 +891,6 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153798);
 
 extern s32 func_00131470(void *, s32);
 extern s32 func_0012FAE8(void *, int, int, int, float);
-extern void func_00130FE0(void *, void *);
 extern void func_001539A8(void *, s32);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -967,7 +1063,6 @@ void func_00153FD0(s8 *arg0) {
     func_00131000(arg0, func_00154050);
 }
 
-extern s32 func_0012B7C0(void **, u32, s32, s32, s16, s32, f32 fparg0);
 extern void func_001540C0(s8 *, void *);
 /* ER-098: by hand from the m2c draft (tools/m2c_bulk.py, recipes 2.20); names, types and offsets are Unconfirmed readings. */
 void func_00154050(char *arg0) {
@@ -1098,7 +1193,6 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00154A70);
 extern s32 func_00155BF0(void **, s32 *, s32);
 extern void func_00154BD0();
 extern s8 func_00155B58(void *arg0);
-extern s32 func_0012E3B0(void **, s32 *, s32);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00154B38(void **arg0) {
@@ -1338,7 +1432,41 @@ void func_00156AF8(void **arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00156B60);
+extern void func_00157018(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70), found by a return / break subset search (recipes 2.72). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00156B60(void **arg0, void *arg1) {
+    s16 temp_3;
+
+    temp_3 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_3) {                               /* irregular */
+    case 0:
+        func_00157708(arg0, (s32) func_00157018);
+        func_0012FA18(arg0, 1, 1e+05f);
+        (*(s8 *)((char *)arg0 + 0xF)) = 0;
+        (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        /* fallthrough */
+    case 1:
+        if (func_0012B7C0(arg0, 0xFU, 2, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0xA, 0, 0.3f) != 0) {
+            if ((*(u16 *)((char *)((*(void **)((char *)arg1 + 0xE0))) + 0x76C)) == 0x4E) {
+                func_0012FA18(arg0, 6, 1e+05f);
+            }
+            if (func_0012F938(arg1, 2) != 0) {
+                (*(s16 *)((char *)arg0 + 0x6C)) = 0;
+                (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+            }
+        }
+        break;
+    case 2:
+        if ((*(s16 *)((char *)arg0 + 0x6C)) >= 0x5B) {
+            func_001321E8(arg0);
+            return;
+        }
+        break;
+    }
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00156C88(void *arg0, void *arg1) {
@@ -3308,9 +3436,47 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00165170);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001651C0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00165218);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; s32 returning func_00164CA0's value, as its sibling
+   func_001650E8 is declared (LuciDin's go, ER-289 session) (recipes 2.72). Names, types and offsets are Unconfirmed
+   readings. */
+s32 func_00165218(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
+    (*(s8 *)((char *)D_0035C4C4 + 1)) = 1;
+    (*(s16 *)((char *)D_0035C4C4 + 0xC)) = arg1;
+    (*(s32 *)((char *)D_0035C4C4 + 0x2C)) = arg0;
+    if (arg2 != 0) {
+        (*(s16 *)((char *)D_0035C4C4 + 0x38)) = arg2;
+    } else {
+        (*(s16 *)((char *)D_0035C4C4 + 0x38)) = 0x3C;
+    }
+    (*(s8 *)((char *)D_0035C4C4 + 3)) = 0;
+    (*(f32 *)((char *)D_0035C4C4 + 8)) = fparg3;
+    (*(f32 *)((char *)D_0035C4C4 + 0x10)) = fparg0;
+    (*(f32 *)((char *)D_0035C4C4 + 0x14)) = fparg1;
+    (*(f32 *)((char *)D_0035C4C4 + 0x18)) = fparg2;
+    (*(s32 *)((char *)D_0035C4C4 + 4)) = 0;
+    return func_00164CA0();
+}
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00165280);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; s32 returning func_00164CA0's value, as its sibling
+   func_001650E8 is declared (LuciDin's go, ER-289 session) (recipes 2.72). Names, types and offsets are Unconfirmed
+   readings. */
+s32 func_00165280(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
+    (*(s8 *)((char *)D_0035C4C4 + 1)) = 2;
+    (*(s16 *)((char *)D_0035C4C4 + 0xC)) = arg1;
+    (*(s32 *)((char *)D_0035C4C4 + 0x2C)) = arg0;
+    if (arg2 != 0) {
+        (*(s16 *)((char *)D_0035C4C4 + 0x38)) = arg2;
+    } else {
+        (*(s16 *)((char *)D_0035C4C4 + 0x38)) = 0x3C;
+    }
+    (*(s8 *)((char *)D_0035C4C4 + 3)) = 1;
+    (*(f32 *)((char *)D_0035C4C4 + 8)) = fparg3;
+    (*(f32 *)((char *)D_0035C4C4 + 0x10)) = fparg0;
+    (*(f32 *)((char *)D_0035C4C4 + 0x14)) = fparg1;
+    (*(f32 *)((char *)D_0035C4C4 + 0x18)) = fparg2;
+    (*(s32 *)((char *)D_0035C4C4 + 4)) = 0;
+    return func_00164CA0();
+}
 
 extern s8 D_001FFA26[];
 /* ER-098: by hand from the m2c draft (tools/m2c_bulk.py, recipes 2.20); names, types and offsets are Unconfirmed readings. */

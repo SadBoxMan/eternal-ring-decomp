@@ -5696,7 +5696,40 @@ void func_001336E0(s8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00133750);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70), found by a return / break subset search (recipes 2.72). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00133750(s8 *arg0, s32 arg1) {
+    s16 temp_3;
+    s32 temp_2;
+    s32 temp_hi;
+
+    temp_3 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_3) {                               /* irregular */
+    case 0:
+        func_0012F7E0((void *) arg1, 0, 1);
+        (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        break;
+    case 1:
+        if (func_0012F938((void *) arg1, 0) != 0) {
+            func_0012F8A0((void **) arg0, 1, 1, 0.3f);
+            temp_hi = func_001E9C70() % 30;
+            (*(f32 *)((char *)arg0 + 0x30)) = -3.0f;
+            (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+            (*(s32 *)((char *)arg0 + 0x10)) = (s32) (temp_hi + 0xA);
+        }
+        break;
+    case 2:
+        temp_2 = (*(s32 *)((char *)arg0 + 0x10)) - 1;
+        (*(s32 *)((char *)arg0 + 0x10)) = temp_2;
+        if (temp_2 > 0) {
+            func_0012D388(arg1, (*(f32 *)((char *)arg0 + 0x30)));
+            break;
+        }
+        func_00131000(arg0, func_00132CF8);
+        return;
+    }
+}
 
 extern void func_0012D3B8(char *, f32, f32);
 
