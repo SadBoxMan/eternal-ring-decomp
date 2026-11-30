@@ -1397,12 +1397,27 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00156678);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00156890);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00156A10);
+extern float func_00111480(float *, char *);
+extern f32 D_0035C134;
+extern void func_00157708(void *arg0, s32 arg1);
+extern void func_00156F80(void *arg0);
+
+/* ER-289: ER-291's plain m2c MATCH (tools/m2c_bulk.py --plain, relayed by DISP-07), prototypes above it. Names, types
+   and offsets are Unconfirmed readings. */
+s32 func_00156A10(void **arg0, s8 *arg1) {
+    if (!(func_00111480(*(s32 *)((char *)(*arg0) + 0xE0) + 0xE90, arg1) <= D_0035C134)) {
+        if (func_00111480(*(s32 *)((char *)(*arg0) + 0xE0) + 0xF30, arg1) <= D_0035C134) {
+            goto block_3;
+        }
+    } else {
+block_3:
+        func_00157708(arg0, (s32) func_00156F80);
+    }
+    return 1;
+}
 
 extern void func_00156E08(void *);
 extern void func_00156CA0(void **arg0);
-extern void func_00156F80(void *arg0);
-extern void func_00157708(void *arg0, s32 arg1);
 extern void func_00156D18(void **);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -1740,7 +1755,6 @@ void func_001585B8(void *arg0) {
     *(s32 *)((char *)arg0 + 0x30) = (s32) *(s32 *)((char *)arg0 + 0xC);
 }
 
-extern float func_00111480(float *, char *);
 extern void func_001CA018(void *, void *, void *);
 extern void func_001D73D0(void *, void *);
 extern void func_001CA048(void *, void *, f32);

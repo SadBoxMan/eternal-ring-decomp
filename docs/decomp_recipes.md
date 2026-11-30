@@ -2346,6 +2346,8 @@ detached worktree `C:\rs\wt\er289s` was the scoring root, so that a commit's cle
 | **Callee declarations as `src/` writes them** (2.70) moved few drafts: 6 of 172 improved, one to a MATCH (func_0010CE20 with func_001D75C8 `void`); prototypes that use a file's own typedefs cannot go into a scratch header | func_0010CE20 |
 | **splat's order check reads `void *func_X(` as the name `*func_X`**: write a pointer-returning definition as `void* func_X(` (or the split fails) | func_0012C500 |
 
+Also placed: ER-291's relayed plain m2c MATCH func_00156A10 (commit `d1ca887`, 140 bytes; the message says 132), with func_00111480 / func_00157708 declared above it.
+
 Readings (Unconfirmed): every name, type and offset of the placed C; func_00165218 / func_00165280 returning
 func_00164CA0's value (LuciDin's go in the ER-289 session; their sibling func_001650E8 is declared `s32` by the
 file); func_00163FC8 `void` (the file's later extern changed from `s32` to `void`, as `text_001000C0` declares it);
