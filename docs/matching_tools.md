@@ -209,6 +209,8 @@ python -I tools/m2c_bulk.py --list picks.txt                     one name per li
                                                                  draft; ER-188's keep rule for the draft fixes (6.23)
    [--no-rodata-vec] [--no-extra-stores]                         skip the .rodata vector copy fix / the rescue of
                                                                  m2c's `/* extra? */` arguments (6.24)
+   [--no-src-decls]                                              callee prototypes as before ER-291 (6.28)
+   [--field-form cast|index|struct]                              spelling of M2C_FIELD when compiled (6.28; default cast)
 python -I tools/sdata_consts.py [--all] [--names D_X ...]        census of the never-stored .sdata floats (6.10)
 python -I tools/m2c_bulk.py --rerun-diffs build/m2c_bulk/<label> --chunk 8 --plain    an earlier run's same-size DIFFs in small lists (6.6)
 ```
@@ -1499,6 +1501,65 @@ All 4 placed (commit `6a39c6d`, make regress PASS, 476 bytes). Near misses of th
 words; func_001516E8 4 (11 at ER-162's rescore: frame array typed `f32`), func_00151670 4, func_001539A8 4,
 func_00164068 5, func_001A0C60 5, func_001C8600 5, func_001C6720 7, func_001C6F90 / func_001C8758 3. Not worked by
 hand (the weekly bar); func_0015C020 (ER-162: needs a fresh draft) is not among them.
+
+### 6.28 Callee declarations as the `src/` files have them; field forms (ER-291 + ER-294, Mon 30 Nov 2026)
+
+Written by ER-291 (Opus 5.5, medium). Worktree `C:\rs\wt\er291` (branch `er-291` from main `6f73607`); runs and
+drafts (game code, not in git) in `C:\rs\wt\er291_runs\` (`NOTES.md`, comparison script `abcmp.py`, reports
+`AB_sd.txt`, `AC_index.txt`, `AD_struct.txt`).
+
+**ER-291, on by default (`--no-src-decls` turns it off).** Recipes 2.70's last row: an `M2C_UNK` (int-returning)
+callee in a draft moved a constant from `$v0` to `$v1`; with the `void` that `src/` declares, the function matched.
+Three changes, all off with the flag:
+
+1. the `src` context also takes the top-level prototype lines without `extern` (`void func_X(void *);`, which
+   `--plain` already counted since ER-160, 6.12); they were missing, so m2c drafted such callees `M2C_UNK`;
+2. **the target's own file first**: 435 functions are declared differently in different `src/` files and the context
+   keeps the first (`text_001000C0` before `text_00150878`); each draft's m2c context and prototypes header now give
+   every function the target's own file declares that file's line (`own_file_decls`: extern lines, prototype lines,
+   definitions; a line with a type the context does not know is left out, as before). A `harvest minus void`
+   context never drops such a line;
+3. **a `src decls` form** under each context, tried first: m2c's own prototypes in the draft (`M2C_UNK func_X(..);
+   /* extern */`, for callees its context did not declare: the `none` context, `harvest minus void`) replaced by the
+   `src/` declaration (own file first, then the context's), the others with the game's return types as the `rt`
+   form does (Notes `draft prototypes as src/ declares them: func_X`, context label `..., src decls`). m2c runs once
+   for all forms.
+
+**ER-294, `--field-form cast|index|struct`, default `cast`.** The spelling of m2c's `M2C_FIELD(e, T *, off)`
+whenever a draft is compiled, and in the kept draft and the `--plain` file (docs/toolchain.md 5.2: a cast of a byte
+sum is not "in struct" for alias.c): `index` writes `((T *)e)[off / sizeof(T)]` (at offset 0 this folds to `*p`,
+which is not marked either), `struct` writes `((struct { s8 _p[off]; T x; } *)e)->x` (a COMPONENT_REF, marked at
+every offset; the anonymous struct is Unofficial). Only where `off` is a literal multiple of `sizeof(T)` and T is a
+known scalar or a pointer; other fields keep `M2C_FIELD`. Applied at compile time, so the variants that read
+`M2C_FIELD` (store orders, global base, `.rodata` vectors) work as before.
+
+**A/B** (Mon 30 Nov 2026, 04:51-06:40 Eastern): the INCLUDE_ASM functions of the five largest files
+(`text_00150878`, `text_001000C0`, `text_0013DBC0`, `text_001C9B18`, `text_001343E8`), 1,313 functions,
+`--par 4 --gcc-timeout 30`, harvest context, no `--plain`; two or three runs at a time (2,278-2,976 s each).
+Masked compares (ruling 3.1: not proof).
+
+| Run (label) | MATCH | Gained / lost vs A | Compiles | Neither matches: closer / farther / same (size difference closer / farther) |
+|---|---|---|---|---|
+| A: the tool as on main (`A_base`) | 0 | - | 946 | - |
+| B: ER-291 on, `cast` (`B_sd`) | 1 | **+1 / 0** | 946 (+-0) | 13 / 14 / 918 (7 / 7) |
+| C: `--no-src-decls --field-form index` (`C_index`) | 0 | 0 / 0 | 946 | 9 / 5 / 932 (4 / 3) |
+| D: `--no-src-decls --field-form struct` (`D_struct`) | 7 | **+7 / 0** | 946 | 64 / 51 / 824 (35 / 37) |
+
+- **B's MATCH:** func_00156A10 (`text_00150878`, 35 insns): `text_00150878` declares `float func_00111480(float *,
+  char *)`, the context had kept `text_001000C0`'s `s32 func_00111480(s32, s32)`. Plain form matches too
+  (`E_156\c\func_00156A10.plain.c`; the file declares func_00111480 / func_00157708 only below the function). B's
+  farther drafts include func_0017C500 / func_0019CA20 (the own file's func_001E9B0C prototype changed the stack
+  vector fix's path) and func_001430E0, which is as far in C (sd off): **run-to-run noise of about one function**
+  (Unconfirmed cause: harvest signatures differ between runs under load).
+- **C (index):** no match either way; closer include func_001414A0 (12 -> 1 word), func_00132348 (7 -> 3),
+  func_00153238 (19 -> 3); farther include func_00152FB0 (9 -> 21, parked in 2.70).
+- **D (struct):** func_00163FC8, func_00164068, func_001BE8A8, func_001BE8F8, func_001BF5E8, func_001BF638,
+  func_001BF9E8 (all `text_00150878`). Rerun with `--plain` (`G_struct7`): **6 plain MATCH**; func_00164068's plain
+  form differs (operands; its kept draft matches under `ctx none`); func_00163FC8's file line `extern s32
+  func_00163FC8();` must be aligned with the definition. Struct beats index because a field at offset 0 is marked
+  too (5 of the 7 have an offset-0 or byte field: Unconfirmed as the cause). Default kept `cast`: 51 drafts come
+  farther, and an anonymous struct per field in placed code is a style question (sent to the dispatcher for
+  LuciDin).
 
 ## 7. Not verified
 
