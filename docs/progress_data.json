@@ -2923,6 +2923,24 @@
       "model": "Opus, xhigh or Fable",
       "waits_on": "",
       "notes": "ER-290 follow-up 1; recipes 2.71"
+    },
+    {
+      "code": "ER-293",
+      "title": "Place func_0013AFC8 (ER-106 f1)",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Relayed to ER-289 Sun 29 Nov 2026 (index-form fields)"
+    },
+    {
+      "code": "ER-294",
+      "title": "m2c_bulk field-form option (ER-106 f2, optional)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-106 follow-up 2; docs/toolchain.md 5.2"
     }
   ]
 }
