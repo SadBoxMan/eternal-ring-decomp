@@ -2950,6 +2950,33 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "ER-277 follow-up b; ~90 s first start after a build"
+    },
+    {
+      "code": "ER-296",
+      "title": "m2c_bulk: best of cast / struct per draft (ER-291 f1, optional)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "ER-298",
+      "notes": "ER-291 follow-up b"
+    },
+    {
+      "code": "ER-297",
+      "title": "Index-form near misses by hand (ER-291 f2)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-291 follow-up c"
+    },
+    {
+      "code": "ER-298",
+      "title": "Anonymous struct casts in placed code? (ruling)",
+      "status": "Waiting",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "LuciDin's ruling",
+      "notes": "Six MATCHes wait on it (ER-291)"
     }
   ]
 }
