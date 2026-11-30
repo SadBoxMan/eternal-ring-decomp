@@ -2792,11 +2792,11 @@
     {
       "code": "ER-278",
       "title": "GS compute renderer c: exact pixel kernel on the GPU",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+      "notes": "Started Sun 29 Nov 23:34 Eastern by DISP-07 on LuciDin's word (local_26a4dfbb, Opus high)"
     },
     {
       "code": "ER-279",
