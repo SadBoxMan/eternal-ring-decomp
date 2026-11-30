@@ -924,7 +924,30 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E248);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E350);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E3C0);
+extern void func_00108A18(void *, void *, void *);
+extern s32 func_001CEC80(s32, s32);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+void func_0010E3C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 sp[12];
+
+    *(s32 *)((s8 *)sp + 0x4) = arg1;
+    sp[7] = 0xFFFF28;
+    sp[11] = 0;
+    *(s32 *)((s8 *)sp + 0x0) = arg0;
+    *(s32 *)((s8 *)sp + 0x8) = arg2;
+    *(s32 *)((s8 *)sp + 0xC) = arg3;
+    sp[4] = 0x6C00;
+    sp[5] = 0x7600;
+    sp[8] = 0x9400;
+    sp[9] = 0x8A00;
+    sp[10] = 0xFFFF28;
+    func_00108A18(sp, &sp[4], (void *)0x20034000);
+    func_001CEC80(0, 0);
+    func_00108A18(sp, &sp[4], (void *)0x21034000);
+    func_001CEC80(0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E468);
 
@@ -1056,7 +1079,30 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110A50);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110B00);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110BB0);
+extern int D_0035B810;
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; early returns with the 0x214 byte tested in each arm
+   (m2c's goto and flag local gave other registers) (recipes 2.72). Names, types and offsets are Unconfirmed
+   readings. */
+void func_00110BB0(void) {
+    char *g;
+
+    g = D_001FF890;
+    if (g[0x213] != 0) {
+        return;
+    }
+    if (*(s32 *)(g + 0x288) & 0x200) {
+        if (g[0x214] != 0) {
+            return;
+        }
+        if ((D_0035B810 & 3) != 0) {
+            return;
+        }
+    } else if (g[0x214] != 0) {
+        return;
+    }
+    D_001F65E8[2]++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110C00);
 
@@ -1508,7 +1554,6 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00114C98);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00114E30);
 
-extern int D_0035B810;
 extern float D_001F0380[];
 
 /* ER-014. D_001F0380: rows of 0x40 floats (Unconfirmed). */
@@ -1518,7 +1563,6 @@ void func_00115000(char *a0) {
 
 void func_0010CD98(void *arg0, s32 arg1, s32 arg2);
 extern void func_0010CA48(void *);
-extern s32 func_001CEC80(s32, s32);
 extern void func_00107BF8(s32, s32, s32, s32);
 
 /* ER-171: drafted with m2c (tools/m2c_bulk.py --plain), frame array split into typed locals; names, types and offsets are Unconfirmed readings. */
