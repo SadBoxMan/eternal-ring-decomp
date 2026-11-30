@@ -98,7 +98,65 @@ void func_0013AD40(s8 *arg0, void *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013AEA0);
 
-INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013AFC8);
+extern f32 D_0035BA68;
+extern f32 D_0035BA70;
+extern f32 D_0035BAA4;
+extern f32 D_0035BAA8;
+extern f32 D_0035BAAC;
+extern s32 func_0012F7E0(void *, s32, s32);
+extern s32 func_0012F938(void *, s32);
+extern void func_00130848(char *, f32);
+extern void func_001C9FE8(void *, void *, void *);
+
+/* ER-289 (ER-106 add-on): ER-106's m2c draft with every field access in index form, ((T *)p)[off / sizeof(T)],
+   which alias analysis takes as in-struct (docs/toolchain.md 5.2); the cast form is 22 words off. Names, types and
+   offsets are Unconfirmed readings. */
+void func_0013AFC8(s8 *arg0, void *arg1) {
+    f32 temp_f0;
+    s16 temp_3;
+    u8 temp_4;
+    void *temp_4_2;
+
+    (((s32 *)arg0)[21]) = 0;
+    temp_3 = (((s16 *)arg0)[55]);
+    switch (temp_3) {
+    case 0:
+        if ((func_0012F8C8(arg0, 0xE, (((s16 *)arg0)[54]), 0xA, 0, 0.2f) != 0) && ((u16) (((u16 *)((((void **)arg1)[56])))[70]) >= 0x54U)) {
+            func_0012F7E0(arg1, 0xF, 0);
+            (((s16 *)arg0)[55]) = 1;
+            (((s16 *)arg0)[54]) = 0;
+            (((f32 *)arg1)[37]) = (f32) ((((f32 *)arg1)[37]) + -124.319f);
+            (((f32 *)arg0)[12]) = (f32) -D_0035BAA4;
+            func_0013B3A0(arg0);
+        }
+        break;
+    case 1:
+        temp_4 = (((u8 *)arg1)[327]) & 0xFE;
+        (((u8 *)arg1)[327]) = temp_4;
+        if ((s32) D_0035BAAC < (((s16 *)arg0)[54])) {
+            (((u8 *)arg1)[327]) = (u8) (temp_4 | 1);
+            (((s16 *)arg0)[55]) = (s16) ((u16) (((s16 *)arg0)[55]) + 1);
+        }
+        break;
+    case 2:
+        if (func_0012F938(arg1, 0xF) != 0) {
+            func_00131000(arg0, &func_0013A490);
+        }
+        break;
+    }
+    if ((((s16 *)arg0)[55]) > 0) {
+        temp_f0 = (((f32 *)arg0)[19]) + D_0035BA70;
+        (((f32 *)arg0)[19]) = temp_f0;
+        if (D_0035BA68 < temp_f0) {
+            (((f32 *)arg0)[19]) = (f32) D_0035BA68;
+        }
+        func_00130848(arg0, (((f32 *)arg0)[19]));
+        temp_4_2 = arg1 + 0x90;
+        func_001C9FE8(temp_4_2, temp_4_2, arg0 + 0x90);
+        (((f32 *)arg1)[37]) = (f32) ((((f32 *)arg1)[37]) + (((f32 *)arg0)[12]));
+        (((f32 *)arg0)[12]) = (f32) ((((f32 *)arg0)[12]) + D_0035BAA8);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013B170);
 
