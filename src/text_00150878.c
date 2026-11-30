@@ -6528,7 +6528,24 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A08E0);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A0960);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A0C08);
+extern char *D_0035B8D4;
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; early returns (cross-jumped as in the game), the index as
+   a 0x200-byte record (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+f32 func_001A0C08(void *arg0) {
+    char *p;
+    s16 n;
+
+    p = *(char **)((char *)arg0 + 0x20);
+    if (p == NULL) {
+        return 0.0f;
+    }
+    n = *(s16 *)(D_0035B8D4 + *(u16 *)(p + 4) * 0x200 + 0x1A2);
+    if (n <= 0) {
+        return 0.0f;
+    }
+    return (f32)*(s16 *)(p + 0x64) / (f32)n;
+}
 
 extern void *func_001E9B0C(void *, s32, s32);
 extern s32 D_00248880[];
