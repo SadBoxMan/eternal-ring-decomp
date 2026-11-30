@@ -4800,7 +4800,24 @@ f32 func_00130B60(void *arg0, f32 fparg0) {
     return temp_f20;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00130BF8);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+f32 func_00130BF8(void *arg0, f32 fparg0) {
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    void *temp_2;
+
+    temp_f0_2 = (*(f32 *)((char *)arg0 + 0x90)) * fparg0;
+    temp_f1 = (*(f32 *)((char *)arg0 + 0x98)) * fparg0;
+    (*(f32 *)((char *)arg0 + 0x90)) = temp_f0_2;
+    (*(f32 *)((char *)arg0 + 0x98)) = temp_f1;
+    temp_f0 = sqrtf((temp_f0_2 * temp_f0_2) + (temp_f1 * temp_f1));
+    temp_2 = (*(void **)((char *)arg0 + 0));
+    (*(f32 *)((char *)temp_2 + 0x90)) = (f32) ((*(f32 *)((char *)temp_2 + 0x90)) + (*(f32 *)((char *)arg0 + 0x90)));
+    (*(f32 *)((char *)temp_2 + 0x98)) = (f32) ((*(f32 *)((char *)temp_2 + 0x98)) + (*(f32 *)((char *)arg0 + 0x98)));
+    return temp_f0;
+}
 
 
 /* ER-189: by hand: the absolute value of func_0012DAF8's float, in double (dpcmp / dpsub), returned as float (m2c had it

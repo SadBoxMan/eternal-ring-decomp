@@ -8851,19 +8851,188 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BD790);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDAC0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDB88);
+extern s32 D_0034CBA0[];
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDC08);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a switch on the access size with the load typed per case
+   (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001BDB88(void *arg0, u32 arg1, s32 arg2) {
+    char *p;
+    u32 k;
+
+    k = (arg1 >> 8) & 0xFFFF;
+    p = ((char **)D_0034CBA0)[arg1 & 0xFF] + arg2;
+    switch (k) {
+    case 0:
+        *(s32 *)((char *)arg0 + 4) = *(s8 *)p;
+        break;
+    case 1:
+        *(s32 *)((char *)arg0 + 4) = *(u8 *)p;
+        break;
+    case 2:
+        *(s32 *)((char *)arg0 + 4) = *(s16 *)p;
+        break;
+    case 3:
+        *(s32 *)((char *)arg0 + 4) = *(u16 *)p;
+        break;
+    case 4:
+    case 5:
+    case 6:
+        *(s32 *)((char *)arg0 + 4) = *(s32 *)p;
+        break;
+    }
+    *(u32 *)arg0 = k;
+}
+
+extern char D_01B1EEB0[];
+extern s8 D_001FF99A[];
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a switch on the access size with the load typed per case
+   (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001BDC08(void *arg0, u32 arg1, s32 arg2) {
+    char *p;
+    u32 k;
+
+    k = (arg1 >> 8) & 0xFFFF;
+    p = D_01B1EEB0 + arg2;
+    if (arg2 >= 0x3FD) {
+        D_001FF99A[0] = 1;
+    }
+    switch (k) {
+    case 0:
+        *(s32 *)((char *)arg0 + 4) = *(s8 *)p;
+        break;
+    case 1:
+        *(s32 *)((char *)arg0 + 4) = *(u8 *)p;
+        break;
+    case 2:
+        *(s32 *)((char *)arg0 + 4) = *(s16 *)p;
+        break;
+    case 3:
+        *(s32 *)((char *)arg0 + 4) = *(u16 *)p;
+        break;
+    case 4:
+    case 5:
+    case 6:
+        *(s32 *)((char *)arg0 + 4) = *(s32 *)p;
+        break;
+    }
+    *(u32 *)arg0 = k;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDC88);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDD08);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDD80);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a switch on the access size with the store typed per case
+   (m2c typed every store as a byte) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001BDD08(void *arg0, u32 arg1, s32 arg2) {
+    char *p;
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDDF8);
+    p = ((char **)D_0034CBA0)[arg1 & 0xFF] + arg2;
+    switch ((arg1 >> 8) & 0xFFFF) {
+    case 0:
+    case 1:
+        *(u8 *)p = *(u8 *)((char *)arg0 + 4);
+        break;
+    case 2:
+    case 3:
+        *(u16 *)p = *(u16 *)((char *)arg0 + 4);
+        break;
+    case 4:
+    case 5:
+    case 6:
+        *(s32 *)p = *(s32 *)((char *)arg0 + 4);
+        break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDE70);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a switch on the access size with the store typed per case
+   (m2c typed every store as a byte) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001BDD80(void *arg0, u32 arg1, s32 arg2) {
+    char *p;
+    u32 k;
+
+    k = (arg1 >> 8) & 0xFFFF;
+    p = D_01B1EEB0 + arg2;
+    if (arg2 >= 0x3FD) {
+        D_001FF99A[0] = 1;
+    }
+    switch (k) {
+    case 0:
+    case 1:
+        *(u8 *)p = *(u8 *)((char *)arg0 + 4);
+        break;
+    case 2:
+    case 3:
+        *(u16 *)p = *(u16 *)((char *)arg0 + 4);
+        break;
+    case 4:
+    case 5:
+    case 6:
+        *(s32 *)p = *(s32 *)((char *)arg0 + 4);
+        break;
+    }
+}
+
+extern char *D_0035C380;
+extern s8 D_001FF99B[];
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a switch on the access size with the store typed per case
+   (m2c typed every store as a byte) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001BDDF8(void *arg0, u32 arg1, s32 arg2) {
+    char *p;
+    u32 k;
+
+    p = D_0035C380 + (arg2 + 0xA4C);
+    k = (arg1 >> 8) & 0xFFFF;
+    if (arg2 >= 0x1FD) {
+        D_001FF99B[0] = 1;
+    }
+    switch (k) {
+    case 0:
+    case 1:
+        *(u8 *)p = *(u8 *)((char *)arg0 + 4);
+        break;
+    case 2:
+    case 3:
+        *(u16 *)p = *(u16 *)((char *)arg0 + 4);
+        break;
+    case 4:
+    case 5:
+    case 6:
+        *(s32 *)p = *(s32 *)((char *)arg0 + 4);
+        break;
+    }
+}
+
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a switch on the access size with the store typed per case
+   (m2c typed every store as a byte) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001BDE70(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
+    char *p;
+    u32 k;
+
+    k = (arg2 >> 8) & 0xFFFF;
+    p = (char *)arg1 + (arg3 + 0xA4C);
+    if (arg3 >= 0x1FD) {
+        D_001FF99B[0] = 1;
+    }
+    switch (k) {
+    case 0:
+    case 1:
+        *(u8 *)p = *(u8 *)((char *)arg0 + 4);
+        break;
+    case 2:
+    case 3:
+        *(u16 *)p = *(u16 *)((char *)arg0 + 4);
+        break;
+    case 4:
+    case 5:
+    case 6:
+        *(s32 *)p = *(s32 *)((char *)arg0 + 4);
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDEE8);
 
@@ -9011,7 +9180,6 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BE700);
 extern char *D_0035B8A0;
 extern char *D_0035B8A4;
 extern char *D_0035B8AC;
-extern s32 D_0034CBA0[];
 /* ER-290: by hand; names, types and offsets are Unconfirmed readings. The four .sdata words copied in address order
    into an s32 array (ER-286's `s32 *` local: 6 words; a `char *` array: 3). */
 void func_001BE770(void) {
