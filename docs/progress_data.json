@@ -2977,6 +2977,42 @@
       "model": "Opus, medium",
       "waits_on": "LuciDin's ruling",
       "notes": "Six MATCHes wait on it (ER-291)"
+    },
+    {
+      "code": "ER-301",
+      "title": "ER-289's 751 automatic-only drafts by hand (ER-289 f3)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-289 follow-up; recipes 2.72"
+    },
+    {
+      "code": "ER-300",
+      "title": "SDK clones found by clones.py (ER-289 f2)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-289 follow-up; recipes 2.72"
+    },
+    {
+      "code": "ER-299",
+      "title": "VU0 helpers in text_001C9B18 (ER-289 f1; 3.3 inline asm convention)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "ER-289 follow-up; recipes 2.72"
+    },
+    {
+      "code": "ER-302",
+      "title": "ER-289's parked near misses (ER-289 f4)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "ER-289 follow-up; recipes 2.72"
     }
   ]
 }
