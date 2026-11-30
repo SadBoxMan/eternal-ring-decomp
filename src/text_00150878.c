@@ -854,7 +854,20 @@ void func_00153E88(void *arg0, s32 arg1) {
     *(s32 *)((char *)arg0 + 0x24) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153E98);
+extern f32 D_003302F0[][2];
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the byte read into its own s8 local before the step (keeps
+   the game's lb), the table as float pairs (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00153E98(void *arg0) {
+    s8 c;
+    s32 i;
+
+    c = *(s8 *)((char *)arg0 + 0xF);
+    i = (c + 1) & 3;
+    *(s8 *)((char *)arg0 + 0xF) = i;
+    *(f32 *)((char *)arg0 + 0x44) = D_003302F0[i][0];
+    *(f32 *)((char *)arg0 + 0x48) = D_003302F0[i][1];
+}
 
 extern void func_0012DB88(char *arg0, f32 *arg1, f32 *arg2);
 extern void func_00130590(void *, void *, void *);

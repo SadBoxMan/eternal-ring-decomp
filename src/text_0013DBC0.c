@@ -895,7 +895,22 @@ void func_0013FAC8(void *arg0, s32 arg1) {
     func_001407F0(arg0, p);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_0013FBB8);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the two base pointers stepped by the index separately (the
+   game adds 0x100 to each first) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0013FBB8(void *arg0, void *arg1, s32 arg2) {
+    s16 *a;
+    s16 *b;
+
+    a = (s16 *)((char *)arg0 + 0x100);
+    b = (s16 *)((char *)arg1 + 0x100);
+    a += arg2;
+    b += arg2;
+    if (*a < *b) {
+        *a = *b;
+    } else {
+        *b = *a;
+    }
+}
 
 extern s32 func_0014FF58(void **arg0, s32 arg1);
 extern void func_0012DC10(s32, s32, s32, s32, void *);

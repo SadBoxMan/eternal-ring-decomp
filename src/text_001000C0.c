@@ -3180,7 +3180,21 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012C360);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012C3E8);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012C500);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the u16 argument masked into a local, a float zero local
+   with the 0xC store written first (recipes 2.70, 2.71), returning func_0012C360's value as the file's extern types
+   it (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void* func_0012C500(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) { /* `void*`: splat's order check reads `*func_` as the name */
+    f32 v[4];
+    u16 k;
+    f32 z;
+
+    k = arg1;
+    func_001309C0(v, arg4);
+    z = 0.0f;
+    v[3] = z;
+    v[2] = z;
+    return func_0012C360(arg0, k, arg2, arg3, v);
+}
 
 extern void func_00113C30(char *a0, s32 a1, void *a2);
 extern void func_00130628(char *, float *, void *);
