@@ -4345,7 +4345,20 @@ void func_00130180(void *arg0, s8 *arg1, void *arg2) {
     func_001C9F60(arg0, r, v);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001301F8);
+extern float func_0012CE18(char *, char *);
+
+/* ER-289: a clone of func_00130C80 (tools/clones.py) with func_0012CE18 for its callee; the types are the ones the
+   callers (text_001343E8, text_0013DBC0) and func_0012CE18's other caller use. Names, types and offsets are
+   Unconfirmed readings. */
+float func_001301F8(char *arg0, char *arg1) {
+    double d;
+
+    d = func_0012CE18(arg0, arg1);
+    if (d < 0.0) {
+        d = 0.0 - d;
+    }
+    return d;
+}
 
 extern float func_0012DAF8(void *, s32, f32);
 extern float func_0012E7B0(float, float);
@@ -5503,7 +5516,52 @@ void func_001336E0(s8 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00133750);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00133868);
+extern void func_0012D3B8(char *, f32, f32);
+
+/* ER-289: a clone of func_0014FC68 (text_0014F238; tools/clones.py), no renames. Names, types and
+   offsets are Unconfirmed readings. */
+s32 func_00133868(char *arg0, char *arg1, char *arg2) {
+    f32 v[4];
+    f32 f;
+    u16 s;
+
+    *(s16 *)(arg0 + 0x5C) = 0;
+    switch (*(s16 *)(arg0 + 0x6E)) {
+    case 0:
+        *(f32 *)(arg0 + 0x30) = *(f32 *)(arg1 + 0x90);
+        *(f32 *)(arg0 + 0x34) = *(f32 *)(arg1 + 0x94);
+        *(f32 *)(arg0 + 0x38) = *(f32 *)(arg1 + 0x98);
+        func_001C9B18(arg0 + 0x90, arg2);
+        *(f32 *)(arg0 + 0xB0) = *(f32 *)(arg2 + 0x10);
+        *(s16 *)(arg0 + 0x6E) += 1;
+    case 1:
+        func_0012F8C8((void **)arg0, *(u8 *)(arg2 + 0x14), *(s16 *)(arg0 + 0x6C), 0xA, 0, 0.2f);
+        f = *(f32 *)(arg0 + 0x94) + *(f32 *)(arg0 + 0xB0);
+        *(f32 *)(arg0 + 0x94) = f;
+        *(f32 *)(arg1 + 0x94) += f;
+        *(f32 *)(arg0 + 0x50) += *(f32 *)(arg0 + 0x94);
+        func_0012D3B8(arg1, *(f32 *)(arg0 + 0x90), *(f32 *)(arg0 + 0x98));
+        f = *(f32 *)(arg0 + 0x54);
+        if (f <= *(f32 *)(arg1 + 0x94)) {
+            s = *(u16 *)(arg0 + 0x6E);
+            *(f32 *)(arg1 + 0x94) = f;
+            *(s16 *)(arg0 + 0x6C) = 0;
+            *(s16 *)(arg0 + 0x6E) = s + 1;
+        }
+        break;
+    case 2:
+        if (func_0012F8C8((void **)arg0, *(u8 *)(arg2 + 0x15), *(s16 *)(arg0 + 0x6C), 0xA, 0, 0.2f) != 0) {
+            v[0] = *(f32 *)(arg0 + 0x30);
+            v[1] = *(f32 *)(arg0 + 0x34);
+            v[2] = *(f32 *)(arg0 + 0x38);
+            v[3] = 0.0f;
+            *(f32 *)(arg2 + 0x18) = func_001114E8((char *)v, (float *)(arg1 + 0x90));
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
 
 extern void func_001501D8(void *arg0);
 extern void func_00133F28(void *, s32);
