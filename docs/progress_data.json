@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -2909,11 +2909,11 @@
     {
       "code": "ER-291",
       "title": "Rescores with src callee declarations (ER-286 f3, optional)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "ER-286 follow-up 3"
+      "notes": "Started Mon 30 Nov 04:47 Eastern with ER-294 (local_4bb6f0da, Opus medium, worktree C:/rs/wt/er291)"
     },
     {
       "code": "ER-292",
@@ -2936,11 +2936,11 @@
     {
       "code": "ER-294",
       "title": "m2c_bulk field-form option (ER-106 f2, optional)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "ER-106 follow-up 2; docs/toolchain.md 5.2"
+      "notes": "With ER-291 (local_4bb6f0da)"
     },
     {
       "code": "ER-295",
