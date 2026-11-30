@@ -318,6 +318,21 @@ def src_context() -> tuple[dict[str, str], dict[str, str]]:
                     clashes.append(name)
             else:
                 data.setdefault(name, line)
+    if SRC_DECLS:
+        # ER-291: top-level prototype lines without `extern` declare a function as well (`void func_0013E818(void *);`,
+        # ER-160); before ER-291 the context left them out, so m2c drafted such callees as M2C_UNK
+        for p in files:
+            for line in p.read_text(encoding="utf-8").splitlines():
+                if not NONEXTERN_PROTO_RE.match(line):
+                    continue
+                s = line.strip()
+                name = decl_name(s)
+                if not name or not FUNC_RE.fullmatch(name) or not known(s, name):
+                    continue
+                if name not in protos:
+                    protos[name] = s
+                elif " ".join(protos[name].split()) != " ".join(s.split()):
+                    clashes.append(name)
     if clashes:
         print(f"m2c_bulk: note: {len(set(clashes))} prototype(s) differ between src/ files; first kept: "
               + ", ".join(sorted(set(clashes))[:8]))
@@ -326,6 +341,135 @@ def src_context() -> tuple[dict[str, str], dict[str, str]]:
         print(f"m2c_bulk: note: {len(skipped)} src/ declaration(s) left out of the context (type unknown to it: "
               + ", ".join(types[:8]) + "): " + ", ".join(sorted(skipped)[:8]))
     return protos, data
+
+
+# --- callee declarations as the src/ files have them (ER-291) -------------------------------------------------
+
+SRC_DECLS = True            # --no-src-decls: the context and drafts as before ER-291 (see src_context, own_file_decls)
+_OWN_DECLS: dict[str, dict[str, str]] = {}
+
+
+def own_file_decls(src_file: str) -> dict[str, str]:
+    """ER-291 (recipes 2.70's last row: an M2C_UNK, int-returning, func_0017D328 in a draft's prototypes moved a
+    constant from $v0 to $v1; with the `void` that src/ declares, func_001B1960 matched): the function prototypes of
+    one src/ file as that file declares them (extern lines, prototype lines without `extern`, definitions; file_decls),
+    `extern` dropped, lines with a type the context does not know left out. Placed code is compiled against these, so a
+    draft of a function of this file is too. Cached."""
+    if src_file not in _OWN_DECLS:
+        out: dict[str, str] = {}
+        for n, line in file_decls(src_file).items():
+            if not FUNC_RE.fullmatch(n) or "(" not in line or unknown_types(line, n):
+                continue
+            s = line[len("extern "):] if line.startswith("extern ") else line
+            out[n] = " ".join(s.split())
+        _OWN_DECLS[src_file] = out
+    return _OWN_DECLS[src_file]
+
+
+def own_override(body: str, own: dict[str, str]) -> str:
+    """A context / prototypes body (one declaration per line) with each function the target's own file declares given
+    that file's line (added when the body lacks it)."""
+    if not own:
+        return body
+    seen: set[str] = set()
+    lines = []
+    for ln in body.splitlines(keepends=True):
+        m = re.search(r"\b(func_[0-9A-F]{8})\(", ln)
+        if m and m[1] in own and not ln.lstrip().startswith("//"):
+            if m[1] not in seen:
+                lines.append(own[m[1]] + "\n")
+                seen.add(m[1])
+            continue
+        lines.append(ln)
+    extra = [own[k] + "\n" for k in sorted(own) if k not in seen]
+    if extra:
+        # prototypes before the data lines is not needed for C; append at the end
+        if lines and not lines[-1].endswith("\n"):
+            lines[-1] += "\n"
+        lines += extra
+    return "".join(lines)
+
+
+def src_decl_draft(c_text: str, decls: dict[str, str]) -> tuple[str, list[str]]:
+    """ER-291: the callee prototypes m2c writes into a draft itself (`M2C_UNK func_X(..);  /* extern */`, for a callee
+    its context did not declare) replaced by the src/ declaration (the target file's own first, then any src/ file's)
+    where one exists and differs. Returns (text, [callee, ...] replaced)."""
+    used: list[str] = []
+
+    def fix(m):
+        d = decls.get(m[2])
+        if not d:
+            return m[0]
+        mine = " ".join(f"{m[1]} {m[2]}({m[3]});".split())
+        if mine == " ".join(d.split()):
+            return m[0]
+        used.append(m[2])
+        return d + m[4]
+    return DRAFT_PROTO_RE.sub(fix, c_text), used
+
+
+# --- field forms (ER-294) ---------------------------------------------------------------------------------------
+
+FIELD_FORM = "cast"         # --field-form: cast (m2c's M2C_FIELD), index or struct (toolchain.md 5.2, ER-106)
+
+
+def _field_elem_size(t: str) -> int | None:
+    t = " ".join(t.split())
+    if not t.endswith("*"):
+        return None
+    inner = t[:-1].strip()
+    inner = re.sub(r"^(?:const|volatile)\s+", "", inner)
+    if "*" in inner:
+        return 4
+    if inner == "void":
+        return None
+    return ELEM_SIZE.get(inner)
+
+
+def field_form(text: str, form: str | None = None) -> str:
+    """ER-294 (docs/toolchain.md 5.2): m2c's `M2C_FIELD(e, T *, off)` (a cast of a byte sum, which alias.c does not
+    mark "in struct") in another spelling, where off is a literal that is a multiple of sizeof(T):
+    index `((T *)e)[off / sizeof(T)]` (an INDIRECT_REF of a sum: marked; at offset 0 it folds to `*p` and is not), or
+    struct `((struct { s8 _p[off]; T x; } *)e)->x` (a COMPONENT_REF: marked at every offset; the struct is anonymous
+    and Unofficial). Other fields (unknown element type, an offset that is not a multiple, a non-literal offset) keep
+    the M2C_FIELD form. `&M2C_FIELD(..)` becomes the address of the new form."""
+    form = form or FIELD_FORM
+    if form == "cast" or "M2C_FIELD(" not in text:
+        return text
+    key = "M2C_FIELD("
+    out, pos = [], 0
+    while (i := text.find(key, pos)) >= 0:
+        try:
+            j = _close_paren(text, i + len(key))
+        except ValueError:
+            break
+        args = _split_top(text[i + len(key):j])
+        if len(args) != 3:
+            out.append(text[pos:j + 1])
+            pos = j + 1
+            continue
+        e, t, off = (a.strip() for a in args)
+        e = field_form(e, form)
+        size = _field_elem_size(t)
+        try:
+            o = int(off, 0)
+        except ValueError:
+            o = None
+        if size is None or o is None or o < 0 or o % size:
+            out.append(text[pos:i] + f"M2C_FIELD({e}, {t}, {off})")
+            pos = j + 1
+            continue
+        base = e if _simple(e) else f"({e})"
+        if form == "index":
+            rep = f"(({t}){base})[{o // size}]"
+        else:
+            elem = " ".join(t.split())[:-1].strip()
+            pad = f"s8 _p[{o}]; " if o else ""
+            rep = f"((struct {{ {pad}{elem} x; }} *){base})->x"
+        out.append(text[pos:i] + rep)
+        pos = j + 1
+    out.append(text[pos:])
+    return "".join(out)
 
 
 CTX_FAIL_RE = re.compile(r"Syntax error when parsing C context\.?\s*\n?(.*)")
@@ -2618,7 +2762,7 @@ def _off(res) -> tuple[int, int]:
 
 
 def compile_compare(name: str, addr: int | None, c_text: str, c_path: Path, out: Path, game: eematch.Game):
-    c_path.write_text(c_text, encoding="utf-8", newline="\n")
+    c_path.write_text(field_form(c_text), encoding="utf-8", newline="\n")    # ER-294: --field-form at compile time
     obj_path, msg = compile_draft(c_path, out / "obj")
     if obj_path is None:
         return None, msg
@@ -2630,15 +2774,17 @@ def compile_compare(name: str, addr: int | None, c_text: str, c_path: Path, out:
 
 def attempt(name: str, addr: int | None, a_out: Path, out: Path, m2c_dir: Path, ctx: Path | None,
             protos_h: Path | None, ctx_label: str, game: eematch.Game, timeout: int, hilo: set[str],
-            rt: bool = False, rt_skip: frozenset = frozenset()) -> Attempt | None:
+            rt: bool = False, rt_skip: frozenset = frozenset(), sd: dict[str, str] | None = None) -> Attempt | None:
     """One draft from one context through the variants. rt (ER-175): the draft's own callee prototypes with the
     game's return types (rt_fix_draft; `rt_skip`: callees left as m2c wrote them); returns None when that changes
-    nothing. m2c runs once per (asm, context)."""
+    nothing. sd (ER-291): the draft's own callee prototypes as src/ declares them (src_decl_draft), the rest with the
+    game's return types when RT_FIX; returns None when no src/ declaration changes a line. m2c runs once per
+    (asm, context)."""
     at = Attempt(ctx_label, protos_h=protos_h, ctx=ctx)
     key = (str(a_out), str(ctx))
     if key not in _M2C_CACHE:
         _M2C_CACHE[key] = run_m2c(m2c_dir, a_out, ctx, timeout)
-    rc, draft, err = _M2C_CACHE[key] if rt else _M2C_CACHE.pop(key)
+    rc, draft, err = _M2C_CACHE[key] if (rt or sd is not None) else _M2C_CACHE.pop(key)
     at.files["m2c.txt"] = draft + ("\n/* stderr:\n" + err + "*/\n" if err.strip() else "")
     fail = re.search(r"Decompilation failure:\s*\n\s*\n?(.*)", draft)
     if rc != 0 or fail or not draft.strip():
@@ -2651,6 +2797,16 @@ def attempt(name: str, addr: int | None, a_out: Path, out: Path, m2c_dir: Path, 
     at.n_err = len(re.findall(r"\bM2C_ERROR\(", draft))
     includes = [out / "m2c_extra.h", m2c_dir / "m2c_macros.h"] + ([protos_h] if protos_h else [])
     c_text, at.notes = clean_draft(draft, name, includes, hilo)
+    if sd is not None:
+        c_text, used_sd = src_decl_draft(c_text, sd)
+        if not used_sd:
+            return None
+        at.notes.append("draft prototypes as src/ declares them: " + ", ".join(used_sd))
+        if RT_FIX:
+            c_text, used = rt_fix_draft(c_text, game, frozenset(used_sd))
+            if used:
+                at.rt_used = [u.split()[0] for u in used]
+                at.notes.append("other draft prototypes with the game's return types: " + ", ".join(used))
     if rt:
         c_text, used = rt_fix_draft(c_text, game, rt_skip)
         if not used:
@@ -3183,9 +3339,10 @@ def untouched_retry(name: str, addr: int | None, base: Attempt, a_out: Path, out
 
 
 def job(name: str, asm_path: Path, out: Path, m2c_dir: Path, ctxs: list[tuple[Path | None, Path | None, str]],
-        game: eematch.Game, timeout: int, passthrough: bool = True) -> Row:
+        game: eematch.Game, timeout: int, passthrough: bool = True, sd: dict[str, str] | None = None) -> Row:
     """ctxs: (m2c context, protos header for the draft, label) to try in order until one matches; the best attempt
-    (match, compiles, fewest M2C_ERROR, nearest size, fewest differing words) is kept and written to c/."""
+    (match, compiles, fewest M2C_ERROR, nearest size, fewest differing words) is kept and written to c/. sd (ER-291):
+    the src/ declarations for the draft's own callee prototypes, tried first under each context."""
     t0 = time.time()
     row = Row(name, file=asm_path.parent.name)
     addr = game.addr(name)
@@ -3211,6 +3368,15 @@ def job(name: str, asm_path: Path, out: Path, m2c_dir: Path, ctxs: list[tuple[Pa
     a_out.write_text(info.text, encoding="utf-8", newline="\n")
     tried = []
     for ctx, protos_h, ctx_label in ctxs:
+        if sd:
+            # ER-291: m2c's own callee prototypes as src/ declares them first (placed code sees those)
+            at_sd = attempt(name, addr, a_out, out, m2c_dir, ctx, protos_h, ctx_label + ", src decls", game, timeout,
+                            info.hilo_syms, sd=sd)
+            if at_sd is not None:
+                tried.append(at_sd)
+                if at_sd.match:
+                    _M2C_CACHE.pop((str(a_out), str(ctx)), None)
+                    break
         if RT_FIX:
             # ER-175: m2c's own callee prototypes with the game's return types first, then the draft as m2c wrote it
             at_rt = attempt(name, addr, a_out, out, m2c_dir, ctx, protos_h, ctx_label + ", rt", game, timeout,
@@ -3268,6 +3434,8 @@ def job(name: str, asm_path: Path, out: Path, m2c_dir: Path, ctxs: list[tuple[Pa
                 break
         if uts:
             best = min([best] + uts, key=Attempt.score)     # a closer near miss is kept too (its Notes say so)
+    if "c" in best.files and FIELD_FORM != "cast":
+        best.files["c"] = field_form(best.files["c"])       # ER-294: the kept draft as it was compiled
     KEPT[name] = (best.files.get("c", ""), best.protos_h)
     WIDENED[name] = dict(best.widened)
     CONSTED[name] = set(best.consts)
@@ -3345,7 +3513,9 @@ def _simple(e: str) -> bool:
 
 def plain_fields(text: str) -> str:
     """M2C_FIELD(e, T *, off) -> *(T *)((char *)e + off) (m2c's macro uses s8 *: the same arithmetic); offset 0 ->
-    *(T *)e; &M2C_FIELD(..) -> the pointer itself; parentheses only where a postfix operator follows."""
+    *(T *)e; &M2C_FIELD(..) -> the pointer itself; parentheses only where a postfix operator follows. ER-294: with
+    --field-form index / struct, the fields that form takes are written so first (field_form)."""
+    text = field_form(text)
     key = "M2C_FIELD("
     while (i := text.find(key)) >= 0:
         j = _close_paren(text, i + len(key))
@@ -3844,13 +4014,21 @@ def run_batch(names: list[str], out: Path, args, m2c_dir: Path, idx: dict[str, P
     print(f"m2c_bulk: {len(names)} function(s), ctx {args.ctx}"
           + (f" ({harvested} harvested signatures)" if args.ctx == "harvest" else "") + f", output {out}")
 
+    sd_all: dict[str, str] = {}
+    if SRC_DECLS:
+        sd_all = dict(src_protos) if args.ctx != "none" else dict(src_context()[0])
+
     def variant(n, tag, drop: set[str], src_only: bool, base: Path | None = None):
         """Context files for function n: without its own prototype, minus `drop`, or src/ only (`base`: another
-        prototypes file than protos.h)."""
+        prototypes file than protos.h). ER-291: the functions n's own src/ file declares get that file's line."""
         c = out / "obj" / f"{n}.{tag}.ctx.h"
         ph = out / "obj" / f"{n}.{tag}.protos.h"
-        body = ctx_body(src_protos, src_data) if src_only else \
-            drop_names((base or protos_path).read_text(encoding="utf-8"), drop)
+        own = own_file_decls(idx[n].parent.name) if SRC_DECLS else {}
+        if src_only:
+            body = own_override(ctx_body(src_protos, src_data), own)
+        else:
+            body = drop_names(own_override((base or protos_path).read_text(encoding="utf-8"), own),
+                              drop - set(own))
         c.write_text(without_own(CTX_TYPEDEFS + "\n" + body, n), encoding="utf-8", newline="\n")
         ph.write_text(without_own(body, n), encoding="utf-8", newline="\n")
         return c, ph
@@ -3874,7 +4052,8 @@ def run_batch(names: list[str], out: Path, args, m2c_dir: Path, idx: dict[str, P
         ctxs.append((None, None, "none"))
         if args.single:
             ctxs = ctxs[:1]
-        return job(n, idx[n], out, m2c_dir, ctxs, game, args.timeout, not args.no_passthrough)
+        sd = {**sd_all, **own_file_decls(idx[n].parent.name)} if SRC_DECLS else None
+        return job(n, idx[n], out, m2c_dir, ctxs, game, args.timeout, not args.no_passthrough, sd=sd)
 
     # results are printed as each function finishes (ER-079: in input order a slow function hid all progress after
     # it); the table keeps the input order
@@ -3983,6 +4162,12 @@ def main() -> int:
     ap.add_argument("--no-keep-words", action="store_true",
                     help="ER-188's keep rule for the draft fixes (size first, then words) instead of ER-217's (no "
                          "farther in size or in words, unless it reaches the game's size)")
+    ap.add_argument("--no-src-decls", action="store_true",
+                    help="callee prototypes as before ER-291: no non-extern src/ prototype lines in the context, no "
+                         "target-file declarations first, no draft form with m2c's own prototypes as src/ declares them")
+    ap.add_argument("--field-form", choices=("cast", "index", "struct"), default="cast",
+                    help="spelling of m2c's M2C_FIELD at compile time and in the kept / plain drafts (ER-294): cast "
+                         "(m2c's), index ((T *)p)[off / sizeof(T)], struct (anonymous struct member); default %(default)s")
     ap.add_argument("--store-limit", type=int, default=48,
                     help="most permuted store orders compiled per draft (default 48; ER-147)")
     ap.add_argument("--rerun-diffs", metavar="RESULTS",
@@ -3998,7 +4183,9 @@ def main() -> int:
     sys.stdout.reconfigure(line_buffering=True)
     global GCC_TIMEOUT, TAG, SLOT_MOVE, CONST_VARIANT, STORE_SORT, SIBCALL_314, FRAME_FIX, PACKER_VARIANT, \
         UNTOUCHED_RETRY, REG_BYTES, STORE_LIMIT, NARROW_VARIANT, RT_FIX, NARROW_KEEP, EARLY_EXIT, S16_SIGN, GAME_RET, \
-        STACK_VEC, GLOBAL_BASE, WHILE_FIX, UNTOUCHED_DRAFT, KEEP_WORDS, RODATA_VEC, EXTRA_STORES
+        STACK_VEC, GLOBAL_BASE, WHILE_FIX, UNTOUCHED_DRAFT, KEEP_WORDS, RODATA_VEC, EXTRA_STORES, SRC_DECLS, FIELD_FORM
+    SRC_DECLS = not args.no_src_decls
+    FIELD_FORM = args.field_form
     RODATA_VEC = not args.no_rodata_vec
     EXTRA_STORES = not args.no_extra_stores
     WHILE_FIX = not args.no_while

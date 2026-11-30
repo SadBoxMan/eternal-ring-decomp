@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -1253,11 +1253,11 @@
     {
       "code": "ER-106",
       "title": "Toolchain research: the original compiler's alias model (ruling 3.6 interplay)",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "nothing; adoption needs LuciDin's ruling",
-      "notes": "Started 22 Nov 16:09; idle since 17:30 with 2 uncommitted changes in C:\\rs\\wt\\er106, no report yet"
+      "notes": "Done Sun 29 Nov 2026, branch er-106-alias-model, docs/toolchain.md 5.2: (b) strict aliasing (ruling 3.25; 3.6 needed only while edge LCM was on); (c) not in the game (-fargument-noalias changes 26 placed functions; +8 bytes = func_00140B88); (a) struct field or index form is C shape (m2c index-form census +4, 0 lost; func_0013AFC8 matches masked, to place)"
     },
     {
       "code": "ER-107",
@@ -2774,29 +2774,29 @@
     {
       "code": "ER-276",
       "title": "GS compute renderer a: exactness groundwork (CPU)",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Started Sat 28 Nov 2026 19:27 Eastern by DISP-07 on LuciDin's word (local_bff18133, Opus high)"
+      "notes": "Patch 26 er276_gs_kernel (diagnostic, off by default): soft float 355 G cases 0 diffs; kernel = Software on 29 captures (377/377 pairs, check 0) and 9.6 M fuzz prims; Q2: 64 stale reads (title sprite, all in the stale lead); 13 new captures. Recomp 84f957f, spike 35"
     },
     {
       "code": "ER-277",
       "title": "GS compute renderer b: Vulkan host, non-draw commands",
-      "status": "Queued",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "ER-276",
-      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+      "waits_on": "",
+      "notes": "Patch 27 er277_gs_vulkan (Recomp 323e021, spike 36): Vulkan host + non-draw commands on the GPU, draws via the CPU kernel; replay matrix 377/377 Hardware = Software, check 0 mismatches, Software unchanged 261/261, fuzzer 980K steps 0 differences, self-test in place, 7 active layers logged (Q10)."
     },
     {
       "code": "ER-278",
       "title": "GS compute renderer c: exact pixel kernel on the GPU",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "ER-277",
-      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+      "waits_on": "",
+      "notes": "Started Sun 29 Nov 23:34 Eastern by DISP-07 on LuciDin's word (local_26a4dfbb, Opus high)"
     },
     {
       "code": "ER-279",
@@ -2909,11 +2909,11 @@
     {
       "code": "ER-291",
       "title": "Rescores with src callee declarations (ER-286 f3, optional)",
-      "status": "Queued",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "ER-286 follow-up 3"
+      "notes": "m2c_bulk callee declarations as src/ has them (on by default, --no-src-decls); A/B 1,313 functions: +1 MATCH (func_00156A10), 0 lost; matching_tools 6.28"
     },
     {
       "code": "ER-292",
@@ -2923,6 +2923,60 @@
       "model": "Opus, xhigh or Fable",
       "waits_on": "",
       "notes": "ER-290 follow-up 1; recipes 2.71"
+    },
+    {
+      "code": "ER-293",
+      "title": "Place func_0013AFC8 (ER-106 f1)",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Relayed to ER-289 Sun 29 Nov 2026 (index-form fields)"
+    },
+    {
+      "code": "ER-294",
+      "title": "m2c_bulk field-form option (ER-106 f2, optional)",
+      "status": "Done",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "m2c_bulk --field-form cast/index/struct (default cast); A/B: index 0/0, struct +7 MATCH 0 lost (6 plain); default open for LuciDin; matching_tools 6.28"
+    },
+    {
+      "code": "ER-295",
+      "title": "Hardware renderer first-start pipeline compile (ER-277 f1)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-277 follow-up b; ~90 s first start after a build"
+    },
+    {
+      "code": "ER-296",
+      "title": "m2c_bulk: best of cast / struct per draft (ER-291 f1, optional)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "ER-298",
+      "notes": "ER-291 follow-up b"
+    },
+    {
+      "code": "ER-297",
+      "title": "Index-form near misses by hand (ER-291 f2)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-291 follow-up c"
+    },
+    {
+      "code": "ER-298",
+      "title": "Anonymous struct casts in placed code? (ruling)",
+      "status": "Waiting",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "LuciDin's ruling",
+      "notes": "Six MATCHes wait on it (ER-291)"
     }
   ]
 }
