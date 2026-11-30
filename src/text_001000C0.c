@@ -2366,7 +2366,39 @@ void func_00125CC0(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00125D00);
+extern const Vec4 D_00354390;
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; two cleared vectors and two .rodata copies in a Vec4 frame
+   (the file's ruling-3.15 type) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00125D00(void) {
+    Vec4 v[4];
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    D_00248880[0] = 2;
+    v[1].v[3] = 1.0f;
+    v[2] = D_00354390;
+    v[3] = D_003543A0;
+    D_00248880[1] = 1;
+    D_00248880[7] = 0x02000000;
+    v[0].v[0] = 1195.0f;
+    v[0].v[1] = -500.0f;
+    v[0].v[2] = 1882.0f;
+    func_00158AD8(0x1B, 0xE, &v[0], &v[1], &v[2], &v[3]);
+    v[0].v[0] = 3382.0f;
+    v[0].v[1] = -150.0f;
+    v[0].v[2] = 1700.0f;
+    func_00158AD8(0x1B, 0xE, &v[0], &v[1], &v[2], &v[3]);
+    v[0].v[0] = 4200.0f;
+    v[0].v[1] = -450.0f;
+    v[0].v[2] = 5318.0f;
+    func_00158AD8(0x1B, 0xE, &v[0], &v[1], &v[2], &v[3]);
+    v[0].v[0] = 9007.0f;
+    v[0].v[1] = -450.0f;
+    v[0].v[2] = 9011.0f;
+    func_00158AD8(0x1B, 0xE, &v[0], &v[1], &v[2], &v[3]);
+}
 
 extern void *func_001139C8(s32, void *);
 extern void func_00115AC8(void *, void *);
@@ -2390,7 +2422,6 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00125F18);
 
 extern s32 func_00158AD8(s32, s32, void *, void *, void *, void *);
 extern s32 D_0024889C[];
-extern const Vec4 D_00354390;
 
 /* ER-223 (ER-224's f28 draft by hand): two cleared vectors with w = 1.0, two const .rodata vectors (recipes 2.49),
    then func_00158AD8. func_001E9B0C (memset by shape) returns its first argument in $v0; with that return type
@@ -5518,7 +5549,7 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00133750);
 
 extern void func_0012D3B8(char *, f32, f32);
 
-/* ER-289: a clone of func_0014FC68 (text_0014F238; tools/clones.py), no renames. Names, types and
+/* ER-289: a clone of func_0014FC68 (text_0014E2E8; tools/clones.py), no renames. Names, types and
    offsets are Unconfirmed readings. */
 s32 func_00133868(char *arg0, char *arg1, char *arg2) {
     f32 v[4];
