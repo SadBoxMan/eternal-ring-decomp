@@ -3954,7 +3954,27 @@ void func_0012F158(float *arg0, float *arg1) {
     func_0012EEB0(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012F160);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+void func_0012F160(s8 *arg0, f32 *arg1, f32 fparg0) {
+    s32 sp[4];
+    f32 *var_16;
+    f32 temp_f12;
+    s32 var_18;
+    s8 *var_17;
+
+    func_0012F158(sp, arg1);
+    var_17 = arg0;
+    var_18 = 2;
+    var_16 = sp;
+    do {
+        temp_f12 = *var_16;
+        func_0012E820(var_17, temp_f12, fparg0);
+        var_16 += 1;
+        var_18 -= 1;
+        var_17 += 4;
+    } while (var_18 >= 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012F1D8);
 

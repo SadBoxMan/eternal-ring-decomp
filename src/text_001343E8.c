@@ -827,7 +827,22 @@ s32 func_001371C0(char **a0)
 
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_001372E8);
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_001373E0);
+extern s32 func_00137428(s8 **arg0);
+extern void func_00137878(s8 *arg0);
+extern void func_001378D0(void);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
+   Names, types and offsets are Unconfirmed readings. */
+void func_001373E0(s8 *arg0) {
+    (*(s32 *)((char *)arg0 + 0x48)) = 0;
+    (*(s32 *)((char *)arg0 + 0x4C)) = 0;
+    (*(void (**)(s8 *))((char *)arg0 + 0xC4)) = func_00137878;
+    (*(u8 *)((char *)arg0 + 0x5A)) = (u8) ((*(u8 *)((char *)arg0 + 0x5A)) | 8);
+    (*(void (**)(s8 *))((char *)arg0 + 0xC8)) = func_00137878;
+    (*(void (**)())((char *)arg0 + 0xC0)) = func_001378D0;
+    (*(f32 *)((char *)arg0 + 0xB4)) = (f32) 0.2f;
+    func_00131000(arg0, func_00137428);
+}
 
 extern void func_00130848(s8 **, f32);
 extern s32 func_0012F8C8(void **arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, f32 fparg0);
@@ -850,7 +865,6 @@ s32 func_00137428(s8 **arg0) {
 }
 
 extern void func_001378D8(s8 *, f32 fparg0);
-extern s32 func_00137428(s8 **arg0);
 
 /* ER-189: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. ER-286: the early return keeps the last call a jal (recipes 2.70). */
 void func_001374C8(s8 *arg0, void *arg1) {
