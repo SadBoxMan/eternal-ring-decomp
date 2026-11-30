@@ -2783,11 +2783,11 @@
     {
       "code": "ER-277",
       "title": "GS compute renderer b: Vulkan host, non-draw commands",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Started Sun 29 Nov 2026 19:15 Eastern by DISP-07 on LuciDin's word (local_5e67189b, Opus high)"
+      "notes": "Patch 27 er277_gs_vulkan (Recomp 323e021, spike 36): Vulkan host + non-draw commands on the GPU, draws via the CPU kernel; replay matrix 377/377 Hardware = Software, check 0 mismatches, Software unchanged 261/261, fuzzer 980K steps 0 differences, self-test in place, 7 active layers logged (Q10)."
     },
     {
       "code": "ER-278",
