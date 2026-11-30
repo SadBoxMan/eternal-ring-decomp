@@ -1253,11 +1253,11 @@
     {
       "code": "ER-106",
       "title": "Toolchain research: the original compiler's alias model (ruling 3.6 interplay)",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "nothing; adoption needs LuciDin's ruling",
-      "notes": "Resumed Sun 29 Nov 2026 19:25 Eastern on LuciDin's 'Finish on main' (docs only; (b) settled by ruling 3.25)"
+      "notes": "Done Sun 29 Nov 2026, branch er-106-alias-model, docs/toolchain.md 5.2: (b) strict aliasing (ruling 3.25; 3.6 needed only while edge LCM was on); (c) not in the game (-fargument-noalias changes 26 placed functions; +8 bytes = func_00140B88); (a) struct field or index form is C shape (m2c index-form census +4, 0 lost; func_0013AFC8 matches masked, to place)"
     },
     {
       "code": "ER-107",
