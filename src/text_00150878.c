@@ -8919,7 +8919,40 @@ void func_001BDC08(void *arg0, u32 arg1, s32 arg2) {
     *(u32 *)arg0 = k;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDC88);
+extern s8 D_001FF99B[];
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a switch on the access size with the load typed per case
+   (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001BDC88(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
+    char *p;
+    u32 k;
+
+    k = (arg2 >> 8) & 0xFFFF;
+    p = (char *)arg1 + (arg3 + 0xA4C);
+    if (arg3 >= 0x1FD) {
+        D_001FF99B[0] = 1;
+    }
+    switch (k) {
+    case 0:
+        *(s32 *)((char *)arg0 + 4) = *(s8 *)p;
+        break;
+    case 1:
+        *(s32 *)((char *)arg0 + 4) = *(u8 *)p;
+        break;
+    case 2:
+        *(s32 *)((char *)arg0 + 4) = *(s16 *)p;
+        break;
+    case 3:
+        *(s32 *)((char *)arg0 + 4) = *(u16 *)p;
+        break;
+    case 4:
+    case 5:
+    case 6:
+        *(s32 *)((char *)arg0 + 4) = *(s32 *)p;
+        break;
+    }
+    *(u32 *)arg0 = k;
+}
 
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; a switch on the access size with the store typed per case
@@ -8975,7 +9008,6 @@ void func_001BDD80(void *arg0, u32 arg1, s32 arg2) {
 }
 
 extern char *D_0035C380;
-extern s8 D_001FF99B[];
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; a switch on the access size with the store typed per case
    (m2c typed every store as a byte) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
@@ -9112,7 +9144,17 @@ void func_001BE2F8(void *arg0) {
     *(s32 *)arg0 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BE338);
+extern s32 func_00165128(s32, s32);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; func_00165128's value in a local before the second call
+   (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_001BE338(void *arg0) {
+    s32 t;
+
+    t = func_00165128(*(s32 *)((char *)arg0 + 8), (*(s32 *)((char *)arg0 + 0x18) << 16) | *(s32 *)((char *)arg0 + 0x10));
+    func_001BE018((char *)arg0 + 0x1C, t);
+    *(s32 *)arg0 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BE380);
 
