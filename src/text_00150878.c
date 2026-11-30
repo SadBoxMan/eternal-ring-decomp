@@ -3910,7 +3910,29 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00178C60);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00179A78);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00179AE8);
+extern s32 D_0035C338;
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; D_001FF890 taken into a pointer again after the join (the
+   game materialises it twice), the field read once (recipes 2.72). Names, types and offsets are Unconfirmed
+   readings. */
+void func_00179AE8(s32 arg0) {
+    char *g;
+    s32 v;
+
+    g = (char *)D_001FF890;
+    v = *(s16 *)(g + 4);
+    if (arg0 == 0) {
+        v -= 6;
+    } else {
+        v -= 2;
+    }
+    *(s16 *)(g + 4) = v;
+    g = (char *)D_001FF890;
+    if (*(s16 *)(g + 4) <= 0) {
+        *(s16 *)(g + 4) = *(u16 *)(g + 6);
+    }
+    D_0035C338 = 0x3C;
+}
 
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_003559D0);
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_003559E0);
@@ -8024,7 +8046,15 @@ s32 func_001B8DC8(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B8DF0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B8F18);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; the dropped arguments of func_0017D7A8 restored (as
+   text_00150878 declares it), early returns (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+s32 func_001B8F18(void *arg0, f32 *arg1) {
+    if (func_0017D7A8(arg0, arg1, arg1 + 1, 0.04f) != 0) {
+        return -1;
+    }
+    arg1[2] = arg1[0];
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B8F58);
 

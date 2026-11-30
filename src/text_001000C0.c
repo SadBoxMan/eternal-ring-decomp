@@ -2850,7 +2850,23 @@ void func_0012B058(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012B090);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a base pointer stepped by 0x30 before the index (the
+   game's separate addiu) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_0012B090(s32 arg0, s32 arg1) {
+    char *g;
+    u16 *p;
+    s32 v;
+
+    g = (char *)D_001FF890;
+    g += 0x30;
+    p = (u16 *)g + arg0;
+    v = *p + arg1;
+    *p = v;
+    if ((s16)v >= 0x100) {
+        *p = 0xFF;
+    }
+    func_001BB030();
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012B0D0);
 
