@@ -515,7 +515,8 @@ instruction (an `arg1` float load and `arg0` stores reordered, `ld $ra` in both 
 was the first line of func_check's unsorted `MOVED` sample. func_0013D088, the function that suggested (c), was
 placed by ER-290 (29 Nov) under strict aliasing with no argument flag; on 22 Nov ER-106 had also matched it (masked)
 by writing case 0's stores `0x20`, `0x48`, `0x4C`: its "`arg1` vs `arg0`" words were store order plus type-based
-moves, not argument aliasing.
+moves, not argument aliasing. ER-290's placed C keeps the order `0x4C`, `0x20`, `0x48` and reads `arg1 + 0xA4` into a
+local first (recipes 2.50's read-ahead), which gives the same load-before-store order another way.
 
 Not verified: that the original build used the compiler's default aliasing (it fits; with `-fno-edge-lcm` few
 functions can tell); that its source used struct types (the effect is shown, not the source); run B of the census;
