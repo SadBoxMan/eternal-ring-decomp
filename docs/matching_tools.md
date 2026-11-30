@@ -1544,6 +1544,7 @@ Masked compares (ruling 3.1: not proof).
 | B: ER-291 on, `cast` (`B_sd`) | 1 | **+1 / 0** | 946 (+-0) | 13 / 14 / 918 (7 / 7) |
 | C: `--no-src-decls --field-form index` (`C_index`) | 0 | 0 / 0 | 946 | 9 / 5 / 932 (4 / 3) |
 | D: `--no-src-decls --field-form struct` (`D_struct`) | 7 | **+7 / 0** | 946 | 64 / 51 / 824 (35 / 37) |
+| F: ER-291 on, `--field-form index` (`F_sd_index`), counted against B | 1 | 0 / 0 vs B | 946 | 9 / 5 / 931 (4 / 3) vs B: the same as C against A, so the two changes do not interact here |
 
 - **B's MATCH:** func_00156A10 (`text_00150878`, 35 insns): `text_00150878` declares `float func_00111480(float *,
   char *)`, the context had kept `text_001000C0`'s `s32 func_00111480(s32, s32)`. Plain form matches too
