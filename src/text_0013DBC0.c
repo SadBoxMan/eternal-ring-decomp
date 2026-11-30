@@ -1559,7 +1559,30 @@ void func_00141EE8(s8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00142058);
+extern s32 func_0012C578(s8 **arg0, u16 arg1, s32 arg2, s32 arg3);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00142058(s8 *arg0, void *arg1) {
+    s16 temp_3;
+
+    temp_3 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_3) {                               /* irregular */
+    case 0:
+        func_00130CE0(arg0, 10.0f);
+        if (func_0012F8C8((void **) arg0, 0xB, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0x32, 0, 0.08f) != 0) {
+            func_0012C578((s8 **) arg0, 0x89U, 1, 9);
+            (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        }
+        break;
+    case 1:
+        if (func_0012F938(arg1, 0xB) != 0) {
+            func_00131000(arg0, func_001418B8);
+            return;
+        }
+        break;
+    }
+}
 
 void func_001423E0();
 extern s32 func_0012F8C8(s8 *, s32, s32, s32, s32, f32);
@@ -1824,9 +1847,64 @@ void func_00142C38(void **arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00142CE0);
+extern s32 func_001432E8(s8 **, s32, s32, s32, s32);
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00142DF0);
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00142CE0(s8 *arg0, void *arg1) {
+    s16 temp_3;
+
+    func_00130CE0(arg0, 10.0f);
+    temp_3 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_3) {                               /* irregular */
+    case 0:
+        (*(s16 *)((char *)arg0 + 0x74)) = 0;
+        (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        /* fallthrough */
+    case 1:
+        if ((func_0012F8C8((void **) arg0, 9, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0x23, 0, 0.12f) != 0) && (func_0012F938(arg1, 9) != 0)) {
+            func_001432E8((s8 **) arg0, 0x8A, 0, 0x78, 0xF0);
+            (*(s16 *)((char *)arg0 + 0x6C)) = 0;
+            (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        }
+        break;
+    case 2:
+        func_00131140(arg0, func_00142A68, func_00142A68, (*(void **)((char *)arg0 + 0x40)), (*(void **)((char *)arg0 + 0x44)), func_001429F0);
+        return;
+    }
+}
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00142DF0(s8 *arg0) {
+    s16 temp_3;
+
+    func_00130CE0(arg0, 10.0f);
+    temp_3 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_3) {                               /* irregular */
+    case 0:
+        (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        /* fallthrough */
+    case 1:
+        if (func_0012F8C8((void **) arg0, 0xB, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0x28, 0, 0.12f) != 0) {
+            func_0012F9C0((void **) arg0, 2);
+            func_001432E8((s8 **) arg0, 0x8C, 2, 0xB4, 0x12C);
+            (*(s16 *)((char *)arg0 + 0x6C)) = 0;
+            (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        }
+        if (func_00130780(arg0) < 2) {
+            func_00131000(arg0, func_00142A68);
+            break;
+        }
+        break;
+    case 2:
+        if ((*(s16 *)((char *)arg0 + 0x6C)) >= 0x1F) {
+            func_00131140(arg0, func_00142A68, func_00142A68, (*(void **)((char *)arg0 + 0x40)), (*(void **)((char *)arg0 + 0x44)), func_001429F0);
+            return;
+        }
+        break;
+    }
+}
 
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */

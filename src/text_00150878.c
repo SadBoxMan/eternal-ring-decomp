@@ -648,7 +648,40 @@ void func_001530C8(s8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153128);
+extern s32 func_0012F8C8(void **, s32, s32, s32, s32, f32);
+extern void func_0012FB48(void *arg0, s32 arg1);
+extern void func_00153538(void *);
+
+/* ER-289: from an m2c draft rescored by ER-265 / ER-286; a case's return written as break, so its last call is a
+   sibling call (recipes 2.70) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00153128(void **arg0, void *arg1) {
+    f32 temp_f0;
+    s16 temp_3;
+
+    temp_3 = (*(s16 *)((char *)arg0 + 0x6E));
+    switch (temp_3) {                               /* irregular */
+    case 0:
+        func_0012FB48(arg0, 0);
+        func_001533F0(arg0, 0.0f);
+        func_00153538(arg0);
+        (*(s8 *)((char *)((*(void **)((char *)arg1 + 0xE0))) + 0xD98)) = 1;
+        (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        /* fallthrough */
+    case 1:
+        if (func_0012F8C8(arg0, 7, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0x78, 0, 0.05f) != 0) {
+            (*(u8 *)((char *)arg1 + 0x147)) = (u8) ((*(u8 *)((char *)arg1 + 0x147)) & 0xFE);
+            (*(f32 *)((char *)arg0 + 0x94)) = 0.0f;
+            (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+            break;
+        }
+        break;
+    case 2:
+        temp_f0 = (*(f32 *)((char *)arg0 + 0x94)) + 0.7f;
+        (*(f32 *)((char *)arg0 + 0x94)) = temp_f0;
+        func_0012D9B8(arg0, temp_f0);
+        return;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153238);
 
@@ -700,7 +733,6 @@ s32 func_001534D8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153538);
 
-extern s32 func_0012F8C8(void **, s32, s32, s32, s32, f32);
 /* ER-098: by hand from the m2c draft (tools/m2c_bulk.py, recipes 2.20); names, types and offsets are Unconfirmed readings. */
 void func_001535A8(char *arg0) {
     switch (*(s16 *)(arg0 + 0x6E)) {
@@ -852,7 +884,6 @@ void func_00153DA0(char *a0) {
     if (*(s16 *)(a0 + 0x6C) > *(s16 *)(a0 + 0x74)) func_00131000(a0, func_001539A8);
 }
 
-extern void func_0012FB48(void *arg0, s32 arg1);
 
 /* ER-098: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00153DF8(void *arg0, void *arg1) {
