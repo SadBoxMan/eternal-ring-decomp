@@ -1273,7 +1273,14 @@ float func_00111548(float *a0, float *a1) {
     return func_001E41B8(v[0], v[2]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111578);
+/* ER-301: by hand from the m2c draft, as func_00111548: func_001E41B8 of y and the x-z length of func_001CA018's
+   vector. Names, types and offsets are Unconfirmed readings. */
+float func_00111578(float *a0, float *a1) {
+    float v[4];
+
+    func_001CA018(v, a0, a1);
+    return func_001E41B8(v[1], sqrtf(v[0] * v[0] + v[2] * v[2]));
+}
 
 extern float D_0035B94C[];
 
@@ -6225,7 +6232,28 @@ void func_00133458(s8 *arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00133648);
+extern f32 D_0035B9E8;
+extern f32 D_0035B9EC;
+
+/* ER-301: by hand from the m2c draft: D_0035B9EC read once (stored and passed), the 0x130 / 0x0 pointers read after
+   func_0012DA18's call. Names, types and offsets are Unconfirmed readings. */
+void func_00133648(s8 *arg0) {
+    f32 v;
+    f32 n;
+    f32 d;
+    char *t;
+    char *p;
+
+    v = -D_0035B9E8;
+    d = D_0035B9EC;
+    *(f32 *)(arg0 + 0xB0) = d;
+    *(f32 *)(arg0 + 0x94) = v;
+    n = func_0012DA18(*(f32 *)(*(char **)arg0 + 0x94), *(f32 *)(arg0 + 0x54), v, d) + 2;
+    t = *(char **)(arg0 + 0x130);
+    p = *(char **)arg0;
+    *(f32 *)(arg0 + 0x90) = (*(f32 *)t - *(f32 *)(p + 0x90)) / n;
+    *(f32 *)(arg0 + 0x98) = (*(f32 *)(t + 8) - *(f32 *)(p + 0x98)) / n;
+}
 
 /* ER-049: clone of func_0014A940, placed by tools/clones.py (callee name is the only change). Tail call (`j`); reading Unconfirmed.
    ER-081: passes $a0 on to func_0012B238 (recipes 2.13); same code. */

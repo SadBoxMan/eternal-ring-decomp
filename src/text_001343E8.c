@@ -890,9 +890,54 @@ void func_00136D88(void **arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00136E18);
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00136EC0);
+extern float func_001114E8(char *, float *);
+extern s32 D_0032FD80[];
+extern s32 D_0032FE30[];
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00136F50);
+/* ER-301: by hand from the m2c draft: the distance test kept in a flag (the game sets and tests $v0), if / else so
+   both func_0012F9C0 calls are sibling calls. Names, types and offsets are Unconfirmed readings. */
+void func_00136EC0(void **arg0, f32 *arg1) {
+    s32 r;
+
+    r = func_001114E8((char *)D_0032FD80, arg1) <= 1750.0f;
+    if (r) {
+        func_0012FEB8(0x16, (s32)arg1, (s32)D_0032FE30);
+        func_0012F9C0(arg0, 7);
+    } else {
+        func_0012F9C0(arg0, 6);
+    }
+}
+
+extern float func_00130AD0(char *arg0, float fparg0, float fparg1);
+
+/* ER-301: by hand from the m2c draft: the two differences in a stack vector (the game stores them), the results
+   kept in flags as m2c read them. Names, types and offsets are Unconfirmed readings. */
+s32 func_00136F50(s8 *arg0, void *arg1, s32 arg2) {
+    f32 d[4];
+    f32 a;
+    char *t;
+    s32 r;
+    s32 k;
+
+    if (arg2 != 0) {
+        a = func_00130D00((char *)arg0, 10.0f);
+    } else {
+        a = 180.0f;
+    }
+    func_00130AD0((char *)arg0, 0.4f, 8.0f);
+    r = 0;
+    if (!(0.5235988f < a)) {
+        t = *(char **)(arg0 + 0x130);
+        k = 1;
+        d[0] = *(f32 *)t - *(f32 *)((char *)arg1 + 0x90);
+        d[2] = *(f32 *)(t + 8) - *(f32 *)((char *)arg1 + 0x98);
+        if (!(d[0] * *(f32 *)(arg0 + 0x90) + d[2] * *(f32 *)(arg0 + 0x98) >= 0.0f)) {
+            k = 0;
+        }
+        r = k;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00137028);
 
