@@ -235,7 +235,24 @@ void func_00134958(void **arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00134B60);
+/* ER-301: by hand from the m2c draft: the second recursive call goes through r (a direct `return func_00134B60(..)`
+   is turned into a loop by tail-recursion elimination; the game keeps the jal). Names, types and offsets are
+   Unconfirmed readings. */
+void* func_00134B60(void *arg0) {
+    void *r;
+
+    if (arg0 == NULL) {
+        return NULL;
+    }
+    if (*(s8 *)((char *)arg0 + 0xE) != 0) {
+        return arg0;
+    }
+    r = func_00134B60(*(void **)((char *)arg0 + 0xEC));
+    if (r == NULL) {
+        r = func_00134B60(*(void **)((char *)arg0 + 0xF0));
+    }
+    return r;
+}
 
 extern s32 func_0012B890(void **, s32, s32, s32, s16, f32, s32);
 extern s32 func_0012F9C0(void **, s32);

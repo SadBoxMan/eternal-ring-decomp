@@ -243,7 +243,16 @@ void func_0013B3D0(void *arg0, void *arg1, f32 arg2) {
     *(f32 *)((char *)arg0 + 0x44) = arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013B3F0);
+extern float func_001114E8(char *, float *); /* as text_001000C0 declares it */
+
+/* ER-301: by hand from the m2c draft: func_001114E8 declared float (it was implicit int here), the result as two
+   returns. Names, types and offsets are Unconfirmed readings. */
+s32 func_0013B3F0(char *arg0) {
+    if (func_001114E8(*(char **)arg0 + 0x90, *(f32 **)(arg0 + 0x2C)) <= *(f32 *)(arg0 + 0x44)) {
+        return 1;
+    }
+    return 0;
+}
 
 extern s32 func_001313A8(char *);
 extern s32 *func_0013B5B0(char *, s32, f32 *);
