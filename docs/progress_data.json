@@ -3040,6 +3040,24 @@
       "model": "Opus, high",
       "waits_on": "ER-281",
       "notes": "ER-279 follow-up 3"
+    },
+    {
+      "code": "ER-306",
+      "title": "func_00111AB0 family (ER-301 f3)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "ER-301 follow-up 3"
+    },
+    {
+      "code": "ER-307",
+      "title": "ER-301's four ruling questions",
+      "status": "Waiting",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "LuciDin's rulings",
+      "notes": "func_0012B238 2-arg, func_00103C20 3rd arg, pref, fall-off-the-end"
     }
   ]
 }
