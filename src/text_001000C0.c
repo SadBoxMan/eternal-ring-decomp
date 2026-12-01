@@ -1171,7 +1171,14 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111348);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111480);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001114E8);
+/* ER-301: by hand from the m2c draft: the 2D distance of func_001CA018's difference vector (x, z). Names, types and
+   offsets are Unconfirmed readings. */
+float func_001114E8(char *a0, float *a1) {
+    float v[4];
+
+    func_001CA018(v, a0, a1);
+    return sqrtf(v[0] * v[0] + v[2] * v[2]);
+}
 
 extern float func_001E41B8(float, float);
 
@@ -4555,10 +4562,24 @@ void func_0012FCA0(void **arg0, u16 arg1, s32 arg2, s32 arg3) {
     func_0012C360(arg0, arg1, arg2, (s32)a, b);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012FD10);
+extern void *func_0012C500(void *, s32, s32, s32, void *);
+
+/* ER-301: by hand from the m2c draft, as func_0012FE10: $a0 and $a2 pass through, the negated vector goes on the
+   stack; the record address is an int sum with the 0xE0 field read as s32 (as m2c read it; pointer sums give other
+   registers). Names, types and offsets are Unconfirmed readings. */
+void func_0012FD10(void **arg0, u16 arg1, s32 arg2, s32 arg3) {
+    f32 v[4];
+    char *p;
+
+    p = (char *)(arg3 * 0xA0 + *(s32 *)((char *)*arg0 + 0xE0));
+    v[0] = -*(f32 *)(p + 0x20);
+    v[1] = -*(f32 *)(p + 0x24);
+    v[2] = -*(f32 *)(p + 0x28);
+    v[3] = 0.0f;
+    func_0012C500(arg0, arg1, arg2, (s32)(p + 0x30), v);
+}
 
 extern void func_00130150(f32 *, void *, s32, f32 fparg0, f32 fparg1);
-extern void *func_0012C500(void *, s32, s32, s32, void *);
 
 /* ER-125: from an m2c draft by hand (a four-float local; the u16 parameter is narrowed once on entry, recipes 2.18).
    Names and types Unconfirmed. */
