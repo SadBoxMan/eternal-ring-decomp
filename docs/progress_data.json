@@ -2804,7 +2804,7 @@
       "status": "Queued",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "ER-278",
+      "waits_on": "",
       "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
     },
     {
@@ -3013,6 +3013,15 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "ER-289 follow-up; recipes 2.72"
+    },
+    {
+      "code": "ER-303",
+      "title": "GPU self-test (d) should catch the planted error (ER-278 f1, optional)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-278 follow-up 4"
     }
   ]
 }
