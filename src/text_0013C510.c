@@ -223,7 +223,24 @@ void func_0013CC68(s8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013C510", func_0013CCE8);
+extern void func_001CA018(void *, void *, void *);
+
+/* ER-301: by hand from the m2c draft: two early returns of 1, else 2 (the facing test is a dot product with
+   func_001CA018's vector); arg1 unused. Names, types and offsets are Unconfirmed readings. */
+s32 func_0013CCE8(char *arg0, s32 arg1, char *arg2) {
+    f32 v[4];
+    char *p;
+
+    if (*(s8 *)(arg0 + 0xC) == 0) {
+        return 1;
+    }
+    func_001CA018(v, arg2, arg2 + 0x10);
+    p = *(char **)arg0;
+    if (*(f32 *)(p + 0x70) * v[0] + *(f32 *)(p + 0x74) * v[1] + *(f32 *)(p + 0x78) * v[2] < 0.0f) {
+        return 1;
+    }
+    return 2;
+}
 
 extern void func_001C9B18(void *, void *);
 extern s32 func_0014FF38(void *arg0, s32 arg1);

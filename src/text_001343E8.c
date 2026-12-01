@@ -535,7 +535,7 @@ INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00135AF0);
 
 extern void* func_00131020(char *arg0, s32 arg1, void *arg2, void *arg3);
 extern void func_00135DC0(s8 *, void *);
-extern void func_00135FE0(void);
+extern void func_00135FE0(void **, s8 *);
 
 /* ER-189: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00135B88(s8 *arg0) {
@@ -576,11 +576,26 @@ void func_00135D08(s8 *arg0) {
 INCLUDE_RODATA("asm/nonmatchings/text_001343E8", D_003546F8);
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00135DC0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00135FE0);
-
 extern s32 func_00137028(void **, s8 *, void *);
-extern s32 D_0032FD40[];
 extern s32 func_00130FE0(char *arg0, void *arg1);
+extern s32 D_0032FD20[];
+void func_001360E8(void **arg0, void *arg1);
+void func_001365A0(s8 *arg0, void *arg1);
+
+/* ER-301: by hand from the m2c draft: if / else, so both calls are sibling calls (recipes 2.70: no return;); the
+   file's earlier (void) extern for this function now gives its two parameters. Names, types and offsets are
+   Unconfirmed readings. */
+void func_00135FE0(void **arg0, s8 *arg1) {
+    if (func_00137028(arg0, arg1, D_0032FD20) != 0) {
+        if (*(void **)((char *)arg0 + 0xBC) == func_001365A0) {
+            func_00131000((char *)arg0, func_001360E8);
+        } else {
+            func_00130FE0((char *)arg0, func_00135A50);
+        }
+    }
+}
+
+extern s32 D_0032FD40[];
 
 /* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00136058(void **arg0, s8 *arg1) {
