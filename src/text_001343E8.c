@@ -1,6 +1,22 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_001343E8);
+int func_00134460(char *a0);
+void func_00134480(void);
+void func_00134488(char *arg0, void *arg1);
+
+/* ER-301: by hand from the m2c draft: the flag is (u64)0x8000 << 34 (m2c wrote an int shift), func_00134460 takes
+   arg0 (its definition above), both arms end in a plain call (sibling j each). Names, types and offsets are
+   Unconfirmed readings. */
+void func_001343E8(char *arg0) {
+    *(u64 *)(arg0 + 0x70) |= (u64)0x8000 << 34;
+    if (func_00134460(arg0) != 0) {
+        *(void **)(arg0 + 0xCC) = func_00134488;
+        func_00131000(arg0, func_00134488);
+    } else {
+        *(void **)(arg0 + 0xCC) = func_00134480;
+        func_00131000(arg0, func_00134480);
+    }
+}
 
 /* ER-014. Types and offsets are Unconfirmed readings. */
 int func_00134460(char *a0) {

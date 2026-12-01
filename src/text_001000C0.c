@@ -3839,7 +3839,30 @@ s32 func_0012D9B8(char *arg0, f32 d) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012DA18);
+/* ER-301: by hand from the m2c draft: the game's rotated loop (the first pass enters after the a += v step) written
+   with a goto into the loop body; n counts the steps, at most 10000. Names, types and offsets are Unconfirmed
+   readings. */
+s32 func_0012DA18(f32 a, f32 lim, f32 v, f32 d) {
+    s32 n;
+
+    a += v;
+    n = 1;
+    goto start;
+    while (n < 10000) {
+        a += v;
+start:
+        v += d;
+        if (v < 0.0f) {
+            n++;
+            continue;
+        }
+        if (lim <= a) {
+            break;
+        }
+        n++;
+    }
+    return n;
+}
 
 extern f32 func_001314C8(s32 arg0, s32 arg1);
 
@@ -5303,7 +5326,27 @@ void func_001316A8(s32 arg0, char *arg1, char *arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001318A0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001318D8);
+/* ER-301: by hand from the m2c draft: the list walk as a for loop over the 0xF0 link. Names, types and offsets are
+   Unconfirmed readings. */
+void func_001318D8(char *arg0, char *arg1) {
+    char *p;
+
+    if (*(char **)(arg0 + 0xEC) == NULL) {
+        *(char **)(arg0 + 0xEC) = arg1;
+        return;
+    }
+    for (p = *(char **)(arg0 + 0xEC); *(char **)(p + 0xF0) != NULL; p = *(char **)(p + 0xF0)) {
+        if (p == arg1) {
+            return;
+        }
+        if (*(char **)(p + 0xEC) == arg1) {
+            return;
+        }
+    }
+    if (p != arg1) {
+        *(char **)(p + 0xF0) = arg1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00131930);
 
