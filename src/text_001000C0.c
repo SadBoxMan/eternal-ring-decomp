@@ -2993,7 +2993,31 @@ void func_00126968(void) {
 void func_001269A0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001269A8);
+extern char *D_0035B8A4;
+
+/* ER-301: by hand from the m2c draft: the angle at 0xA8 stepped and wrapped into [-pi, pi]; the reread after the first
+   wrap in its own local (the game keeps it in another register). Names, types and offsets are Unconfirmed readings. */
+void func_001269A8(void) {
+    char *p;
+    f32 a;
+    f32 b;
+
+    p = D_0035B8A0 + 0x180;
+    func_001152D8(p, *(s32 **)(p + 0xEC), 0x80, 0.03f);
+    func_00115408(p, *(s32 **)(p + 0xEC), 0x50, 0.3f);
+    if ((u32)(D_0035B810 & 0xFFF) <= 0x800) {
+        p = D_0035B8A4 + 0x780;
+        a = *(f32 *)(p + 0xA8) + D_001F0380[D_0035B810 & 0x7FF] * 0.02f;
+        *(f32 *)(p + 0xA8) = a;
+        if (3.1415927f < a) {
+            *(f32 *)(p + 0xA8) = a - 6.2831855f;
+        }
+        b = *(f32 *)(p + 0xA8);
+        if (b < -3.1415927f) {
+            *(f32 *)(p + 0xA8) = b + 6.2831855f;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00126A78);
 
