@@ -2801,11 +2801,11 @@
     {
       "code": "ER-279",
       "title": "GS compute renderer d: passes, binning, page tracker",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Started Tue 01 Dec 14:02 Eastern by DISP-07 on LuciDin's word (local_9a863e6a, Opus high)"
+      "notes": "Patch 29 er279_gs_passes (Recomp 00a39d3, spike 38): passes of 32x32 tiles, page tracker, pass-level page cache and GPU stale lead, sprite sets narrowed. Matrix 377/377 equal, check 0/232, fuzz 410,000 steps 0 diffs (one TEXFLUSH bug fixed), negative controls caught, title counters as predicted (11 passes, 64 stale). 5-26x faster than ER-278 on gameplay, still 4-17x slower than Software (ER-281)."
     },
     {
       "code": "ER-280",
