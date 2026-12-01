@@ -4507,7 +4507,7 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012F1D8);
 extern s32 D_0035B988;
 extern s32 D_0035B98C;
 extern s32 D_0035B990;
-extern s32 func_0012F5F8(u16, s32, s32, s32 *, s32, s32, s32, s32);
+extern s32 func_0012F5F8(u16, u16, u16, s32 *, s32, s32, s32, s32);
 
 typedef struct { s32 x0; s32 *x4; s32 x8; s32 xC; s32 x10; } R14; /* Unofficial: a 0x14-byte menu record (Unconfirmed) */
 
@@ -4607,11 +4607,98 @@ int func_0012F550(u16 a0, u16 a1, u16 a2, float *p, float step, float lo, float 
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012F5F8);
+/* ER-301: the shape of func_0012F550 (its float twin) for this element type: steps *p by +step / -step on the button
+   bits (a reading), clamps or wraps to [lo, hi], returns the sign of the change. The button masks a1 / a2 are u16
+   (the game masks them). Names and types Unconfirmed. */
+s32 func_0012F5F8(u16 a0, u16 a1, u16 a2, s32 *p, s32 step, s32 lo, s32 hi, s32 wrap) {
+    s32 f, old;
+    s32 i, r;
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012F688);
+    if (p == NULL) return 0;
+    f = *p;
+    old = f;
+    if (a0 & a1) f += step;
+    if (a0 & a2) f -= step;
+    if (f < lo) {
+        if (wrap) f = hi;
+        else f = lo;
+    }
+    if (hi < f) {
+        if (wrap) f = lo;
+        else f = hi;
+    }
+    *p = f;
+    i = f - old;
+    if (i != 0) {
+        r = 1;
+        if (i < 0) r = -1;
+    } else {
+        r = 0;
+    }
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012F740);
+/* ER-301: the shape of func_0012F550 (its float twin) for this element type: steps *p by +step / -step on the button
+   bits (a reading), clamps or wraps to [lo, hi], returns the sign of the change. The button masks a1 / a2 are u16
+   (the game masks them). Names and types Unconfirmed. */
+s32 func_0012F688(u16 a0, u16 a1, u16 a2, s16 *p, s16 step, s16 lo, s16 hi, s32 wrap) {
+    s16 f, old;
+    s32 i, r;
+
+    if (p == NULL) return 0;
+    f = *p;
+    old = f;
+    if (a0 & a1) f += step;
+    if (a0 & a2) f -= step;
+    if (f < lo) {
+        if (wrap) f = hi;
+        else f = lo;
+    }
+    if (hi < f) {
+        if (wrap) f = lo;
+        else f = hi;
+    }
+    *p = f;
+    i = f - old;
+    if (i != 0) {
+        r = 1;
+        if (i < 0) r = -1;
+    } else {
+        r = 0;
+    }
+    return r;
+}
+
+/* ER-301: the shape of func_0012F550 (its float twin) for this element type: steps *p by +step / -step on the button
+   bits (a reading), clamps or wraps to [lo, hi], returns the sign of the change. The button masks a1 / a2 are u16
+   (the game masks them). Names and types Unconfirmed. */
+s32 func_0012F740(u16 a0, u16 a1, u16 a2, u8 *p, u8 step, u8 lo, u8 hi, s32 wrap) {
+    u8 f, old;
+    s32 i, r;
+
+    if (p == NULL) return 0;
+    f = *p;
+    old = f;
+    if (a0 & a1) f += step;
+    if (a0 & a2) f -= step;
+    if (f < lo) {
+        if (wrap) f = hi;
+        else f = lo;
+    }
+    if (hi < f) {
+        if (wrap) f = lo;
+        else f = hi;
+    }
+    *p = f;
+    i = f - old;
+    if (i != 0) {
+        r = 1;
+        if (i < 0) r = -1;
+    } else {
+        r = 0;
+    }
+    return r;
+}
 
 /* ER-112: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 s32 func_0012F7E0(void *arg0, s32 arg1, s32 arg2) {
@@ -5049,7 +5136,19 @@ float func_001304C8(char *a0, char *a1, float s) {
     return (sign < 0.0f) ? -s : s;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00130590);
+/* ER-301: by hand from the m2c draft, as func_00111578: the square root taken before -v[1] is read (the game reloads
+   it after the call), the two int zero stores in offset order. Names, types and offsets are Unconfirmed readings. */
+void func_00130590(f32 *arg0, f32 *arg1, f32 *arg2) {
+    f32 v[4];
+    f32 s;
+
+    func_001CA018(v, arg2, arg1);
+    s = sqrtf(v[0] * v[0] + v[2] * v[2]);
+    arg0[0] = func_001E41B8(-v[1], s);
+    arg0[1] = func_001E41B8(v[0], v[2]);
+    *(s32 *)&arg0[2] = 0;
+    *(s32 *)&arg0[3] = 0;
+}
 
 /* ER-198: by hand from the m2c draft; f32 v[4] frame vector, the sqrtf taken into a local before the call (the game loads v[1] after it) and the 0x130 pointer named before the call (the game's lw $v0 + move); names, types and offsets are Unconfirmed readings. */
 
