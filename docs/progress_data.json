@@ -2801,11 +2801,11 @@
     {
       "code": "ER-279",
       "title": "GS compute renderer d: passes, binning, page tracker",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+      "notes": "Started Tue 01 Dec 14:02 Eastern by DISP-07 on LuciDin's word (local_9a863e6a, Opus high)"
     },
     {
       "code": "ER-280",
