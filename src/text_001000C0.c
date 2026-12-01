@@ -1468,7 +1468,24 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00112E18);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00113110);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001131C0);
+extern void func_001CA090(void *, void *, void *, void *, void *, f32 *);
+
+/* ER-301: by hand from the m2c draft: the four Hermite basis weights of t (2t^3 - 3t^2 + 1, -2t^3 + 3t^2,
+   t^3 - 2t^2 + t, t^3 - t^2) in a stack vector passed sixth to func_001CA090, the first five arguments passed through
+   ($t1 carries the vector). Names, types and offsets are Unconfirmed readings (the reading as a Hermite basis too). */
+void func_001131C0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, f32 t) {
+    f32 v[4];
+    f32 t2;
+    f32 t3;
+
+    t2 = t * t;
+    t3 = t2 * t;
+    v[0] = 2.0f * t3 - 3.0f * t2 + 1.0f;
+    v[1] = -2.0f * t3 + 3.0f * t2;
+    v[2] = t3 - 2.0f * t2 + t;
+    v[3] = t3 - t2;
+    func_001CA090(arg0, arg1, arg2, arg3, arg4, v);
+}
 
 /* ER-125: from an m2c draft by hand (the count is a plain int loaded from a u16, so no andi in the loop); clears the
    word at 0x7C of each 0xA0-byte record. Names and types Unconfirmed. */
@@ -4978,7 +4995,23 @@ void func_001307A0(void *arg0, void *arg1) {
     func_001CA0C0(arg0, v);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001307E0);
+/* ER-301: by hand from the m2c draft, the vector shape of func_0012C938 (x and z negated, w zero); the address
+   arg0 + 0x90 held in a local from the start, as the game computes it before the 0x0 load. Names, types and offsets are
+   Unconfirmed readings. */
+void func_001307E0(void **arg0, f32 *arg1) {
+    f32 v[4];
+    char *q;
+    char *p;
+
+    q = (char *)arg0 + 0x90;
+    p = *(char **)arg0;
+    v[3] = 0.0f;
+    v[1] = arg1[1];
+    v[0] = -arg1[0];
+    v[2] = -arg1[2];
+    func_0012C778(p);
+    func_001C9F60(q, p + 0x50, v);
+}
 
 /* ER-183: from the m2c draft by hand (the shape of func_0012D7C0 without its sqrt / clamp); the a0 + 0x90 pointer
    taken before the *a0 load keeps it in $s1 as in the game (3 words otherwise). Names, types and offsets are
