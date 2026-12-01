@@ -2822,8 +2822,8 @@
       "status": "Queued",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "ER-280",
-      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+      "waits_on": "",
+      "notes": "NEEDED after ER-279: GPU soft-float pixel is the bound (Hardware 4-17x slower than Software on gameplay)"
     },
     {
       "code": "ER-282",
@@ -3022,6 +3022,24 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "ER-278 follow-up 4"
+    },
+    {
+      "code": "ER-304",
+      "title": "Menu captures' full-screen prim on the one-thread path (ER-279 f1)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-279 follow-up 2"
+    },
+    {
+      "code": "ER-305",
+      "title": "Gameplay's extra GPU passes (ER-279 f2)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "ER-281",
+      "notes": "ER-279 follow-up 3"
     }
   ]
 }
