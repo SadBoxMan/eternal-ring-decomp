@@ -4265,13 +4265,18 @@ void func_0012F978(void *arg0, s32 arg1, s8 arg2) {
     *(s8 *)((char *)(((arg1 * 0xA0) + *(s32 *)((char *)arg0 + 0xE0))) + 0x8A) = arg2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012F990);
+extern s32 func_00165170(s32, s32, void *, f32);
+
+/* ER-301: by hand from ER-289's draft. func_00165170 declared here with an s32 first parameter (its own code stores
+   that argument with sw), and arg4 passed through in $f12 as text_00145120's extern (void *, s32, s32, s32, f32)
+   says (the game leaves $f12 as it came in). Names, types and offsets are Unconfirmed readings. */
+s32 func_0012F990(char **arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
+    return func_00165170(arg1, (arg3 << 0x10) | arg2, *arg0 + 0x90, arg4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012F9C0);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012FA18);
-
-extern s32 func_00165170(s16, s32, void *, f32);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 s32 func_0012FA68(void *arg0) {
@@ -5254,7 +5259,45 @@ void func_00132340(void) {
     func_00132A08();
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00132348);
+extern char D_0032FB98[];
+extern s32 D_0035B9B8;
+extern s32 D_0035B9BC;
+extern s32 D_0035B9C0;
+extern s32 D_0035B9C4;
+extern s32 func_001650E8(s32, s32); /* defined so in text_00150878 */
+
+/* ER-301 (ER-297's near miss): from ER-291's index-form draft (docs/toolchain.md 5.2); the mask written
+   D_0035B830 & D_0035B834 (load order, as func_00132278), D_0035B9B8 passed whole to func_00165170 (s32 first
+   parameter). The empty count-to-6 loop is the game's. Names, types and offsets are Unconfirmed readings. */
+void func_00132348(void *arg0) {
+    s32 sp[4];
+    s32 m;
+    u32 i;
+    void *r;
+
+    if (((s16 *)arg0)[55] == 0) {
+        ((s8 *)arg0)[8] = 0;
+        ((s16 *)arg0)[55] = ((s16 *)arg0)[55] + 1;
+        ((s32 *)arg0)[4] = 0;
+    }
+    sp[0] = ((s32 *)arg0)[4];
+    func_0012F5F8(D_0035B830 & D_0035B834, 0x40, 0x10, sp, 1, 0, 5, 1);
+    ((s32 *)arg0)[4] = sp[0];
+    r = (sp[0] * 0x14) + D_0032FB98;
+    func_0012F5F8(D_0035B830, 0x20, 0x80, ((s32 **)r)[1], ((s32 *)r)[2], ((s32 *)r)[3], ((s32 *)r)[4], 1);
+    i = 0;
+    do {
+        i += 1;
+    } while (i < 6U);
+    m = D_0035B830 & D_0035B834;
+    if (m & 0x8000) {
+        func_00165170(D_0035B9B8, (D_0035B9C0 << 0x10) | D_0035B9BC, *(char **)arg0 + 0x90, (f32) D_0035B9C4);
+        return;
+    }
+    if (m & 0x2000) {
+        func_001650E8(D_0035B9B8, (D_0035B9C0 << 0x10) | D_0035B9BC);
+    }
+}
 
 extern void func_0012F540(s32 arg0, s32 arg1);
 extern s32 func_00131000(char *, void *);
