@@ -3689,7 +3689,19 @@ float func_0012CD08(void *a0, int idx, void *a2) {
     return f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012CE18);
+extern float func_0012E7B0(float, float);
+extern float func_00130378(char *, s32);
+
+/* ER-301: by hand from the m2c draft, as func_00130258: func_00130378's result taken before the angle wrap; arg1
+   passes through to it. Names, types and offsets are Unconfirmed readings. */
+float func_0012CE18(char *arg0, char *arg1) {
+    f32 a;
+    f32 r;
+
+    r = func_00130378(*(char **)(arg0 + 0x130), (s32)arg1);
+    a = *(f32 *)(*(char **)(arg0 + 0x134) + 4) + 6.2831855f;
+    return func_0012E7B0(r, (a - (f32)(s32)(a / 6.2831855f) * 6.2831855f) - 3.1415927f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012CE88);
 
@@ -4815,8 +4827,6 @@ float func_001301F8(char *arg0, char *arg1) {
 }
 
 extern float func_0012DAF8(void *, s32, f32);
-extern float func_0012E7B0(float, float);
-extern float func_00130378(char *, s32);
 
 /* ER-189: by hand: returns func_0012E7B0's float (m2c had it void; recipes 2.42); func_00130378's result taken before the
    angle wrap (the game keeps it in $f0). Names, types and offsets are Unconfirmed readings. */
@@ -4934,7 +4944,17 @@ s32 func_001306C0(void *arg0) {
     return func_00111480(*(s32 *)arg0 + 0x90, *(s32 *)((char *)arg0 + 0x130));
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001306E8);
+/* ER-301: by hand from the m2c draft, as func_001302C8: the absolute value in double, returned as float (the 0xE4
+   field of D_001FF390 less the 0x94 field). Names, types and offsets are Unconfirmed readings. */
+f32 func_001306E8(char *arg0) {
+    double d;
+
+    d = D_001FF390.xE4 - *(f32 *)(*(char **)arg0 + 0x94);
+    if (d < 0.0) {
+        d = 0.0 - d;
+    }
+    return d;
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain), float return set by hand (the game passes func_001114E8's $f0 on); names, types and offsets are Unconfirmed readings. */
 float func_00130758(void *arg0) {
@@ -5532,7 +5552,23 @@ void func_001321E8(void *arg0) {
     *(u8 *)((char *)arg0 + 0x5A) = (u8) (*(u8 *)((char *)arg0 + 0x5A) | 0x80);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00132200);
+s32 func_00132CA0(void *arg0);
+s32 func_00132890(s8 *arg0);
+s32 func_001328D8(s8 *arg0, void *arg1);
+void func_00132268(void *arg0);
+
+/* ER-301: by hand from the m2c draft: the 0x70 flags cleared with ~((u64)4 << 48) (m2c built the mask from int
+   shifts), the callbacks stored in the game's order, a plain last call. Names, types and offsets are Unconfirmed
+   readings. */
+void func_00132200(char *arg0) {
+    *(void **)(arg0 + 0xC0) = func_00132CA0;
+    *(u64 *)(arg0 + 0x70) &= ~((u64)4 << 48);
+    *(void **)(arg0 + 0xD0) = func_00132890;
+    *(void **)(arg0 + 0xD4) = func_001328D8;
+    *(s32 *)(arg0 + 0x24) = 0;
+    *(void **)(arg0 + 0xCC) = func_00132268;
+    func_00131000(arg0, func_00132268);
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00132268(void *arg0) {
