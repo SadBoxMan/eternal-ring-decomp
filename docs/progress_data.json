@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -2792,11 +2792,11 @@
     {
       "code": "ER-278",
       "title": "GS compute renderer c: exact pixel kernel on the GPU",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Started Sun 29 Nov 23:34 Eastern by DISP-07 on LuciDin's word (local_26a4dfbb, Opus high)"
+      "notes": "Done Tue 1 Dec 2026 (Recomp 0971996): patch 28 er278_gs_gpu_draw, the Hardware renderer's draws on the GPU (one pixel per invocation where proven, else the ordered path); 377/377 replay pairs equal, check mode 0 mismatches, 240,000 fuzz steps 0 differences on the final build; Windows GPU timeout found and bounded (256-pixel dispatches, ~300 ms per submission); spike 37"
     },
     {
       "code": "ER-279",
