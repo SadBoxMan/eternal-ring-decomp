@@ -4705,7 +4705,27 @@ f32 func_0017D788(void **arg0, s32 arg1) {
     return t[0xC8];
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017D7A8);
+/* ER-302: from ER-289's draft; the 0.5 scale written with the 0x118 load, ahead of the arg2 test (the game multiplies before
+   the branch). Names, types and offsets are Unconfirmed readings. */
+s32 func_0017D7A8(void *arg0, f32 *arg1, f32 *arg2, f32 arg3) {
+    void **p;
+    char *q;
+    f32 a;
+    f32 b;
+
+    p = *(void ***)((char *)arg0 + 0x20);
+    if (p == NULL) {
+        return 1;
+    }
+    q = *p;
+    a = *(f32 *)(q + 0x118) * 0.5f;
+    b = *(f32 *)(q + 0x114);
+    if (arg2 != NULL) {
+        *arg2 = a * arg3;
+        *arg1 = b * arg3;
+    }
+    return 0;
+}
 
 extern f32 D_001FF470[];
 extern f32 func_001E40B8(f32);
@@ -9111,7 +9131,50 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BD4C0);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BD790);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDAC0);
+extern void func_001BDB88(void *arg0, u32 arg1, s32 arg2);
+extern void func_001BDC08(void *arg0, u32 arg1, s32 arg2);
+extern void func_001BDC88(void *arg0, s32 arg1, u32 arg2, s32 arg3);
+extern s8 D_001FF992[];
+/* ER-302: from ER-289's draft; the switch index read as 64-bit (`0xFFL`: the game truncates it with dsll32 / dsra32
+   before the table load); c >> 8 and c >> 16 in locals ahead of the switch (the game computes them before the range
+   test); case 0 written after case 3 (the game's block order); the 0x0 stores before the 0x4 stores; the 0x50 spare
+   frame bytes are ruling 3.13. Names, types and offsets are Unconfirmed readings. */
+void func_001BDAC0(void *arg0, u32 *arg1, s32 *arg2) {
+    s32 buf[20]; /* unused: only sizes the stack frame (ruling 3.13) */
+    u32 c;
+    s32 w;
+    u32 m;
+    u32 h;
+
+    c = arg1[0];
+    w = arg1[1];
+    h = c >> 16;
+    m = c >> 8;
+    switch (c & 0xFFL) {
+    case 1:
+        func_001BDB88(arg2, m, w);
+        break;
+    case 2:
+        func_001BDC88(arg2, (s32)arg0, m, w);
+        break;
+    case 3:
+        func_001BDC08(arg2, m, w);
+        break;
+    case 0:
+        arg2[0] = h;
+        arg2[1] = w;
+        break;
+    case 17:
+    case 18:
+    case 19:
+        arg2[0] = c;
+        arg2[1] = w;
+        break;
+    default:
+        D_001FF992[0] = 1;
+        break;
+    }
+}
 
 extern s32 D_0034CBA0[];
 
