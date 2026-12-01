@@ -66,7 +66,17 @@ void func_00134718(void *arg0, void *arg1) {
     func_001321D8(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00134730);
+extern s32 func_0012F7E0(void *arg0, s32 arg1, s32 arg2);
+void func_00134790(char *arg0, char *arg1);
+
+/* ER-301: by hand from the m2c draft: the flag is (u64)0x8000 << 34 (m2c wrote an int shift), and the last call is a
+   plain call (sibling j), as the file declares func_00131000 void. Names, types and offsets are Unconfirmed readings. */
+void func_00134730(char *arg0) {
+    *(u64 *)(arg0 + 0x70) |= (u64)0x8000 << 34;
+    *(u8 *)(arg0 + 0x5A) |= 2;
+    func_0012F7E0(*(void **)arg0, 0, 1);
+    func_00131000(arg0, func_00134790);
+}
 
 extern s32 D_0035B830;
 extern s32 D_0035B834;
@@ -1095,7 +1105,6 @@ extern s32 func_0012F8C8(void **arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, f3
 extern void func_001386E8(void *, s8 *);
 extern void *func_0012C360(void *, s32, s32, s32, void *);
 f32 func_001387A0(void *arg0);
-extern s32 func_0012F7E0(void *arg0, s32 arg1, s32 arg2);
 extern s32 func_001387C0(void *, f32 fparg0);
 extern s32 func_0012E568(s32, s32);
 extern s32 func_0012F938(void *arg0, s32 arg1);

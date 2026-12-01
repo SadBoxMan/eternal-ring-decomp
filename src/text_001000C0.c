@@ -375,7 +375,29 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00101C00);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00101CC0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00101DC8);
+extern void func_001D03E0(s32);
+extern void func_001CEF98(void *, s32, s32, s32, s32, s32, s32, s32);
+extern void func_001CF2C0(void *, void *);
+extern char D_002CEAC0[];
+extern char D_002EEAC0[];
+
+/* ER-301: by hand from the m2c draft: the two busy-waits read the GIF DMA channel register 0x1000A000 (STR bit 0x100)
+   and GIF_STAT 0x10003020 as volatile (ruling 3.16: hardware registers); the game's three nops in each loop come from
+   the assembler. Names, types and offsets are Unconfirmed readings (the register names too). */
+void func_00101DC8(void) {
+    s32 pk[24];
+
+    func_001CEF98(pk, 0x2640, 4, 0, 0, 0, 0x100, 0x80);
+    func_001D03E0(0);
+    func_001CF2C0(pk, D_002CEAC0);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+    func_001CEF98(pk, 0x3C40, 4, 0, 0, 0, 0x100, 0x40);
+    func_001D03E0(0);
+    func_001CF2C0(pk, D_002EEAC0);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+}
 
 extern void *D_0035B87C;
 extern void *D_0035B880;
@@ -1241,8 +1263,6 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001122E8);
 extern s32 D_0035B8E4;
 extern char D_002C48C0[];
 extern char D_002748C0[];
-extern void func_001CEF98(void *, s32, s32, s32, s32, s32, s32, s32);
-extern void func_001CF2C0(void *, void *);
 
 /* ER-125: from an m2c draft by hand (the local is 0x60 bytes, not m2c's 64 words: Unconfirmed reading, an image
    transfer packet); alternates two VRAM layouts on a flag. Names and types Unconfirmed. */
@@ -2128,9 +2148,74 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011E488);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011F818);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00120B30);
+/* ER-301: by hand from the m2c draft, the shape of func_00120BE0 (one float local v for t * t, the scale, both clamps
+   and the difference). Names, types and offsets are Unconfirmed readings. */
+void func_00120B30(char *arg0) {
+    char *p;
+    f32 a;
+    f32 v;
+    f32 n;
+    f32 m;
+    s16 t;
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00120BE0);
+    p = *(char **)arg0;
+    *(s8 *)(arg0 + 0x58) = 1;
+    a = *(f32 *)(p + 0x94);
+    if (a < *(f32 *)(arg0 + 0x54)) {
+        t = *(s16 *)(arg0 + 0x5C);
+        v = t * t;
+        v *= 0.0625f;
+        if (v < 4.0f) {
+            v = 4.0f;
+        }
+        if (v > 32.0f) {
+            v = 32.0f;
+        }
+        n = a + v;
+        *(f32 *)(p + 0x94) = n;
+        m = *(f32 *)(arg0 + 0x54);
+        v = m - n;
+        if (v < 0.0002f) {
+            *(f32 *)(p + 0x94) = m;
+            *(s8 *)(arg0 + 0x58) = 0;
+            *(s16 *)(arg0 + 0x5C) = 0;
+        }
+    }
+    *(s16 *)(arg0 + 0x5C) = *(s16 *)(arg0 + 0x5C) + 1;
+}
+
+/* ER-301: by hand from the m2c draft: one float local v carries t * t, the scale, the + 1, the clamp and then the
+   difference (recipes 2.71: one float local for successive values), n the new value. Names, types and offsets are
+   Unconfirmed readings. */
+void func_00120BE0(char *arg0) {
+    char *p;
+    f32 a;
+    f32 v;
+    f32 n;
+    f32 m;
+    s16 t;
+
+    p = *(char **)arg0;
+    *(s8 *)(arg0 + 0x59) = 1;
+    a = *(f32 *)(p + 0x94);
+    if (*(f32 *)(arg0 + 0x54) < a) {
+        t = *(s16 *)(arg0 + 0x5E);
+        v = t * t;
+        v *= 0.125f;
+        v += 1.0f;
+        if (v > 8.0f) {
+            v = 8.0f;
+        }
+        n = a - v;
+        *(f32 *)(p + 0x94) = n;
+        m = *(f32 *)(arg0 + 0x54);
+        v = n - m;
+        if (v < 0.0002f) {
+            *(f32 *)(p + 0x94) = m;
+        }
+    }
+    *(s16 *)(arg0 + 0x5E) = *(s16 *)(arg0 + 0x5E) + 1;
+}
 
 void func_00120C78(void) {
 }
@@ -5162,7 +5247,15 @@ s32 func_00132020(void *arg0) {
     return *(s32 *)((char *)arg0 + 0xBC) != (s32) *(s32 (**)())((char *)arg0 + 0xB8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00132060);
+/* ER-301: by hand from the m2c draft (the decrement written --x74 in the test). Names, types and offsets are
+   Unconfirmed readings. */
+s32 func_00132060(char *arg0) {
+    if (*(s16 *)(arg0 + 0x74) == 0 || --*(s16 *)(arg0 + 0x74) == 0) {
+        func_00131000(arg0, *(void **)(arg0 + 0xB8));
+        return 0;
+    }
+    return 1;
+}
 
 void func_001320A8(void) {
 }
