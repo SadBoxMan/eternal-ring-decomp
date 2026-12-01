@@ -122,7 +122,7 @@ extern s32 func_001D3BF0();
 extern s32 func_001D2BA0();
 extern s32 func_001D3770(s32 *, s32, s32 *);
 extern s32 D_0035B900[];
-extern s32 func_001E9C10(s32 *);
+extern s32 func_001E9C10(s32 *, ...);
 extern s32 D_0035B908[];
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -1703,7 +1703,18 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00116140);
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00116298);
 
 INCLUDE_RODATA("asm/nonmatchings/text_001000C0", D_003541E0);
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001163F8);
+extern s32 D_0035B950[];
+
+/* ER-301: by hand from the m2c draft: the first message passes arg0 (the game sets $a1), so func_001E9C10 (a printf:
+   Unconfirmed) is declared variadic above; D_0035B950 read as the format (Unconfirmed). Names, types and offsets are
+   Unconfirmed readings. */
+s32 func_001163F8(s32 arg0, s32 arg1) {
+    if (func_00100EC0(arg0, arg1) != 0) {
+        func_001E9C10(D_0035B950, arg0);
+        func_001E9C10("Cannot Read ARRAY File\n");
+    }
+    return arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00116450);
 
@@ -3012,7 +3023,18 @@ void func_00129ED8(s32 arg0) {
     } while (i >= 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00129F18);
+extern s32 D_0035B81C;
+
+/* ER-301: by hand from the m2c draft: 512 records of 0x24 words passed to func_00101200 by index (the loop's signed compare comes from
+   the int index; recipes 2.71). Names, types and offsets are Unconfirmed readings. */
+void func_00129F18(void) {
+    s32 i;
+
+    D_0035B81C = 0;
+    for (i = 0; i < 0x200; i++) {
+        func_00101200(&D_0021E880[i * 0x24], 0x24);
+    }
+}
 
 INCLUDE_RODATA("asm/nonmatchings/text_001000C0", D_00354360);
 INCLUDE_RODATA("asm/nonmatchings/text_001000C0", D_00354370);
