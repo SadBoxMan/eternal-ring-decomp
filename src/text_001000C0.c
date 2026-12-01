@@ -709,7 +709,19 @@ void func_001044D8(s32 arg0, s32 arg1) {
     *(volatile s32 *)0x1000A000 = 0x101;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00104548);
+extern s32 D_0032EAE0[];
+
+/* ER-301: by hand from the m2c draft, as func_00104478: the GIF DMA channel registers as volatile (ruling 3.16),
+   0x1000A030 (TADR: Unconfirmed name) given D_0032EAE0. Names, types and offsets are Unconfirmed readings. */
+void func_00104548(s32 arg0, s32 arg1) {
+    func_001D03E0(0);
+    while (*(volatile s32 *)0x1000A000 & 0x100) {
+    }
+    *(volatile s32 *)0x1000A020 = arg1;
+    *(volatile s32 *)0x1000A010 = arg0 & 0x7FFFFFFF;
+    *(volatile s32 *)0x1000A030 = (s32)D_0032EAE0;
+    *(volatile s32 *)0x1000A000 = 0x105;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001045E8);
 
@@ -779,7 +791,30 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010C090);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010C4C0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010C630);
+extern void func_001CE7F0(void *);
+typedef struct { s64 d[16]; } B80C630; /* Unofficial: a 0x80-byte block copied whole (8-byte words) */
+typedef struct { s32 tag[4]; B80C630 b; } PkC630; /* Unofficial: a 16-byte header, then the block */
+
+/* ER-301: by hand from the m2c draft: a 16-byte header (0x8008, 0x10000000, 0xE, 0) and one of two 0x80-byte blocks
+   copied whole (the game's ld / sd loop is gcc's struct copy) passed to func_001CE7F0. Names, types and offsets are
+   Unconfirmed readings. */
+void func_0010C630(void) {
+    PkC630 pk;
+    s32 *s;
+
+    pk.tag[0] = 0x8008;
+    pk.tag[1] = 0x10000000;
+    pk.tag[2] = 0xE;
+    pk.tag[3] = 0;
+    if (D_0035B890 != 0) {
+        s = D_00202B60;
+    } else {
+        s = D_00202C50;
+    }
+    pk.b = *(B80C630 *)s;
+    func_001D03E0(0);
+    func_001CE7F0(&pk);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010C6C8);
 
@@ -5492,7 +5527,34 @@ s32 func_00131090(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00131140);
+/* ER-301: by hand from the m2c draft: a five-entry jump table (state 4 keeps arg5, other values give NULL), s32 as
+   the file's externs declare it. Names, types and offsets are Unconfirmed readings. */
+s32 func_00131140(char *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5) {
+    void *r;
+
+    r = arg5;
+    switch (func_0012D138(arg0, arg0 + 0x138)) {
+    case 0:
+        r = arg1;
+        break;
+    case 1:
+        r = arg2;
+        break;
+    case 2:
+        r = arg3;
+        break;
+    case 3:
+        r = arg4;
+        break;
+    case 4:
+        break;
+    default:
+        r = NULL;
+        break;
+    }
+    func_0012E3C8(arg0, r, 0);
+    return (s32)r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00131208);
 
