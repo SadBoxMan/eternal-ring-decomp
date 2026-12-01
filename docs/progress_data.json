@@ -2963,11 +2963,11 @@
     {
       "code": "ER-297",
       "title": "Index-form near misses by hand (ER-291 f2)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "ER-291 follow-up c"
+      "notes": "Started Tue 01 Dec 16:14 Eastern by DISP-07 on LuciDin's word"
     },
     {
       "code": "ER-298",
@@ -2981,11 +2981,11 @@
     {
       "code": "ER-301",
       "title": "ER-289's 751 automatic-only drafts by hand (ER-289 f3)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "ER-289 follow-up; recipes 2.72"
+      "notes": "Started Tue 01 Dec 16:14 Eastern by DISP-07 on LuciDin's word"
     },
     {
       "code": "ER-300",
@@ -2999,20 +2999,20 @@
     {
       "code": "ER-299",
       "title": "VU0 helpers in text_001C9B18 (ER-289 f1; 3.3 inline asm convention)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "ER-289 follow-up; recipes 2.72"
+      "notes": "Started Tue 01 Dec 16:14 Eastern by DISP-07 on LuciDin's word"
     },
     {
       "code": "ER-302",
       "title": "ER-289's parked near misses (ER-289 f4)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "ER-289 follow-up; recipes 2.72"
+      "notes": "Started Tue 01 Dec 16:14 Eastern by DISP-07 on LuciDin's word"
     },
     {
       "code": "ER-303",
