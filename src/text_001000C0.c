@@ -1046,9 +1046,27 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E128);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E248);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E350);
-
 extern void func_00108A18(void *, void *, void *);
+
+/* ER-301: from the m2c draft in the statement order of its twin func_0010E3C0 (ER-289's climb). Names, types and
+   offsets are Unconfirmed readings. */
+void func_0010E350(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 sp[12];
+
+    *(s32 *)((s8 *)sp + 0x4) = arg1;
+    sp[7] = 0;
+    sp[11] = 0;
+    *(s32 *)((s8 *)sp + 0x0) = arg0;
+    *(s32 *)((s8 *)sp + 0x8) = arg2;
+    *(s32 *)((s8 *)sp + 0xC) = arg3;
+    sp[4] = 0x6C00;
+    sp[5] = 0x7600;
+    sp[8] = 0x9400;
+    sp[9] = 0x8A00;
+    sp[10] = 0xFFFFFF;
+    func_00108A18(sp, &sp[4], (void *)0x21234000);
+}
+
 extern s32 func_001CEC80(s32, s32);
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
@@ -2306,7 +2324,32 @@ void func_0011CE58(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011CEF8);
+/* ER-301: by hand from the m2c draft: D_001FF340 and its 0x10 vector held in pointer locals (the game keeps both in
+   saved registers), the u16 record count copied into an s32 counter (recipes 2.72). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0011CEF8(void) {
+    char *p;
+    f32 *a;
+    f32 *b;
+    u16 k;
+    s32 n;
+
+    k = *(u16 *)(D_0035B8F0 + 4);
+    p = (char *)D_002488C0;
+    if (k != 0) {
+        n = k;
+        a = D_001FF340;
+        b = a + 4;
+        do {
+            *(f32 **)(p + 0x130) = a;
+            *(f32 **)(p + 0x134) = b;
+            func_001C9B18(p + 0x110, a);
+            n--;
+            func_001C9B18(p + 0x120, b);
+            p += 0x180;
+        } while (n != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011CF80);
 
@@ -2388,7 +2431,25 @@ void func_00120BE0(char *arg0) {
 void func_00120C78(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00120C80);
+void func_00123D70(void *arg0, void *arg1, f32 fparg0, f32 fparg1);
+
+/* ER-301: by hand from the m2c draft: one scratchpad base pointer for the 0x70000010 word (as func_0010E028; the game
+   keeps the 0x7000 high half in a saved register), the vector from D_001FF340 and D_001FF390's 0xE4 field. Names,
+   types and offsets are Unconfirmed readings. */
+s32 func_00120C80(char *arg0, s32 arg1, s32 arg2, f32 a, f32 b) {
+    f32 m[4];
+    f32 v[4];
+    s32 *p;
+
+    v[0] = D_001FF340[0];
+    v[1] = D_001FF390.xE4;
+    v[2] = D_001FF340[2];
+    p = (s32 *)0x70000000;
+    p[0x10 / 4] = 0;
+    func_00113ED8(arg0, arg1, m, arg2);
+    func_00123D70(m, v, a * a, b);
+    return p[0x10 / 4];
+}
 
 extern void func_00123C28(void *, void *, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3);
 extern void func_00124370(void *, void *, f32 fparg0, f32 fparg1, f32 fparg2);
