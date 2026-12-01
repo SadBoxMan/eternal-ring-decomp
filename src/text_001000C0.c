@@ -180,7 +180,11 @@ void func_001016B0(void) {
     D_0035B818 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001016B8);
+/* ER-301: by hand from the m2c draft: the four floats passed to the variadic func_001E9C10 (a printf: Unconfirmed),
+   which promotes them to double (the fptodp calls). Names, types and offsets are Unconfirmed readings. */
+void func_001016B8(f32 *arg0) {
+    func_001E9C10("(%f,%f,%f,%f)\n", arg0[0], arg0[1], arg0[2], arg0[3]);
+}
 
 extern void func_001772D0(void);
 extern s32 func_001589C0(s32);
@@ -476,7 +480,20 @@ s32 func_00103470(void) {
 void func_00103510(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103518);
+extern s32 D_0035B918[];
+extern s32 func_00103598(void *, void *, s32);
+
+/* ER-301: by hand from the m2c draft, the loader shape of func_001163F8: the first message passes arg0 (func_001E9C10,
+   a printf: Unconfirmed, is declared variadic), the loader's value is returned. Names, types and offsets are
+   Unconfirmed readings. */
+s32 func_00103518(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
+    if (func_00100EC0(arg0, arg1) != 0) {
+        func_001E9C10(D_0035B918, arg0);
+        func_001E9C10("Cannot Read TP2 File\n");
+        return arg1;
+    }
+    return func_00103598((void *)arg1, arg2, arg3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103598);
 
@@ -513,7 +530,20 @@ void func_00103848(float *a0) {
     a0[0x2B] = 1.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103878);
+extern s32 D_003540E0[];
+extern s32 func_001038F8(void *, void *, s32);
+
+/* ER-301: by hand from the m2c draft, the loader shape of func_001163F8: the first message passes arg0 (func_001E9C10,
+   a printf: Unconfirmed, is declared variadic), the loader's value is returned. Names, types and offsets are
+   Unconfirmed readings. */
+s32 func_00103878(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
+    if (func_00100EC0(arg0, arg1) != 0) {
+        func_001E9C10(D_0035B918, arg0);
+        func_001E9C10(D_003540E0);
+        return arg1;
+    }
+    return func_001038F8((void *)arg1, arg2, arg3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001038F8);
 
@@ -527,11 +557,33 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103C20);
 
 INCLUDE_RODATA("asm/nonmatchings/text_001000C0", D_003540D0);
 INCLUDE_RODATA("asm/nonmatchings/text_001000C0", D_003540E0);
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103C70);
+extern s32 func_00103CD8(void *, void *);
+
+/* ER-301: by hand from the m2c draft, the loader shape of func_001163F8: the first message passes arg0 (func_001E9C10,
+   a printf: Unconfirmed, is declared variadic), the loader's value is returned. Names, types and offsets are
+   Unconfirmed readings. */
+s32 func_00103C70(s32 arg0, s32 arg1, void *arg2) {
+    if (func_00100EC0(arg0, arg1) != 0) {
+        func_001E9C10(D_0035B918, arg0);
+        func_001E9C10("Cannot Read OP2 File\n");
+    }
+    return func_00103CD8((void *)arg1, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103CD8);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103DB8);
+/* ER-301: by hand from the m2c draft, the loader shape of func_001163F8: the first message passes arg0 (func_001E9C10,
+   a printf: Unconfirmed, is declared variadic), the loader's value is returned. Names, types and offsets are
+   Unconfirmed readings. */
+s32 func_00103DB8(s32 arg0, s32 arg1, void *arg2) {
+    if (func_00100EC0(arg0, arg1) != 0) {
+        func_001E9C10(D_0035B918, arg0);
+        func_001E9C10("Cannot Read VMD File\n");
+        *(s32 *)((char *)arg2 + 0x104) = 0;
+        return arg1;
+    }
+    return (s32)func_00103E30((s32 *)arg1, arg2);
+}
 
 /* ER-081: by hand from the m2c draft; names, types and offsets are Unconfirmed readings. */
 void* func_00103E30(s32 *arg0, void *arg1) {
@@ -545,7 +597,20 @@ void* func_00103E30(s32 *arg0, void *arg1) {
     return p + n * 0x10;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103E50);
+extern s32 func_00103EC8(void *, void *);
+
+/* ER-301: by hand from the m2c draft, the loader shape of func_001163F8: the first message passes arg0 (func_001E9C10,
+   a printf: Unconfirmed, is declared variadic), the loader's value is returned. Names, types and offsets are
+   Unconfirmed readings. */
+s32 func_00103E50(s32 arg0, s32 arg1, void *arg2) {
+    if (func_00100EC0(arg0, arg1) != 0) {
+        func_001E9C10(D_0035B918, arg0);
+        func_001E9C10("Cannot Read HMD File\n");
+        *(s32 *)((char *)arg2 + 0xF8) = 0;
+        return arg1;
+    }
+    return func_00103EC8((void *)arg1, arg2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103EC8);
 
