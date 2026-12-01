@@ -2361,6 +2361,49 @@ Rulings used: **3.13** (5 new uses), **3.15** (func_00182358, func_001B99B0, fun
 Not placed: the table in `C:\rs\wt\er289_runs\listed.md` (word counts and causes). The VU0 helpers of
 `text_001C9B18` (lqc2 and VU0 macros) wait for a first use of ruling 3.3's inline `__asm__`.
 
+### 2.73 ER-289's automatic-only drafts by hand: declarations read from the callee, volatile hardware polls, loader and clamp families (ER-301 part 1, Tue 1 Dec 2026; Confirmed by `make regress`, 55 functions)
+
+Branch `er-301` (worktree `C:\rs\wt\er301`), commits `80ddf9c` to `a53222e`: **55 functions, 7,936 bytes** (45 in
+`text_001000C0`, 6 `text_001343E8`, 1 each in `text_001388E8`, `text_0013A410`, `text_0013B748`, `text_0013C510`),
+including ER-297's func_00132348. Model: Opus 5.5, medium. Scratch (our C, scripts, notes; outside git):
+`C:\rs\wt\er301_runs\` (`placed.txt` the ledger, `listed.md` the other 200 with word counts and causes, `h\` the
+hand forms, `e301_cast\` / `e301_index\` the m2c_bulk rerun, `tools\`). Scoring root: the detached worktree
+`C:\rs\wt\er301s`, as ER-289's. Commit-message byte errata: `5247f2f` says 532, true 748; `e7e9955` says 360, true
+380 (`msg_errata.txt`). Today's m2c_bulk (src declarations, cast and index field forms) moved 12 of the 253 drafts a
+little and matched none: every placement here is hand work.
+
+| Lesson | Proved by |
+|---|---|
+| **Read a callee's parameter types from the callee's own code.** func_00165170 stores its first argument with `sw $4, 0x2C`: the `(s16, ...)` of `text_001000C0`'s extern was a misreading, and with `s32` the callers that pass a whole word (`lw`) match; the callers that pass an `s16` load are unchanged. func_001651C0 does the same (`text_00150878` still declares both `(s16, ...)`) | func_00132348, func_0012F990 |
+| **A pass-through float parameter**: func_0012F990 leaves `$f12` as it came in, so its last parameter is an `f32` passed on (as `text_00145120`'s extern says), not a value it sets | func_0012F990 |
+| **Busy-waits and register writes on the DMA / GIF registers are ruling 3.16**: m2c drops `volatile`; with it the game's `lui` / `ori` address per access and its loops match (the three nops in each short loop come from the assembler) | func_00101DC8, func_00101CC0, func_00104478, func_001044D8, func_00104548, func_00111D28 |
+| **One float local carried through each step** (2.71's single local, longer): `v = t * t; v *= k; v += 1; clamp; v = n - m;` gives the game's register reuse where m2c's temporaries do not | func_00120BE0, func_00120B30 |
+| **m2c's misreadings, again**: a 64-bit flag built from int shifts (`(u64)0x8000 << 34`, `~((u64)4 << 48)`); a returned value of a `void` callee (a plain call keeps the sibling `j`); a callee argument it dropped (func_00134460 takes arg0); `--x == 0` for its comma expression; a printf (func_001E9C10, Unconfirmed) called with an argument, so the file's extern is made variadic, which also gives the `double` promotions of func_001016B8 | func_00134730, func_001343E8, func_00132200, func_00132060, func_001163F8, func_00103518, func_00103878, func_00103C70, func_00103DB8, func_00103E50, func_001016B8 |
+| **A same-file extern that contradicts the definition is aligned to it** when no caller's code changes: the `(void)` externs of func_00135FE0 / func_0013C258 (used as callback addresses) now name the parameters; func_0012F5F8's `(u16, s32, s32, ...)` becomes `(u16, u16, u16, ...)` (the game masks both button words). Where a caller's code depends on the extern (func_00111CB0's `s32`: its caller loses 2 words with `void`) it stays and the function is listed | func_00135FE0, func_0013C258, func_0012F5F8 |
+| **A value the game reads once goes in a local, read where the game reads it**: a loop-invariant base (the `0xE0` record base of func_0012C2E8), a global stored and passed (`D_0035B9EC`), a step factor (func_00126728), a call result taken before the other operands (func_0012CE18, as func_00130258), a square root before `-v[1]` is read (func_00130590), pointers read after a call (func_00133648); and a reread kept in its own local (func_001269A8) | func_0012C2E8, func_00133648, func_00126728, func_0012CE18, func_00130590, func_001269A8 |
+| **Addresses the game builds go in pointer locals** (2.72): `arg0 + 0x90` held from the start (func_001307E0), the scratchpad base `(s32 *)0x70000000` with an offset (func_00120C80, as func_0010E028), `D_001FFD90` (func_00126728), the second record of `D_0035B8A8` (func_001275B0), `D_001FF340` and its 0x10 vector in a loop (func_0011CEF8); a scalar the game does not reach through `$gp` as an array (`D_001FF52C[]`) | func_001307E0, func_00120C80, func_001275B0, func_0011CEF8, func_001268F0 |
+| **An int sum for a record address** where the pointer forms give other registers: `(char *)(arg3 * 0xA0 + *(s32 *)(... + 0xE0))`, the field read as `s32` as m2c read it | func_0012FD10 |
+| **Recursion**: `return f(x);` to itself is turned into a loop by tail-recursion elimination; the game keeps the `jal`, so the call goes through a local | func_00134B60 |
+| **Families from one placed member**: func_0012F550's clamp-step shape for the `s32` / `s16` / `u8` versions; func_0010E3C0's statement order for its twin func_0010E350; func_001114E8 / func_00111548's distance shapes; func_001163F8's loader shape for five more | func_0012F5F8, func_0012F688, func_0012F740, func_0010E350, func_001114E8, func_00111578 |
+| **Flags as m2c read them**: a test result stored in an int and tested (`r = d <= 1750.0f; if (r)`) gives the game's `$v0` set and test; the two differences in a stack vector where the game stores them | func_00136EC0, func_00136F50, func_0013B3F0, func_0013CCE8 |
+| Also plain shapes: an index loop with a signed compare (func_00129F18, 2.71), a struct copy of a named 0x80-byte block (func_0010C630), a real `case 4: break;` in a five-entry jump table (func_00131140), state switches with breaks (func_00138CB0, func_0013C258), a rotated loop entered with a `goto` (func_0012DA18), a `for` list walk (func_001318D8), func_001131C0's four weights, the record search func_00132938 | func_00129F18, func_0010C630, func_00131140, func_00138CB0, func_0012DA18, func_001318D8, func_001131C0, func_00132938 |
+
+Rulings used: **3.16** (6 new uses, the DMA / GIF registers), 3.25. No new ruling was needed. Declarations changed in
+the card's files: `text_001000C0` func_00165170 `(s32, s32, void *, f32)` (moved above func_0012F990, one copy),
+func_001E9C10 `(s32 *, ...)`, func_0012F5F8 `(u16, u16, u16, s32 *, ...)`; `text_001343E8` func_00135FE0
+`(void **, s8 *)`; `text_0013B748` func_0013C258 `(s8 *, void *)`; callees defined later in a file are declared above
+their callers as their definitions say.
+
+Readings (Unconfirmed): every name, type and offset of the placed C; the register names of 0x1000A000 / 0x1000A010 /
+0x1000A020 / 0x1000A030 / 0x10003010 / 0x10003020 (GIF DMA CHCR / MADR / QWC / TADR, GIF MODE / STAT); func_001E9C10
+as a printf and D_0035B918 / D_0035B950 as its formats; func_001131C0's weights as a Hermite basis; func_0012F990's
+`f32` pass-through; func_00131140's state 4. Unofficial: the locals' names, the typedefs `B80C630` and `PkC630`.
+
+**Ruling questions (parked, not placed):** func_0013B170 and func_00138540 pass `arg1` to func_0012B238, whose
+definition takes one parameter (func_00152FB0's cause; `text_00145120` already declares it `(void *, void *)`);
+func_00103BA0 passes a third argument to func_00103C20, which reads two; func_0010C6C8 has a `pref`. Not placed: the
+table in `C:\rs\wt\er301_runs\listed.md` (200 functions, word counts, 29 with causes).
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -2470,7 +2513,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** (first ruled "not accepted" at about 18:45, reversed after the explanation) | `volatile` only on reads and writes of memory-mapped hardware register addresses (EE timers, DMA, GIF / VIF, GS privileged registers and the like: e.g. func_00178C60's busy-wait on `0x1000A000` / `0x10003020`), where the game's code re-reads the register each time as the hardware changes it. It states a fact about the location, as Sony's own register access macros do (Unconfirmed until checked against an SDK header). Each use carries a comment naming this ruling. **Never on ordinary variables**: `volatile` keep-alives that only force a load or store stay forbidden. LuciDin: the goal stays a true 100% decomp as in Twinblade (3.1); every use of the narrow rulings (3.13-3.16) is listed here so it can be reviewed later. Used so far: func_001116D0, func_001116E0 (ER-125, 2.29: EE Timer 0 count `0x10000000`) |
+| **Accepted, narrowly** (first ruled "not accepted" at about 18:45, reversed after the explanation) | `volatile` only on reads and writes of memory-mapped hardware register addresses (EE timers, DMA, GIF / VIF, GS privileged registers and the like: e.g. func_00178C60's busy-wait on `0x1000A000` / `0x10003020`), where the game's code re-reads the register each time as the hardware changes it. It states a fact about the location, as Sony's own register access macros do (Unconfirmed until checked against an SDK header). Each use carries a comment naming this ruling. **Never on ordinary variables**: `volatile` keep-alives that only force a load or store stay forbidden. LuciDin: the goal stays a true 100% decomp as in Twinblade (3.1); every use of the narrow rulings (3.13-3.16) is listed here so it can be reviewed later. Used so far: func_001116D0, func_001116E0 (ER-125, 2.29: EE Timer 0 count `0x10000000`); func_00101DC8, func_00101CC0, func_00104478, func_001044D8, func_00104548, func_00111D28 (ER-301, 2.73: the GIF DMA channel and GIF registers) |
 
 ### 3.17 ER-150: `do { ... } while (0)` that only stops a sibling call (Mon 23 Nov 2026, about 12:05 Eastern, LuciDin in the DISP-03 session)
 

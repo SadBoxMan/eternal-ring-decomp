@@ -56,7 +56,7 @@ extern float func_00130758(char *);
 extern int func_00130780(char *);
 extern int func_00131020(char *, int, void *, void *);
 extern void func_0013B7E0(s8 *);
-extern void func_0013C258(void);
+extern void func_0013C258(s8 *, void *);
 
 /* ER-035. A state handler (a reading): leaves through func_00131140 when func_00130D00 gives at most 70 degrees;
    on its first frame clears the counters at +0x14 / +0x18 and draws a frame count into +0x1C (func_0012E568);
@@ -212,7 +212,27 @@ void func_0013BD28(s8 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_0013B748", func_0013BD90);
 
-INCLUDE_ASM("asm/nonmatchings/text_0013B748", func_0013C258);
+extern s32 func_0012F938(void *, s32);
+
+/* ER-301: by hand from the m2c draft: the state switch with breaks (recipes 2.72); the file's earlier (void) extern
+   of this function now names its parameters. Names, types and offsets are Unconfirmed readings. */
+void func_0013C258(s8 *arg0, void *arg1) {
+    switch (*(s16 *)(arg0 + 0x6E)) {
+    case 0:
+        if (func_0012F8C8(arg0, 9, *(s16 *)(arg0 + 0x6C), 0x14, 0, 0.15f) != 0) {
+            if (func_0012F938(arg1, 9) != 0) {
+                *(s16 *)(arg0 + 0x6C) = 0;
+                *(s16 *)(arg0 + 0x6E) += 1;
+            }
+        }
+        break;
+    case 1:
+        if (*(s16 *)(arg0 + 0x6C) >= 0x10) {
+            func_00131000((char *)arg0, func_0013BD28);
+        }
+        break;
+    }
+}
 
 extern void func_0012B238(void);
 

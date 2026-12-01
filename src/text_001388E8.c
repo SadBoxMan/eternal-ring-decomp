@@ -164,7 +164,24 @@ void func_00138BE0(s8 *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001388E8", func_00138CB0);
+void func_001397D0(void *arg0);
+extern s32 func_001397E0(s8 *arg0, s8 *arg1);
+extern void func_00138E90();
+
+/* ER-301: by hand from the m2c draft: the state switch with case 0 falling into case 1 and a break (the last call a
+   sibling j, recipes 2.72). Names, types and offsets are Unconfirmed readings. */
+void func_00138CB0(s8 *arg0, void *arg1) {
+    switch (*(s16 *)(arg0 + 0x6E)) {
+    case 0:
+        func_001397D0(arg0);
+        *(s16 *)(arg0 + 0x6E) += 1;
+    case 1:
+        if (func_001397E0(arg0, (s8 *)arg1) != 0) {
+            func_00139B38(arg0, func_00138E90, NULL, NULL, NULL, func_001389B8);
+        }
+        break;
+    }
+}
 
 extern s32 func_0012F938(void *arg0, s32 arg1);
 extern void func_0012F9C0(void **, s32);
