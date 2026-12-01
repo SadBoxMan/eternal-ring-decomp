@@ -3478,7 +3478,30 @@ s32 func_0012C190(s32 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012C208);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012C2E8);
+/* ER-301: by hand from the m2c draft: the 0xE0 record base read once before the loop (the game keeps it in a
+   register), 0x20 table entries. Names, types and offsets are Unconfirmed readings. */
+s32 func_0012C2E8(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    u16 *e;
+    s32 i;
+    s32 k;
+    u16 v;
+    s32 b;
+
+    e = (u16 *)(*(char **)(arg0 + 0x11C) + 0x1A4);
+    b = *(s32 *)(arg0 + 0xE0);
+    for (i = 0x20; i > 0; i--, e++) {
+        if ((*e >> 13) == arg1) {
+            k = *e & 0xFF;
+            if (k < *(u16 *)(arg0 + 4)) {
+                v = *(u16 *)(k * 0xA0 + b + 0x8C);
+                if (v >= arg2 && arg3 >= v) {
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012C360);
 
@@ -5818,7 +5841,26 @@ s32 func_001328D8(s8 *arg0, void *arg1) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00132938);
+void func_001329F0(void *arg0, void *arg1);
+
+/* ER-301: by hand from the m2c draft: a walk over the 0x180-byte records at D_002488C0 (D_0035B8F0's count);
+   func_00131088's s32 result compared with func_00132268's address. Names, types and offsets are Unconfirmed
+   readings. */
+s32 func_00132938(void *arg0) {
+    char *p;
+    s32 i;
+
+    p = (char *)D_002488C0;
+    for (i = 0; i < *(u16 *)(D_0035B8F0 + 4); i++) {
+        if (*(u16 *)(p + 4) == *(u16 *)((char *)arg0 + 4) && p != (char *)arg0) {
+            if (func_00131088(p) != (s32)func_00132268) {
+                func_00130FE0(p, func_001329F0);
+            }
+        }
+        p += 0x180;
+    }
+    return 1;
+}
 
 void func_001321D8(void *arg0);
 
