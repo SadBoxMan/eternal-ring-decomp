@@ -2978,7 +2978,29 @@ void func_00127180(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00127198);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001275B0);
+/* ER-301: by hand from the m2c draft: two flag words of D_0035B8A8's records (bit 0x100 set, bit 2 by the 0x210 / 0x390 test against -510);
+   the second record through a pointer local (the game reloads the global once into $v1). Names, types and offsets are
+   Unconfirmed readings. */
+void func_001275B0(void) {
+    u16 f;
+    char *p;
+
+    func_00115E48(0x3240, 0x80, 0x80, 0x13, 1);
+    f = *(u16 *)(D_0035B8A8 + 0x182) | 0x100;
+    *(u16 *)(D_0035B8A8 + 0x182) = f;
+    *(u16 *)(D_0035B8A8 + 0x302) |= 0x100;
+    if (*(f32 *)(D_0035B8A8 + 0x210) < -510.0f) {
+        *(u16 *)(D_0035B8A8 + 0x182) = f | 2;
+    } else if (!(f & 1)) {
+        *(u16 *)(D_0035B8A8 + 0x182) = f & 0xFFFD;
+    }
+    p = D_0035B8A8;
+    if (*(f32 *)(p + 0x390) < -510.0f) {
+        *(u16 *)(p + 0x302) |= 2;
+    } else {
+        *(u16 *)(p + 0x302) &= 0xFFFD;
+    }
+}
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; the index read as a byte, the 0x214 store written first
    (recipes 2.71) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
