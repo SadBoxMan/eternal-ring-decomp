@@ -731,7 +731,127 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00106230);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00106A38);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00107A60);
+/* ER-308: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): one statement for the
+   matrix load, and the 4-vector transform split by operation (vector loads, one multiply-add chain per vector,
+   stores) because the R5900 short-loop pass counts an asm statement as one insn (the list loop needs >= 5).
+   arg0 is reused as the list pointer. Names, types and offsets are Unconfirmed readings. */
+void func_00107A60(char *arg0) {
+    if (*(char **)(arg0 + 0x70) == NULL) {
+        return;
+    }
+    __asm__ __volatile__(
+        "lqc2 $vf1, 0x0(%0)\n"
+        "lqc2 $vf2, 0x10(%0)\n"
+        "lqc2 $vf3, 0x20(%0)\n"
+        "lqc2 $vf4, 0x30(%0)\n"
+        : : "r"(arg0));
+    arg0 = *(char **)(arg0 + 0x70);
+    __asm__ __volatile__(
+        "lqc2 $vf22, 0x0(%0)\n"
+        "lqc2 $vf23, 0x10(%0)\n"
+        "lqc2 $vf24, 0x20(%0)\n"
+        "lqc2 $vf25, 0x30(%0)\n"
+        : : "r"(arg0));
+    __asm__ __volatile__(
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vmulax.xyzw ACC, $vf1, $vf22x\n"
+        "vmadday.xyzw ACC, $vf2, $vf22y\n"
+        "vmaddaz.xyzw ACC, $vf3, $vf22z\n"
+        "vmaddw.xyzw $vf22, $vf4, $vf22w\n"
+        : : "r"(arg0));
+    __asm__ __volatile__(
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vmulax.xyzw ACC, $vf1, $vf23x\n"
+        "vmadday.xyzw ACC, $vf2, $vf23y\n"
+        "vmaddaz.xyzw ACC, $vf3, $vf23z\n"
+        "vmaddw.xyzw $vf23, $vf4, $vf23w\n"
+        : : "r"(arg0));
+    __asm__ __volatile__(
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vmulax.xyzw ACC, $vf1, $vf24x\n"
+        "vmadday.xyzw ACC, $vf2, $vf24y\n"
+        "vmaddaz.xyzw ACC, $vf3, $vf24z\n"
+        "vmaddw.xyzw $vf24, $vf4, $vf24w\n"
+        : : "r"(arg0));
+    __asm__ __volatile__(
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vmulax.xyzw ACC, $vf1, $vf25x\n"
+        "vmadday.xyzw ACC, $vf2, $vf25y\n"
+        "vmaddaz.xyzw ACC, $vf3, $vf25z\n"
+        "vmaddw.xyzw $vf25, $vf4, $vf25w\n"
+        : : "r"(arg0));
+    __asm__ __volatile__(
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "sqc2 $vf22, 0x0(%0)\n"
+        "sqc2 $vf23, 0x10(%0)\n"
+        "sqc2 $vf24, 0x20(%0)\n"
+        "sqc2 $vf25, 0x30(%0)\n"
+        : : "r"(arg0));
+    while (*(char **)(arg0 + 0x74) != NULL) {
+        arg0 = *(char **)(arg0 + 0x74);
+        __asm__ __volatile__(
+            "lqc2 $vf22, 0x0(%0)\n"
+            "lqc2 $vf23, 0x10(%0)\n"
+            "lqc2 $vf24, 0x20(%0)\n"
+            "lqc2 $vf25, 0x30(%0)\n"
+            : : "r"(arg0));
+        __asm__ __volatile__(
+            "vnop\n"
+            "vnop\n"
+            "vnop\n"
+            "vmulax.xyzw ACC, $vf1, $vf22x\n"
+            "vmadday.xyzw ACC, $vf2, $vf22y\n"
+            "vmaddaz.xyzw ACC, $vf3, $vf22z\n"
+            "vmaddw.xyzw $vf22, $vf4, $vf22w\n"
+            : : "r"(arg0));
+        __asm__ __volatile__(
+            "vnop\n"
+            "vnop\n"
+            "vnop\n"
+            "vmulax.xyzw ACC, $vf1, $vf23x\n"
+            "vmadday.xyzw ACC, $vf2, $vf23y\n"
+            "vmaddaz.xyzw ACC, $vf3, $vf23z\n"
+            "vmaddw.xyzw $vf23, $vf4, $vf23w\n"
+            : : "r"(arg0));
+        __asm__ __volatile__(
+            "vnop\n"
+            "vnop\n"
+            "vnop\n"
+            "vmulax.xyzw ACC, $vf1, $vf24x\n"
+            "vmadday.xyzw ACC, $vf2, $vf24y\n"
+            "vmaddaz.xyzw ACC, $vf3, $vf24z\n"
+            "vmaddw.xyzw $vf24, $vf4, $vf24w\n"
+            : : "r"(arg0));
+        __asm__ __volatile__(
+            "vnop\n"
+            "vnop\n"
+            "vnop\n"
+            "vmulax.xyzw ACC, $vf1, $vf25x\n"
+            "vmadday.xyzw ACC, $vf2, $vf25y\n"
+            "vmaddaz.xyzw ACC, $vf3, $vf25z\n"
+            "vmaddw.xyzw $vf25, $vf4, $vf25w\n"
+            : : "r"(arg0));
+        __asm__ __volatile__(
+            "vnop\n"
+            "vnop\n"
+            "vnop\n"
+            "sqc2 $vf22, 0x0(%0)\n"
+            "sqc2 $vf23, 0x10(%0)\n"
+            "sqc2 $vf24, 0x20(%0)\n"
+            "sqc2 $vf25, 0x30(%0)\n"
+            : : "r"(arg0));
+    }
+}
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; one base pointer for the two scratchpad stores (recipes
    2.72). Names, types and offsets are Unconfirmed readings. */
@@ -1170,7 +1290,97 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F898);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F9C8);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010FB18);
+extern void func_001C9B38(void *);
+extern void func_001C9B88(void *, void *);
+
+/* ER-308: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): one block for the run in
+   the loop (transform three vectors by vf1-vf4 and divide by w into the scratchpad, as func_001C9D00),
+   operands destination first; the scratchpad read through a pointer local. Names, types and offsets are
+   Unconfirmed readings. */
+s32 func_0010FB18(char *arg0) {
+    s32 r;
+    s32 i;
+    char *p;
+    s32 *sp = (s32 *)0x70000000;
+    s32 n = 0;
+
+    func_001C9B38(arg0 + 0x10);
+    i = *(u32 *)(arg0 + 0x100) / 3;
+    p = *(char **)(arg0 + 0x104);
+    do {
+        __asm__ __volatile__(
+            "lqc2 $vf16, 0x0(%3)\n"
+            "lqc2 $vf17, 0x0(%4)\n"
+            "lqc2 $vf18, 0x0(%5)\n"
+            "vnop\n"
+            "vmulax.xyzw ACC, $vf1, $vf16x\n"
+            "vmadday.xyzw ACC, $vf2, $vf16y\n"
+            "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+            "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+            "vmulax.xyzw ACC, $vf1, $vf17x\n"
+            "vmadday.xyzw ACC, $vf2, $vf17y\n"
+            "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+            "vdiv Q, $vf0w, $vf16w\n"
+            "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+            "vmulax.xyzw ACC, $vf1, $vf18x\n"
+            "vmadday.xyzw ACC, $vf2, $vf18y\n"
+            "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+            "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+            "vnop\n"
+            "vmulq.xyzw $vf26, $vf16, Q\n"
+            "vdiv Q, $vf0w, $vf17w\n"
+            "vnop\n"
+            "vnop\n"
+            "vftoi4.xyzw $vf16, $vf26\n"
+            "vnop\n"
+            "vnop\n"
+            "vnop\n"
+            "vmulq.xyzw $vf27, $vf17, Q\n"
+            "vdiv Q, $vf0w, $vf18w\n"
+            "vnop\n"
+            "vnop\n"
+            "vftoi4.xyzw $vf17, $vf27\n"
+            "vnop\n"
+            "vnop\n"
+            "vnop\n"
+            "vmulq.xyzw $vf28, $vf18, Q\n"
+            "vnop\n"
+            "vnop\n"
+            "vnop\n"
+            "vftoi4.xyzw $vf18, $vf28\n"
+            "vnop\n"
+            "sqc2 $vf16, 0x0(%0)\n"
+            "sqc2 $vf17, 0x0(%1)\n"
+            "sqc2 $vf18, 0x0(%2)\n"
+            : : "r"(sp), "r"(sp + 4), "r"(sp + 8), "r"(p), "r"(p + 0x10), "r"(p + 0x20));
+        r = 0;
+        if (sp[0] < 0x6C00 || sp[0] > 0x9400 || sp[1] < 0x7880 || sp[1] > 0x8780 || sp[2] > 0xFFFFFF) {
+            r = 1;
+        }
+        n += r;
+        r = 0;
+        if (sp[4 + 0] < 0x6C00 || sp[4 + 0] > 0x9400 || sp[4 + 1] < 0x7880 || sp[4 + 1] > 0x8780 || sp[4 + 2] > 0xFFFFFF) {
+            r = 1;
+        }
+        n += r;
+        r = 0;
+        if (sp[8 + 0] < 0x6C00 || sp[8 + 0] > 0x9400 || sp[8 + 1] < 0x7880 || sp[8 + 1] > 0x8780 || sp[8 + 2] > 0xFFFFFF) {
+            r = 1;
+        }
+        n += r;
+        p += 0x30;
+    } while (--i != 0);
+    for (i = *(u32 *)(arg0 + 0x100) % 3 - 1; i != -1; i--) {
+        func_001C9B88((void *)0x70000000, p);
+        r = 0;
+        if (sp[0] < 0x6C00 || sp[0] > 0x9400 || sp[1] < 0x7880 || sp[1] > 0x8780 || sp[2] > 0xFFFFFF) {
+            r = 1;
+        }
+        n += r;
+        p += 0x10;
+    }
+    return n == *(u32 *)(arg0 + 0x100);
+}
 
 extern s32 D_001FF200[];
 extern void func_0010C790(char *);
@@ -1402,13 +1612,11 @@ void func_001115E0(float *a0, float a1) {
     }
 }
 
-extern s32 func_001C9B38(s32 *);
-extern s32 func_001C9B88(s32, s32);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00111620(s32 arg0, s32 arg1) {
     func_001C9B38(D_001FF200);
-    func_001C9B88(arg1, arg0);
+    func_001C9B88((void *)arg1, (void *)arg0);
 }
 
 /* ER-081: by hand from the m2c draft (index of the largest of seven s16); names, types and offsets are Unconfirmed readings. */
@@ -2607,13 +2815,483 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00122580);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00122988);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00122B68);
+extern float D_0035B960[];
+extern void func_00122988(float *, float, float *, float *, float);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00122FD8);
+/* ER-308: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): the triangle edge /
+   normal block (cross product), outputs (three stack vectors) then inputs as operands; one float reused
+   as in the game. Names, types and offsets are Unconfirmed readings. */
+void func_00122B68(float *arg0, float *arg1, float *arg2, float *arg3, float arg4) {
+    Vec4 q;
+    Vec4 a;
+    Vec4 b;
+    Vec4 c;
+    Vec4 n;
+    float t;
+    float w;
+    float v;
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00123708);
+    *(s32 *)0x70000010 = 0;
+    __asm__ __volatile__(
+        "lqc2 $vf16, 0x0(%3)\n"
+        "lqc2 $vf17, 0x0(%4)\n"
+        "lqc2 $vf18, 0x0(%5)\n"
+        "vnop\n"
+        "vnop\n"
+        "vsub.xyz $vf19, $vf16, $vf17\n"
+        "vsub.xyz $vf20, $vf18, $vf17\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vopmula.xyz ACC, $vf19, $vf20\n"
+        "vopmsub.xyz $vf16, $vf20, $vf19\n"
+        "sqc2 $vf19, 0x0(%0)\n"
+        "sqc2 $vf20, 0x0(%1)\n"
+        "vnop\n"
+        "sqc2 $vf16, 0x0(%2)\n"
+        : : "r"(a.v), "r"(b.v), "r"(n.v), "r"(arg0), "r"(arg1), "r"(arg2));
+    func_001D73D0(n.v, n.v);
+    t = n.v[0] * arg0[0] + n.v[1] * arg0[1] + n.v[2] * arg0[2];
+    t = t + (-n.v[0] * arg3[0] - n.v[1] * arg3[1] - n.v[2] * arg3[2]);
+    if (t < D_0035B960[0]) {
+        n.v[0] = -n.v[0];
+        n.v[1] = -n.v[1];
+        n.v[2] = -n.v[2];
+        t = -t;
+    }
+    if (arg4 <= t) {
+        return;
+    }
+    func_001CA048(q.v, n.v, t);
+    func_001CA018(q.v, arg3, q.v);
+    func_001CA018(c.v, q.v, arg1);
+    *(float *)0x70000014 = t;
+    __asm__ __volatile__(
+        "lqc2 $vf16, 0x0(%0)\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vmul.xyz $vf16, $vf16, $vf16\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "sqc2 $vf16, 0x0(%0)\n"
+        : : "r"(n.v));
+    if (n.v[0] > n.v[1]) {
+        if (n.v[0] > n.v[2]) {
+            w = b.v[2] * a.v[1] - b.v[1] * a.v[2];
+            t = c.v[2] * a.v[1] - c.v[1] * a.v[2];
+            v = c.v[1] * b.v[2] - c.v[2] * b.v[1];
+        } else {
+            w = b.v[0] * a.v[1] - b.v[1] * a.v[0];
+            t = c.v[0] * a.v[1] - c.v[1] * a.v[0];
+            v = c.v[1] * b.v[0] - c.v[0] * b.v[1];
+        }
+    } else if (n.v[1] > n.v[2]) {
+        w = b.v[0] * a.v[2] - b.v[2] * a.v[0];
+        t = c.v[0] * a.v[2] - c.v[2] * a.v[0];
+        v = c.v[2] * b.v[0] - c.v[0] * b.v[2];
+    } else {
+        w = b.v[0] * a.v[1] - b.v[1] * a.v[0];
+        t = c.v[0] * a.v[1] - c.v[1] * a.v[0];
+        v = c.v[1] * b.v[0] - c.v[0] * b.v[1];
+    }
+    t = t / w;
+    v = v / w;
+    if (t < D_0035B960[0]) {
+        return;
+    }
+    if (v < D_0035B960[0]) {
+        return;
+    }
+    if (t + v <= 1.0f) {
+        *(s32 *)0x70000010 = 1;
+        func_001C9B18((void *)0x70000000, q.v);
+        return;
+    }
+    t = a.v[0] * a.v[0] + a.v[1] * a.v[1] + a.v[2] * a.v[2];
+    arg4 = arg4 * arg4;
+    t = sqrtf(t);
+    func_001D74E0((s32)a.v, (s32)a.v, t);
+    func_00122988(arg3, arg4, arg1, a.v, t);
+    if (*(s32 *)0x70000010 != 0) {
+        return;
+    }
+    t = b.v[0] * b.v[0] + b.v[1] * b.v[1] + b.v[2] * b.v[2];
+    t = sqrtf(t);
+    func_001D74E0((s32)b.v, (s32)b.v, t);
+    func_00122988(arg3, arg4, arg1, b.v, t);
+    if (*(s32 *)0x70000010 != 0) {
+        return;
+    }
+    func_001CA018(a.v, arg2, arg0);
+    t = a.v[0] * a.v[0] + a.v[1] * a.v[1] + a.v[2] * a.v[2];
+    t = sqrtf(t);
+    func_001D74E0((s32)a.v, (s32)a.v, t);
+    func_00122988(arg3, arg4, arg0, a.v, t);
+}
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001239B0);
+extern float D_0035B964[];
+extern void func_00123708(float *, float *, float *, float *, float *, float);
+
+/* ER-308: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): the cross product and the
+   normalise (vrsqrt) as one block, outputs (stack vectors, scratchpad 0x70000030) then inputs as operands;
+   floats reused as in the game. Drafted by an ER-308 fan-out helper. Names, types and offsets are Unconfirmed
+   readings (arg4 read as a radius, arg5 as a height: Unconfirmed). */
+void func_00122FD8(float *arg0, float *arg1, float *arg2, float *arg3, float arg4, float arg5) {
+    Vec4 q;
+    Vec4 a;
+    Vec4 b;
+    Vec4 c;
+    Vec4 n;
+    Vec4 p;
+    Vec4 e0;
+    Vec4 e1;
+    float d;
+    float e;
+    float u;
+    float s;
+    s32 i;
+
+    *(s32 *)0x70000010 = 0;
+    __asm__ __volatile__(
+        "lqc2 $vf16, 0x0(%4)\n"
+        "lqc2 $vf17, 0x0(%5)\n"
+        "lqc2 $vf18, 0x0(%6)\n"
+        "vnop\n"
+        "vnop\n"
+        "vsub.xyz $vf19, $vf16, $vf17\n"
+        "vsub.xyz $vf20, $vf18, $vf17\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vopmula.xyz ACC, $vf19, $vf20\n"
+        "vopmsub.xyz $vf16, $vf20, $vf19\n"
+        "sqc2 $vf19, 0x0(%0)\n"
+        "sqc2 $vf20, 0x0(%1)\n"
+        "vnop\n"
+        "vmul.xyz $vf17, $vf16, $vf16\n"
+        "vaddx.xyz $vf17, $vf17, $vf17x\n"
+        "vaddy.xyz $vf17, $vf17, $vf17y\n"
+        "vrsqrt Q, $vf0w, $vf17z\n"
+        "vwaitq\n"
+        "vmulq.xyz $vf16, $vf16, Q\n"
+        "sqc2 $vf16, 0x0(%2)\n"
+        "sqc2 $vf16, 0x0(%3)\n"
+        : : "r"(a.v), "r"(b.v), "r"(n.v), "r"((void *)0x70000030), "r"(arg0), "r"(arg1), "r"(arg2));
+    c.v[0] = arg3[0];
+    d = n.v[0] * arg1[0] + n.v[1] * arg1[1] + n.v[2] * arg1[2];
+    c.v[1] = arg3[1] - arg5 * 0.5f;
+    c.v[2] = arg3[2];
+    e = (-n.v[0] * c.v[0] - n.v[1] * c.v[1] - n.v[2] * c.v[2]) + d;
+    d = d + (-n.v[0] * arg3[0] - n.v[1] * arg3[1] - n.v[2] * arg3[2]);
+    u = arg4 * arg4 + arg5 * arg5 * 0.25f;
+    if (u < e * e) {
+        return;
+    }
+    u = -n.v[1];
+    if (-1e-4f < u && u < 1e-4f) {
+        if (arg4 < d) {
+            return;
+        }
+        n.v[1] = 0.0f;
+        func_001D73D0(n.v, n.v);
+        if (d < D_0035B964[0]) {
+            n.v[0] = -n.v[0];
+            n.v[2] = -n.v[2];
+        }
+        p.v[0] = arg3[0];
+        p.v[1] = arg3[1];
+        p.v[2] = arg3[2];
+        func_00123708(arg0, arg1, arg2, p.v, n.v, arg4);
+        if (*(s32 *)0x70000010 != 0) {
+            return;
+        }
+        p.v[1] = arg3[1] - arg5;
+        func_00123708(arg0, arg1, arg2, p.v, n.v, arg4);
+        if (*(s32 *)0x70000010 != 0) {
+            return;
+        }
+    } else {
+        u = d / u;
+        e = D_0035B964[0];
+        if (u < e) {
+            n.v[1] = 0.0f;
+            func_001D73D0(n.v, n.v);
+            if (d < e) {
+                n.v[0] = -n.v[0];
+                n.v[2] = -n.v[2];
+            }
+            func_00123708(arg0, arg1, arg2, arg3, n.v, arg4);
+            if (*(s32 *)0x70000010 != 0) {
+                return;
+            }
+        } else if (arg5 < u) {
+            p.v[0] = arg3[0];
+            p.v[1] = arg3[1] - arg5;
+            p.v[2] = arg3[2];
+            n.v[1] = 0.0f;
+            func_001D73D0(n.v, n.v);
+            if (d < e) {
+                n.v[0] = -n.v[0];
+                n.v[2] = -n.v[2];
+            }
+            func_00123708(arg0, arg1, arg2, p.v, n.v, arg4);
+            if (*(s32 *)0x70000010 != 0) {
+                return;
+            }
+        }
+    }
+    arg4 = arg4 * arg4;
+    e = 16777216.0f;
+    for (i = 0; i < 3; i++) {
+        if (i == 0) {
+            func_001C9B18(e0.v, arg0);
+            func_001C9B18(e1.v, arg1);
+        } else if (i == 1) {
+            func_001C9B18(e0.v, arg1);
+            func_001C9B18(e1.v, arg2);
+        } else {
+            func_001C9B18(e0.v, arg2);
+            func_001C9B18(e1.v, arg0);
+        }
+        if (e1.v[1] > arg3[1] && e0.v[1] > arg3[1]) {
+            continue;
+        }
+        if (e1.v[1] < arg3[1] - arg5 && e0.v[1] < arg3[1] - arg5) {
+            continue;
+        }
+        func_001CA018(a.v, e0.v, e1.v);
+        b.v[0] = a.v[0];
+        b.v[1] = 0.0f;
+        b.v[2] = a.v[2];
+        func_001D73D0(b.v, b.v);
+        s = b.v[0] * a.v[0] + b.v[1] * a.v[1] + b.v[2] * a.v[2];
+        if (-1e-6f < s && s < 1e-6f) {
+            q.v[0] = e1.v[0];
+            q.v[1] = arg3[1];
+            q.v[2] = e1.v[2];
+            func_001CA018(a.v, arg3, q.v);
+            d = a.v[0] * a.v[0] + a.v[2] * a.v[2];
+            if (d <= arg4 && d <= e) {
+                e = d;
+                *(s32 *)0x70000010 = 1;
+                *(float *)0x70000000 = q.v[0];
+                *(float *)0x70000004 = q.v[1];
+                *(float *)0x70000008 = q.v[2];
+            }
+        } else {
+            s = 1.0f / s;
+            u = b.v[0] * arg3[0] + b.v[1] * arg3[1] + b.v[2] * arg3[2];
+            u = u + (-b.v[0] * e1.v[0] - b.v[1] * e1.v[1] - b.v[2] * e1.v[2]);
+            u = u * s;
+            if (u < D_0035B964[0]) {
+                q.v[0] = e1.v[0];
+                q.v[1] = arg3[1];
+                q.v[2] = e1.v[2];
+                func_001CA018(a.v, arg3, q.v);
+                d = a.v[0] * a.v[0] + a.v[2] * a.v[2];
+                if (d <= arg4 && d <= e) {
+                    e = d;
+                    *(s32 *)0x70000010 = 1;
+                    *(float *)0x70000000 = q.v[0];
+                    *(float *)0x70000004 = q.v[1];
+                    *(float *)0x70000008 = q.v[2];
+                }
+            } else if (1.00001f < u) {
+                q.v[0] = e0.v[0];
+                q.v[1] = arg3[1];
+                q.v[2] = e0.v[2];
+                func_001CA018(a.v, arg3, q.v);
+                d = a.v[0] * a.v[0] + a.v[2] * a.v[2];
+                if (d <= arg4 && d <= e) {
+                    e = d;
+                    *(s32 *)0x70000010 = 1;
+                    *(float *)0x70000000 = q.v[0];
+                    *(float *)0x70000004 = q.v[1];
+                    *(float *)0x70000008 = q.v[2];
+                }
+            } else {
+                q.v[0] = e1.v[0] + a.v[0] * u;
+                q.v[1] = e1.v[1] + a.v[1] * u;
+                q.v[2] = e1.v[2] + a.v[2] * u;
+                func_001CA018(a.v, arg3, q.v);
+                d = a.v[0] * a.v[0] + a.v[2] * a.v[2];
+                if (d <= arg4 && d <= e && q.v[1] <= arg3[1] && arg3[1] - arg5 <= q.v[1]) {
+                    e = d;
+                    *(s32 *)0x70000010 = 1;
+                    *(float *)0x70000000 = q.v[0];
+                    *(float *)0x70000004 = q.v[1];
+                    *(float *)0x70000008 = q.v[2];
+                }
+            }
+        }
+    }
+}
+
+extern float D_0035B968[];
+
+/* ER-308: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): the triangle edge /
+   normal block (cross product), outputs (three stack vectors) then inputs as operands; one float reused
+   as in the game. Names, types and offsets are Unconfirmed readings. */
+void func_00123708(float *arg0, float *arg1, float *arg2, float *arg3, float *arg4, float arg5) {
+    Vec4 q;
+    Vec4 a;
+    Vec4 b;
+    Vec4 c;
+    Vec4 n;
+    float t;
+    float u;
+    float v;
+
+    *(s32 *)0x70000010 = 0;
+    __asm__ __volatile__(
+        "lqc2 $vf16, 0x0(%3)\n"
+        "lqc2 $vf17, 0x0(%4)\n"
+        "lqc2 $vf18, 0x0(%5)\n"
+        "vnop\n"
+        "vnop\n"
+        "vsub.xyz $vf19, $vf16, $vf17\n"
+        "vsub.xyz $vf20, $vf18, $vf17\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vopmula.xyz ACC, $vf19, $vf20\n"
+        "vopmsub.xyz $vf16, $vf20, $vf19\n"
+        "sqc2 $vf19, 0x0(%0)\n"
+        "sqc2 $vf20, 0x0(%1)\n"
+        "vnop\n"
+        "sqc2 $vf16, 0x0(%2)\n"
+        : : "r"(a.v), "r"(b.v), "r"(n.v), "r"(arg0), "r"(arg1), "r"(arg2));
+    t = n.v[0] * arg4[0] + n.v[1] * arg4[1] + n.v[2] * arg4[2];
+    if (-1e-05f < t && t < 1e-05f) {
+        return;
+    }
+    t = (n.v[0] * arg0[0] + n.v[1] * arg0[1] + n.v[2] * arg0[2] + (-n.v[0] * arg3[0] - n.v[1] * arg3[1] - n.v[2] * arg3[2])) / t;
+    if (t < D_0035B968[0]) {
+        return;
+    }
+    if (arg5 < t) {
+        return;
+    }
+    q.v[0] = arg3[0] + arg4[0] * t;
+    q.v[1] = arg3[1] + arg4[1] * t;
+    q.v[2] = arg3[2] + arg4[2] * t;
+    *(float *)0x70000014 = t;
+    __asm__ __volatile__(
+        "lqc2 $vf16, 0x0(%0)\n"
+        "lqc2 $vf17, 0x0(%2)\n"
+        "lqc2 $vf18, 0x0(%3)\n"
+        "vnop\n"
+        "vmul.xyz $vf16, $vf16, $vf16\n"
+        "vnop\n"
+        "vsub.xyz $vf19, $vf17, $vf18\n"
+        "vnop\n"
+        "sqc2 $vf16, 0x0(%0)\n"
+        "vnop\n"
+        "sqc2 $vf19, 0x0(%1)\n"
+        : : "r"(n.v), "r"(c.v), "r"(q.v), "r"(arg1));
+    if (n.v[0] > n.v[1]) {
+        if (n.v[0] > n.v[2]) {
+            t = b.v[2] * a.v[1] - b.v[1] * a.v[2];
+            u = c.v[2] * a.v[1] - c.v[1] * a.v[2];
+            v = c.v[1] * b.v[2] - c.v[2] * b.v[1];
+        } else {
+            t = b.v[0] * a.v[1] - b.v[1] * a.v[0];
+            u = c.v[0] * a.v[1] - c.v[1] * a.v[0];
+            v = c.v[1] * b.v[0] - c.v[0] * b.v[1];
+        }
+    } else if (n.v[1] > n.v[2]) {
+        t = b.v[0] * a.v[2] - b.v[2] * a.v[0];
+        u = c.v[0] * a.v[2] - c.v[2] * a.v[0];
+        v = c.v[2] * b.v[0] - c.v[0] * b.v[2];
+    } else {
+        t = b.v[0] * a.v[1] - b.v[1] * a.v[0];
+        u = c.v[0] * a.v[1] - c.v[1] * a.v[0];
+        v = c.v[1] * b.v[0] - c.v[0] * b.v[1];
+    }
+    u = u / t;
+    v = v / t;
+    if (u < D_0035B968[0]) {
+        return;
+    }
+    if (v < D_0035B968[0]) {
+        return;
+    }
+    if (u + v <= 1.0f) {
+        *(s32 *)0x70000010 = 1;
+        func_001C9B18((void *)0x70000000, q.v);
+    }
+}
+
+extern float D_0035B96C[];
+
+/* ER-308: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): the triangle edge /
+   normal block (cross product), outputs (three stack vectors) then inputs as operands; one float reused
+   as in the game. Names, types and offsets are Unconfirmed readings. */
+void func_001239B0(float *arg0, float *arg1, float *arg2, float *arg3) {
+    Vec4 q;
+    Vec4 a;
+    Vec4 b;
+    Vec4 c;
+    Vec4 n;
+    float t;
+    float u;
+    float v;
+    float m;
+
+    *(s32 *)0x70000010 = 0;
+    __asm__ __volatile__(
+        "lqc2 $vf16, 0x0(%3)\n"
+        "lqc2 $vf17, 0x0(%4)\n"
+        "lqc2 $vf18, 0x0(%5)\n"
+        "vnop\n"
+        "vnop\n"
+        "vsub.xyz $vf19, $vf16, $vf17\n"
+        "vsub.xyz $vf20, $vf18, $vf17\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vopmula.xyz ACC, $vf19, $vf20\n"
+        "vopmsub.xyz $vf16, $vf20, $vf19\n"
+        "sqc2 $vf19, 0x0(%0)\n"
+        "sqc2 $vf20, 0x0(%1)\n"
+        "vnop\n"
+        "sqc2 $vf16, 0x0(%2)\n"
+        : : "r"(a.v), "r"(b.v), "r"(n.v), "r"(arg0), "r"(arg1), "r"(arg2));
+    t = n.v[1];
+    if (-1e-05f < t && t < 1e-05f) {
+        return;
+    }
+    m = D_0035B96C[0];
+    t = (n.v[0] * arg0[0] + t * arg0[1] + n.v[2] * arg0[2] + (-n.v[0] * arg3[0] - t * arg3[1] - n.v[2] * arg3[2])) / t;
+    if (t < m) {
+        return;
+    }
+    if (8192.0f < t) {
+        return;
+    }
+    q.v[0] = arg3[0];
+    q.v[1] = arg3[1] + t;
+    q.v[2] = arg3[2];
+    *(float *)0x70000014 = t;
+    func_001CA018(c.v, q.v, arg1);
+    t = b.v[0] * a.v[2] - b.v[2] * a.v[0];
+    u = c.v[0] * a.v[2] - c.v[2] * a.v[0];
+    v = c.v[2] * b.v[0] - c.v[0] * b.v[2];
+    u = u / t;
+    v = v / t;
+    if (u < m) {
+        return;
+    }
+    if (v < m) {
+        return;
+    }
+    if (u + v <= 1.0f) {
+        *(s32 *)0x70000010 = 1;
+        *(float *)0x70000004 = q.v[1];
+    }
+}
 
 /* ER-035. Returns 1 when the point a1 (x at 0, z at 8) lies outside radius r of the position at a0 + 0x90 /
    0x98, by a box test first, then by squared distance. Names and types Unconfirmed. */
