@@ -2463,10 +2463,10 @@ session, Tue 1 Dec 2026): **not now, park them**; ER-243 stays open.
 
 Readings (Unconfirmed): every prototype (`void`; `void *` vectors; the callers in `text_001000C0` declare some
 of them with `float *`, `s32 *` or an `s32` return, which this file does not need). Unofficial: the `argN` names.
-### 2.75 ER-289's parked near misses and ER-291's index-form drafts: register weight, ARRAY_REF addresses, a 64-bit switch index, return values (ER-302 + ER-297, Tue 1 Dec 2026; Confirmed by `make regress`, 7 functions)
+### 2.75 ER-289's parked near misses and ER-291's index-form drafts: register weight, ARRAY_REF addresses, a 64-bit switch index, return values (ER-302 + ER-297, Tue 1 Dec 2026; Confirmed by `make regress`, 9 functions)
 
-Branch `er-302` (worktree `C:\rs\wt\er302`), commits `e5cf8c4`, `541e335`, `0e052fb`, `de00f27`: **7 functions, 1,460
-bytes** (func_00176F98 96, func_00164890 148, func_0017D7A8 68, func_001BDAC0 196, func_00153238 328 in
+Branch `er-302` (worktree `C:\rs\wt\er302`), commits `e5cf8c4`, `541e335`, `0e052fb`, `de00f27`, `061d600`: **9 functions,
+1,624 bytes** (func_00165170 80, func_001651C0 84, func_00176F98 96, func_00164890 148, func_0017D7A8 68, func_001BDAC0 196, func_00153238 328 in
 `text_00150878`; func_00142788 104, func_001414A0 520 in `text_0013DBC0`). Model: Opus 5.5, high. Scratch (our C,
 dumps, notes; outside git): `C:\rs\wt\er302_runs\` (`NOTES.md`, one folder per function, `tools\`).
 
@@ -2478,6 +2478,7 @@ dumps, notes; outside git): `C:\rs\wt\er302_runs\` (`NOTES.md`, one folder per f
 | **A multiply the game issues before a branch (in its delay slot) belongs with the load**: func_0017D7A8's `a = x118 * 0.5f;` ahead of the `arg2` test, not inside it | func_0017D7A8 |
 | **A clamped value left in `$f0` and copied to another register for the store is a return value.** func_00142788 returns it as `f32` (the only caller ignores it; LuciDin's go), with the load in its own variable assigned again before the store (`x = *arg0; v = x + d; clamp v; x = v; *arg0 = x; return x;`); without the return, v takes the load's `$f2` by preference | func_00142788 |
 | **A compare the m2c draft widens may still need a signed variable**: func_001414A0's saved `u16` held in an `s32` keeps `slt` (two `u16` operands are shortened to an unsigned compare); func_00153238's `sp[2] > D_0035C014` loads `sp[2]` first. Both drafts are ER-291's index form; in the home file they also needed the callees declared (an undeclared func_0012EA28 is an implicit `int` with its floats promoted to double: 16 bytes more) | func_001414A0, func_00153238 |
+| **A callee that stores its first argument with `sw` takes an `s32`** (DISP-07's lead from ER-301): func_00165170 / func_001651C0's four externs in `text_00150878` changed from `s16` (the placed callers pass constants and do not change; the 38 unplaced callers' drafts score the same). The two callees then match in func_001650E8's shape: returning func_00164CA0's value (their callers use it), the stores in a climbed order (`0x3` and the pointer at `0x4` late, `0x8` last), func_001651C0's `s32` third argument stored as a pointer (`(void *)arg2`; as an `s32` store it is 5 words off: the alias set moves the `D_0035C4C4` reloads) | func_00165170, func_001651C0 |
 | **A same-file callee's callers decide its return type.** func_00164890's caller func_001BE678 matches only when the call sets `$v0` (the 1 goes to `$v1`): ruling 3.22's cast. func_00153238's two callers call it unprototyped (`extern s32 func_00153238();`, no arguments, `$a0` / `$a1` passed through) and need the int: ruling 3.4's fall-off-the-end shape, on LuciDin's choice | func_001BE678, func_00152AC8, func_00152B88 |
 
 Rulings used: **3.4** (func_00153238, LuciDin's choice in the ER-302 session), **3.13** (func_00164890 `s32 buf[32]`,
@@ -2490,7 +2491,7 @@ their definitions or the other files have them (no other use in those files); fu
 
 Readings (Unconfirmed): every name, type and offset of the placed C; `D_00330940` as `s32 [][0x80]`; func_001BDAC0's
 64-bit switch index (`0xFFL`; the `(s64)` cast matches too); func_00142788's `f32` return (LuciDin's go);
-func_00153238's `s32` return (ruling 3.4); func_001414A0's `s32` local. Unofficial: the locals' names (`x`, `y`,
+func_00153238's `s32` return (ruling 3.4); func_001414A0's `s32` local; func_001651C0's third argument stored as a pointer. Unofficial: the locals' names (`x`, `y`,
 `z`, `n`, `c`, `w`, `m`, `h`, `v`, `t`, m2c's `sp`).
 
 **Parked:**
