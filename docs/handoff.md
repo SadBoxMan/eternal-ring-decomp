@@ -1,6 +1,6 @@
 # Project Ringsmith handoff
 
-**EVERY SESSION READS THIS PARAGRAPH.** Dispatcher: **"Ringsmith DISP-07"**, id `local_0f2920a8-6774-4361-b3f1-9a5e28de43df` (started Sat 28 Nov 2026, 14:37 Eastern; DISP-06 was `local_b04598e2-b3a5-4d53-aacc-d2285fefd509` (24-28 Nov); DISP-05 was `local_55a7b6b8-e41d-47c5-9291-ce32ffa6c927`; DISP-04 was `local_14744be3-5a0c-4c46-a20f-0595608745e8`; DISP-03 was `local_9d112acd-e664-4a1c-9a42-3bfb18b6adaa`; DISP-02 was `local_3709ebbc-a98e-49e9-a962-e7b2299d302f`, DISP-01 `local_15d323e2-b845-4337-9f74-b894bdc51e69`).
+**EVERY SESSION READS THIS PARAGRAPH.** Dispatcher: **"Ringsmith DISP-08"**, id `local_cbbf4b80-2dfa-4331-b8da-d6124bc45ca3` (started Tue 1 Dec 2026, 20:56 Eastern; DISP-07 was `local_0f2920a8-6774-4361-b3f1-9a5e28de43df` (28 Nov - 1 Dec); DISP-06 was `local_b04598e2-b3a5-4d53-aacc-d2285fefd509` (24-28 Nov); DISP-05 was `local_55a7b6b8-e41d-47c5-9291-ce32ffa6c927`; DISP-04 was `local_14744be3-5a0c-4c46-a20f-0595608745e8`; DISP-03 was `local_9d112acd-e664-4a1c-9a42-3bfb18b6adaa`; DISP-02 was `local_3709ebbc-a98e-49e9-a962-e7b2299d302f`, DISP-01 `local_15d323e2-b845-4337-9f74-b894bdc51e69`).
 (1) STEP 0 of every card: check your model, effort and Ultracode (get_session "self") and the plan usage (get_usage);
 if they are not what the card names, stop, say what is needed and wait for LuciDin to switch and say go (if he says
 he is overriding, carry on). (2) START MESSAGE: once STEP 0 passes, send the dispatcher one short message: task code
