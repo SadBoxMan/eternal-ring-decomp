@@ -735,7 +735,43 @@ void func_00139EE0(s8 *arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001388E8", func_0013A050);
+extern s32 func_0013A3B8(s8 *arg0);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the .rodata double D_003547C8 as the
+   promoted float literal 0.17453293f (ruling 3.10; its INCLUDE_RODATA line dropped); the store order climbed.
+   Names, types and offsets are Unconfirmed readings. */
+void func_0013A050(s8 *arg0, void *arg1) {
+    f32 a;
+    double d;
+
+    switch (*(s16 *)(arg0 + 0x6E)) {
+    case 0:
+        if (func_00131140((char *)arg0, func_0013A1A0, func_00139EE0, func_00139EE0, func_00139EE0, func_00139D28) != 0) {
+            return;
+        }
+        func_0013A3B8(arg0);
+        a = func_00130258((char *)arg0);
+        d = a;
+        if (d < 0.0) {
+            d = 0.0 - d;
+        }
+        if (d >= 0.17453293f) {
+            *(s16 *)(arg0 + 0x6E) = *(s16 *)(arg0 + 0x6E) + 1;
+            *(f32 *)(arg0 + 0x30) = *(f32 *)((char *)arg1 + 0xA4);
+            *(f32 *)(arg0 + 0x34) = a;
+            *(s16 *)(arg0 + 0x6C) = 0;
+            return;
+        }
+        break;
+    case 1:
+        func_0012F8C8(arg0, 9, *(s16 *)(arg0 + 0x6C), 6, 1, 0.3f);
+        if (func_0012DA68((void **)arg0, *(f32 *)(arg0 + 0x30), *(f32 *)(arg0 + 0x34), *(s16 *)(arg0 + 0x6C), 0x28) != 0) {
+            *(s16 *)(arg0 + 0x6E) = 0;
+            *(s16 *)(arg0 + 0x6C) = 0;
+        }
+        break;
+    }
+}
 
 extern s32 func_00130FE0(char *arg0, void *arg1);
 extern void func_00139E70(s8 *arg0);
@@ -820,4 +856,3 @@ s32 func_0013A3B8(s8 *arg0) {
     return temp_2;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/text_001388E8", D_003547C8);
