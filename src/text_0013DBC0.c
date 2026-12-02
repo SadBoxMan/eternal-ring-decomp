@@ -2403,7 +2403,39 @@ void func_00143D00(s8 *arg0) {
     func_00131140(arg0, func_00143710, func_001435C8, func_00143C10, NULL, func_001433C0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00143D88);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; no return statements, so both tail calls
+   are sibling calls; the 0x8C field in an s32 local. Names, types and offsets are Unconfirmed readings. */
+void func_00143D88(s8 *arg0, s32 arg1) {
+    s32 t;
+    s32 temp_3_2;
+    char *temp_7;
+
+    switch (*(s16 *)((char *)arg0 + 0x6E)) {
+    case 0:
+        func_00130CE0((char *)arg0, 10.0f);
+        if (func_0012F8C8(arg0, 0xA, *(s16 *)((char *)arg0 + 0x6C), 0x1E, 0, 0.08f) != 0) {
+            temp_7 = *(char **)((char *)arg1 + 0xE0);
+            temp_3_2 = *(u16 *)(temp_7 + 0x8C);
+            if (temp_3_2 == 0x28) {
+                func_0012F9C0((void **)arg0, 3);
+            } else if (temp_3_2 >= 0x29) {
+                func_0012C360(arg0, 0x8E, 1, (s32)(temp_7 + 0x670), (char *)arg1 + 0xA0);
+                *(u16 *)((char *)arg0 + 0x74) = 0;
+                *(s16 *)((char *)arg0 + 0x6E) = *(s16 *)((char *)arg0 + 0x6E) + 1;
+            }
+        }
+        break;
+    case 1:
+        if (func_0012F938((void *)arg1, 0xA) != 0) {
+            t = *(u16 *)((char *)arg0 + 0x74) + 1;
+            *(u16 *)((char *)arg0 + 0x74) = t;
+            if ((s16)t >= 0x1F) {
+                func_00131000((char *)arg0, func_00143480);
+            }
+        }
+        break;
+    }
+}
 
 extern void func_001440A0(s32 arg0, void *arg1);
 
@@ -2690,7 +2722,18 @@ f32 func_00144D18(void *arg0, s32 arg1) {
     return *(f32 *)((char *)arg0 + 0x4C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00144D78);
+extern f32 func_001E41B8(f32, f32);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the record pointer and func_00130758's
+   result in locals, then the tail call. Names, types and offsets are Unconfirmed readings. */
+void func_00144D78(char **arg0, f32 fparg0, f32 fparg1) {
+    char *p;
+    f32 t;
+
+    p = *arg0;
+    t = func_00130758((char *)arg0);
+    func_0012E820((char *)(arg0 + 16), func_001E41B8(fparg0 - *(f32 *)(p + 0x94), t), fparg1);
+}
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the record fetched only when 0x2C is
    empty, with an early return. Names, types and offsets are Unconfirmed readings. */
