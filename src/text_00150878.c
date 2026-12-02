@@ -3,7 +3,7 @@
 extern void func_00151640(void **arg0, s32 arg1);
 extern void func_0012B1B8(void *, s32, s32, s32);
 extern void func_0012F978(void *, s32, s32);
-extern void func_00131000(char *, void *);
+extern s32 func_00131000(char *, void *);
 extern void func_00150EF8(void **, void *);
 extern void func_00151198(void **);
 extern void func_00150988(void **arg0);
@@ -54,7 +54,7 @@ void func_00150988(void **arg0) {
 }
 
 extern s32 func_00151330(void *, s32); extern void func_00151640(void **arg0, s32 arg1); extern s32 func_0012BA30(void *, s32, s32);
-extern void func_00131000(char *, void *); extern void func_00150B08(s8 *);
+extern s32 func_00131000(char *, void *); extern void func_00150B08(s8 *);
 /* ER-096: by hand from ER-080's draft; func_0012B890's float is its sixth parameter (as text_00145120 declares it):
    with the float last, the first call's delay slot differs. Names, types and offsets are Unconfirmed readings. */
 void func_00150A30(s8 *arg0, void *arg1) {
@@ -1190,7 +1190,7 @@ void func_00153CD0(char *arg0, char *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153D10);
 
-extern void func_00131000(char *, void *); extern void func_001539A8();
+extern s32 func_00131000(char *, void *); extern void func_001539A8();
 /* ER-080: by hand from ER-060's m2c draft (recipes 2.10 / 2.20); names, types and offsets are Unconfirmed readings. */
 void func_00153DA0(char *a0) {
     if (*(s16 *)(a0 + 0x6E) == 0) { *(s16 *)(a0 + 0x74) = 0x1E; *(s16 *)(a0 + 0x6E) += 1; }
@@ -1601,7 +1601,22 @@ void func_00155BE0(void) {
 void func_00155BE8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00155BF0);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; a switch on func_00130780's result
+   returning func_00131000's value (the file's externs of func_00131000 now say s32, as its definition). Names,
+   types and offsets are Unconfirmed readings. */
+s32 func_00155BF0(void **arg0, s32 *arg1, s32 arg2) {
+    switch (func_00130780((char *)arg0)) {
+    case 0:
+        return func_00131000((char *)arg0, func_00155820);
+    case 1:
+    case 2:
+    case 3:
+        return func_00131000((char *)arg0, arg1);
+    case 4:
+        return func_00131000((char *)arg0, (void *)arg2);
+    }
+    return 0;
+}
 
 extern void func_00155CA8(s8 *, void *);
 
@@ -3640,7 +3655,7 @@ INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354E28);
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354E30);
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00164398);
 
-extern s32 func_001E28D0(s32, s32, s32, s32);
+extern s32 func_001E28D0(s32, ...);
 extern void func_00163C08(void);
 extern s32 func_001CB750();
 extern void func_00163FC8(void);
@@ -12254,7 +12269,24 @@ void func_001C57B0(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C57C0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C5840);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the store order of the helper batch; the
+   last func_001E28D0 calls pass six arguments (the file's extern is now variadic: the SDK function saves $a1-$a7
+   and $f12-$f19 in its prologue). Names, types and offsets are Unconfirmed readings. */
+void func_001C5840(void *arg0) {
+    func_001E28D0(1, 0x8010, 0x980, 0);
+    func_001E28D0(1, 0x8010, 0xA80, 0);
+    func_001E28D0(1, 0x8010, 0x981, 0);
+    func_001E28D0(1, 0x8010, 0xA81, 0);
+    func_001E28D0(1, 0x80E0, 0, 2, 0, 0);
+    func_001E28D0(1, 0x80E0, 1, 2, 0, 0);
+    *(s32 *)((char *)arg0 + 0) = 0;
+    *(s32 *)((char *)arg0 + 0x2C) = 0;
+    *(s32 *)((char *)arg0 + 0x34) = 0;
+    *(s32 *)((char *)arg0 + 0x38) = 0;
+    *(s32 *)((char *)arg0 + 0x40) = 0;
+    *(s32 *)((char *)arg0 + 0x50) = 0;
+    *(s32 *)((char *)arg0 + 0x4C) = 0;
+}
 
 extern s32 func_001D3378(s32);
 
@@ -12296,7 +12328,19 @@ s32 func_001C5A48(void *arg0) {
     return *(s32 *)((char *)arg0 + 0x50) >= *(s32 *)((char *)arg0 + 0x48);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C5A60);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the store order of the helper batch; the
+   last func_001E28D0 calls pass six arguments (the file's extern is now variadic: the SDK function saves $a1-$a7
+   and $f12-$f19 in its prologue). Names, types and offsets are Unconfirmed readings. */
+void func_001C5A60(void *arg0) {
+    func_001E28D0(1, 0x8010, 0xF80, 0x7FFF);
+    func_001E28D0(1, 0x8010, 0x1080, 0x7FFF);
+    func_001E28D0(1, 0x8010, 0xD81, 0x7FFF);
+    func_001E28D0(1, 0x8010, 0xE81, 0x7FFF);
+    func_001E28D0(1, 0x8010, 0x800, 0xC0);
+    func_001E28D0(1, 0x8010, 0x801, 0xC);
+    func_001E28D0(1, 0x80E0, 0, 0x10, *(s32 *)((char *)arg0 + 0x44), *(s32 *)((char *)arg0 + 0x48) / 512 * 512);
+    *(s32 *)arg0 = 2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C5B38);
 
