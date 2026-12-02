@@ -6734,7 +6734,69 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001727D0);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001729E0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00172C20);
+extern void func_0016B6C8(s32);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; an unused local that only sizes the frame
+   (ruling 3.13); nested tests with early returns; a plain switch for the state. Names, types and offsets are
+   Unconfirmed readings. */
+void func_00172C20(void) {
+    s32 buf[20]; /* ruling 3.13: frame-sizing local */
+    s32 *g;
+    s32 n;
+    s32 t;
+    s32 r;
+
+    g = (s32 *)D_01ADE810;
+    n = g[1];
+    if (*(s16 *)((char *)g + 0x90) == 0) {
+        func_00166CD0();
+        func_00169020(0x1C, 0x10);
+        func_00169FC8(0x190, 0x14);
+        func_0016A808(0x1A0, 0x6C, 0x90, 0);
+        func_0016B6F0(0, -1);
+        r = func_0016B6F0(5, 0);
+        if (r != 0) {
+            if (r == 8) {
+                func_00168328(0x2C, *(s16 *)((char *)g + 0x10) * 0x10 + 0x70, 0xC);
+                return;
+            }
+        } else {
+            func_001663D0();
+            g[0] = 1;
+            g[1] = 0x10;
+            return;
+        }
+        if (r & 0x100) {
+            *(s16 *)((char *)g + 0x16) = r & 0xFF;
+            *(s16 *)((char *)g + 0x90) = 1;
+            func_0016B6C8(0);
+            func_0016B6C8(5);
+        }
+    } else {
+        func_00166CD0();
+        t = 0x10 - n;
+        func_00169020(0x1C, t * 0xC - 0xB0);
+        func_00169FC8(0x288 - (t * 0xF8) / 16, 0x14);
+        func_0016A808(0x1A0, 0xE0 - (t * 0x74) / 16, 0x90, 0);
+        if (++g[1] >= 0x11) {
+            func_001663D0();
+            switch (*(s16 *)((char *)g + 0x16)) {
+            case 0:
+                g[0] = 8;
+                break;
+            case 1:
+                g[0] = 9;
+                break;
+            case 2:
+                g[0] = 0xA;
+                break;
+            case 3:
+                g[0] = 0xB;
+                break;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00172E30);
 
@@ -9262,7 +9324,62 @@ void func_00190238(char *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001902C8);
+extern const Vec4A D_00355CF0;
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; four Vec4A locals (ruling 3.15's type);
+   the switch inside the nonzero case; the zero stores as one chain. Names, types and offsets are Unconfirmed
+   readings. */
+void func_001902C8(s8 *arg0) {
+    Vec4A c;
+    Vec4A d;
+    Vec4A a;
+    Vec4A b;
+    s8 *p50;
+    s8 *p60;
+    u8 *q;
+    s32 r;
+
+    p50 = arg0 + 0x50;
+    func_001E9B0C(&c, 0, 0x10);
+    c.v[3] = 1.0f;
+    func_001E9B0C(&d, 0, 0x10);
+    a = D_00355CF0;
+    b = D_00355BE0;
+    d.v[3] = 1.0f;
+    func_001C9B18((s32)D_0034C0B0, p50);
+    D_0034BFA0[0](arg0);
+    r = func_0017C738(arg0, 2, 0.8f);
+    if (r != 0) {
+    switch (r) {
+    case 0x100:
+    case 0x200:
+    case 1:
+        func_00165170(0x1F5, 0x3C006C, arg0 + 0x50, 2560.0f);
+        *(s8 *)(arg0 + 0x78) = 0;
+        *(s32 *)(arg0 + 4) = 2;
+        *(s32 *)(arg0 + 0x18) = 2;
+        return;
+    }
+    return;
+    }
+        D_00248880[7] = 0;
+        q = (u8 *)&D_00248880[7];
+        p60 = arg0 + 0x60;
+        D_00248880[0] = 1;
+        D_00248880[1] = 0;
+        q[2] |= 0x10;
+        func_00158AD8(0x5E, 0xA, p50, p60, &a, &b);
+        if (!(*(s32 *)(arg0 + 4) & 7)) {
+            D_00248880[0] = 0x10;
+            D_00248880[1] = 4;
+            D_00248880[7] = 0;
+            D_002488A0[1] = D_002488A0[2] = D_002488A0[3] = 0.0f;
+            func_0017CC28(&D_002488A0[5], 4, 1.0f);
+            func_0017CC28((f32 *)&b, 4, 0.0f);
+            a.v[0] = 2.0f;
+            func_00158AD8(0x5F, 0x12, p50, p60, &a, &b);
+        }
+}
 
 extern const Vec4A D_00355D00;
 
@@ -13955,7 +14072,45 @@ void func_001B75E0(void *arg0) {
     func_0017D328(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B75F8);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; two Vec4A copies (ruling 3.15's type); a
+   byte pointer into D_00248880[7]; stores in a climbed order. Names, types and offsets are Unconfirmed readings. */
+void func_001B75F8(s8 *arg0) {
+    Vec4A a;
+    Vec4A b;
+    s8 *p50;
+    s8 *p60;
+    u8 *q;
+
+    p50 = arg0 + 0x50;
+    a = D_00356020;
+    b = D_00356030;
+    func_0017D2D0(arg0);
+    func_001C9B18((s32)D_0034C0B0, p50);
+    D_0034BFA0[0](arg0);
+    if (func_0017C738(arg0, 2, 1.0f) != 0) {
+        func_00165170(0x1772, 0x3C006C, p50, 2560.0f);
+        *(s32 *)(arg0 + 4) = 1;
+        return;
+    }
+    D_00248880[7] = 0;
+    q = (u8 *)&D_00248880[7];
+    p60 = arg0 + 0x60;
+    D_00248880[0] = 1;
+    D_00248880[1] = 0;
+    q[2] |= 0x10;
+    D_002488A0[1] = 0;
+    D_002488A0[2] = 0;
+    D_002488A0[3] = 0;
+    func_00158AD8(0x8D, 0xA, p50, p60, &a, &b);
+    D_00248880[0] = 1;
+    D_00248880[1] = 0;
+    D_00248880[7] = 0;
+    D_002488A0[1] = 0;
+    D_002488A0[2] = 0;
+    D_002488A0[3] = 0;
+    func_0017CC28((f32 *)&b, 2, *(f32 *)((char *)D_001F0380 + ((*(s32 *)(arg0 + 4) & 0x3F) << 8)) * 0.2f + 0.5f);
+    func_00158AD8(0x9F, 0xA, p50, p60, &a, &b);
+}
 
 /* ER-080: by hand from ER-060's m2c draft (recipes 2.10 / 2.20); names, types and offsets are Unconfirmed readings. */
 void func_001B77B8(char *a0) {
@@ -16473,7 +16628,83 @@ block_4:
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C0BB8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C0EE8);
+extern float func_001C12D0(float a);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; an early return; each angle wrap into a
+   new local; the 0x94 subtraction in both branches. Names, types and offsets are Unconfirmed readings. */
+void func_001C0EE8(void *arg0) {
+    char *t;
+    f32 f;
+    f32 g;
+    f32 k;
+    f32 h;
+    f32 s;
+    f32 v;
+    f32 prev;
+    f32 r;
+    s32 n;
+    s32 m;
+
+    t = (char *)func_001BE700(*(s32 *)((char *)arg0 + 8), *(s32 *)((char *)arg0 + 0x10));
+    if (t == 0) {
+        *(s32 *)arg0 = 0;
+        return;
+    }
+    if (!(*(s32 *)((char *)arg0 + 0x84) & 1)) {
+        f = func_001E41B8(-(*(f32 *)((char *)D_001FF340 + 0) - *(f32 *)(t + 0x90)),
+                          -(*(f32 *)((char *)D_001FF340 + 8) - *(f32 *)(t + 0x98)));
+        *(f32 *)((char *)arg0 + 0x94) = f;
+        *(f32 *)((char *)arg0 + 0x9C) = f;
+        g = f - *(f32 *)(t + 0xA4);
+        *(f32 *)((char *)arg0 + 0x94) = g;
+        if (3.1415927f < g) {
+            k = g - 6.2831855f;
+        } else if (g < -3.1415927f) {
+            k = g - -6.2831855f;
+        } else {
+            k = g - 0.0f;
+        }
+        *(f32 *)((char *)arg0 + 0x94) = k;
+        s = func_001C12D0(*(f32 *)((char *)arg0 + 0x20));
+        *(f32 *)((char *)arg0 + 0x20) = s;
+        v = s;
+        if (!(*(f32 *)((char *)arg0 + 0x94) > 0.0f)) {
+            v = -v;
+        }
+        *(f32 *)((char *)arg0 + 0x98) = v;
+        *(s32 *)((char *)arg0 + 0x88) = 0;
+        if (*(s32 *)((char *)arg0 + 0x18) < 2) {
+            *(s32 *)((char *)arg0 + 0x18) = 1;
+        }
+        *(s32 *)((char *)arg0 + 0x84) |= 1;
+    }
+    n = *(s32 *)((char *)arg0 + 0x88);
+    m = *(s32 *)((char *)arg0 + 0x18);
+    prev = *(f32 *)((char *)arg0 + 0x94);
+    if (n < m) {
+        r = (f32)n / (f32)m;
+        *(s32 *)((char *)arg0 + 0x88) = n + 1;
+        *(f32 *)(t + 0xA4) = *(f32 *)(t + 0xA4) + *(f32 *)((char *)arg0 + 0x98) * r;
+        *(f32 *)((char *)arg0 + 0x94) = *(f32 *)((char *)arg0 + 0x94) - *(f32 *)((char *)arg0 + 0x98) * r;
+    } else {
+        *(f32 *)(t + 0xA4) = *(f32 *)(t + 0xA4) + *(f32 *)((char *)arg0 + 0x98);
+        *(f32 *)((char *)arg0 + 0x94) = *(f32 *)((char *)arg0 + 0x94) - *(f32 *)((char *)arg0 + 0x98);
+    }
+    if (prev * *(f32 *)((char *)arg0 + 0x94) <= 0.0f) {
+        *(s32 *)arg0 = 0;
+        k = *(f32 *)((char *)arg0 + 0x9C);
+    } else {
+        h = *(f32 *)(t + 0xA4);
+        if (3.1415927f < h) {
+            k = h + -6.2831855f;
+        } else if (h < -3.1415927f) {
+            k = h + 6.2831855f;
+        } else {
+            k = h + 0.0f;
+        }
+    }
+    *(f32 *)(t + 0xA4) = k;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C10E0);
 
@@ -17510,7 +17741,64 @@ void func_001C5A60(void *arg0) {
     *(s32 *)arg0 = 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C5B38);
+extern s32 func_001C5D80(s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; a switch with case 0 returning; four
+   separate locals for the request words; the masked offset in a local. Names, types and offsets are Unconfirmed
+   readings. */
+s32 func_001C5B38(void *arg0) {
+    s32 p0;
+    s32 p1;
+    s32 p2;
+    s32 p3;
+    s32 a;
+    s32 c;
+    s32 e;
+    s32 g;
+    s32 d;
+    s32 m;
+    s32 base;
+    s32 x;
+    s32 y;
+    s32 r;
+    s32 n;
+
+    n = 0;
+    switch (*(s32 *)arg0) {
+    case 0:
+        return 0;
+    case 1:
+        e = *(s32 *)((char *)arg0 + 0x48);
+        g = *(s32 *)((char *)arg0 + 0x50);
+        p0 = *(s32 *)((char *)arg0 + 0x44) + g % e;
+        p2 = 0;
+        p1 = e - g;
+        p3 = 0;
+        break;
+    case 2:
+        m = (func_001E28D0(1, 0x8100, 0, 0) & 0xFFFFFF) - *(s32 *)((char *)arg0 + 0x44);
+        func_001C5CD8(&p0, &p1, &p2, &p3, arg0, m);
+        break;
+    }
+    d = *(s32 *)((char *)arg0 + 0x38);
+    c = *(s32 *)((char *)arg0 + 0x3C);
+    r = (*(s32 *)((char *)arg0 + 0x34) - d + c) % c;
+    m = (d / 512) << 9;
+    base = *(s32 *)((char *)arg0 + 0x30);
+    x = c - r;
+    if (m < x) {
+        x = m;
+    }
+    y = m - x;
+    a = base + r;
+    if (p1 + p3 >= 0x200 && x + y >= 0x200) {
+        n = func_001C5D80(p0, p1, p2, p3, a, x, base, y);
+    }
+    *(s32 *)((char *)arg0 + 0x38) -= n;
+    *(s32 *)((char *)arg0 + 0x50) += n;
+    *(s32 *)((char *)arg0 + 0x4C) = (*(s32 *)((char *)arg0 + 0x4C) + n) % *(s32 *)((char *)arg0 + 0x48);
+    return n;
+}
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the ring offset rounded to 512 bytes;
    early return. Names, types and offsets are Unconfirmed readings. */
