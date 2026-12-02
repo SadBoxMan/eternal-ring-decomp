@@ -1058,7 +1058,31 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010DC60);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010DD88);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010DFD0);
+/* ER-308: VU0 macro inline asm, ruling 3.3 (recipes 2.74) */
+void func_0010DFD0(void *arg0, void *arg1, void *arg2) {
+    __asm__ __volatile__(
+        "lqc2 $vf1, 0x0(%1)\n"
+        "lqc2 $vf2, 0x10(%1)\n"
+        "lqc2 $vf3, 0x20(%1)\n"
+        "lqc2 $vf4, 0x30(%1)\n"
+        "lqc2 $vf22, 0x0(%2)\n"
+        "lqc2 $vf23, 0x10(%2)\n"
+        "lqc2 $vf24, 0x20(%2)\n"
+        "lqc2 $vf25, 0x30(%2)\n"
+        "vmulax.xyz ACC, $vf1, $vf22x\n"
+        "vmadday.xyz ACC, $vf2, $vf22y\n"
+        "vmaddz.xyz $vf22, $vf3, $vf22z\n"
+        "vmulax.xyz ACC, $vf1, $vf23x\n"
+        "vmadday.xyz ACC, $vf2, $vf23y\n"
+        "vmaddz.xyz $vf23, $vf3, $vf23z\n"
+        "vmulax.xyz ACC, $vf1, $vf24x\n"
+        "vmadday.xyz ACC, $vf2, $vf24y\n"
+        "vmaddz.xyz $vf24, $vf3, $vf24z\n"
+        "sqc2 $vf22, 0x0(%0)\n"
+        "sqc2 $vf23, 0x10(%0)\n"
+        "sqc2 $vf24, 0x20(%0)\n"
+        : : "r"(arg0), "r"(arg1), "r"(arg2));
+}
 
 extern void func_001C9F60(void *, void *, void *);
 
@@ -1148,9 +1172,56 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F9C8);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010FB18);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010FE20);
+extern s32 D_001FF200[];
+extern void func_0010C790(char *);
+extern void func_0010C970(char *);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010FEB0);
+/* ER-308: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): one block for the VU0 run,
+   operands destination first (out, matrix, in), address arithmetic in C. Names, types and offsets are Unconfirmed readings. */
+s32 func_0010FE20(char *arg0) {
+    __asm__ __volatile__(
+        "lqc2 $vf25, 0x30(%2)\n"
+        "lqc2 $vf1, 0x0(%1)\n"
+        "lqc2 $vf2, 0x10(%1)\n"
+        "lqc2 $vf3, 0x20(%1)\n"
+        "lqc2 $vf4, 0x30(%1)\n"
+        "vmulax.xyzw ACC, $vf1, $vf25x\n"
+        "vmadday.xyzw ACC, $vf2, $vf25y\n"
+        "vmaddaz.xyzw ACC, $vf3, $vf25z\n"
+        "vmaddw.xyzw $vf25, $vf4, $vf25w\n"
+        "sqc2 $vf25, 0x30(%0)\n"
+        : : "r"(arg0 + 0x10), "r"(D_001FF200), "r"(arg0 + 0x50));
+    if (*(f32 *)(arg0 + 0x4C) < 1024.0f) {
+        func_0010C790(arg0);
+        return *(s32 *)(arg0 + 0xEC);
+    }
+    func_0010C970(arg0);
+    return *(s32 *)(arg0 + 0x154);
+}
+
+/* ER-308: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): one block for the VU0 run,
+   operands destination first (out, matrix, in), address arithmetic in C. Names, types and offsets are Unconfirmed readings. */
+s32 func_0010FEB0(char *arg0) {
+    if (*(f32 *)(arg0 + 0x114) > 400.0f) {
+        return 1;
+    }
+    __asm__ __volatile__(
+        "lqc2 $vf25, 0x30(%2)\n"
+        "lqc2 $vf1, 0x0(%1)\n"
+        "lqc2 $vf2, 0x10(%1)\n"
+        "lqc2 $vf3, 0x20(%1)\n"
+        "lqc2 $vf4, 0x30(%1)\n"
+        "vmulax.xyzw ACC, $vf1, $vf25x\n"
+        "vmadday.xyzw ACC, $vf2, $vf25y\n"
+        "vmaddaz.xyzw ACC, $vf3, $vf25z\n"
+        "vmaddw.xyzw $vf25, $vf4, $vf25w\n"
+        "sqc2 $vf25, 0x30(%0)\n"
+        : : "r"(arg0 + 0x10), "r"(D_001FF200), "r"(arg0 + 0x50));
+    if (*(f32 *)(arg0 + 0x4C) < *(f32 *)(arg0 + 0x15C)) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010FF30);
 
@@ -1332,7 +1403,6 @@ void func_001115E0(float *a0, float a1) {
 }
 
 extern s32 func_001C9B38(s32 *);
-extern s32 D_001FF200[];
 extern s32 func_001C9B88(s32, s32);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
