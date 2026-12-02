@@ -1482,7 +1482,7 @@
       "track": "decomp",
       "model": "Opus, xhigh",
       "waits_on": "",
-      "notes": ""
+      "notes": "Retry with pointer-local scratchpad accesses (recipes 2.77, ER-308)."
     },
     {
       "code": "ER-132",
@@ -3057,7 +3057,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "LuciDin's rulings",
-      "notes": "func_0012B238 2-arg, func_00103C20 3rd arg, pref, fall-off-the-end"
+      "notes": "func_0012B238 2-arg, func_00103C20 3rd arg, pref, fall-off-the-end + func_00111CB0 after (d), the 15 VU0 pref functions after (c) (ER-308, 2 Dec)."
     },
     {
       "code": "ER-308",
@@ -3112,6 +3112,15 @@
       "model": "Opus, high",
       "waits_on": "the recomp build slot",
       "notes": "gs_clut.comp from one invocation to one workgroup; about 30 of the ER-142 corridor's 54 ms GPU. Filed by DISP-08, Wed 2 Dec 2026. Started Wed 2 Dec 14:42 Eastern by DISP-08 on LuciDin's word (local_2d42dd57)."
+    },
+    {
+      "code": "ER-314",
+      "title": "Rest of ER-308's VU0 / mixed functions (ER-308 f3, f4)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "text_001000C0: func_001245A8, func_00109738 / func_00109B88, func_0012DDA0 / func_0012DF90 (ask), five large bodies; then text_00150878's one VU0 function. Filed by DISP-08, Wed 2 Dec 2026."
     }
   ]
 }
