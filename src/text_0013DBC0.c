@@ -91,7 +91,7 @@ INCLUDE_DATA("asm/nonmatchings/text_0013DBC0", D_0032FEF0);
 extern void func_0013E760(s8 *, s32);
 extern void func_0013E678(void *, void *);
 extern void func_0013E758(void *);
-extern void func_0013DCF0(void);
+extern void func_0013DCF0(void *, s32);
 extern void func_0013E8C8(char *);
 extern int func_00150280(char *);
 extern void func_001321E8(char *);
@@ -145,7 +145,67 @@ void func_0013DBC0(char *a0) {
     func_00131000(a0, func_0013DCF0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_0013DCF0);
+extern f32 D_0035BB08;
+extern f32 D_0035BB10;
+extern f32 D_0035BB14;
+extern f32 D_0035BB18;
+extern f32 D_0035BB1C;
+extern void func_0012CB70(float *, char *, char *);
+extern void func_0012DAF8(s32 *, void *, f32 fparg0);
+extern char *func_0012E428(void *, f32);
+extern int func_0012E568(int, int);
+extern float func_0012E640(float, float);
+extern void func_00130180(float *, char *, float *);
+extern float func_00130A88(char *, float *, float);
+extern s32 func_0013DEE8(s8 *arg0);
+extern void func_0013DF90(char *a0, char *a1);
+extern void func_00150220(void *, void *);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; early returns and else-if; the game's
+   repeated store of v[1] (the file's extern aligned from (void) to its parameters). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0013DCF0(void *arg0, s32 arg1) {
+    f32 v[4];
+    f32 a[4];
+    f32 b[4];
+    f32 t;
+    char *q;
+    char *e;
+
+    if (*(s16 *)((char *)arg0 + 0x6E) == 0) {
+        func_00150220(arg0, (char *)arg0 + 0x80);
+        *(s8 *)((char *)arg0 + 0xD) = 1;
+        *(s8 *)((char *)arg0 + 0xF) = 0;
+        *(s16 *)((char *)arg0 + 0x6E) += 1;
+    }
+    if (*(s8 *)((char *)arg0 + 0xF) != 0) {
+        if (--*(s16 *)((char *)arg0 + 0x74) < 0) {
+            func_00131000(arg0, func_0013DF90);
+            return;
+        }
+    } else if (func_0013DEE8(arg0) != 0) {
+        *(s8 *)((char *)arg0 + 0xF) = 1;
+        *(s16 *)((char *)arg0 + 0x74) = func_0012E568(1, 0x78);
+    }
+    q = (char *)arg0 + 0x80;
+    func_0012DAF8(arg0, q, 4.0f);
+    func_0012CB70(a, (char *)arg1, q);
+    t = func_0012E640(D_0035BB14, D_0035BB18);
+    v[0] = (a[0] > 0.0f) ? t : -t;
+    v[1] = D_0035BB1C;
+    v[1] = D_0035BB1C + ((a[1] > 0.0f) ? t * 0.1f : -t * 3.0f);
+    v[2] = (D_0035BB08 < a[2]) ? t * 0.2f : -t;
+    if (a[2] < 300.0f || a[2] > 1000.0f) {
+        e = func_0012E428(arg0, D_0035BB10);
+        if (e != NULL) {
+            func_00130180(b, (char *)arg1, (float *)(e + 0x90));
+            if (b[0] * v[0] >= 0.0f) {
+                v[0] = -v[0];
+            }
+        }
+    }
+    func_00130A88(arg0, v, 8.0f);
+}
 
 extern s32 func_0012BF08(void *out, char *a1, float *pos);
 extern s32 func_0013E928(void *);
@@ -177,7 +237,6 @@ s32 func_0013DEE8(s8 *arg0) {
     return 0;
 }
 
-extern int func_0012E568(int, int);
 extern void func_00130848(s8 **, f32);
 extern float func_001306E8(char *);
 extern void func_0013E410(char *, char *);
@@ -186,10 +245,7 @@ extern u8 D_001FF451[];
 extern int func_001E9C70(void);
 extern void func_00130CE0(char *, float);
 extern void func_00130040(float *, char *, float);
-extern float func_0012E640(float, float);
 extern float func_0013E2F0(char *, char *, float);
-extern f32 D_0035BB1C;
-extern float func_00130A88(char *, float *, float);
 
 /* ER-077 / ER-087: by hand from the m2c draft (ER-077); matches with -fno-edge-lcm (the +8 reload), ee-as r4 (the
    0.95 double's ld in a jal slot) and the init stores in game order. Its doubles 0.95 and 0.2 are gcc's anonymous
@@ -270,7 +326,6 @@ extern float func_0012D7C0(char *a0, float a, float max);
 extern s16 func_0012C208(void **, s32);
 extern void func_00123DF8(void *, void *, void *, f32, f32, f32);
 extern void func_0013E990(void *, void *);
-extern void func_00150220(void *, void *);
 extern void func_001CA0C0(void *, void *);
 extern float sqrtf(float);
 extern f32 D_0035BB24;
@@ -468,8 +523,6 @@ extern float func_00130378(char *, s32);
 extern void func_001C9FE8(void *, void *, void *);
 extern void func_001CA048(float *, float *, float);
 extern f32 D_0035BB0C;
-extern f32 D_0035BB14;
-extern f32 D_0035BB18;
 extern f32 D_0035BB20;
 extern f32 func_001E3DE0(f32);
 extern f32 func_001E3EC8(f32);
@@ -1411,7 +1464,6 @@ void func_00140E00(s8 *arg0, s32 arg1) {
     }
 }
 
-extern void func_0012DAF8(s32 *, void *, f32 fparg0);
 extern f32 func_00130AD0(s8 *, f32 fparg0, f32 fparg1);
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -1428,9 +1480,7 @@ void func_00140F10(s8 *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00140FB8);
 
 extern double fabs(double);
-extern void func_0012CB70(float *, char *, char *);
 extern float func_00130758(char *);
-extern void func_00130180(float *, char *, float *);
 extern s32 func_00131088(void *);
 
 /* ER-041 (proven under make regress, put back for the file's owner), placed by ER-072 with the file's prototype of
