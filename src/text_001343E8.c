@@ -439,7 +439,53 @@ void func_001352B8(void **arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00135378);
+extern s32 func_0012DA68(void **arg0, f32 fparg0, f32 fparg1, s32 arg1, s32 arg2);
+extern f32 func_00130258(char *arg0);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; each branch of the func_0012BF08 test with
+   its own func_00131140 call (cross-jumped); the .rodata double D_003546F8 as the promoted float literal
+   0.17453293f (ruling 3.10; its INCLUDE_RODATA line dropped). Names, types and offsets are Unconfirmed readings. */
+void func_00135378(void **arg0, void *arg1) {
+    char *a = (char *)arg0;
+    f32 f;
+    f32 t;
+    double d;
+
+    switch (*(s16 *)(a + 0x6E)) {
+    case 0:
+        if (func_0012BF08(0, a, *(f32 **)(a + 0x130)) == 0) {
+            if (func_00131140(a, func_00134BB0, func_00134DB0, func_00134DB0, func_00134DB0, 0) != 0) {
+                return;
+            }
+        } else if (func_00131140(a, func_00134BB0, 0, 0, 0, 0) != 0) {
+            return;
+        }
+        f = 0.1f;
+        func_0012B6B0(arg0, 1, 0, f, 1);
+        func_0012B6B0(arg0, 0, 0, f, 1);
+        t = func_00130258(a);
+        d = t;
+        if (d < 0.0) {
+            d = 0.0 - d;
+        }
+        if (d >= 0.17453293f) {
+            *(s16 *)(a + 0x6E) = *(s16 *)(a + 0x6E) + 1;
+            *(f32 *)(a + 0x30) = *(f32 *)((char *)arg1 + 0xA4);
+            *(f32 *)(a + 0x34) = t;
+            *(s16 *)(a + 0x6C) = 0;
+        } else if (D_001FF451[0] != 0) {
+            func_00131000(a, func_00135610);
+        }
+        break;
+    case 1:
+        func_0012B890(arg0, 0, 0xC, *(s16 *)(a + 0x6C), 6, 0.3f, 0);
+        if (func_0012DA68(arg0, *(f32 *)(a + 0x30), *(f32 *)(a + 0x34), *(s16 *)(a + 0x6C), 0x14) != 0) {
+            *(s16 *)(a + 0x6E) = 0;
+            *(s16 *)(a + 0x6C) = 0;
+        }
+        break;
+    }
+}
 
 extern void func_0012B218(void *arg0, s32 arg1);
 
@@ -678,7 +724,6 @@ void func_00135D08(s8 *arg0) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/text_001343E8", D_003546F8);
 extern void func_00130848(s8 **, f32);
 extern s32 func_00130FE0(char *arg0, void *arg1);
 extern void func_001360E8(void **arg0, void *arg1);
