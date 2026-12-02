@@ -1421,7 +1421,60 @@ void func_00141410(s8 **arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_001414A0);
+extern void func_0012B208(void *, s32);
+extern void func_0012EA28(void *, f32, f32, f32);
+
+extern f32 D_0035BB94;
+extern f32 D_0035BB98;
+extern f32 D_0035BB9C;
+extern f32 D_0035BBA0;
+extern f32 D_0035BBA4;
+extern f32 D_0035BBAC;
+extern f32 D_0035BBB0;
+
+/* ER-297 (in ER-302): ER-291's index-form m2c draft (matching_tools 6.28, toolchain.md 5.2); the saved 0x44C halfword held
+   in an s32 so the compare stays signed (slt), as the game; func_0012B208 / func_0012EA28 declared as their definition and
+   the other files have them. Names, types and offsets are Unconfirmed readings. */
+void func_001414A0(void **arg0, void *arg1) {
+    f32 v;
+    s32 t;
+
+    if (((s8 *)arg0)[15] != 0) {
+        t = ((u16 *)(((void **)arg1)[56]))[550];
+        func_0012B208(arg0, ((s32 *)arg0)[11]);
+        if ((s32) ((u16 *)(((void **)arg1)[56]))[550] < (s32) t) {
+            if (((f32 *)arg0)[18] <= ((f32 *)arg1)[37]) {
+                ((s32 *)arg0)[11] = (s32) (1024.0f / D_0035BBAC);
+                ((f32 *)arg0)[37] = (f32) (((f32 *)arg0)[37] - func_0012E640(D_0035BB94, D_0035BB98));
+            } else {
+                ((s32 *)arg0)[11] = (s32) (1024.0f / D_0035BBB0);
+            }
+            func_0012F9C0(arg0, 2);
+        }
+        v = ((f32 *)arg0)[37] + D_0035BB9C;
+        ((f32 *)arg0)[37] = v;
+        if (D_0035BBA4 < v) {
+            ((f32 *)arg0)[37] = (f32) D_0035BBA4;
+        }
+        if (((f32 *)arg0)[37] < D_0035BBA0) {
+            ((f32 *)arg0)[37] = (f32) D_0035BBA0;
+        }
+        ((f32 *)arg1)[37] = (f32) (((f32 *)arg1)[37] + ((f32 *)arg0)[37]);
+    } else {
+        func_0012B208(arg0, ((s32 *)arg0)[11]);
+        ((s8 *)arg0)[14] = 0;
+    }
+    func_0012EA28(arg1 + 0x94, ((f32 *)arg0)[18], 0.1f, 0.5f);
+    ((f32 *)(((void **)arg1)[56]))[62] = (f32) ((f32 *)arg0)[16];
+    if (((f32 *)arg0)[16] != 0.0f) {
+        func_0012E820((s8 *) (arg0 + 16), 0.0f, 25.0f);
+    }
+    if ((((u8 *)arg0)[120] & 1) && (func_00131088(arg0) == func_00140F10)) {
+        if (!(((((f32 *)arg0)[36] * ((f32 *)arg0)[40]) + (((f32 *)arg0)[38] * ((f32 *)arg0)[42])) >= 0.0f)) {
+            func_00131000((s8 *) arg0, func_00140D00);
+        }
+    }
+}
 
 void func_001416A8(void) {
 }

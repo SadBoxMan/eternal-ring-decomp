@@ -780,7 +780,51 @@ void func_00153128(void **arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153238);
+extern f32 func_0012CE88(void *, s32);
+extern s32 func_0012FB90(void *arg0, s32 *arg1, f32 *arg2);
+extern int func_0012EAB8(float *a0, float a1, float a2);
+extern void func_001308B8(char *, float, float);
+
+extern f32 D_0035C014;
+extern f32 D_0035C018;
+extern f32 D_0035C01C;
+extern f32 D_0035C020;
+extern f32 D_0035C024;
+extern f32 D_0035C028;
+extern f32 D_0035C02C;
+
+/* ER-297 (in ER-302): ER-291's index-form m2c draft (matching_tools 6.28); the first test written sp[2] > D_0035C014 (the
+   game loads sp[2] first); the callees declared as the other files have them. s32 and falls off the end after its
+   last call (no return statement): its callers func_00152AC8 / func_00152B88 match only with the int return (this
+   file's `extern s32 func_00153238();`). PORT NOTE (ruling 3.4, applied to this function by LuciDin in the ER-302
+   session, Tue 1 Dec 2026): the callers get whatever func_0012EA28 left in $v0; a PC build must not rely on the
+   missing return (undefined in C) and returns that as-shipped value explicitly on its side. Names, types and offsets
+   are Unconfirmed readings. */
+s32 func_00153238(s8 *arg0, s8 *arg1) {
+    f32 sp[8];
+    f32 v;
+
+    func_00130CE0(arg0, 30.0f);
+    func_0012CB70(sp, (char *)arg1, (char *)((s8 **)arg0)[76]);
+    (*(f32 *)&sp[4]) = func_0012CE88(arg0, 1) * D_0035C018;
+    (*(f32 *)&sp[6]) = -D_0035C020;
+    if ((sp[2] > D_0035C014) || (func_0012FB90(NULL, (s32 *) arg0, (f32 *) (arg1 + 0x90)) != 0)) {
+        (*(f32 *)&sp[6]) = -(*(f32 *)&sp[6]);
+    }
+    func_0012EAB8((f32 *) (arg0 + 0x48), (*(f32 *)&sp[4]), D_0035C024);
+    func_0012EAB8((f32 *) (arg0 + 0x4C), (*(f32 *)&sp[6]), D_0035C02C);
+    func_001308B8((char *)arg0, ((f32 *)arg0)[18], ((f32 *)arg0)[19]);
+    v = D_0035C01C;
+    if (sp[1] < 0.0f) {
+        v = -v;
+    }
+    (*(f32 *)&sp[5]) = v;
+    func_0012EAB8((f32 *) (arg0 + 0x94), v, D_0035C028);
+    ((f32 *)arg1)[36] = (f32) (((f32 *)arg1)[36] + ((f32 *)arg0)[36]);
+    ((f32 *)arg1)[37] = (f32) (((f32 *)arg1)[37] + ((f32 *)arg0)[37]);
+    ((f32 *)arg1)[38] = (f32) (((f32 *)arg1)[38] + ((f32 *)arg0)[38]);
+    func_0012EA28((f32 *) (arg1 + 0x94), ((f32 *)(((s8 **)arg0)[76]))[1], D_0035C030, D_0035C034);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00153380);
 
