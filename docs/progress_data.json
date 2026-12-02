@@ -2985,7 +2985,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Started Tue 01 Dec 16:14 Eastern by DISP-07 on LuciDin's word. Part 1 done Tue 01 Dec (branch er-301, commits 80ddf9c to a53222e + docs): 55 functions, 7,936 bytes placed by hand in every game file but text_00150878 / text_0013DBC0 / text_001C9B18 (incl. ER-297's func_00132348), make regress PASS at every commit; recipes 2.73; 200 listed with word counts (29 with causes) in C:\\rs\\wt\\er301_runs\\listed.md; ruling questions: func_0012B238 called with arg1 (func_0013B170, func_00138540), func_00103BA0, func_0010C6C8 (pref). Part 2 left: text_00150878 (468) and text_0013DBC0 (22) once ER-302 / ER-297 release them, and the 200 listed. text_00150878 / text_0013DBC0 free since ER-302's merge (b64214b, Tue 1 Dec 2026). + func_001427F0 as an f32 return (ER-302 follow-up b; ask LuciDin first). Part 2 started Tue 1 Dec 21:16 Eastern by DISP-08 (local_d3da256f, Opus medium, branch er-301b, worktree C:\\rs\\wt\\er301b)."
+      "notes": "Started Tue 01 Dec 16:14 Eastern by DISP-07 on LuciDin's word. Part 1 done Tue 01 Dec (branch er-301, commits 80ddf9c to a53222e + docs): 55 functions, 7,936 bytes placed by hand in every game file but text_00150878 / text_0013DBC0 / text_001C9B18 (incl. ER-297's func_00132348), make regress PASS at every commit; recipes 2.73; 200 listed with word counts (29 with causes) in C:\\rs\\wt\\er301_runs\\listed.md; ruling questions: func_0012B238 called with arg1 (func_0013B170, func_00138540), func_00103BA0, func_0010C6C8 (pref). Part 2 left: text_00150878 (468) and text_0013DBC0 (22) once ER-302 / ER-297 release them, and the 200 listed. text_00150878 / text_0013DBC0 free since ER-302's merge (b64214b, Tue 1 Dec 2026). + func_001427F0 as an f32 return (ER-302 follow-up b; ask LuciDin first). Part 2 started Tue 1 Dec 21:16 Eastern by DISP-08 (local_d3da256f, Opus medium, branch er-301b, worktree C:\\rs\\wt\\er301b). text_001000C0 handed to ER-308 + ER-306 (Tue 1 Dec 22:28)."
     },
     {
       "code": "ER-300",
@@ -3044,11 +3044,11 @@
     {
       "code": "ER-306",
       "title": "func_00111AB0 family (ER-301 f3)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "ER-301 follow-up 3"
+      "notes": "ER-301 follow-up 3 Started Tue 1 Dec 2026 22:28 Eastern by DISP-08 on LuciDin's word, with ER-308 (local_f4b31c4d, branch er-308)."
     },
     {
       "code": "ER-307",
@@ -3062,11 +3062,11 @@
     {
       "code": "ER-308",
       "title": "VU0 / MMI inside mixed C functions (ER-299 f1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "ER-299 follow-up a; recipes 2.74"
+      "notes": "ER-299 follow-up a; recipes 2.74 Started Tue 1 Dec 2026 22:28 Eastern by DISP-08 on LuciDin's word, with ER-306 (local_f4b31c4d, branch er-308)."
     },
     {
       "code": "ER-309",
