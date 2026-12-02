@@ -1,6 +1,22 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_001343E8);
+int func_00134460(char *a0);
+void func_00134480(void);
+void func_00134488(char *arg0, void *arg1);
+
+/* ER-301: by hand from the m2c draft: the flag is (u64)0x8000 << 34 (m2c wrote an int shift), func_00134460 takes
+   arg0 (its definition above), both arms end in a plain call (sibling j each). Names, types and offsets are
+   Unconfirmed readings. */
+void func_001343E8(char *arg0) {
+    *(u64 *)(arg0 + 0x70) |= (u64)0x8000 << 34;
+    if (func_00134460(arg0) != 0) {
+        *(void **)(arg0 + 0xCC) = func_00134488;
+        func_00131000(arg0, func_00134488);
+    } else {
+        *(void **)(arg0 + 0xCC) = func_00134480;
+        func_00131000(arg0, func_00134480);
+    }
+}
 
 /* ER-014. Types and offsets are Unconfirmed readings. */
 int func_00134460(char *a0) {
@@ -66,7 +82,17 @@ void func_00134718(void *arg0, void *arg1) {
     func_001321D8(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00134730);
+extern s32 func_0012F7E0(void *arg0, s32 arg1, s32 arg2);
+void func_00134790(char *arg0, char *arg1);
+
+/* ER-301: by hand from the m2c draft: the flag is (u64)0x8000 << 34 (m2c wrote an int shift), and the last call is a
+   plain call (sibling j), as the file declares func_00131000 void. Names, types and offsets are Unconfirmed readings. */
+void func_00134730(char *arg0) {
+    *(u64 *)(arg0 + 0x70) |= (u64)0x8000 << 34;
+    *(u8 *)(arg0 + 0x5A) |= 2;
+    func_0012F7E0(*(void **)arg0, 0, 1);
+    func_00131000(arg0, func_00134790);
+}
 
 extern s32 D_0035B830;
 extern s32 D_0035B834;
@@ -209,7 +235,24 @@ void func_00134958(void **arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00134B60);
+/* ER-301: by hand from the m2c draft: the second recursive call goes through r (a direct `return func_00134B60(..)`
+   is turned into a loop by tail-recursion elimination; the game keeps the jal). Names, types and offsets are
+   Unconfirmed readings. */
+void* func_00134B60(void *arg0) {
+    void *r;
+
+    if (arg0 == NULL) {
+        return NULL;
+    }
+    if (*(s8 *)((char *)arg0 + 0xE) != 0) {
+        return arg0;
+    }
+    r = func_00134B60(*(void **)((char *)arg0 + 0xEC));
+    if (r == NULL) {
+        r = func_00134B60(*(void **)((char *)arg0 + 0xF0));
+    }
+    return r;
+}
 
 extern s32 func_0012B890(void **, s32, s32, s32, s16, f32, s32);
 extern s32 func_0012F9C0(void **, s32);
@@ -492,7 +535,7 @@ INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00135AF0);
 
 extern void* func_00131020(char *arg0, s32 arg1, void *arg2, void *arg3);
 extern void func_00135DC0(s8 *, void *);
-extern void func_00135FE0(void);
+extern void func_00135FE0(void **, s8 *);
 
 /* ER-189: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00135B88(s8 *arg0) {
@@ -533,11 +576,26 @@ void func_00135D08(s8 *arg0) {
 INCLUDE_RODATA("asm/nonmatchings/text_001343E8", D_003546F8);
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00135DC0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00135FE0);
-
 extern s32 func_00137028(void **, s8 *, void *);
-extern s32 D_0032FD40[];
 extern s32 func_00130FE0(char *arg0, void *arg1);
+extern s32 D_0032FD20[];
+void func_001360E8(void **arg0, void *arg1);
+void func_001365A0(s8 *arg0, void *arg1);
+
+/* ER-301: by hand from the m2c draft: if / else, so both calls are sibling calls (recipes 2.70: no return;); the
+   file's earlier (void) extern for this function now gives its two parameters. Names, types and offsets are
+   Unconfirmed readings. */
+void func_00135FE0(void **arg0, s8 *arg1) {
+    if (func_00137028(arg0, arg1, D_0032FD20) != 0) {
+        if (*(void **)((char *)arg0 + 0xBC) == func_001365A0) {
+            func_00131000((char *)arg0, func_001360E8);
+        } else {
+            func_00130FE0((char *)arg0, func_00135A50);
+        }
+    }
+}
+
+extern s32 D_0032FD40[];
 
 /* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00136058(void **arg0, s8 *arg1) {
@@ -832,9 +890,54 @@ void func_00136D88(void **arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00136E18);
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00136EC0);
+extern float func_001114E8(char *, float *);
+extern s32 D_0032FD80[];
+extern s32 D_0032FE30[];
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00136F50);
+/* ER-301: by hand from the m2c draft: the distance test kept in a flag (the game sets and tests $v0), if / else so
+   both func_0012F9C0 calls are sibling calls. Names, types and offsets are Unconfirmed readings. */
+void func_00136EC0(void **arg0, f32 *arg1) {
+    s32 r;
+
+    r = func_001114E8((char *)D_0032FD80, arg1) <= 1750.0f;
+    if (r) {
+        func_0012FEB8(0x16, (s32)arg1, (s32)D_0032FE30);
+        func_0012F9C0(arg0, 7);
+    } else {
+        func_0012F9C0(arg0, 6);
+    }
+}
+
+extern float func_00130AD0(char *arg0, float fparg0, float fparg1);
+
+/* ER-301: by hand from the m2c draft: the two differences in a stack vector (the game stores them), the results
+   kept in flags as m2c read them. Names, types and offsets are Unconfirmed readings. */
+s32 func_00136F50(s8 *arg0, void *arg1, s32 arg2) {
+    f32 d[4];
+    f32 a;
+    char *t;
+    s32 r;
+    s32 k;
+
+    if (arg2 != 0) {
+        a = func_00130D00((char *)arg0, 10.0f);
+    } else {
+        a = 180.0f;
+    }
+    func_00130AD0((char *)arg0, 0.4f, 8.0f);
+    r = 0;
+    if (!(0.5235988f < a)) {
+        t = *(char **)(arg0 + 0x130);
+        k = 1;
+        d[0] = *(f32 *)t - *(f32 *)((char *)arg1 + 0x90);
+        d[2] = *(f32 *)(t + 8) - *(f32 *)((char *)arg1 + 0x98);
+        if (!(d[0] * *(f32 *)(arg0 + 0x90) + d[2] * *(f32 *)(arg0 + 0x98) >= 0.0f)) {
+            k = 0;
+        }
+        r = k;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00137028);
 
@@ -1095,7 +1198,6 @@ extern s32 func_0012F8C8(void **arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, f3
 extern void func_001386E8(void *, s8 *);
 extern void *func_0012C360(void *, s32, s32, s32, void *);
 f32 func_001387A0(void *arg0);
-extern s32 func_0012F7E0(void *arg0, s32 arg1, s32 arg2);
 extern s32 func_001387C0(void *, f32 fparg0);
 extern s32 func_0012E568(s32, s32);
 extern s32 func_0012F938(void *arg0, s32 arg1);

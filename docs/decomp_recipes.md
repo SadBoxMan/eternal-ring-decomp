@@ -2361,7 +2361,109 @@ Rulings used: **3.13** (5 new uses), **3.15** (func_00182358, func_001B99B0, fun
 Not placed: the table in `C:\rs\wt\er289_runs\listed.md` (word counts and causes). The VU0 helpers of
 `text_001C9B18` (lqc2 and VU0 macros) wait for a first use of ruling 3.3's inline `__asm__`.
 
-### 2.74 ER-289's parked near misses and ER-291's index-form drafts: register weight, ARRAY_REF addresses, a 64-bit switch index, return values (ER-302 + ER-297, Tue 1 Dec 2026; Confirmed by `make regress`, 7 functions)
+### 2.73 ER-289's automatic-only drafts by hand: declarations read from the callee, volatile hardware polls, loader and clamp families (ER-301 part 1, Tue 1 Dec 2026; Confirmed by `make regress`, 55 functions)
+
+Branch `er-301` (worktree `C:\rs\wt\er301`), commits `80ddf9c` to `a53222e`: **55 functions, 7,936 bytes** (45 in
+`text_001000C0`, 6 `text_001343E8`, 1 each in `text_001388E8`, `text_0013A410`, `text_0013B748`, `text_0013C510`),
+including ER-297's func_00132348. Model: Opus 5.5, medium. Scratch (our C, scripts, notes; outside git):
+`C:\rs\wt\er301_runs\` (`placed.txt` the ledger, `listed.md` the other 200 with word counts and causes, `h\` the
+hand forms, `e301_cast\` / `e301_index\` the m2c_bulk rerun, `tools\`). Scoring root: the detached worktree
+`C:\rs\wt\er301s`, as ER-289's. Commit-message byte errata: `5247f2f` says 532, true 748; `e7e9955` says 360, true
+380 (`msg_errata.txt`). Today's m2c_bulk (src declarations, cast and index field forms) moved 12 of the 253 drafts a
+little and matched none: every placement here is hand work.
+
+| Lesson | Proved by |
+|---|---|
+| **Read a callee's parameter types from the callee's own code.** func_00165170 stores its first argument with `sw $4, 0x2C`: the `(s16, ...)` of `text_001000C0`'s extern was a misreading, and with `s32` the callers that pass a whole word (`lw`) match; the callers that pass an `s16` load are unchanged. func_001651C0 does the same (`text_00150878` still declares both `(s16, ...)`) | func_00132348, func_0012F990 |
+| **A pass-through float parameter**: func_0012F990 leaves `$f12` as it came in, so its last parameter is an `f32` passed on (as `text_00145120`'s extern says), not a value it sets | func_0012F990 |
+| **Busy-waits and register writes on the DMA / GIF registers are ruling 3.16**: m2c drops `volatile`; with it the game's `lui` / `ori` address per access and its loops match (the three nops in each short loop come from the assembler) | func_00101DC8, func_00101CC0, func_00104478, func_001044D8, func_00104548, func_00111D28 |
+| **One float local carried through each step** (2.71's single local, longer): `v = t * t; v *= k; v += 1; clamp; v = n - m;` gives the game's register reuse where m2c's temporaries do not | func_00120BE0, func_00120B30 |
+| **m2c's misreadings, again**: a 64-bit flag built from int shifts (`(u64)0x8000 << 34`, `~((u64)4 << 48)`); a returned value of a `void` callee (a plain call keeps the sibling `j`); a callee argument it dropped (func_00134460 takes arg0); `--x == 0` for its comma expression; a printf (func_001E9C10, Unconfirmed) called with an argument, so the file's extern is made variadic, which also gives the `double` promotions of func_001016B8 | func_00134730, func_001343E8, func_00132200, func_00132060, func_001163F8, func_00103518, func_00103878, func_00103C70, func_00103DB8, func_00103E50, func_001016B8 |
+| **A same-file extern that contradicts the definition is aligned to it** when no caller's code changes: the `(void)` externs of func_00135FE0 / func_0013C258 (used as callback addresses) now name the parameters; func_0012F5F8's `(u16, s32, s32, ...)` becomes `(u16, u16, u16, ...)` (the game masks both button words). Where a caller's code depends on the extern (func_00111CB0's `s32`: its caller loses 2 words with `void`) it stays and the function is listed | func_00135FE0, func_0013C258, func_0012F5F8 |
+| **A value the game reads once goes in a local, read where the game reads it**: a loop-invariant base (the `0xE0` record base of func_0012C2E8), a global stored and passed (`D_0035B9EC`), a step factor (func_00126728), a call result taken before the other operands (func_0012CE18, as func_00130258), a square root before `-v[1]` is read (func_00130590), pointers read after a call (func_00133648); and a reread kept in its own local (func_001269A8) | func_0012C2E8, func_00133648, func_00126728, func_0012CE18, func_00130590, func_001269A8 |
+| **Addresses the game builds go in pointer locals** (2.72): `arg0 + 0x90` held from the start (func_001307E0), the scratchpad base `(s32 *)0x70000000` with an offset (func_00120C80, as func_0010E028), `D_001FFD90` (func_00126728), the second record of `D_0035B8A8` (func_001275B0), `D_001FF340` and its 0x10 vector in a loop (func_0011CEF8); a scalar the game does not reach through `$gp` as an array (`D_001FF52C[]`) | func_001307E0, func_00120C80, func_001275B0, func_0011CEF8, func_001268F0 |
+| **An int sum for a record address** where the pointer forms give other registers: `(char *)(arg3 * 0xA0 + *(s32 *)(... + 0xE0))`, the field read as `s32` as m2c read it | func_0012FD10 |
+| **Recursion**: `return f(x);` to itself is turned into a loop by tail-recursion elimination; the game keeps the `jal`, so the call goes through a local | func_00134B60 |
+| **Families from one placed member**: func_0012F550's clamp-step shape for the `s32` / `s16` / `u8` versions; func_0010E3C0's statement order for its twin func_0010E350; func_001114E8 / func_00111548's distance shapes; func_001163F8's loader shape for five more | func_0012F5F8, func_0012F688, func_0012F740, func_0010E350, func_001114E8, func_00111578 |
+| **Flags as m2c read them**: a test result stored in an int and tested (`r = d <= 1750.0f; if (r)`) gives the game's `$v0` set and test; the two differences in a stack vector where the game stores them | func_00136EC0, func_00136F50, func_0013B3F0, func_0013CCE8 |
+| Also plain shapes: an index loop with a signed compare (func_00129F18, 2.71), a struct copy of a named 0x80-byte block (func_0010C630), a real `case 4: break;` in a five-entry jump table (func_00131140), state switches with breaks (func_00138CB0, func_0013C258), a rotated loop entered with a `goto` (func_0012DA18), a `for` list walk (func_001318D8), func_001131C0's four weights, the record search func_00132938 | func_00129F18, func_0010C630, func_00131140, func_00138CB0, func_0012DA18, func_001318D8, func_001131C0, func_00132938 |
+
+Rulings used: **3.16** (6 new uses, the DMA / GIF registers), 3.25. No new ruling was needed. Declarations changed in
+the card's files: `text_001000C0` func_00165170 `(s32, s32, void *, f32)` (moved above func_0012F990, one copy),
+func_001E9C10 `(s32 *, ...)`, func_0012F5F8 `(u16, u16, u16, s32 *, ...)`; `text_001343E8` func_00135FE0
+`(void **, s8 *)`; `text_0013B748` func_0013C258 `(s8 *, void *)`; callees defined later in a file are declared above
+their callers as their definitions say.
+
+Readings (Unconfirmed): every name, type and offset of the placed C; the register names of 0x1000A000 / 0x1000A010 /
+0x1000A020 / 0x1000A030 / 0x10003010 / 0x10003020 (GIF DMA CHCR / MADR / QWC / TADR, GIF MODE / STAT); func_001E9C10
+as a printf and D_0035B918 / D_0035B950 as its formats; func_001131C0's weights as a Hermite basis; func_0012F990's
+`f32` pass-through; func_00131140's state 4. Unofficial: the locals' names, the typedefs `B80C630` and `PkC630`.
+
+**Ruling questions (parked, not placed):** func_0013B170 and func_00138540 pass `arg1` to func_0012B238, whose
+definition takes one parameter (func_00152FB0's cause; `text_00145120` already declares it `(void *, void *)`);
+func_00103BA0 passes a third argument to func_00103C20, which reads two; func_0010C6C8 has a `pref`. Not placed: the
+table in `C:\rs\wt\er301_runs\listed.md` (200 functions, word counts, 29 with causes).
+
+### 2.74 Ruling 3.3's inline asm: the convention (ER-299, Tue 1 Dec 2026; Confirmed by `make regress`, 26 functions; convention confirmed by LuciDin in the ER-299 session, Tue 1 Dec 2026, before 20:54 Eastern)
+
+The first use of ruling 3.3 (VU0 macro / MMI instructions as inline `__asm__`). Everything below was read from
+scratch compiles with the build's own ee-gcc r1 and ee-as r4 (`C:\rs\wt\er299_runs\s1\`: `t1.c` to `t4.c`, `all1.c`,
+`cc.sh`, `cmp.py`); background on how other PS2 projects write it was not used.
+
+**What the toolchain does with inline asm (Confirmed):**
+
+| Fact | Read from |
+|---|---|
+| ee-gcc has **no register class or constraint letter for the VU0 registers** (`mips.h` letters: d y e t f h l x a z b); naming `$vf16` or `vf16` as a clobber is an error (`unknown register name`). So VU0 registers are always written by name in the template and are invisible to gcc: their values live across asm statements and across calls (func_001C9B38 loads vf1-vf4 for later helpers) without gcc knowing | `t3.c`, `t4.c`; `gcc/config/mips/mips.h` |
+| ee-as accepts `vfN` and `$vfN`, the field suffixes (`$vf16x`), `ACC`, `Q`, `vnop`, `vwaitq`, `qmtc2.ni` and `vsqrt` (which splat writes as `.word 0x4B1103BD`); all 28 bodies of `text_001C9B18` written as raw text assemble to the original words | `all1.c`: 28 / 28 same words |
+| gcc copies the template into the `.s` between `#APP` / `#NO_APP` and emits the epilogue `j $31` in reorder mode; **ee-as r4 then moves the last instruction (the `sqc2`) into the delay slot** (ruling 3.12's swap). Nothing needs to be written for the slot | `t1.c` |
+| With no outputs, `__asm__` and `__asm__ __volatile__` give the same words (gcc treats an asm without outputs as volatile) | `t1.c` `fa` / `fd` |
+| A **`"memory"` clobber changed nothing** in these leaf helpers | `t2.c` `mc_001CA048` |
+| **One asm per instruction moves the C around it**: in func_001CA048 gcc emits the `mfc1 $v0, $f12` for the scalar operand right before the `qmtc2` statement, after the first statement's `lqc2` (the game has it first). **One block for the run gives the game's order**: gcc materialises every input operand before the block | `t2.c` `pi_001CA048` (differs) / `func_001CA048` (MATCH) |
+| A ninth argument (EABI: on the stack) given as an `"r"` operand: gcc emits the game's `lw $v0, 0($sp)` before the block | `t2.c` func_001C9E28 (MATCH) |
+
+**The convention (proposed by ER-299, confirmed by LuciDin as written):**
+
+1. **Only VU0 macro / COP2 (`lqc2`, `sqc2`, `qmtc2`, `qmfc2`, `ctc2`, `cfc2`, `v*`) and MMI instructions go in the
+   asm.** Everything else stays C: argument loads, `mfc1` of a float argument, address arithmetic, branches, calls.
+   The compiler makes those from the operands (`lw` of a stack argument, `mfc1` of an `f32` given as `"r"`).
+   Plain MIPS loads and stores (`lq` / `sq` included) are not covered: ER-243's open question.
+2. **One `__asm__ __volatile__` per run of consecutive VU0 / MMI instructions**, normally the whole body in these
+   helpers. Not one per instruction: gcc may schedule C between separate statements (the row above). `__volatile__`
+   is written out although an asm without outputs is volatile anyway: it says the statement has effects gcc
+   cannot see (the VU0 registers).
+3. **Operands:** general registers only, as `"r"` inputs, in parameter order (`%0` = the first pointer argument),
+   written `0x0(%1)` so the line reads as the splat listing does. VU0 registers by name, `$vfN` (splat's spelling).
+   No clobber list unless the block writes a general register that is not an operand; a `"memory"` clobber only
+   if the bytes need it (it changed nothing here). Outputs (`qmfc2`, `cfc2` into a C variable) as `"=r"` when a
+   function needs them (none in `text_001C9B18`).
+4. **Shape of the C:** the function's own prototype with `argN` names (`void *` for vector pointers, `f32` for a
+   float), `void` unless the game uses the return; the asm block is the body. Each function gets the comment
+   `/* ER-NNN: VU0 macro inline asm, ruling 3.3 (recipes 2.74) */`; a line in the template gets a C comment
+   only if the compiler's part (an `mfc1`, an `lw`) would otherwise surprise a reader.
+5. **Counting:** a function placed this way counts as matched like any other (ruling 3.1: C in `src/`, proven by
+   `make regress`); it is listed in ruling 3.3's use list so the inline-asm functions can be told apart.
+
+**Placed (branch `er-299`, commit `e57ef38`): 26 of `text_001C9B18`'s 28 functions, 1,408 bytes**, every one
+written by `C:\rs\wt\er299_runs\s1\gen.py` straight from the splat listing (the template lines are the game's
+instructions in its order; only the general registers become operands) and byte-compared in a scratch build
+first (`all2.c`: 24 / 24, plus the two placed by hand): func_001C9B38, func_001C9B50, func_001C9B60,
+func_001C9B78 (VU0 register loads: vf1-vf4, vf5-vf7, vf8-vf11, vf12 / vf13 for the later helpers),
+func_001C9B88, func_001C9BF0, func_001C9C58, func_001C9D00 (transform by vf1-vf4 and divide by w; the last
+two do three vectors), func_001C9DB0, func_001C9E28 (vf5-vf7 then vf8-vf11 with a clamp, a multiply and
+`vftoi0`; the second has nine arguments), func_001C9EE8, func_001C9F60, func_001CA090 (matrix products),
+func_001C9F90, func_001C9FE8, func_001CA000, func_001CA018, func_001CA030, func_001CA060, func_001CA048,
+func_001CA078 (vector multiply, add, subtract, scale, cross product), func_001C9FA8, func_001C9FB8,
+func_001C9FC8, func_001C9FD8 (`vftoi4` / `vftoi0` / `vitof4` / `vitof0`), func_001CA0C0 (normalise). The
+readings in brackets are Unconfirmed (read from the instructions, nothing run).
+
+Not placed: **func_001C9B18 and func_001C9B28**, the `lq $6` / `sq $6` copies (ER-243). Plain MIPS, not VU0 /
+MMI, so not covered by 3.3 as written; an asm block with a `"$6"` clobber matches (`t2.c`). LuciDin (ER-299
+session, Tue 1 Dec 2026): **not now, park them**; ER-243 stays open.
+
+Readings (Unconfirmed): every prototype (`void`; `void *` vectors; the callers in `text_001000C0` declare some
+of them with `float *`, `s32 *` or an `s32` return, which this file does not need). Unofficial: the `argN` names.
+### 2.75 ER-289's parked near misses and ER-291's index-form drafts: register weight, ARRAY_REF addresses, a 64-bit switch index, return values (ER-302 + ER-297, Tue 1 Dec 2026; Confirmed by `make regress`, 7 functions)
 
 Branch `er-302` (worktree `C:\rs\wt\er302`), commits `e5cf8c4`, `541e335`, `0e052fb`, `de00f27`: **7 functions, 1,460
 bytes** (func_00176F98 96, func_00164890 148, func_0017D7A8 68, func_001BDAC0 196, func_00153238 328 in
@@ -2423,7 +2525,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** | SDK units that were hand-written assembly in Sony's SDK (158 syscall stubs and 28 other routines, `docs/census.md`) and the 4 crt0 routines stay as faithful `.s` files and count as matched, listed apart from C (their original source was assembly) |
-| **Accepted** | Inline `__asm__` only for VU0 macro / MMI instructions that C cannot express (Sony's libvu0 used it), in SDK and game code alike; each use marked with a comment and listed here; everything else in such functions stays plain C |
+| **Accepted** | Inline `__asm__` only for VU0 macro / MMI instructions that C cannot express (Sony's libvu0 used it), in SDK and game code alike; each use marked with a comment and listed here; everything else in such functions stays plain C. **Convention: recipes 2.74** (ER-299, confirmed by LuciDin Tue 1 Dec 2026). Used so far: `text_001C9B18`'s 26 VU0 helpers, func_001C9B38 to func_001CA0C0 except func_001C9B18 / func_001C9B28 (ER-299, 2.74). Not covered: the `lq` / `sq` copies func_001C9B18 / func_001C9B28 (ER-243: "not now, park them", LuciDin, Tue 1 Dec 2026) |
 | **Scope** | The SDK libraries (775 units) are in the matching scope (true 100%), matched after the 2,830 game functions |
 
 ### 3.4 ER-014 rulings (Wed 18 Nov 2026, about 16:20 Eastern, via DISP-01)
@@ -2433,7 +2535,7 @@ Standing rulings; each applies until LuciDin changes it.
 | **Accepted** | The patched GNU as (ER-014): no nop between `c.cond.s` and `bc1t` / `bc1f` in reorder mode, as Sony's assembler evidently did (129 game sites; in noreorder both assemblers agree). A documented reconstruction of the original assembler's behaviour for every file, not a per-function trick; added to the toolchain by ER-026. If the exact Sony binutils build is found (ER-028), it replaces the patch |
 | **Accepted** | A non-void function that ends in a plain call with no return statement (falls off the end), when that is the only C shape that gives the original's tail jump and its semantics match the original (the caller gets what the callee left in `$v0`): func_00194D08. Natural old-style C, nothing added; marked with a `PORT NOTE` because a PC compiler treats the missing return as undefined, so the port supplies an as-shipped-equivalent return on its side only |
 | **Accepted** (applies 3.4, Sun 22 Nov 2026, about 14:50 Eastern, LuciDin via DISP-02) | The same fall-off-the-end shape for func_001776D8 (`s32`, ends in a plain call with no `return`), so that its caller func_001C46C8 matches (ER-080, ER-095); same conditions and the same `PORT NOTE` as func_00194D08 |
-| **Accepted** (applies 3.4, Tue 1 Dec 2026, about 20:50 Eastern, LuciDin in the ER-302 session) | The same shape for func_00153238 (`s32`, ends in its call to func_0012EA28 with no `return`), so that its unprototyped callers func_00152AC8 / func_00152B88 (`extern s32 func_00153238();`) match; chosen over ruling 3.22's casts (the callee is defined after its callers); same `PORT NOTE` (ER-302, 2.74) |
+| **Accepted** (applies 3.4, Tue 1 Dec 2026, about 20:50 Eastern, LuciDin in the ER-302 session) | The same shape for func_00153238 (`s32`, ends in its call to func_0012EA28 with no `return`), so that its unprototyped callers func_00152AC8 / func_00152B88 (`extern s32 func_00153238();`) match; chosen over ruling 3.22's casts (the callee is defined after its callers); same `PORT NOTE` (ER-302, 2.75) |
 
 ### 3.5 ER-035: ee-as, no nop after mtc1 (Thu 19 Nov 2026, 15:33 Eastern, LuciDin in the ER-035 session)
 
@@ -2488,7 +2590,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** | An unused local variable or array (func_00113C30, func_00113ED8: e.g. `float buf[16];`) whose only effect is the stack frame size, when nothing else in plain C gives the original frame and the rest of the function matches; read as a leftover from the original source (a removed or debug use). Each use carries a comment naming this ruling. Not a licence for other dead code: code that only steers register choice or scheduling, `volatile` keep-alives and `asm()` still need their own ruling. Used so far: func_00113C30 (ER-089, 2.23); three by ER-100 (2.24); func_001668E0, func_001668A8 (ER-095, 2.25: `char buf[0x80]`); func_00113ED8 (ER-115, 2.27); func_001198C0, func_00101ED0 (ER-125, 2.29); func_001033F0, func_00103470 (ER-149, 2.33); func_001636A0 (ER-153, 2.35: `s32 buf[4]`; its ruling-3.14 `(void)&buf` dropped by ER-286, 2.70: the frame alone stops the sibling call); func_0011C518 (ER-189, 2.46: `f32 buf[4]`); func_0013E410, func_0013D378 (ER-196 / ER-198, 2.47: `f32 buf[4]`); func_00152778 (ER-286, 2.70: `f32 buf[4]`, the game's 16 spare bytes); func_00100EC0, func_00100ED0 (`s32 buf[32]`), func_001576C8 (`s32 buf[4]`), func_0016B5D8 (`s32 buf[16]`), func_00104378 (`s32 buf[8]`) (ER-289, 2.72: frame-only bodies); func_00164890 (`s32 buf[32]`), func_001BDAC0 (`s32 buf[20]`) (ER-302, 2.74) |
+| **Accepted, narrowly** | An unused local variable or array (func_00113C30, func_00113ED8: e.g. `float buf[16];`) whose only effect is the stack frame size, when nothing else in plain C gives the original frame and the rest of the function matches; read as a leftover from the original source (a removed or debug use). Each use carries a comment naming this ruling. Not a licence for other dead code: code that only steers register choice or scheduling, `volatile` keep-alives and `asm()` still need their own ruling. Used so far: func_00113C30 (ER-089, 2.23); three by ER-100 (2.24); func_001668E0, func_001668A8 (ER-095, 2.25: `char buf[0x80]`); func_00113ED8 (ER-115, 2.27); func_001198C0, func_00101ED0 (ER-125, 2.29); func_001033F0, func_00103470 (ER-149, 2.33); func_001636A0 (ER-153, 2.35: `s32 buf[4]`; its ruling-3.14 `(void)&buf` dropped by ER-286, 2.70: the frame alone stops the sibling call); func_0011C518 (ER-189, 2.46: `f32 buf[4]`); func_0013E410, func_0013D378 (ER-196 / ER-198, 2.47: `f32 buf[4]`); func_00152778 (ER-286, 2.70: `f32 buf[4]`, the game's 16 spare bytes); func_00100EC0, func_00100ED0 (`s32 buf[32]`), func_001576C8 (`s32 buf[4]`), func_0016B5D8 (`s32 buf[16]`), func_00104378 (`s32 buf[8]`) (ER-289, 2.72: frame-only bodies); func_00164890 (`s32 buf[32]`), func_001BDAC0 (`s32 buf[20]`) (ER-302, 2.75) |
 
 ### 3.14 ER-100: an address-taken local that only stops a sibling call (Sun 22 Nov 2026, 16:40 Eastern, LuciDin in the ER-100 session)
 
@@ -2507,7 +2609,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** (first ruled "not accepted" at about 18:45, reversed after the explanation) | `volatile` only on reads and writes of memory-mapped hardware register addresses (EE timers, DMA, GIF / VIF, GS privileged registers and the like: e.g. func_00178C60's busy-wait on `0x1000A000` / `0x10003020`), where the game's code re-reads the register each time as the hardware changes it. It states a fact about the location, as Sony's own register access macros do (Unconfirmed until checked against an SDK header). Each use carries a comment naming this ruling. **Never on ordinary variables**: `volatile` keep-alives that only force a load or store stay forbidden. LuciDin: the goal stays a true 100% decomp as in Twinblade (3.1); every use of the narrow rulings (3.13-3.16) is listed here so it can be reviewed later. Used so far: func_001116D0, func_001116E0 (ER-125, 2.29: EE Timer 0 count `0x10000000`) |
+| **Accepted, narrowly** (first ruled "not accepted" at about 18:45, reversed after the explanation) | `volatile` only on reads and writes of memory-mapped hardware register addresses (EE timers, DMA, GIF / VIF, GS privileged registers and the like: e.g. func_00178C60's busy-wait on `0x1000A000` / `0x10003020`), where the game's code re-reads the register each time as the hardware changes it. It states a fact about the location, as Sony's own register access macros do (Unconfirmed until checked against an SDK header). Each use carries a comment naming this ruling. **Never on ordinary variables**: `volatile` keep-alives that only force a load or store stay forbidden. LuciDin: the goal stays a true 100% decomp as in Twinblade (3.1); every use of the narrow rulings (3.13-3.16) is listed here so it can be reviewed later. Used so far: func_001116D0, func_001116E0 (ER-125, 2.29: EE Timer 0 count `0x10000000`); func_00101DC8, func_00101CC0, func_00104478, func_001044D8, func_00104548, func_00111D28 (ER-301, 2.73: the GIF DMA channel and GIF registers) |
 
 ### 3.17 ER-150: `do { ... } while (0)` that only stops a sibling call (Mon 23 Nov 2026, about 12:05 Eastern, LuciDin in the DISP-03 session)
 
@@ -2545,7 +2647,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (the same-file case 3.19 left open) | A call through a cast to an `int`-returning function type, `((s32 (*)(void))func_X)();`, when the callee is defined `void` earlier in the same `src/` file (so no `extern` with another return type can be written there) and the caller matches only with the call setting `$v0` (func_0017BC40: the int return moves its clear loop's registers to the game's, 2.53). Read as the original caller seeing the callee undeclared (implicit `int`) or declared so in another source file (Unconfirmed). The definition keeps its own type. Each use carries the comment `ruling 3.22`. Used so far: func_0017BC40 (ER-212, 2.53); func_001BE678 calling func_00164890 (ER-302, 2.74) |
+| **Accepted** (the same-file case 3.19 left open) | A call through a cast to an `int`-returning function type, `((s32 (*)(void))func_X)();`, when the callee is defined `void` earlier in the same `src/` file (so no `extern` with another return type can be written there) and the caller matches only with the call setting `$v0` (func_0017BC40: the int return moves its clear loop's registers to the game's, 2.53). Read as the original caller seeing the callee undeclared (implicit `int`) or declared so in another source file (Unconfirmed). The definition keeps its own type. Each use carries the comment `ruling 3.22`. Used so far: func_0017BC40 (ER-212, 2.53); func_001BE678 calling func_00164890 (ER-302, 2.75) |
 
 ### 3.23 ER-206: -fedge-lcm for `text_001CB528` too (Tue 24 Nov 2026, 19:08 Eastern, LuciDin in the DISP-05 session)
 
