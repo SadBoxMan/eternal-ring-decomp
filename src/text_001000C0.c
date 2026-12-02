@@ -1691,11 +1691,68 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111780);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001119B8);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111AB0);
+typedef struct { s32 off; s32 pad[3]; } TblEnt; /* Unofficial: a 16-byte table entry, the offset at +0 (Unconfirmed) */
+typedef struct { s32 x0; u32 count; s32 pad[2]; TblEnt e[1]; } TblHdr; /* Unofficial: the table header, the count at +4 (Unconfirmed) */
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111B58);
+/* ER-306: by hand: a cursor local copied from the table base (the game keeps the base and the copy in two
+   registers), the entries indexed (gcc builds the entry pointer itself) and the offset added as integers.
+   Names, types and offsets are Unconfirmed readings. */
+s32 func_00111AB0(s32 arg0, s32 arg1, s32 arg2) {
+    char *p = (char *)arg1;
+    TblHdr *h = (TblHdr *)p;
+    TblEnt *e;
+    u32 i;
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111C10);
+    func_00100EC0(arg0, arg1);
+    p += 0x10;
+    e = (TblEnt *)p;
+    p += h->count * 0x10;
+    for (i = 0; i < h->count; i++) {
+        p = (char *)func_00111740((s32 *)(e[i].off + arg1), arg2);
+    }
+    return (s32)p;
+}
+
+extern void func_001C1880(void);
+
+/* ER-306: by hand: a cursor local copied from the table base (the game keeps the base and the copy in two
+   registers), the entries indexed (gcc builds the entry pointer itself) and the offset added as integers.
+   Names, types and offsets are Unconfirmed readings. */
+void* func_00111B58(s32 arg0, s32 arg1, s32 arg2) {
+    char *p = (char *)arg1;
+    TblHdr *h = (TblHdr *)p;
+    TblEnt *e;
+    u32 i;
+
+    func_001C16C0(arg0, (void *)arg1, 0, 1);
+    func_001C1880();
+    p += 0x10;
+    e = (TblEnt *)p;
+    p += h->count * 0x10;
+    for (i = 0; i < h->count; i++) {
+        p = (char *)func_00111740((s32 *)(e[i].off + arg1), arg2);
+    }
+    return p;
+}
+
+
+/* ER-306: by hand: a cursor local copied from the table base (the game keeps the base and the copy in two
+   registers), the entries indexed (gcc builds the entry pointer itself) and the offset added as integers.
+   Names, types and offsets are Unconfirmed readings. */
+s32 func_00111C10(s32 arg0, s32 arg1) {
+    char *p = (char *)arg0;
+    TblHdr *h = (TblHdr *)p;
+    TblEnt *e;
+    u32 i;
+
+    p += 0x10;
+    e = (TblEnt *)p;
+    p += h->count * 0x10;
+    for (i = 0; i < h->count; i++) {
+        p = (char *)func_00111740((s32 *)(e[i].off + arg0), arg1);
+    }
+    return (s32)p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111CB0);
 
