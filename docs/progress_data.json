@@ -3103,6 +3103,15 @@
       "model": "Opus, high (xhigh for the fade tail)",
       "waits_on": "",
       "notes": "25 near misses of 1-3 words and the shared 255/0 fade tail; the 56 not-worked drafts as a later helper batch. Filed by DISP-08, Wed 2 Dec 2026."
+    },
+    {
+      "code": "ER-313",
+      "title": "CLUT loads in parallel on the GPU (ER-281 f1)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "the recomp build slot",
+      "notes": "gs_clut.comp from one invocation to one workgroup; about 30 of the ER-142 corridor's 54 ms GPU. Filed by DISP-08, Wed 2 Dec 2026."
     }
   ]
 }
