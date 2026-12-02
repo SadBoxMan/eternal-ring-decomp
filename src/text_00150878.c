@@ -6730,7 +6730,60 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00171D38);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00172390);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001727D0);
+extern s32 D_0035B828;
+extern s32 D_0035B82C;
+extern void func_001683B0(s32, s32, s32, s32, s32);
+extern void func_001694A0(s32, s32);
+extern void func_001766D0(s32 arg0);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; an unused local that only sizes the frame
+   (ruling 3.13); the title string as a literal in place of D_003553D0 (it lies in the function's own .rodata). Names,
+   types and offsets are Unconfirmed readings. */
+void func_001727D0(void) {
+    s32 buf[24]; /* ruling 3.13: frame-sizing local */
+    s32 *g;
+    s32 n;
+    s32 t;
+    s32 m;
+
+    g = (s32 *)D_01ADE810;
+    n = g[1] + *(s16 *)((char *)g + 0x90);
+    g[1] = n;
+    if (n < 9) {
+        if (n == 1) {
+            func_00168328(-0x40, 0x70, 0xC);
+        }
+        if (*(s16 *)((char *)g + 0x90) == -1) {
+            func_00166CD0();
+            func_001663D0();
+            g[0] = 1;
+            *(s16 *)((char *)g + 0x10) = 2;
+        } else {
+            func_00166CD0();
+            t = (8 - g[1]) * 2;
+            func_00169020(0x1C, t * 0xC - 0xB0);
+            func_00169FC8(0x288 - ((t * 0xF8) >> 4), 0x14);
+            func_0016A808(0x1A0, 0xE0 - ((t * 0x74) / 16), 0x90, 0);
+        }
+    } else if (n < 0x19) {
+        func_00166CD0();
+        m = g[1] - 8;
+        func_001683B0(0x98, m * 4 - 0x38, 0x80, 0xE8, 1);
+        func_00177858(0xF2, m * 4 - 0x36, "Status Detail");
+        func_0016B6F0(8, -1);
+        func_001694A0(0x280 - m * 0x28, 0);
+    } else {
+        func_00166CD0();
+        func_001683B0(0x98, 8, 0x80, 0xE8, 1);
+        func_00177858(0xF2, 0xA, "Status Detail");
+        func_001694A0(0, 0);
+        if ((D_0035B828 & 0x2000) && (D_0035B82C & 0x2000)) {
+            func_001766D0(2);
+            *(s16 *)((char *)g + 0x90) = -1;
+            g[1] = 0x18;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001729E0);
 
@@ -6926,8 +6979,6 @@ void func_00176410(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
 }
 
-extern s32 D_0035B828;
-extern s32 D_0035B82C;
 extern s32 D_0035C524;
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the 0x1E limit in a local; the selection
