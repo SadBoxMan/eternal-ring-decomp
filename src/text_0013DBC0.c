@@ -1232,7 +1232,41 @@ void func_00140AA8(void *arg0, s32 arg1) {
     func_001C9B18(arg1 + 0x90, *(s32 *)((char *)(**(void ***)((char *)arg0 + 0xE8)) + 0xE0) + 0xD50);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00140AC0);
+extern void func_00140B88(s8 *arg0, void *arg1);
+extern void func_001411E8(char **a0, char *a1, char *a2);
+extern void func_001413B0(s8 *arg0);
+extern void func_00141410(s8 **arg0);
+extern void func_001414A0(void **arg0, void *arg1);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; store order climbed; the 0x44 zero written
+   as a float, so under strict aliasing it stays ahead of the f32 reload of 0x40 as in the game. Names, types and
+   offsets are Unconfirmed readings. */
+void func_00140AC0(s8 *arg0) {
+    f32 temp_f12;
+    void *temp_7;
+
+    (*(void (**)(s8 *))((char *)arg0 + 0xC4)) = func_001413B0;
+    (*(f32 *)((char *)arg0 + 0x40)) = 0.0f;
+    temp_7 = (*(void **)((char *)arg0 + 0));
+    (*(f32 *)((char *)arg0 + 0xE4)) = (f32) 1e+06f;
+    (*(u8 *)((char *)arg0 + 0x5A)) = (u8) (((*(u8 *)((char *)arg0 + 0x5A)) | 8) & 0xFC);
+    (*(f32 *)((char *)arg0 + 0x48)) = (f32) (*(f32 *)((char *)arg0 + 0x84));
+    (*(s8 *)((char *)arg0 + 0xE)) = 0;
+    (*(s8 *)((char *)arg0 + 0xF)) = 0;
+    (*(f32 *)((char *)arg0 + 0x44)) = 0.0f;
+    temp_f12 = (*(f32 *)((char *)arg0 + 0x40));
+    (*(s32 *)((char *)arg0 + 0x2C)) = 0x33;
+    (*(void (**)(s8 *))((char *)arg0 + 0xC8)) = func_001413B0;
+    (*(void (**)(s8 **))((char *)arg0 + 0xCC)) = func_00141410;
+    (*(void (**)(s8 **, s8 *, s8 *))((char *)arg0 + 0xD8)) = func_001411E8;
+    (*(void (**)(void **, void *))((char *)arg0 + 0xC0)) = func_001414A0;
+    if ((*(f32 *)((char *)temp_7 + 0x12C)) == temp_f12) {
+        (*(f32 *)((char *)temp_7 + 0x12C)) = (f32) 2e+05f;
+    }
+    (*(s8 *)((char *)arg0 + 0x154)) = 0x1E;
+    func_00130848(arg0, temp_f12);
+    func_00131000(arg0, func_00140B88);
+}
 
 extern s32 func_00131140(char *, void *, void *, void *, void *, void *);
 extern void func_00140C18(s8 **, void *);
@@ -1281,7 +1315,6 @@ void func_00140C18(s8 **arg0, void *arg1) {
 
 extern void func_001CA078(void *, void *, void *);
 extern void func_0012EBB0(float *out, float *src);
-extern void func_00140B88(s8 *arg0, void *arg1);
 
 /* ER-265: ER-188's draft rescored under ruling 3.25, redrafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00140D00(s8 *arg0, void *arg1) {
