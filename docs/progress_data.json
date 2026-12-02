@@ -2819,11 +2819,11 @@
     {
       "code": "ER-281",
       "title": "GS compute renderer f: hardware-float path (optional)",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Started Tue 01 Dec 20:53 Eastern by DISP-07 on LuciDin's word (local_960785f7, Opus high)"
+      "notes": "Patch 30 er281_gs_hardfloat (Recomp 17aa98a, spike 39): hardware-float tile raster (PS2X_GS_HW_ARITH=hf, default sf), proven equal to soft float: per-op 2 x 544.5 G cases 0 mismatches, fuzz 460,000 steps 0 differences, matrix 377/377, check 0 of 232; gameplay GPU ms below Software on 20 of 23 captures; now bound by one-invocation CLUT loads and per-pass costs"
     },
     {
       "code": "ER-282",
