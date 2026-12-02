@@ -2445,7 +2445,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "LuciDin's ruling on the S3 start",
-      "notes": ""
+      "notes": " + func_00135DC0 / func_00137028 MATCH after the cut (ER-301 part 2, 2 Dec 2026)."
     },
     {
       "code": "ER-239",
@@ -3076,6 +3076,33 @@
       "model": "Fable (or Opus, xhigh)",
       "waits_on": "Thursday / Friday",
       "notes": "4 words off in text_00150878 (table base order in the addu; cse puts the D_00342E80 address second). Notes in ER-302's runs folder (NOTES.md), recipes 2.75's parked table. Filed by DISP-08, Tue 1 Dec 2026."
+    },
+    {
+      "code": "ER-310",
+      "title": "23 ruling questions from ER-301 part 2 (+ func_0016E180 review)",
+      "status": "Waiting",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "LuciDin's rulings",
+      "notes": "Groups and evidence in ER-301 part 2's listed.md (er301b_runs); several MATCH in the ruled form. Filed by DISP-08, Wed 2 Dec 2026."
+    },
+    {
+      "code": "ER-311",
+      "title": "__fixsfdi symbol + D_003558F0 split (ER-301b f2)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Unblocks func_001BF418 and func_00174C30 (C ready in er301b_runs). Filed by DISP-08, Wed 2 Dec 2026."
+    },
+    {
+      "code": "ER-312",
+      "title": "ER-301b near misses + fade-clamp tail; later the 56 large drafts (ER-301b f4, f5)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high (xhigh for the fade tail)",
+      "waits_on": "",
+      "notes": "25 near misses of 1-3 words and the shared 255/0 fade tail; the 56 not-worked drafts as a later helper batch. Filed by DISP-08, Wed 2 Dec 2026."
     }
   ]
 }
