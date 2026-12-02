@@ -2549,6 +2549,55 @@ T162CB8, T157C58, and the locals' names.
 
 Not placed: `C:\rs\wt\er301b_runs\listed.md` (word counts and causes).
 
+### 2.77 Ruling 3.3's inline asm inside C functions: operands, splits in padded loops, scratchpad pointers; ER-306's table walkers (ER-308 + ER-306, Wed 2 Dec 2026; Confirmed by `make regress`, 12 functions; the two additions to 2.74 confirmed by LuciDin in the ER-308 session, Wed 2 Dec 2026, about 14:40 Eastern)
+
+Branch `er-308` (worktree `C:\rs\wt\er308`), commits `e2cf336`, `07ff412`, `141bf9c`: **12 functions, 6,172 bytes** in `text_001000C0`
+(ER-308's 9: func_0010DFD0 84, func_0010FE20 140, func_0010FEB0 128, func_00107A60 384, func_0010FB18 776, func_00122B68 1,132,
+func_00122FD8 1,840, func_00123708 676, func_001239B0 504; ER-306's 3: func_00111AB0 168, func_00111B58 184,
+func_00111C10 156). Scratch, notes and evidence: `C:\rs\wt\er308_runs\` (`NOTES.md`;
+`s1\`-`s6\` the scratch compiles, `s3\loop1-4.c` the synthetic loop, `whole\` the whole-file test). func_00122FD8 was drafted by a
+fan-out helper and checked here. The first test of 2.74 on functions that mix VU0 with ordinary C.
+
+**Additions to 2.74's convention (LuciDin: "yes" to both):**
+
+1. **Operands of a block inside a C function are C expressions** (`arg0 + 0x10`, `a.v` of a stack `Vec4`, a scratchpad
+   pointer, a global), **written destination first** (outputs, then inputs: libvu0's `out, m, in` order, as ER-299's
+   helpers). The order decides the registers: func_0010FEB0 / func_0010FE20 in `in, m, out` order are 4 words off.
+   The asm writes C locals through those pointers with **no outputs and no clobbers**: the bytes need exactly that
+   (func_0010FB18: gcc moved the first scratchpad read above the asm that writes it, into the loop preheader, which it
+   does only because the asm declares no memory effect; a `"memory"` clobber changed nothing in func_001239B0).
+2. **One block per run, except in a loop whose padding shows more statements.** gcc's R5900 short-loop errata pass
+   (`mips_r5900_lengthen_loops`, `config/mips/mips.c` 8701-8763) pads every loop of 6 or fewer insns between label and
+   branch with `7 - distance` nops and **counts each asm statement as one insn**. func_00107A60's list loop has no
+   padding in the game: with 1-4 statements gcc pads it (with 3-4 the one nop lands in the delay slot and blocks the
+   game's branch-likely fill), with >= 5 it matches; it is written **split by operation** (vector loads, one
+   multiply-add chain per vector, stores: 6), the matrix load a statement of its own. func_001245A8's vertex loop shows
+   the opposite: one padding nop and an unfilled delay slot, which **one** block gives word for word (a synthetic copy,
+   `s3\loop1-4.c`, and the real function). So the count is read per loop from the padding; one block wherever the
+   bytes allow it.
+
+| Lesson | Proved by |
+|---|---|
+| **Scratchpad addresses through a pointer local** (`s32 *sp = (s32 *)0x70000000; sp[4] = 0;`) are not hoisted: a constant address in the source is forced into a register by `memory_address` at expand time and loop.c hoists it (recipe 2.23's open problem), while `(plus (reg sp) k)` is folded only later by cse. Each access then gets its own `lui`, as in the game; where the pointer stays in a saved register (used across a call or as an asm operand) the game shows `lui $sN, 0x7000` + offsets | func_0010FB18 (MATCH); func_001245A8 326 -> 361 of 399 and the twins func_00109738 / func_00109B88 251 -> 265 of 276 register-blind with only this change |
+| **The triangle family reuses one float temporary** for several quantities (denominator -> t -> determinant; squared length -> `sqrtf` of it: `t = a.a; t = sqrtf(t);`); an accumulation split in two statements where the game adds into the same register | func_001239B0, func_00123708, func_00122B68, func_00122FD8 |
+| **The dominant-axis choice is nested ifs, each branch with its own full computation**: gcc cross-jumps the identical tails, which is why the game shares only the last loads | func_00123708, func_00122B68 |
+| **Prototype interleave of float and pointer parameters** changes only the order of argument moves (EABI assigns the registers per class): func_00122988 declared `(float *, float, float *, float *, float)` | func_00122B68 |
+| **An `s32` return on a callee's extern can move a register after the call** (the call is seen to set `$v0`): func_001C9B38 / func_001C9B88 declared `void` as their definitions in `text_001C9B18` (the file had m2c's `s32` declarations; func_00111620 unchanged) | func_0010FB18 |
+| **ER-306: a second copy of a base pointer is a cursor local** (`char *p = (char *)arg1; TblHdr *h = (TblHdr *)p;` declared before the first call), the entries indexed (`e[i].off`: gcc's strength reduction builds the entry pointer, the game's extra copies), the offset added as integers (`e[i].off + arg1` gives the game's `addu $a0, $a0, $s2`; `base + off` swaps the operands). No helper needed for these three; func_00111CB0 matches only through a `static inline` helper (allowed by LuciDin, Unofficial name `inline_00111C10`) and with `void` or `s32` without a return: parked for ER-307 (d) (`C:\rs\wt\er308_runs\b\MATCH_func_00111CB0.c`) | func_00111AB0, func_00111B58, func_00111C10 |
+| **ee-gcc emits `mult1` (the second multiplier, HILO1) and `por $2, $0, $0` + `sq` (a 128-bit zero) itself**: the MMI words in func_0012DDA0, func_0012DF90, func_0010F488, func_0010F1A0, func_001045E8 need no asm | `config/mips/mips.c` 1786 |
+
+**Not placed** (readings in `C:\rs\wt\er308_runs\NOTES.md`): func_001245A8 (8 words: loop C's D_001FF890 base, a
+loop.c movable-count threshold; best `s5\agent_v28.c`); func_00109738 / func_00109B88 (273/276 register-blind: the
+hoisted `la $s2, D_0035B920` lands on the wrong use; `s4\agent_g.c`); func_0012DDA0 / func_0012DF90 (frame holes
+nothing touches, and func_0012DF90 reads as func_0012DF30 + func_0012DDA0 inlined: Unconfirmed); not drafted
+(large plain-C bodies): func_001145F8, func_0010AAA0, func_0010F488, func_0010F1A0 (GIF-tag bitfields), func_001045E8.
+**Blocked by ER-307 (c), a `pref` in each** (alone at a loop head, outside the VU0 runs): func_00121438, func_00122580,
+func_0010C090, func_001220A0, func_00109FD8, func_0010A530, func_00106230, func_00121720, func_0011CF80, func_0011D9E0,
+func_0010B188, func_00106A38, func_0011F818, func_0011E488, func_00104D48. `text_00150878`'s one function: later.
+
+Readings (Unconfirmed): every prototype, arg4 / arg5 of func_00122FD8 as radius / height, the triangle / sphere /
+cylinder readings. Unofficial: local names (`q`, `a`, `b`, `c`, `n`, `t`, `u`, `v`, `w`, `sp`, `p`).
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -2575,7 +2624,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** | SDK units that were hand-written assembly in Sony's SDK (158 syscall stubs and 28 other routines, `docs/census.md`) and the 4 crt0 routines stay as faithful `.s` files and count as matched, listed apart from C (their original source was assembly) |
-| **Accepted** | Inline `__asm__` only for VU0 macro / MMI instructions that C cannot express (Sony's libvu0 used it), in SDK and game code alike; each use marked with a comment and listed here; everything else in such functions stays plain C. **Convention: recipes 2.74** (ER-299, confirmed by LuciDin Tue 1 Dec 2026). Used so far: `text_001C9B18`'s 26 VU0 helpers, func_001C9B38 to func_001CA0C0 except func_001C9B18 / func_001C9B28 (ER-299, 2.74). Not covered: the `lq` / `sq` copies func_001C9B18 / func_001C9B28 (ER-243: "not now, park them", LuciDin, Tue 1 Dec 2026) |
+| **Accepted** | Inline `__asm__` only for VU0 macro / MMI instructions that C cannot express (Sony's libvu0 used it), in SDK and game code alike; each use marked with a comment and listed here; everything else in such functions stays plain C. **Convention: recipes 2.74** (ER-299, confirmed by LuciDin Tue 1 Dec 2026). Used so far: `text_001C9B18`'s 26 VU0 helpers, func_001C9B38 to func_001CA0C0 except func_001C9B18 / func_001C9B28 (ER-299, 2.74). Inside C functions (ER-308, 2.77; LuciDin's two additions, Wed 2 Dec 2026: C-expression operands written destination first, no clobbers; a run inside a loop split by operation where the game's short-loop padding shows more statements): func_0010DFD0, func_0010FE20, func_0010FEB0, func_00107A60 (split, 6 statements), func_0010FB18, func_00122B68, func_00122FD8, func_00123708, func_001239B0. Not covered: the `lq` / `sq` copies func_001C9B18 / func_001C9B28 (ER-243: "not now, park them", LuciDin, Tue 1 Dec 2026) |
 | **Scope** | The SDK libraries (775 units) are in the matching scope (true 100%), matched after the 2,830 game functions |
 
 ### 3.4 ER-014 rulings (Wed 18 Nov 2026, about 16:20 Eastern, via DISP-01)
