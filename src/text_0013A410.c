@@ -96,15 +96,53 @@ void func_0013AD40(s8 *arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013AEA0);
+extern void *func_0012C360(void *, s32, s32, s32, void *);
+extern s32 func_0012F938(void *, s32);
 
-extern f32 D_0035BA68;
-extern f32 D_0035BA70;
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the u16 counter updated then tested as
+   s16; an explicit return at the end keeps the last call a sibling call. Names, types and offsets are Unconfirmed
+   readings. */
+void func_0013AEA0(s8 *arg0, s32 arg1) {
+    char *p;
+    s32 n;
+
+    switch (*(s16 *)(arg0 + 0x6E)) {
+    case 0:
+        if (func_0012F8C8(arg0, 8, *(s16 *)(arg0 + 0x6C), 0xA, 0, 0.1f) == 0) {
+            return;
+        }
+        p = *(char **)(arg1 + 0xE0);
+        n = *(u16 *)(p + 0x4EC);
+        if (n < 0x1E) {
+            func_00130CE0(arg0, 15.0f);
+            return;
+        }
+        if (n >= 0x36) {
+            func_0012C360(arg0, 0x86, 0, (s32)(p + 0x210), (void *)(arg1 + 0xA0));
+            *(u16 *)(arg0 + 0x74) = 0;
+            *(s16 *)(arg0 + 0x6E) = *(s16 *)(arg0 + 0x6E) + 1;
+        }
+        break;
+    case 1:
+        if (func_0012F938((void *)arg1, 8) == 0) {
+            return;
+        }
+        *(u16 *)(arg0 + 0x74) += 1;
+        if (*(s16 *)(arg0 + 0x74) < 0x1F) {
+            return;
+        }
+        func_00131000(arg0, func_0013AD40);
+        return;
+    }
+    return;
+}
+
+extern const f32 D_0035BA68;
+extern const f32 D_0035BA70;
 extern f32 D_0035BAA4;
 extern f32 D_0035BAA8;
 extern f32 D_0035BAAC;
 extern s32 func_0012F7E0(void *, s32, s32);
-extern s32 func_0012F938(void *, s32);
 extern void func_00130848(char *, f32);
 extern void func_001C9FE8(void *, void *, void *);
 

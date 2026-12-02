@@ -170,7 +170,7 @@ void func_0013CAE8(s8 *arg0) {
     }
 }
 
-extern s32 func_0013CF78(void *, s32);
+extern void func_0013CF78(void *, s32);
 extern void func_0013D068(void *arg0, s32 arg1);
 extern s32 func_0013D088(void *, s32);
 extern f32 func_0013D378(void *, s32);
@@ -311,9 +311,50 @@ void func_0013CE28(void **arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013C510", func_0013CF78);
-
+extern f32 D_0035BAD4;
+extern f32 D_0035BAD8;
+extern f32 D_0035BADC;
+extern void func_00130848(char *, float);
+extern float func_00130AD0(char *, float, float);
 extern void func_0013D488(void *arg0, s8 arg1);
+extern s32 func_0013D4A8(void **arg0);
+extern s32 func_0013D550(void **a0);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; a switch with breaks and a final return
+   (the file's extern aligned from s32 to void; its caller ignores the value). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0013CF78(void *arg0, s32 arg1) {
+    s8 c;
+
+    switch (*(s32 *)((char *)arg0 + 0x28)) {
+    case 0:
+        func_0013D550(arg0);
+        func_00130848(arg0, D_0035BAD4);
+        *(s32 *)((char *)arg0 + 0x2C) = 0;
+        *(s32 *)((char *)arg0 + 0x28) = *(s32 *)((char *)arg0 + 0x28) + 1;
+        break;
+    case 1:
+        if (*(s32 *)((char *)arg0 + 0x2C) == 0x2E) {
+            func_0012F9C0(arg0, 2);
+        }
+        if (*(s32 *)((char *)arg0 + 0x2C) < 0x2F) {
+            func_00130AD0(arg0, D_0035BAD8, D_0035BADC);
+        }
+        if (func_0013D4A8(arg0) != 0) {
+            *(s32 *)((char *)arg0 + 0x28) = *(s32 *)((char *)arg0 + 0x28) + 1;
+        }
+        break;
+    case 2:
+        c = *(s8 *)((char *)arg0 + 0xF);
+        if (c != 0) {
+            func_0013D488(arg0, c);
+            return;
+        }
+        break;
+    }
+    return;
+}
+
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_0013D068(void *arg0, s32 arg1) {
@@ -325,12 +366,9 @@ void func_0013D068(void *arg0, s32 arg1) {
     }
 }
 
-extern s32 func_0013D4A8(void **arg0);
 extern s32 func_0013D4D0(void **a0);
 extern float func_00130378(char *, s32);
 extern float func_0012E7B0(float, float);
-extern void func_00130848(char *, float);
-extern float func_00130AD0(char *, float, float);
 extern float func_00130CE0(char *, float);
 extern f32 func_001314C8(s32 arg0, s32 arg1);
 extern f32 D_0035BAC8;

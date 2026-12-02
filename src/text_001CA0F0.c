@@ -2,9 +2,51 @@
 
 INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA0F0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA170);
-
+extern s32 D_0034D1D0[];
+extern s32 D_0034D210[];
+extern s32 D_01B31D00[];
 extern s32 D_01B31D80[];
+extern void func_001CEF98(void *, s32, s32, s32, s32, s32, s32, s32);
+extern void func_001CF2C0(void *, void *);
+extern void func_001D03E0(s32);
+extern s32 func_001D4718(s32);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the packet written through a u32 pointer;
+   the busy-wait as volatile (ruling 3.16: hardware registers; Unconfirmed names). Names, types and offsets are
+   Unconfirmed readings. */
+void func_001CA170(s32 arg0, s32 arg1) {
+    s32 sp[24];
+    s32 *g;
+    u32 *p;
+
+    func_001D4718(2);
+    g = D_01B31D80;
+    g[16] = arg0;
+    g[18] = 4;
+    g[17] = arg1;
+    func_001CEF98(sp, (s16)g[16], (s16)g[18], 0x14, 0, 0, 0x100, 0x80);
+    func_001D03E0(0);
+    func_001CF2C0(sp, D_0034D210);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) { }
+    func_001CEF98(sp, (s16)D_01B31D80[17], 1, 0, 0, 0, 8, 2);
+    func_001D03E0(0);
+    func_001CF2C0(sp, D_0034D1D0);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) { }
+    p = (u32 *)((u32)D_01B31D00 | 0x20000000);
+    *p++ = 0x8001;
+    *p++ = 0x10004000;
+    *p++ = 0xE;
+    *p++ = 0;
+    *p++ = 0xFFFFFFFF;
+    *p++ = 0;
+    *p++ = 3;
+    *p = 0;
+    while (*(volatile s32 *)0x1000A000 & 0x100) { }
+    *(volatile s32 *)0x1000A020 = 2;
+    *(volatile s32 *)0x1000A010 = (s32)D_01B31D00;
+    *(volatile s32 *)0x1000A000 = 0x100;
+}
+
 extern char D_01B325D0[];
 
 /* ER-286: from ER-188's m2c draft (rescored by ER-265), the store order found by ordersearch (recipes 2.70); names,
