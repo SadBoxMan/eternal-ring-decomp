@@ -2814,7 +2814,7 @@
       "track": "port",
       "model": "Opus, high",
       "waits_on": "ER-279",
-      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md"
+      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md Next after ER-313 (LuciDin, Wed 2 Dec 2026)."
     },
     {
       "code": "ER-281",
@@ -3107,11 +3107,11 @@
     {
       "code": "ER-313",
       "title": "CLUT loads in parallel on the GPU (ER-281 f1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "the recomp build slot",
-      "notes": "gs_clut.comp from one invocation to one workgroup; about 30 of the ER-142 corridor's 54 ms GPU. Filed by DISP-08, Wed 2 Dec 2026."
+      "notes": "gs_clut.comp from one invocation to one workgroup; about 30 of the ER-142 corridor's 54 ms GPU. Filed by DISP-08, Wed 2 Dec 2026. Started Wed 2 Dec 14:04 Eastern by DISP-08 on LuciDin's word (local_2d42dd57)."
     }
   ]
 }
