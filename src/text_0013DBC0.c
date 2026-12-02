@@ -2832,7 +2832,72 @@ void func_00144488(s8 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00144520);
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00144718);
+extern f32 D_0035BC5C;
+extern f32 D_0035BC68;
+extern f32 D_0035BC6C;
+extern f32 D_0035BC70;
+extern f32 D_0035BC74;
+extern s32 func_0012FBE8(void *, s32);
+extern void func_00144BF0(void *arg0, s32 arg1, f32 fparg0, f32 fparg1);
+extern f32 func_00144D18(void *arg0, s32 arg1);
+extern void func_00144D78(char **, f32 fparg0, f32 fparg1);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; a two-case switch; the wrap loops (a
+   literal pi in one, a local -pi in the other); a plain last call. Names, types and offsets are Unconfirmed
+   readings. */
+void func_00144718(char *arg0, char *arg1) {
+    s16 st = *(s16 *)(arg0 + 0x6E);
+    f32 pi;
+    f32 t;
+    f32 u;
+    f32 m;
+
+    switch (st) {
+    case 0:
+        pi = 3.1415927f;
+        func_00144BF0(arg0, *(s32 *)(arg0 + 0x130), (D_0035BC5C * pi) / 180.0f, (D_0035BC68 * pi) / 180.0f);
+        t = *(f32 *)(arg1 + 0xA4) + *(f32 *)(arg0 + 0x48);
+        *(f32 *)(arg1 + 0xA4) = t;
+        if (pi < t) {
+            do {
+                t -= 6.2831855f;
+            } while (3.1415927f < t);
+            *(f32 *)(arg1 + 0xA4) = t;
+        }
+        t = *(f32 *)(arg1 + 0xA4);
+        m = -3.1415927f;
+        if (t < m) {
+            do {
+                u = t + 6.2831855f;
+                t = u;
+            } while (u < m);
+            *(f32 *)(arg1 + 0xA4) = u;
+        }
+        if (func_0012F8C8((s8 *)arg0, 0xB, *(s16 *)(arg0 + 0x6C), 0x1E, 0, 0.08f) != 0) {
+            func_0012F9C0((void **)arg0, 6);
+            *(f32 *)(arg0 + 0x4C) = D_0035BC70;
+            *(s8 *)(arg0 + 8) = 0;
+            *(s16 *)(arg0 + 0x6E) = *(s16 *)(arg0 + 0x6E) + 1;
+            *(s16 *)(arg0 + 0x6C) = 0;
+        } else {
+            *(f32 *)(arg0 + 0x4C) = *(f32 *)(arg0 + 0x4C) * D_0035BC6C;
+        }
+        func_0012E820(arg0 + 0x44, 0.0f, 10.0f);
+        break;
+    case 1:
+        if (*(s8 *)(arg0 + 8) == 0) {
+            if (func_0012FBE8(arg0, 0) != 0) {
+                *(s8 *)(arg0 + 8) = st;
+            }
+        }
+        if (*(s16 *)(arg0 + 0x6C) >= (s32)D_0035BC74) {
+            func_00131000(arg0, func_00144520);
+        }
+        break;
+    }
+    func_00144D78((char **)arg0, *(f32 *)(*(char **)(arg0 + 0x130) + 4) + 50.0f, 1.0f);
+    func_00144D18(arg0, (s32)arg1);
+}
 
 extern void func_00144DE0(void *, s32);
 
@@ -2852,7 +2917,6 @@ void func_001449D0(void *arg0) {
     func_0012FB48(arg0, 1);
 }
 
-extern f32 func_00144D18(void *arg0, s32 arg1);
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_001449D8(void **arg0, s32 arg1) {
