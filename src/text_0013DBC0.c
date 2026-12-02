@@ -1477,7 +1477,60 @@ void func_00140F10(s8 *arg0, s32 arg1) {
     func_00131140(arg0, func_00140FB8, NULL, NULL, NULL, NULL);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00140FB8);
+extern void *func_0012C360(void *, s32, s32, s32, void *);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; a switch with breaks and the common tail
+   call after it; the counters as --x < 0. Names, types and offsets are Unconfirmed readings. */
+void func_00140FB8(s8 *arg0, void *arg1) {
+    f32 y;
+
+    *(s8 *)(arg0 + 0xF) = 1;
+    if (*(u8 *)((char *)arg1 + 0x147) == 0 || *(u8 *)((char *)*(void **)((char *)arg1 + 0xE0) + 0x449) != 1) {
+        func_0012F8C8(arg0, 1, *(s16 *)(arg0 + 0x6C), 0xA, 1, 0.1f);
+    }
+    switch (*(s16 *)(arg0 + 0x6E)) {
+    case 0:
+        *(f32 *)(arg0 + 0x48) = *(f32 *)((char *)*(void **)(arg0 + 0x130) + 4) - 120.0f;
+        func_00130848((s8 **)arg0, 0.0f);
+        *(u16 *)(arg0 + 0x74) = 0x1E;
+        (*(s16 *)(arg0 + 0x6E))++;
+        break;
+    case 1:
+        func_00130CE0((char *)arg0, 15.0f);
+        if (--(*(s16 *)(arg0 + 0x74)) < 0) {
+            y = *(f32 *)((char *)arg1 + 0x94);
+            if (*(f32 *)(arg0 + 0x48) - y >= 300.0f) {
+                func_00131000((char *)arg0, func_00140E00);
+                return;
+            }
+            *(s16 *)(arg0 + 0x6C) = 0;
+            *(f32 *)(arg0 + 0x48) = y - 100.0f;
+            *(s32 *)(arg0 + 0x10) = func_0012E568(3, 5);
+            *(s32 *)(arg0 + 0x14) = 0;
+            (*(s16 *)(arg0 + 0x6E))++;
+        }
+        break;
+    case 2:
+        if (*(s32 *)(arg0 + 0x10) != 0) {
+            if (--(*(s32 *)(arg0 + 0x14)) < 0) {
+                func_0012C360(arg0, 0x87, 0, (s32)((char *)arg1 + 0x90), (char *)arg1 + 0xA0);
+                *(s32 *)(arg0 + 0x14) = func_0012E568(9, 0xF);
+                (*(s32 *)(arg0 + 0x10))--;
+            }
+        }
+        if (*(s16 *)(arg0 + 0x6C) >= 0x79) {
+            *(u16 *)(arg0 + 0x74) = func_0012E568(0xA, 0x14);
+            (*(s16 *)(arg0 + 0x6E))++;
+        }
+        break;
+    case 3:
+        if (--(*(s16 *)(arg0 + 0x74)) < 0) {
+            func_00131000((char *)arg0, func_00140DD8);
+        }
+        break;
+    }
+    func_00130AD0(arg0, 0.0f, D_0035BB90);
+}
 
 extern double fabs(double);
 extern float func_00130758(char *);
@@ -2457,7 +2510,6 @@ void func_00143790(void **arg0, void *arg1) {
 }
 
 extern void func_00144010(void *arg0, s32 arg1);
-extern void *func_0012C360(void *, s32, s32, s32, void *);
 void func_00144020(void *arg0, f32 fparg0);
 extern f32 D_0035BC48;
 
