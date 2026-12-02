@@ -45,15 +45,67 @@ void func_0013A410(s8 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013A490);
 
-INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013A888);
+extern s32 func_0012F8C8(s8 *, s32, s32, s32, s32, f32);
+extern const f32 D_0035BA68;
+extern const f32 D_0035BA6C;
+extern const f32 D_0035BA70;
+extern const f32 D_0035BA74;
+extern const f32 D_0035BA78;
+extern s32 func_0012F8A0(void **, s32, s32, f32 fparg0);
+extern void func_00130848(char *, f32);
+extern s32 func_001650E8(s16, s32);
+extern void func_001C9FE8(void *, void *, void *);
 
-INCLUDE_RODATA("asm/nonmatchings/text_0013A410", D_003547D0);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; func_0012F8A0 with its four arguments; the
+   .sdata floats const (recipe 2.21); the .rodata double D_003547D0 as the float literal 0.0017453294f promoted
+   (ruling 3.10; its INCLUDE_RODATA line dropped). Names, types and offsets are Unconfirmed readings. */
+void func_0013A888(s8 *arg0) {
+    char *o;
+    f32 v;
+    double d;
+
+    o = *(char **)arg0;
+    if (*(s8 *)(arg0 + 0xF) != 0) {
+        func_0012F8A0((void **)arg0, 0x10, 1, 0.1f);
+        v = *(f32 *)(arg0 + 0x4C) * D_0035BA74;
+        *(f32 *)(arg0 + 0x4C) = v;
+        if (v < D_0035BA78) {
+            *(s8 *)(arg0 + 0xF) = 0;
+            *(s16 *)(arg0 + 0x6C) = 0;
+        }
+    } else {
+        if (func_0012F8C8(arg0, 1, *(s16 *)(arg0 + 0x6C), 0x17, 1, 0.18f) != 0
+            && *(u16 *)(*(char **)(o + 0xE0) + 0x4EC) == 5) {
+            func_001650E8(*(s16 *)(*(char **)(*(char **)arg0 + 0x11C) + 0x1CA), 0x7F);
+        }
+        *(f32 *)(arg0 + 0x4C) += D_0035BA70;
+        if (D_0035BA68 < *(f32 *)(arg0 + 0x4C)) {
+            *(f32 *)(arg0 + 0x4C) = D_0035BA68;
+            *(s32 *)(arg0 + 0x28) = *(s32 *)(arg0 + 0x28) + 1;
+            if (*(s32 *)(arg0 + 0x28) >= (s32)D_0035BA6C) {
+                d = *(f32 *)(o + 0xA0);
+                if (d < 0.0) {
+                    d = 0.0 - d;
+                }
+                if (d <= 0.0017453294f && *(u16 *)(*(char **)(o + 0xE0) + 0x4EC) < 4) {
+                    *(s8 *)(arg0 + 0xF) = 1;
+                    *(f32 *)(o + 0xA0) = 0.0017453294f;
+                    *(s16 *)(arg0 + 0x6C) = 0;
+                }
+            }
+        } else {
+            *(s32 *)(arg0 + 0x28) = 0;
+        }
+    }
+    func_00130848((char *)arg0, *(f32 *)(arg0 + 0x4C));
+    func_001C9FE8(o + 0x90, o + 0x90, arg0 + 0x90);
+}
+
 INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013AA28);
 
 INCLUDE_RODATA("asm/nonmatchings/text_0013A410", D_00354800);
 extern int func_0012E568(int, int);
 extern void func_00130CE0(char *, float);
-extern s32 func_0012F8C8(s8 *, s32, s32, s32, s32, f32);
 extern int func_00130780(char *);
 extern void func_0013AEA0(s8 *, s32);
 extern int func_00131020(char *, int, void *, void *);
@@ -137,14 +189,10 @@ void func_0013AEA0(s8 *arg0, s32 arg1) {
     return;
 }
 
-extern const f32 D_0035BA68;
-extern const f32 D_0035BA70;
 extern f32 D_0035BAA4;
 extern f32 D_0035BAA8;
 extern f32 D_0035BAAC;
 extern s32 func_0012F7E0(void *, s32, s32);
-extern void func_00130848(char *, f32);
-extern void func_001C9FE8(void *, void *, void *);
 
 /* ER-289 (ER-106 add-on): ER-106's m2c draft with every field access in index form, ((T *)p)[off / sizeof(T)],
    which alias analysis takes as in-struct (docs/toolchain.md 5.2); the cast form is 22 words off. Names, types and
