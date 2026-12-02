@@ -2404,6 +2404,66 @@ definition takes one parameter (func_00152FB0's cause; `text_00145120` already d
 func_00103BA0 passes a third argument to func_00103C20, which reads two; func_0010C6C8 has a `pref`. Not placed: the
 table in `C:\rs\wt\er301_runs\listed.md` (200 functions, word counts, 29 with causes).
 
+### 2.74 Ruling 3.3's inline asm: the convention (ER-299, Tue 1 Dec 2026; Confirmed by `make regress`, 26 functions; convention confirmed by LuciDin in the ER-299 session, Tue 1 Dec 2026, before 20:54 Eastern)
+
+The first use of ruling 3.3 (VU0 macro / MMI instructions as inline `__asm__`). Everything below was read from
+scratch compiles with the build's own ee-gcc r1 and ee-as r4 (`C:\rs\wt\er299_runs\s1\`: `t1.c` to `t4.c`, `all1.c`,
+`cc.sh`, `cmp.py`); background on how other PS2 projects write it was not used.
+
+**What the toolchain does with inline asm (Confirmed):**
+
+| Fact | Read from |
+|---|---|
+| ee-gcc has **no register class or constraint letter for the VU0 registers** (`mips.h` letters: d y e t f h l x a z b); naming `$vf16` or `vf16` as a clobber is an error (`unknown register name`). So VU0 registers are always written by name in the template and are invisible to gcc: their values live across asm statements and across calls (func_001C9B38 loads vf1-vf4 for later helpers) without gcc knowing | `t3.c`, `t4.c`; `gcc/config/mips/mips.h` |
+| ee-as accepts `vfN` and `$vfN`, the field suffixes (`$vf16x`), `ACC`, `Q`, `vnop`, `vwaitq`, `qmtc2.ni` and `vsqrt` (which splat writes as `.word 0x4B1103BD`); all 28 bodies of `text_001C9B18` written as raw text assemble to the original words | `all1.c`: 28 / 28 same words |
+| gcc copies the template into the `.s` between `#APP` / `#NO_APP` and emits the epilogue `j $31` in reorder mode; **ee-as r4 then moves the last instruction (the `sqc2`) into the delay slot** (ruling 3.12's swap). Nothing needs to be written for the slot | `t1.c` |
+| With no outputs, `__asm__` and `__asm__ __volatile__` give the same words (gcc treats an asm without outputs as volatile) | `t1.c` `fa` / `fd` |
+| A **`"memory"` clobber changed nothing** in these leaf helpers | `t2.c` `mc_001CA048` |
+| **One asm per instruction moves the C around it**: in func_001CA048 gcc emits the `mfc1 $v0, $f12` for the scalar operand right before the `qmtc2` statement, after the first statement's `lqc2` (the game has it first). **One block for the run gives the game's order**: gcc materialises every input operand before the block | `t2.c` `pi_001CA048` (differs) / `func_001CA048` (MATCH) |
+| A ninth argument (EABI: on the stack) given as an `"r"` operand: gcc emits the game's `lw $v0, 0($sp)` before the block | `t2.c` func_001C9E28 (MATCH) |
+
+**The convention (proposed by ER-299, confirmed by LuciDin as written):**
+
+1. **Only VU0 macro / COP2 (`lqc2`, `sqc2`, `qmtc2`, `qmfc2`, `ctc2`, `cfc2`, `v*`) and MMI instructions go in the
+   asm.** Everything else stays C: argument loads, `mfc1` of a float argument, address arithmetic, branches, calls.
+   The compiler makes those from the operands (`lw` of a stack argument, `mfc1` of an `f32` given as `"r"`).
+   Plain MIPS loads and stores (`lq` / `sq` included) are not covered: ER-243's open question.
+2. **One `__asm__ __volatile__` per run of consecutive VU0 / MMI instructions**, normally the whole body in these
+   helpers. Not one per instruction: gcc may schedule C between separate statements (the row above). `__volatile__`
+   is written out although an asm without outputs is volatile anyway: it says the statement has effects gcc
+   cannot see (the VU0 registers).
+3. **Operands:** general registers only, as `"r"` inputs, in parameter order (`%0` = the first pointer argument),
+   written `0x0(%1)` so the line reads as the splat listing does. VU0 registers by name, `$vfN` (splat's spelling).
+   No clobber list unless the block writes a general register that is not an operand; a `"memory"` clobber only
+   if the bytes need it (it changed nothing here). Outputs (`qmfc2`, `cfc2` into a C variable) as `"=r"` when a
+   function needs them (none in `text_001C9B18`).
+4. **Shape of the C:** the function's own prototype with `argN` names (`void *` for vector pointers, `f32` for a
+   float), `void` unless the game uses the return; the asm block is the body. Each function gets the comment
+   `/* ER-NNN: VU0 macro inline asm, ruling 3.3 (recipes 2.74) */`; a line in the template gets a C comment
+   only if the compiler's part (an `mfc1`, an `lw`) would otherwise surprise a reader.
+5. **Counting:** a function placed this way counts as matched like any other (ruling 3.1: C in `src/`, proven by
+   `make regress`); it is listed in ruling 3.3's use list so the inline-asm functions can be told apart.
+
+**Placed (branch `er-299`, commit `e57ef38`): 26 of `text_001C9B18`'s 28 functions, 1,408 bytes**, every one
+written by `C:\rs\wt\er299_runs\s1\gen.py` straight from the splat listing (the template lines are the game's
+instructions in its order; only the general registers become operands) and byte-compared in a scratch build
+first (`all2.c`: 24 / 24, plus the two placed by hand): func_001C9B38, func_001C9B50, func_001C9B60,
+func_001C9B78 (VU0 register loads: vf1-vf4, vf5-vf7, vf8-vf11, vf12 / vf13 for the later helpers),
+func_001C9B88, func_001C9BF0, func_001C9C58, func_001C9D00 (transform by vf1-vf4 and divide by w; the last
+two do three vectors), func_001C9DB0, func_001C9E28 (vf5-vf7 then vf8-vf11 with a clamp, a multiply and
+`vftoi0`; the second has nine arguments), func_001C9EE8, func_001C9F60, func_001CA090 (matrix products),
+func_001C9F90, func_001C9FE8, func_001CA000, func_001CA018, func_001CA030, func_001CA060, func_001CA048,
+func_001CA078 (vector multiply, add, subtract, scale, cross product), func_001C9FA8, func_001C9FB8,
+func_001C9FC8, func_001C9FD8 (`vftoi4` / `vftoi0` / `vitof4` / `vitof0`), func_001CA0C0 (normalise). The
+readings in brackets are Unconfirmed (read from the instructions, nothing run).
+
+Not placed: **func_001C9B18 and func_001C9B28**, the `lq $6` / `sq $6` copies (ER-243). Plain MIPS, not VU0 /
+MMI, so not covered by 3.3 as written; an asm block with a `"$6"` clobber matches (`t2.c`). LuciDin (ER-299
+session, Tue 1 Dec 2026): **not now, park them**; ER-243 stays open.
+
+Readings (Unconfirmed): every prototype (`void`; `void *` vectors; the callers in `text_001000C0` declare some
+of them with `float *`, `s32 *` or an `s32` return, which this file does not need). Unofficial: the `argN` names.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -2430,7 +2490,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** | SDK units that were hand-written assembly in Sony's SDK (158 syscall stubs and 28 other routines, `docs/census.md`) and the 4 crt0 routines stay as faithful `.s` files and count as matched, listed apart from C (their original source was assembly) |
-| **Accepted** | Inline `__asm__` only for VU0 macro / MMI instructions that C cannot express (Sony's libvu0 used it), in SDK and game code alike; each use marked with a comment and listed here; everything else in such functions stays plain C |
+| **Accepted** | Inline `__asm__` only for VU0 macro / MMI instructions that C cannot express (Sony's libvu0 used it), in SDK and game code alike; each use marked with a comment and listed here; everything else in such functions stays plain C. **Convention: recipes 2.74** (ER-299, confirmed by LuciDin Tue 1 Dec 2026). Used so far: `text_001C9B18`'s 26 VU0 helpers, func_001C9B38 to func_001CA0C0 except func_001C9B18 / func_001C9B28 (ER-299, 2.74). Not covered: the `lq` / `sq` copies func_001C9B18 / func_001C9B28 (ER-243: "not now, park them", LuciDin, Tue 1 Dec 2026) |
 | **Scope** | The SDK libraries (775 units) are in the matching scope (true 100%), matched after the 2,830 game functions |
 
 ### 3.4 ER-014 rulings (Wed 18 Nov 2026, about 16:20 Eastern, via DISP-01)
