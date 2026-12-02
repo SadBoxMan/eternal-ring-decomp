@@ -2819,11 +2819,11 @@
     {
       "code": "ER-281",
       "title": "GS compute renderer f: hardware-float path (optional)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "NEEDED after ER-279: GPU soft-float pixel is the bound (Hardware 4-17x slower than Software on gameplay)"
+      "notes": "Started Tue 01 Dec 20:53 Eastern by DISP-07 on LuciDin's word (local_960785f7, Opus high)"
     },
     {
       "code": "ER-282",
