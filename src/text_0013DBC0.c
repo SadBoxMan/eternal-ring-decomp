@@ -449,7 +449,20 @@ void func_0013E8C8(char *arg0) {
     func_001C9B18(arg0 + 0x80, *(char **)arg0 + 0x90);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_0013E928);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; early returns and the two recursive calls.
+   Names, types and offsets are Unconfirmed readings. */
+s32 func_0013E928(void *arg0) {
+    if (arg0 == NULL) {
+        return 0;
+    }
+    if (func_00131430(arg0, 0xF) != 0 && *(s8 *)((char *)arg0 + 0xF) != 0) {
+        return 1;
+    }
+    if (func_0013E928(*(void **)((char *)arg0 + 0xEC)) != 0) {
+        return 1;
+    }
+    return func_0013E928(*(void **)((char *)arg0 + 0xF0)) != 0;
+}
 
 extern float func_00130378(char *, s32);
 extern void func_001C9FE8(void *, void *, void *);
@@ -1971,12 +1984,23 @@ void func_00142920(s8 *arg0) {
     func_00131000(arg0, func_001429F0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_001429F0);
+extern s32 func_00130FE0(char *arg0, void *arg1);
+extern void func_00142A68(s8 *, s32);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the nonzero 0xF case first (a sibling
+   call), then the two calls. Names, types and offsets are Unconfirmed readings. */
+void func_001429F0(s8 *arg0) {
+    if (arg0[0xF] != 0) {
+        func_00130FE0(arg0, func_00142F88);
+        return;
+    }
+    func_0012F8C8(arg0, 0, *(s16 *)(arg0 + 0x6C), 0x14, 1, 0.1f);
+    func_00131140(arg0, func_00142A68, func_00142A68, *(void **)(arg0 + 0x40), *(void **)(arg0 + 0x44), NULL);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00142A68);
 
 extern s32 func_0012F8A0(void **, s8, s32, f32 fparg0);
-extern void func_00142A68(s8 *, s32);
 s32 func_001432D8(void *arg0);
 extern void* func_00131020(char *arg0, s32 arg1, void *arg2, void *arg3);
 extern f32 D_0035BC2C;
@@ -2215,7 +2239,6 @@ void func_00143420(void **arg0) {
 
 extern float func_0012E7B0(float a, float b);
 extern f32 func_001302C8(void *);
-extern s32 func_00130FE0(char *arg0, void *arg1);
 extern void func_00143420(void **arg0);
 
 /* ER-189: m2c draft by hand: the early exit first (recipes 2.43), the x30 store first (ordersearch perm). Names, types
@@ -2669,7 +2692,21 @@ f32 func_00144D18(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00144D78);
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00144DE0);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the record fetched only when 0x2C is
+   empty, with an early return. Names, types and offsets are Unconfirmed readings. */
+void func_00144DE0(void *arg0, s32 arg1) {
+    s32 v;
+
+    v = *(s32 *)((char *)arg0 + 0x2C);
+    if (v == 0) {
+        v = func_0012FEB8(0x70, arg1 + 0x90, arg1 + 0xA0);
+        if (v == 0) {
+            return;
+        }
+        *(s32 *)((char *)arg0 + 0x2C) = v;
+    }
+    func_001C9B18((void *)(v + 0x50), (void *)(arg1 + 0x90));
+}
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00144E48(void *arg0) {
