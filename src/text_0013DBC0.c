@@ -2398,7 +2398,63 @@ void func_00143710(s8 *arg0, s32 arg1) {
     func_00130FE0(arg0, func_00143790);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00143790);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; each return written as break so the last
+   call is a sibling call; the counter in an s32 tested as s16. Names, types and offsets are Unconfirmed readings. */
+void func_00143790(void **arg0, void *arg1) {
+    s16 c;
+    s32 k;
+    s32 t;
+
+    c = *(s16 *)((char *)arg0 + 0x6E);
+    t = *(u16 *)((char *)(*(void **)((char *)arg1 + 0xE0)) + 0x8C);
+    switch (c) {
+    case 0:
+        *(s16 *)((char *)arg0 + 0x6E) = 1;
+        *(u16 *)((char *)arg0 + 0x74) = 0;
+        *(s8 *)((char *)arg0 + 8) = 0;
+        /* fallthrough */
+    case 1:
+        func_00130CE0((s8 *)arg0, 4.0f);
+        if (func_0012F8C8(arg0, 8, *(s16 *)((char *)arg0 + 0x6C), 0x10, 0, 0.15f) == 0) {
+            break;
+        }
+        if (t >= 0x28) {
+            *(s16 *)((char *)arg0 + 0x6E) = 2;
+            break;
+        }
+        break;
+    case 2:
+        if (func_0012F938(arg1, 8) != 0) {
+            k = *(u16 *)((char *)arg0 + 0x74) + 1;
+            *(u16 *)((char *)arg0 + 0x74) = k;
+            if ((s16)k >= 0x15) {
+                *(s16 *)((char *)arg0 + 0x6C) = 0;
+                *(s16 *)((char *)arg0 + 0x6E) = 3;
+            }
+        } else {
+            if (*(s8 *)((char *)arg0 + 8) == 0) {
+                if (func_0012FC38(arg0, 0, 0x2E, 0x3E7) != 0) {
+                    *(s8 *)((char *)arg0 + 8) = 1;
+                }
+            }
+            if (t == 0x32) {
+                func_0012F9C0(arg0, 3);
+            }
+            if (t == 0x3C) {
+                func_0012F9C0(arg0, 2);
+                break;
+            }
+        }
+        break;
+    case 3:
+        if (func_0012F8C8(arg0, 0xE, *(s16 *)((char *)arg0 + 0x6C), 0xA, 0, 0.3f) != 0) {
+            if (func_0012F938(arg1, 0xE) != 0) {
+                func_00131000((char *)arg0, func_00143480);
+            }
+        }
+        break;
+    }
+}
 
 extern void func_00144010(void *arg0, s32 arg1);
 extern void *func_0012C360(void *, s32, s32, s32, void *);
