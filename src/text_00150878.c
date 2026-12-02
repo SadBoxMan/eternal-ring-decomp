@@ -3505,9 +3505,45 @@ s32 func_001650E8(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00165128);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00165170);
+/* ER-302 (DISP-07's lead from ER-301): s32 first parameter (stored with sw; the file's externs below changed from s16);
+   returns func_00164CA0's value (callers use it: func_0012F9C0 in text_001000C0, and func_001651C0's callers here);
+   store order from func_001650E8 and a climb. Names, types and offsets are Unconfirmed readings. */
+s32 func_00165170(s32 arg0, s32 arg1, void *arg2, f32 arg3) {
+    s32 t;
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001651C0);
+    t = arg1 >> 16;
+    ((s8 *)D_0035C4C4)[1] = 1;
+    if (t == 0) {
+        t = 0x3C;
+    }
+    *(s16 *)((char *)D_0035C4C4 + 0xC) = arg1;
+    D_0035C4C4[0x2C / 4] = arg0;
+    *(s16 *)((char *)D_0035C4C4 + 0x38) = t;
+    ((s8 *)D_0035C4C4)[3] = 0;
+    *(void **)((char *)D_0035C4C4 + 4) = arg2;
+    *(f32 *)((char *)D_0035C4C4 + 8) = arg3;
+    return func_00164CA0();
+}
+
+/* ER-302 (DISP-07's lead from ER-301): s32 first parameter (stored with sw; the file's externs below changed from s16);
+   returns func_00164CA0's value (callers use it: func_0012F9C0 in text_001000C0, and func_001651C0's callers here);
+   store order from func_001650E8 and a climb. Names, types and offsets are Unconfirmed readings. */
+s32 func_001651C0(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
+    s32 t;
+
+    t = arg1 >> 16;
+    ((s8 *)D_0035C4C4)[1] = 2;
+    if (t == 0) {
+        t = 0x3C;
+    }
+    *(s16 *)((char *)D_0035C4C4 + 0xC) = arg1;
+    D_0035C4C4[0x2C / 4] = arg0;
+    *(s16 *)((char *)D_0035C4C4 + 0x38) = t;
+    ((s8 *)D_0035C4C4)[3] = 1;
+    *(void **)((char *)D_0035C4C4 + 4) = (void *)arg2;
+    *(f32 *)((char *)D_0035C4C4 + 8) = arg3;
+    return func_00164CA0();
+}
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; s32 returning func_00164CA0's value, as its sibling
    func_001650E8 is declared (LuciDin's go, ER-289 session) (recipes 2.72). Names, types and offsets are Unconfirmed
@@ -4891,8 +4927,8 @@ void func_0017DBE8(void *arg0) {
     D_0034C0E0[*(s32 *)((char *)arg0 + 0x18)](arg0);
 }
 
-extern s32 func_00165170(s16, s32, void *, f32);
-extern s32 func_001651C0(s16, s32, s32, f32);
+extern s32 func_00165170(s32, s32, void *, f32);
+extern s32 func_001651C0(s32, s32, s32, f32);
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -5508,7 +5544,7 @@ void func_00189990(char *arg0) {
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00189A00);
 
 extern s32 func_0017D670(f32 *, f32 *);
-extern s32 func_00165170(s16, s32, void *, f32);
+extern s32 func_00165170(s32, s32, void *, f32);
 extern s32 D_0034C0B0[];
 extern s32 func_0017C738(s8 *, s32, f32 fparg0);
 extern void func_0019D808(void *);
@@ -5723,7 +5759,7 @@ void func_0018CA20(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018CAD0);
 
-extern s32 func_001651C0(s16, s32, s32, f32);
+extern s32 func_001651C0(s32, s32, s32, f32);
 
 /* ER-194: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_0018D168(void *arg0) {
