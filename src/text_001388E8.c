@@ -267,7 +267,35 @@ void func_00139150(void **arg0) {
     func_0012B890(arg0, 1, 0, *(s32 *)((char *)arg0 + 0x2C), 0x14, 0.1f, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001388E8", func_00139170);
+extern s32 func_0012B6B0(void **arg0, s32 arg1, s32 arg2, f32 fparg0, s32 arg3);
+extern float func_0012CD08(void *a0, int idx, void *a2);
+extern void func_001392A8(void **arg0, void *arg1);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; fabs as 0.0 - d; the .rodata double
+   D_00354788 as the promoted float literal 0.34906587f (ruling 3.10; its INCLUDE_RODATA line dropped). Names, types
+   and offsets are Unconfirmed readings. */
+void func_00139170(void **arg0, void *arg1) {
+    f32 a;
+    double d;
+
+    func_0012B6B0(arg0, 1, 0, 0.2f, 0);
+    *(s8 *)((char *)arg0 + 0xE) = 1;
+    if (*(s32 *)((char *)arg0 + 0x28) == 0) {
+        *(s32 *)((char *)arg0 + 0x24) = func_0012E568(0x3C, 0xB4);
+        *(s32 *)((char *)arg0 + 0x28) = *(s32 *)((char *)arg0 + 0x28) + 1;
+    }
+    *(s32 *)((char *)arg0 + 0x24) = *(s32 *)((char *)arg0 + 0x24) - 1;
+    if (*(s32 *)((char *)arg0 + 0x24) < 0 && *(s8 *)((char *)arg0 + 0xB) != 0) {
+        a = func_0012CD08(arg1, 0x11, *(void **)((char *)arg0 + 0x130)) + 6.2831855f;
+        d = (a - (f32)(s32)(a / 6.2831855f) * 6.2831855f) - 3.1415927f;
+        if (d < 0.0) {
+            d = 0.0 - d;
+        }
+        if (d <= 0.34906587f) {
+            func_00139C98(arg0, (s32)func_001392A8);
+        }
+    }
+}
 
 extern void func_0012C3E8(void *, s32, s32, s32, f32, f32);
 extern f32 func_0012E6B8(f32, f32);
@@ -323,7 +351,6 @@ void func_001392A8(void **arg0, void *arg1) {
     }
 }
 
-extern s32 func_0012B6B0(void **arg0, s32 arg1, s32 arg2, f32 fparg0, s32 arg3);
 
 /* ER-154: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00139450(void **arg0) {
@@ -563,7 +590,6 @@ s32 func_00139AF8(s8 *arg0) {
     return n;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/text_001388E8", D_00354788);
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void* func_00139B38(s8 *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5) {
