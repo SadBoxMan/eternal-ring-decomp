@@ -3058,6 +3058,15 @@
       "model": "Opus, medium",
       "waits_on": "LuciDin's rulings",
       "notes": "func_0012B238 2-arg, func_00103C20 3rd arg, pref, fall-off-the-end"
+    },
+    {
+      "code": "ER-308",
+      "title": "VU0 / MMI inside mixed C functions (ER-299 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "ER-299 follow-up a; recipes 2.74"
     }
   ]
 }
