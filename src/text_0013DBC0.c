@@ -2156,7 +2156,18 @@ s32 func_001432D8(void *arg0) {
     return *(s32 *)((char *)arg0 + 0x2C) < 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_001432E8);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the two tests as separate early returns.
+   Names, types and offsets are Unconfirmed readings. */
+s32 func_001432E8(s8 **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    if (*(s32 *)((char *)arg0 + 0x2C) > 0) {
+        return 0;
+    }
+    if (func_0012C578(arg0, arg1 & 0xFFFF, arg2, 0xA) == 0) {
+        return 0;
+    }
+    func_00143280(arg0, arg3, arg4);
+    return 1;
+}
 
 void func_00143EB8(void *arg0, void *arg1);
 void func_00143F10(char *arg0);

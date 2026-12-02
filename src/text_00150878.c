@@ -1329,7 +1329,35 @@ INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354AF8);
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354B00);
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001554F8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00155820);
+extern s32 func_0012FC38(void **, s32, s32, s32);
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the func_0012F938 != 0 case written first
+   (the game's beql falls through to the func_00131000 sibling call). Names, types and offsets are Unconfirmed
+   readings. */
+void func_00155820(void **arg0, void *arg1) {
+    if ((*(s16 *)((char *)arg0 + 0x6E)) == 0) {
+        (*(s16 *)((char *)arg0 + 0x74)) = 0;
+        (*(s16 *)((char *)arg0 + 0x6E)) = (s16) ((u16) (*(s16 *)((char *)arg0 + 0x6E)) + 1);
+        (*(s8 *)((char *)arg0 + 8)) = 0;
+    }
+    if (func_0012B7C0(arg0, 3U, 8, (s32) (*(s16 *)((char *)arg0 + 0x6C)), 0x10, 0, 0.15f) != 0) {
+        if ((*(s8 *)((char *)arg0 + 8)) == 0) {
+            if (func_0012FC38(arg0, 0, 1, 0x14) != 0) {
+                (*(s8 *)((char *)arg0 + 8)) = 1;
+            }
+        }
+        if (func_0012F938(arg1, 8) != 0) {
+            func_00131000((s8 *) arg0, func_00154CA8);
+            return;
+        }
+        if ((*(u16 *)((char *)((*(void **)((char *)arg1 + 0xE0))) + 0x8C)) == 5) {
+            func_0012F9C0(arg0, 2);
+            return;
+        }
+        return;
+    }
+    func_00130CE0((s8 *) arg0, 10.0f);
+}
 
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -3108,7 +3136,27 @@ void func_00162BF8(void *arg0, void *arg1, f32 *arg2, f32 *arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00162CB8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00162D40);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; a do-while search with an early return
+   (the shape of func_001BCF68). Names, types and offsets are Unconfirmed readings. */
+s32 func_00162D40(void *arg0) {
+    s32 i;
+    u16 n;
+    u8 *p;
+
+    n = *(u16 *)((char *)arg0 + 4);
+    i = 0;
+    if (n != 0) {
+        p = (u8 *)(*(s32 *)((char *)arg0 + 0xE0) + 0x78);
+        do {
+            if (*p == 1) {
+                return i & 0xFFFF;
+            }
+            i++;
+            p += 0xA0;
+        } while (i < n);
+    }
+    return 0x270F;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00162D80);
 
@@ -3753,9 +3801,49 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166410);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001665C0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001666D8);
+extern void func_001119B8(void);
+extern void func_001CEF98(void *, s32, s32, s32, s32, s32, s32, s32);
+extern void func_001CF2C0(void *, void *);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166788);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the size argument chosen into a local (the
+   game's movn) and cast to s16 at the call; the first parameter is s32 (the game never extends it; the file's later
+   extern aligned from s16, its caller passes a constant); the GIF DMA CHCR / GIF STAT busy-wait as a volatile while
+   loop (ruling 3.16: hardware registers; Unconfirmed names). Names, types and offsets are Unconfirmed readings. */
+void func_001666D8(s32 arg0, void *arg1) {
+    s32 sp[24];
+    s32 v;
+
+    func_001119B8();
+    v = 0x2640;
+    if (arg0 != 0) {
+        v = arg0;
+    }
+    func_001CEF98(sp, (s16)v, 1, 0, 0, 0, 0x40, 0x40);
+    func_001D03E0(0);
+    func_001CF2C0(sp, arg1);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+}
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the size argument chosen into a local (the
+   game's movn) and cast to s16 at the call; the first parameter is s32 (the game never extends it; the file's later
+   extern aligned from s16, its caller passes a constant); the GIF DMA CHCR / GIF STAT busy-wait as a volatile while
+   loop (ruling 3.16: hardware registers; Unconfirmed names). Names, types and offsets are Unconfirmed readings. */
+void func_00166788(s32 arg0, void *arg1) {
+    s32 sp[24];
+    s32 v;
+
+    func_001119B8();
+    v = 0x2640;
+    if (arg0 != 0) {
+        v = arg0;
+    }
+    func_001CEF98(sp, (s16)v, 4, 0, 0, 0, 0x100, 0x40);
+    func_001D03E0(0);
+    func_001CF2C0(sp, arg1);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166838);
 
@@ -3928,7 +4016,7 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016DFF8);
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016E180);
 
 extern u16 *D_0035C518;
-extern void func_001666D8(s16, void *);
+extern void func_001666D8(s32, void *);
 
 /* ER-188: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_0016E368(void) {
@@ -4288,8 +4376,6 @@ void func_001772E8(s32 arg0) {
     D_0035C530 = arg0 + 0x108C00;
 }
 
-extern void func_001CEF98(void *, s32, s32, s32, s32, s32, s32, s32);
-extern void func_001CF2C0(void *, void *);
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the GIF DMA CHCR 0x1000A000 and GIF STAT
    0x10003020 busy-waits as volatile while loops (ruling 3.16: hardware registers; Unconfirmed names), as part 1's
@@ -4335,7 +4421,28 @@ void func_00177480(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001775B0);
+extern char D_01ADF2B0[];
+
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the 0x7F id mapped to 0 in the parameter;
+   the GIF DMA CHCR / GIF STAT busy-waits as volatile while loops (ruling 3.16: hardware registers; Unconfirmed
+   names). Names, types and offsets are Unconfirmed readings. */
+void func_001775B0(s32 arg0) {
+    s32 sp[24];
+
+    if (arg0 == 0x7F) {
+        arg0 = 0;
+    }
+    func_001CEF98(sp, 0x3B00, 0, 0x13, 0, 0, 0x20, 0x20);
+    func_001D03E0(0);
+    func_001CF2C0(sp, (arg0 << 11) + (char *)D_01ADEEB0);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+    func_001CEF98(sp, 0x3FF4, 1, 0, 0, 0, 0x10, 0x10);
+    func_001D03E0(0);
+    func_001CF2C0(sp, (arg0 << 11) + D_01ADF2B0);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+}
 
 extern u8 D_01ADEDB0[];
 extern s32 D_0035C340[];
@@ -4420,9 +4527,27 @@ INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_003559E0);
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_003559F0);
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00179B30);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017A298);
-
 extern s32 D_003496C0[];
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the store written in each branch (the game
+   keeps the branch, a single store after a choice gives movn); D_003496C0 / D_001FF890 in pointer locals for the
+   second part. Names, types and offsets are Unconfirmed readings. */
+void func_0017A298(void) {
+    s32 *p;
+    u8 *q;
+
+    if (D_003496C0[0] != 0) {
+        D_003496C0[0] = 0xA4;
+    } else {
+        D_003496C0[0] = 0xB4;
+    }
+    p = D_003496C0;
+    q = (u8 *)D_001FF890;
+    if (p[1] != q[0x261]) {
+        *(s16 *)(q + 0x14) = 0;
+    }
+    p[1] = q[0x261];
+}
+
 extern u8 D_001FFAF1[];
 
 /* ER-080: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -4716,7 +4841,25 @@ void func_0017D2D0(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017D328);
+extern void *D_001FF590[];
+extern void **func_0017C500(f32 *);
+/* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the switch value an s32 from an unsigned
+   shift (the game's srl, then signed compares); an empty case 0 beside the implicit default gives the game's
+   compare tree (ruling 3.9's extension, as func_0014CCD0). Names, types and offsets are Unconfirmed readings. */
+void func_0017D328(void *arg0) {
+    s32 t = (u32)(*(s32 *)((char *)arg0 + 0xC) & 0x300) >> 8;
+
+    switch (t) {
+    case 1:
+        *(void ***)((char *)arg0 + 0x20) = func_0017C500(NULL);
+        break;
+    case 2:
+        *(void ***)((char *)arg0 + 0x20) = D_001FF590;
+        break;
+    case 0: /* ruling 3.9 */
+        break;
+    }
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 s32 func_0017D398(s32 arg0, void *arg1) {
