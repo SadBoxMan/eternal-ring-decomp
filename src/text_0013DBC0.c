@@ -1594,7 +1594,7 @@ extern void func_00130848(s8 **, f32 fparg0);
 extern void func_001C9FE8(void *, void *, void *);
 extern s32 func_00131000(char *, void *);
 extern void func_00142118();
-extern void func_00142788(f32 *, f32, f32);
+extern f32 func_00142788(f32 *, f32, f32);
 extern void func_001427F0(f32 *, f32, f32);
 void func_001423E0();
 extern const f32 D_0035BBC0;
@@ -1789,7 +1789,26 @@ void* func_00142778(s8 *arg0, s32 arg1) {
     return func_00142118;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00142788);
+/* ER-302: from ER-289's draft; returns the stored value as f32 (LuciDin's go in the ER-302 session, Tue 1 Dec 2026:
+   the game keeps it in $f0 and copies it to $f2 for the store; the only caller ignores it), the load in x and the clamp
+   in v. Names, types and offsets are Unconfirmed readings. */
+f32 func_00142788(f32 *arg0, f32 arg1, f32 arg2) {
+    f32 x;
+    f32 v;
+    f32 m;
+
+    x = *arg0;
+    v = x + arg1 * 3.1415927f / 180.0f;
+    m = arg2 * 3.1415927f / 180.0f;
+    if (v < -m) {
+        v = -m;
+    } else if (m < v) {
+        v = m;
+    }
+    x = v;
+    *arg0 = x;
+    return x;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_001427F0);
 
