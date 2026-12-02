@@ -2463,6 +2463,7 @@ session, Tue 1 Dec 2026): **not now, park them**; ER-243 stays open.
 
 Readings (Unconfirmed): every prototype (`void`; `void *` vectors; the callers in `text_001000C0` declare some
 of them with `float *`, `s32 *` or an `s32` return, which this file does not need). Unofficial: the `argN` names.
+
 ### 2.75 ER-289's parked near misses and ER-291's index-form drafts: register weight, ARRAY_REF addresses, a 64-bit switch index, return values (ER-302 + ER-297, Tue 1 Dec 2026; Confirmed by `make regress`, 9 functions)
 
 Branch `er-302` (worktree `C:\rs\wt\er302`), commits `e5cf8c4`, `541e335`, `0e052fb`, `de00f27`, `061d600`: **9 functions,
