@@ -3089,11 +3089,11 @@
     {
       "code": "ER-311",
       "title": "__fixsfdi symbol + D_003558F0 split (ER-301b f2)",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Unblocks func_001BF418 and func_00174C30 (C ready in er301b_runs). Filed by DISP-08, Wed 2 Dec 2026. + func_00157E40 (D_0035C4A2 split) and func_001BF290 (__fixsfdi) from ER-322. Started Thu 3 Dec 2026 11:34 (DISP-09), local_7fa2fb2d, worktree C:/rs/wt/er311; tooling only (symbol files, split, yaml); its four matches placed by ER-333; recipes 2.86."
+      "notes": "Tooling commit 40c2bc9 (branch er-311): __fixunssfdi named (code = libgcc2 L_fixunssfdi) with __fixsfdi alias in new aliases.ld (LuciDin's ruling: both names), fptoui named, D_0035C4A0/D_0035C4A2 two u16. Four functions proven in a test build (regress PASS), C in C:\\rs\\wt\\er311_runs\\place for ER-333; they count when placed. Recipes 2.86."
     },
     {
       "code": "ER-312",

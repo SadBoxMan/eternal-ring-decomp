@@ -96,6 +96,7 @@ all objects, crt0 first --ee-ld -s--> build/SLUS_200.15.elf  --sha1--> OK
 | `tools/gen_elf_extras.py` | the sections after the load image that the whole-file SHA-1 needs: `.DVP.ovlytab`, `.DVP.ovlystrtab`, four `.DVP.overlay.*` (bytes from the original; `ee-dvp-as` is not built) |
 | `src/elf_layout.s` | hand-written, no game bytes: the empty `.vutext` / `.vubss` and empty input sections that carry the original section alignments (`.text` 64, `.data` / `.bss` 128, others 16) |
 | `tools/gen_ld.py` | rewrites splat's one-section script into SCE's layout: `.text .vutext .reginfo .data .vudata .rodata .lit4 .sdata .sbss .bss .vubss .DVP.ovlytab .DVP.ovlystrtab`, each 128-aligned except the VU ones, `_gp = ALIGN(128) + 0x7FF0` before `.lit4`, one RWX `PT_LOAD` |
+| `aliases.ld` | ER-311: second names for game addresses, appended to the linker script by `tools/gen_ld.py` (the Makefile passes it after splat's undefined-symbol files). Today one line: `__fixsfdi = __fixunssfdi;` (the libcall an `(s64)` float cast emits; the game calls libgcc2's `__fixunssfdi` at 0x001E6E10; LuciDin's ruling, `docs/decomp_recipes.md` 2.86). `symbol_addrs.txt` cannot give one address two names |
 | link order | crt0's object first and all objects before `-T`: ld keeps only the first `.reginfo` (link-once), which must be crt0's |
 | `tools/func_check.py` | every function symbol of the unstripped link compared with the original bytes, and every `func_` / `D_` name checked against its address |
 
