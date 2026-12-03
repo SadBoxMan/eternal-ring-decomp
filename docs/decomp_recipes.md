@@ -2970,6 +2970,46 @@ ER-333). Runs and the four functions' C: `C:\rs\wt\er311_runs\` (`place\`, `regr
 Not verified: the other five `0x001E6E10` callers (still asm) against `(s64)` casts; `func_001E6D20` (`__fixunsdfdi`
 by its code) and `func_001E6F08` (`__floatdidf` by its code) stay address-named (no C caller needs them).
 
+### 2.87 Hand drafts for ER-321's never-drafted functions: arrays for lui-addressed floats, a reused float local, uninitialised reads the game makes, pointer locals per reload (ER-330, Thu 3 Dec 2026; Confirmed by `make regress`, 6 functions)
+
+Branch `er-330` (worktree `C:\rs\wt\er330`), commits `f7fca93`, `d14fe08`, `030f71f` (main merged at `289ea23`): **6 of
+the 8 functions, 3,820 bytes**, all written by hand from the asm (no draft of any of them compiled in today's files):
+func_0013C510 (`text_0013C510`, 328), func_0013B5B0 (`text_0013A410`, 336), func_00140160 (`text_0013DBC0`, 236),
+func_0013EBA8 (`text_0013DBC0`, 684), func_0013A490 (`text_0013A410`, 1,016), func_0013BD90 (`text_0013B748`, 1,220).
+Model: Opus 5.5, medium; two Opus-medium helper agents (A, B; two rounds each) with `AGENT330.md`. Scratch (our C,
+scripts, notes; outside git): `C:\rs\wt\er330_runs\` (`listed.md`, `h\<tag>\F\` the helpers' candidates, `w\` the main
+session's, `tools\` with `mk.py` (a draft in place of the INCLUDE_ASM line of a copy of the home file, scored),
+`climb.py` (a statement-order hill climb scored by cmpfunc's word count in the real file)). Scoring root: the
+detached worktree `C:\rs\wt\er330s` (a clean regress in `er330` deletes `build\`, which held running scorings).
+
+| Lesson | Proved by |
+|---|---|
+| **A float global the game reaches by `lui` / `%lo`, not `$gp`, is an array in the C**: `extern f32 D_0035BB84[];` read as `D_0035BB84[0]`; a scalar extern of 4 bytes is put in small data by `-G8` and loaded through `$gp` | func_00140160 |
+| **A float local reused for two values** (`t = 0.2f; v[2] = t;` then `t = func_0012E640(...)`): with a literal or a second local, cse keeps 0.2f live in `$f21` for the later `* 0.2f` and the frame and saves differ. Accepted by LuciDin as a reading in the session (Thu 3 Dec 2026, "Accept, place it"), as ER-318's cursor (2.84): every statement has an effect; not a ruling for other functions | func_0013EBA8 |
+| **Uninitialised reads the game makes, under ruling 3.30**: func_0013B5B0 stores the callee-saved `$f20`, saved and restored but never written, into `*arg2` (the distance it computed is in `$f2`); only `*arg2 = m;` with `m` never set gives the `$f20` save and the 0x70 frame (LuciDin confirmed 3.30 covers it in the session). func_0013EBA8's state `s` is left unset when func_00130780 returns below 0 or above 4 (the game then reads `$s0` unset, whatever the caller left in it): a switch with no `default`. Both with a `PORT NOTE` | func_0013B5B0, func_0013EBA8 |
+| **A pointer local per reload**: when the game reloads a field pointer (0x130) after each call, a separate local for each reload (`p1`, `p` / `q` around a call, `p5`) gives its registers; one shared local is held across the calls | func_0013BD90 |
+| **One `&&` test with a single `return r;`** keeps the game's callee-saved register order in a recursive search; three early returns swap `$s2` / `$s3` | func_0013B5B0 |
+| **A chained ternary for a clamp with a dead zone** (`z = (lim2 <= y) ? y : (y <= -lim2) ? y : (y < 0.0f) ? -lim2 : lim2;`) gave the game's branches where if / else forms were 45 words off; the `.lit4` value spelled `-0.69813174f` (`-0.6981317f` rounds one bit off) | func_0013A490 |
+| **Which accesses go through a base-pointer local decides the saved registers**: func_001CA6E8 went from 110 to 35 words by choosing per site between `D_01B31D80[k]` and `g[k]` (an exhaustive sweep of 128 mixes, `w\` + "a6e8" + `combo.py`) and loading `y` before `x`. What is left: the game keeps `%hi(D_01B31D80)` in `$s7` and rebuilds the base from it at its last two uses (the base pointer looks spilled to its constant equivalent), while ours gives the pointer a saved register | func_001CA6E8 (listed) |
+
+Rulings used: **3.10** (func_0013BD90: `0.2617993950843811` for D_00354848, its INCLUDE_RODATA dropped; split.py
+accepted it, regress PASS), **3.13** (func_0013EBA8: `f32 pad[4]`, 26 words without), **3.16** (none placed; the
+func_001CA6E8 drafts), **3.30** (func_0013B5B0, func_0013EBA8). No new ruling number. Declarations changed (each
+neutral for every placed function: regress PASS): `text_0013B748`'s `extern void func_0013BD90(void);` now
+`(char *, char *)` as its definition (its callers pass it only as a function pointer). Externs added above the new
+functions as their definitions in `src/` say; new to their files: `func_0014FE00`, `func_00131470` (text_0013C510),
+`D_0035BA80`, `D_0035BA88`, `D_01ADE4C0[]` (text_0013A410), `D_0035BB84[]`, `D_0035BB88[]`, `func_0012F550`,
+`func_0012FFD8` (text_0013DBC0).
+
+Readings (Unconfirmed): every name, type and offset of the placed C; func_0013B5B0 as a nearest-node tree search and
+its stored value as meant for the distance; func_0013BD90's states and 0.2617994 as 15 degrees; func_0013A490's
+func_001E3DE0 / func_001E3EC8 as cos / sin, D_01ADE4C0 as a shared target point and -0.69813174 as -40 degrees;
+func_00140160's unused `arg1`. Unofficial: none.
+
+Not placed (`C:\rs\wt\er330_runs\listed.md`): func_001CA408 (18 words, same size: the two groups of packet stores
+come out in another order; climbs plateau at 18-22; a store that may alias the `g` loads keeps each load after the
+stores written before it), func_001CA6E8 (35 words, 4 bytes short: the base-pointer register above).
+
 ### 2.88 The store-order sweep over the other files: two callback stores in offset order (ER-337, Thu 3 Dec 2026; Confirmed by `make regress`, 1 function)
 
 Branch `er-337` (worktree `C:\rs\wt\er337`), commit `a726511`: **func_00134690 placed, 60 bytes** (`text_001343E8`).
@@ -3061,7 +3101,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** | When a C function's own double (or float) literal is emitted by gcc as an anonymous `.rodata` constant that takes the place of a standalone `INCLUDE_RODATA` / `D_` symbol (func_001371C0, func_0013AA28, func_0013BD90, func_0013DF90, func_0014DF08, func_0014EEF0), `tools/split.py`'s order check may accept dropping that `INCLUDE_RODATA`: the literal is ordinary source and `make regress` still proves every byte. ER-077 implements it |
+| **Accepted** | When a C function's own double (or float) literal is emitted by gcc as an anonymous `.rodata` constant that takes the place of a standalone `INCLUDE_RODATA` / `D_` symbol (func_001371C0, func_0013AA28, func_0013BD90, func_0013DF90, func_0014DF08, func_0014EEF0), `tools/split.py`'s order check may accept dropping that `INCLUDE_RODATA`: the literal is ordinary source and `make regress` still proves every byte. ER-077 implements it. Used: func_0013BD90 (`0.2617993950843811` for D_00354848, ER-330, 2.87) |
 
 ### 3.11 ER-069: -fno-edge-lcm (Sun 22 Nov 2026, 13:48 Eastern, LuciDin in the ER-069 session)
 
@@ -3079,7 +3119,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** | An unused local variable or array (func_00113C30, func_00113ED8: e.g. `float buf[16];`) whose only effect is the stack frame size, when nothing else in plain C gives the original frame and the rest of the function matches; read as a leftover from the original source (a removed or debug use). Each use carries a comment naming this ruling. Not a licence for other dead code: code that only steers register choice or scheduling, `volatile` keep-alives and `asm()` still need their own ruling. Used so far: func_00113C30 (ER-089, 2.23); three by ER-100 (2.24); func_001668E0, func_001668A8 (ER-095, 2.25: `char buf[0x80]`); func_00113ED8 (ER-115, 2.27); func_001198C0, func_00101ED0 (ER-125, 2.29); func_001033F0, func_00103470 (ER-149, 2.33); func_001636A0 (ER-153, 2.35: `s32 buf[4]`; its ruling-3.14 `(void)&buf` dropped by ER-286, 2.70: the frame alone stops the sibling call); func_0011C518 (ER-189, 2.46: `f32 buf[4]`); func_0013E410, func_0013D378 (ER-196 / ER-198, 2.47: `f32 buf[4]`); func_00152778 (ER-286, 2.70: `f32 buf[4]`, the game's 16 spare bytes); func_00100EC0, func_00100ED0 (`s32 buf[32]`), func_001576C8 (`s32 buf[4]`), func_0016B5D8 (`s32 buf[16]`), func_00104378 (`s32 buf[8]`) (ER-289, 2.72: frame-only bodies); func_00164890 (`s32 buf[32]`), func_001BDAC0 (`s32 buf[20]`) (ER-302, 2.75); func_001635F8, func_00166370, func_0016E180, func_0016E7C8, func_001717A8, func_001727D0, func_00172C20, func_001BD028, func_001BD0C0, func_001BE380, func_001BE3D0, func_001C1CA8 (ER-301 part 2, 2.76); func_0010AAA0 (`s32 pad[8]`), func_0012DDA0 (`f32 pad[4]` in its inline helper) (ER-314, 2.78); func_001729E0 (ER-312, 2.79: `s32 buf[20]`); func_001BAE58 (`s32 buf[4]`), func_00166838, func_001BE4D8 (`char buf[0x80]`), func_001C5188 (`s32 pad[8]`), func_00166260 (`char buf[0x20]`) (ER-322, 2.82); func_00130DF0 (`f32 pad[4]`, as func_0012DDA0's helper) (ER-321, 2.83); func_001BAD68 (ER-333, 2.85: `s32 buf[4]`), func_00174C30 (ER-301 part 2's match placed by ER-333 with ER-311's tooling, 2.86: `s32 buf[20]`) |
+| **Accepted, narrowly** | An unused local variable or array (func_00113C30, func_00113ED8: e.g. `float buf[16];`) whose only effect is the stack frame size, when nothing else in plain C gives the original frame and the rest of the function matches; read as a leftover from the original source (a removed or debug use). Each use carries a comment naming this ruling. Not a licence for other dead code: code that only steers register choice or scheduling, `volatile` keep-alives and `asm()` still need their own ruling. Used so far: func_00113C30 (ER-089, 2.23); three by ER-100 (2.24); func_001668E0, func_001668A8 (ER-095, 2.25: `char buf[0x80]`); func_00113ED8 (ER-115, 2.27); func_001198C0, func_00101ED0 (ER-125, 2.29); func_001033F0, func_00103470 (ER-149, 2.33); func_001636A0 (ER-153, 2.35: `s32 buf[4]`; its ruling-3.14 `(void)&buf` dropped by ER-286, 2.70: the frame alone stops the sibling call); func_0011C518 (ER-189, 2.46: `f32 buf[4]`); func_0013E410, func_0013D378 (ER-196 / ER-198, 2.47: `f32 buf[4]`); func_00152778 (ER-286, 2.70: `f32 buf[4]`, the game's 16 spare bytes); func_00100EC0, func_00100ED0 (`s32 buf[32]`), func_001576C8 (`s32 buf[4]`), func_0016B5D8 (`s32 buf[16]`), func_00104378 (`s32 buf[8]`) (ER-289, 2.72: frame-only bodies); func_00164890 (`s32 buf[32]`), func_001BDAC0 (`s32 buf[20]`) (ER-302, 2.75); func_001635F8, func_00166370, func_0016E180, func_0016E7C8, func_001717A8, func_001727D0, func_00172C20, func_001BD028, func_001BD0C0, func_001BE380, func_001BE3D0, func_001C1CA8 (ER-301 part 2, 2.76); func_0010AAA0 (`s32 pad[8]`), func_0012DDA0 (`f32 pad[4]` in its inline helper) (ER-314, 2.78); func_001729E0 (ER-312, 2.79: `s32 buf[20]`); func_001BAE58 (`s32 buf[4]`), func_00166838, func_001BE4D8 (`char buf[0x80]`), func_001C5188 (`s32 pad[8]`), func_00166260 (`char buf[0x20]`) (ER-322, 2.82); func_00130DF0 (`f32 pad[4]`, as func_0012DDA0's helper) (ER-321, 2.83); func_001BAD68 (ER-333, 2.85: `s32 buf[4]`), func_00174C30 (ER-301 part 2's match placed by ER-333 with ER-311's tooling, 2.86: `s32 buf[20]`); func_0013EBA8 (ER-330, 2.87: `f32 pad[4]`) |
 
 ### 3.14 ER-100: an address-taken local that only stops a sibling call (Sun 22 Nov 2026, 16:40 Eastern, LuciDin in the ER-100 session)
 
@@ -3186,7 +3226,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin: "Place it") | A local that the C reads before any assignment on some path, where the game's code reads the same register or slot there uninitialised (func_00166838: for `arg0` outside 0-3 the game uses whatever the register holds). Old-style C the original compiler accepted; marked with a `PORT NOTE`, because on a PC compiler the read is undefined, so the port supplies an as-shipped-equivalent value on its side only (as 3.4 / 3.20 / 3.27). Used: func_00166838 (ER-322, recipes 2.82) |
+| **Accepted** (LuciDin: "Place it") | A local that the C reads before any assignment on some path, where the game's code reads the same register or slot there uninitialised (func_00166838: for `arg0` outside 0-3 the game uses whatever the register holds). Old-style C the original compiler accepted; marked with a `PORT NOTE`, because on a PC compiler the read is undefined, so the port supplies an as-shipped-equivalent value on its side only (as 3.4 / 3.20 / 3.27). Used: func_00166838 (ER-322, recipes 2.82); func_0013B5B0 (the never-written `$f20` stored to `*arg2`; LuciDin confirmed 3.30 covers it in the ER-330 session, Thu 3 Dec 2026), func_0013EBA8 (a switch with no `default`) (ER-330, 2.87) |
 
 ### 3.31 ER-322: a redundant test the game makes (Thu 3 Dec 2026, about 10:55 Eastern, LuciDin in the ER-322 session; numbered by DISP-08)
 

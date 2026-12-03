@@ -600,7 +600,98 @@ void func_0013EB28(s8 *arg0) {
     func_00131000((char *)arg0, func_0013EBA8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_0013EBA8);
+extern void func_0013F2D8(void *, s32);
+extern float func_0012CE18(char *, char *);
+void func_0013EE58(char *arg0, char *arg1);
+
+/* ER-330: by hand from the asm. switch on func_00130780's result with case 0 falling into case 1 (s stays unset
+   for other results, as in the game); the |d| <= 100.0 test in double; t first holds the 0.2f stored to v[2] and is
+   then reused for func_0012E640's result (a separate 0.2f local or literal gets CSE'd into $f21); the angle
+   constants in locals give the game's single loads. The reuse of t was accepted by LuciDin as a reading in the
+   ER-330 session (Thu 3 Dec 2026). `s` is read unset when func_00130780 returns <0 or >4, as the game reads $s0
+   there (ruling 3.30). PORT NOTE: on a PC compiler that read is undefined; the port must give `s` a defined
+   value on its side. Names, types and offsets are Unconfirmed readings. */
+void func_0013EBA8(s8 **arg0, void *arg1) {
+    char *a = (char *)arg0;
+    char *b = arg1;
+    f32 pad[4]; /* ruling 3.13: frame-sizing local */
+    f32 v[4];
+    s32 r;
+    s32 s;
+    double d;
+    f32 ang;
+    f32 y;
+    f32 t;
+    f32 h;
+    f32 n;
+    f32 lim;
+    f32 step;
+
+    if (*(s16 *)(a + 0x6E) == 0) {
+        func_0013F2D8(a, 1);
+        *(s32 *)(a + 0x10) = -1;
+        func_00130848(arg0, 0.0f);
+        (*(s16 *)(a + 0x6E))++;
+    }
+    r = func_00130780(a);
+    switch (r) {
+    case 0:
+        d = *(f32 *)(*(char **)(a + 0x130) + 4) - *(f32 *)(b + 0x94);
+        if (d < 0.0) {
+            d = -d;
+        }
+        if (d <= 100.0) {
+            func_00131000(a, func_0013EE58);
+        }
+    case 1:
+        s = 9;
+        break;
+    case 2:
+    case 3:
+    case 4:
+        s = 1;
+        break;
+    }
+    if (s != *(s32 *)(a + 0x10)) { /* ruling 3.30: s unset for results outside 0-4, as in the game */
+        *(s16 *)(a + 0x6C) = 0;
+        *(s32 *)(a + 0x10) = s;
+    }
+    if (s == 1) {
+        func_0012F8C8((s8 *)a, 1, *(s16 *)(a + 0x6C), 0x14, 1, 0.1f);
+    } else if (func_0012F8C8((s8 *)a, s, *(s16 *)(a + 0x6C), 0x14, 0, 0.1f) != 0) {
+        *(u8 *)(b + 0x147) &= 0xFE;
+    }
+    func_00130CE0(a, 4.0f);
+    v[0] = 0.0f;
+    v[1] = 0.0f;
+    v[2] = 0.0f;
+    v[3] = 0.0f;
+    if (r == 0 && D_001FF451[0] != 0 && func_001E9C70() % 100 < 0x47) {
+        ang = func_0012CE18(a, b + 0x90);
+        lim = 0.17453294f;
+        step = 7.0f;
+        if (ang <= lim) {
+            v[0] -= step;
+        } else if (lim <= ang) {
+            v[0] += step;
+        } else {
+            *(f32 *)(a + 0x94) -= step;
+        }
+    }
+    t = 0.2f;
+    v[2] = t;
+
+    y = *(f32 *)(*(char **)(a + 0x130) + 4);
+    t = func_0012E640(D_0035BB14, D_0035BB18);
+    h = *(f32 *)(a + 0x94);
+    if (y <= *(f32 *)(b + 0x94) + h + D_0035BB1C) {
+        n = h - t;
+    } else {
+        n = h + t * 0.2f;
+    }
+    *(f32 *)(a + 0x94) = n + D_0035BB1C;
+    func_00130A88(a, v, 8.0f);
+}
 
 extern s32 func_0012FC38(void **, s32, s32, s32);
 extern s32 func_0012F938(void *arg0, s32 arg1);
@@ -649,7 +740,6 @@ void func_0013EE58(char *arg0, char *arg1) {
     func_0013E990(arg0, arg1);
 }
 
-extern void func_0013F2D8(void *, s32);
 extern s32 func_0014FF38(void *arg0, s32 arg1);
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -1132,7 +1222,31 @@ void func_00140098(void *arg0, void *arg1, void *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00140160);
+extern s32 D_0035B830;
+extern f32 D_0035BB38;
+extern f32 D_0035BB84[];
+extern f32 D_0035BB88[];
+int func_0012F550(u16 a0, u16 a1, u16 a2, float *p, float step, float lo, float hi, int wrap);
+extern void func_0012FFD8(void *arg0, char *arg1, f32 *arg2);
+
+/* ER-330: by hand from the asm; D_0035BB84 / D_0035BB88 read as arrays (the game reaches them by lui / %lo, not $gp). Names, types and offsets are Unconfirmed readings. */
+void func_00140160(void *arg0, void *arg1, char *arg2) {
+    f32 sp[4];
+    f32 lo;
+    f32 hi;
+
+    sp[0] = 0.0f;
+    sp[1] = 0.0f;
+    sp[2] = 0.0f;
+    sp[3] = 0.0f;
+    lo = D_0035BB84[0];
+    hi = D_0035BB88[0];
+    func_0012F550(D_0035B830, 0x20, 0x80, &sp[0], D_0035BB38, lo, hi, 0);
+    func_0012F550(D_0035B830, 0x200, 0x800, &sp[1], D_0035BB38, lo, hi, 0);
+    func_0012F550(D_0035B830, 0x10, 0x40, &sp[2], D_0035BB38, lo, hi, 0);
+    func_0012FFD8(arg0, arg2, sp);
+    func_001C9FE8(arg0, arg0, *(char **)(arg2 + 0xE0) + 0xE90);
+}
 
 extern void func_001CA018(float *, char *, char *);
 extern void func_001D75C8(void *, void *);

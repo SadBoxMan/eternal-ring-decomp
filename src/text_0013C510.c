@@ -16,9 +16,58 @@ INCLUDE_SDATA("asm/nonmatchings/text_0013C510", D_0035BAFC);
 INCLUDE_SDATA("asm/nonmatchings/text_0013C510", D_0035BB00);
 INCLUDE_SDATA("asm/nonmatchings/text_0013C510", D_0035BB04);
 
-INCLUDE_ASM("asm/nonmatchings/text_0013C510", func_0013C510);
-
+extern void func_0013CD68(s8 *arg0, s32 arg1);
+extern void func_0013CDD0(void *arg0);
+extern void func_0013CB60(void *arg0, s32 arg1);
+extern void func_0013CE28(void **arg0, void *arg1);
+extern s32 func_0013CC20(s8 *arg0);
+extern void func_0013CC68(s8 *arg0);
+extern s32 func_0013CCE8(char *arg0, s32 arg1, char *arg2);
+extern s32 func_0014FDF8();
+extern s32 func_0014FE00();
+extern s32 func_00131470(void *, s32);
+extern void func_0013D440(void **);
+extern s32 func_0012B540(void *, s32, s8, s32);
+extern void func_00131000(char *, void *);
 extern void func_0013C658(s8 *);
+
+/* ER-330: by hand. Store order C4 before C8 and B0, B4, B8 (the scheduler emits them as the game has). Names,
+   types and offsets are Unconfirmed readings. */
+void func_0013C510(void **arg0) {
+    char *p = (char *)arg0;
+    char *e;
+
+    *(s8 *)(p + 0xC) = 0;
+    *(void **)(p + 0xC4) = func_0013CD68;
+    *(void **)(p + 0xC8) = func_0013CD68;
+    *(void **)(p + 0xF8) = func_0013CDD0;
+    *(void **)(p + 0xC0) = func_0013CB60;
+    *(void **)(p + 0xCC) = func_0013CE28;
+    if (func_00131470(arg0, 0x16) != 0) {
+        e = *(char **)(p + 0xE8);
+        *(u8 *)(*(char **)(*(char **)arg0 + 0xFC) + 0x36) = *(u8 *)(*(char **)(*(char **)e + 0xFC) + 0x36);
+        *(f32 *)(p + 0x13C) = 3.1415927f;
+        *(void **)(p + 0xD0) = func_0014FDF8;
+        *(u16 *)(p + 0x6A) = *(u16 *)(*(char **)(p + 0xE8) + 0x6A);
+        *(void **)(p + 0xD4) = func_0014FE00;
+        *(void **)(p + 0xD8) = 0;
+        *(f32 *)(p + 0xE4) = 0.0f;
+    } else {
+        *(void **)(p + 0xD0) = func_0013CC20;
+        *(void **)(p + 0xD8) = func_0013CC68;
+        *(f32 *)(p + 0xE4) = 1000000.0f;
+        *(void **)(p + 0xD4) = func_0013CCE8;
+    }
+    func_0013D440(arg0);
+    *(u8 *)(*(char **)(*(char **)arg0 + 0xE0) + 0x308) = 1;
+    *(f32 *)(*(char **)arg0 + 0xB0) = 1.5f;
+    *(f32 *)(*(char **)arg0 + 0xB4) = 1.5f;
+    *(f32 *)(*(char **)arg0 + 0xB8) = 1.5f;
+    func_0012B540(*arg0, 1, 0, 0);
+    func_0012B540(*arg0, 0, 0, 0);
+    func_00131000(p, func_0013C658);
+}
+
 extern s32 func_00131140(char *, void *, void *, void *, void *, void *);
 void func_0013C750(void **arg0, char *arg1);
 extern void func_0013C6D8(s8 *);
@@ -44,7 +93,6 @@ void func_0013C6D8(s8 *arg0) {
     }
 }
 
-extern void func_00131000(char *, void *);
 extern s32 func_0012BA30(void *, s32, s32);
 extern s32 func_0012F9C0(void *, s32);
 extern int func_00130780(char *);
@@ -535,7 +583,6 @@ s32 func_0013D4A8(void **arg0) {
 }
 
 extern s32 func_0013D498(void *);
-extern s32 func_0012B540(void *, s32, s8, s32);
 
 /* ER-031 / ER-051: first C jump table in the files cut from S1's (docs/game_seams.md 9.10). Picks 10 for state 9,
    9 for states 8 and 10, else 8, from func_0013D498, and passes it to func_0012B540. The explicit cases 0 and 12
@@ -586,12 +633,10 @@ s32 func_0013D550(void **a0) {
     return v;
 }
 
-extern s32 func_0014FDF8();
 extern void func_0013D7D8(void **);
 extern void func_001501D8(void *);
 extern void func_0013D820(void);
 extern void func_0013D7A8(void *);
-extern void func_0013D440(void **);
 extern void func_0013D688(void **, void *);
 
 /* ER-286: from ER-188's m2c draft, the store order found by ordersearch (recipes 2.70); names, types and offsets are
