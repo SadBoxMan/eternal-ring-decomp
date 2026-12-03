@@ -294,7 +294,8 @@ typedef struct {
     float xE4;
     float xE8;
     float xEC;
-    char padF0[8];
+    char padF0[4];
+    float xF4;
     char *xF8;
     char *fc;
     u8 x100;
@@ -903,7 +904,210 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00109FD8);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010A530);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010AAA0);
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } T10AAA0; /* Unofficial: a 16-byte packet header */
+
+extern s32 D_0035B824;
+extern s32 D_0035B898;
+extern char *D_0035B920[2];
+extern const Vec4 D_00354140;
+extern const Vec4 D_00354170;
+extern float D_001F58F0[];
+extern s32 D_001F5910[][8];
+extern void func_00104478(s32 arg0, s32 arg1);
+extern void func_001119B8(void);
+extern void func_0010DC60(void *, void *, void *);
+extern void func_0010CAF0(void *arg0, char *arg1, float *arg2);
+extern void func_0010CD98(void *arg0, s32 arg1, s32 arg2);
+extern void func_001CA048(float *, float *, float);
+extern void func_001C9FB8(void *, void *);
+extern void func_001C9B78(void *, void *);
+extern void func_001C9EE8(float *, float *, char *);
+extern void func_001C9B38(void *);
+extern void func_001C9B88(void *, void *);
+extern void func_001C9C58(void *, void *, void *, void *, void *, void *);
+extern s32 func_001CEC80(s32, s32);
+
+/* ER-314: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): one 6-instruction block in the
+   packet loop (vertex from scratchpad and the colour vector into the packet). func_0010CAF0 (defined void below)
+   called as returning int (ruling 3.22, extended by LuciDin on Thu 3 Dec 2026 to a callee defined later in the file:
+   the first loop's test takes $v1). Drafted by a helper from the asm. The scratchpad pointer `o` is reused for
+   the packet loop's vertex; the GIF tag's constant word part `t` is its own local (as one expression gcc's fold
+   reassociates it and loop.c does not hoist it). Names, types and offsets are Unconfirmed readings. */
+void func_0010AAA0(char *arg0, s32 arg1) {
+    Vec4 a;
+    Vec4 b;
+    s32 pad[8]; /* unused: only sizes the stack frame (sp+0x20..0x3F, ruling 3.13) */
+    Vec4 c;
+    Vec4 d;
+    float m1[16];
+    float m2[16];
+    T10AAA0 tag2;
+    T10AAA0 tag1;
+    float m3[16];
+    s32 first;
+    s32 f;
+    s32 dy;
+    s32 i;
+    s32 k;
+    s32 j;
+    s32 n;
+    s32 x;
+    s32 cnt;
+    s32 fl;
+    s32 t;
+    float *v;
+    s32 *o;
+    char *p;
+    char *s;
+    char *idx;
+    char *pk;
+
+    a = D_00354140;
+    b = D_00354170;
+    f = 0x100000;
+    first = 1;
+    func_001119B8();
+    func_001CA048(a.v, D_001F58F0, 255.0f);
+    func_001C9FB8(&b, &a);
+    if (*(u8 *)(D_0035B8F0 + 0xE1) == 0) {
+        f = 0;
+    }
+    dy = -(D_001F5910[D_0035B824][3] << 4);
+    if (arg1 != 0) {
+        func_0010DC60(arg0, arg0 + 0xA0, arg0 + 0xB0);
+    }
+    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+        ((s32 (*)(void *, char *, float *))func_0010CAF0)(arg0, *(char **)(arg0 + 0xE0) + i * 0xA0, (float *)(*(char **)(arg0 + 0xE0) + i * 0xA0)); /* ruling 3.22 */
+    }
+    tag2.x8 = 0x412;
+    tag1.x0 = 0x8005;
+    c.v[3] = *(float *)(D_0035B8F0 + 0xC8);
+    tag1.x4 = 0x10004000;
+    tag1.x8 = 0xE;
+    d.v[3] = *(float *)(D_0035B8F0 + 0xCC);
+    tag1.xC = 0;
+    tag2.xC = 0;
+    func_0010CD98(arg0, (s32)m1, (s32)m2);
+    func_001C9B78(&c, &d);
+    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+        o = (s32 *)0x70000000;
+        p = *(char **)(arg0 + 8) + i * 0x50;
+        n = *(u16 *)(p + 0x38);
+        v = *(float **)(p + 0x3C);
+        func_001C9EE8(m3, (float *)(arg0 + 0x10), *(char **)(arg0 + 0xE0) + i * 0xA0);
+        m3[14] = 65536.0f;
+        func_001C9B38(m3);
+        for (k = n / 3 - 1; k != -1; k--) {
+            func_001C9C58(o, o + 4, o + 8, v, v + 4, v + 8);
+            o[1] += dy;
+            o[5] += dy;
+            o[9] += dy;
+            o[3] = 8192.0f - (v[0] * v[0] + v[1] * v[1]) * 0.125f;
+            o[7] = 8192.0f - (v[4] * v[4] + v[5] * v[5]) * 0.125f;
+            o[11] = 8192.0f - (v[8] * v[8] + v[9] * v[9]) * 0.125f;
+            if (o[3] < 0) {
+                o[3] = 0;
+            } else if (o[3] > 0xFF0) {
+                o[3] = 0xFF0;
+            }
+            x = o[3];
+            if ((u32)o[2] > 0xFFFFFF || ((o[0] | o[1]) & 0xFFFF0000)) {
+                x |= 0x8000;
+            }
+            o[3] = x;
+            if (o[7] < 0) {
+                o[7] = 0;
+            } else if (o[7] > 0xFF0) {
+                o[7] = 0xFF0;
+            }
+            x = o[7];
+            if ((u32)o[6] > 0xFFFFFF || ((o[4] | o[5]) & 0xFFFF0000)) {
+                x |= 0x8000;
+            }
+            o[7] = x;
+            if (o[11] < 0) {
+                o[11] = 0;
+            } else if (o[11] > 0xFF0) {
+                o[11] = 0xFF0;
+            }
+            x = o[11];
+            if ((u32)o[10] > 0xFFFFFF || ((o[8] | o[9]) & 0xFFFF0000)) {
+                x |= 0x8000;
+            }
+            o[11] = x;
+            v += 12;
+            o += 12;
+        }
+        for (k = n % 3 - 1; k != -1; k--) {
+            func_001C9B88(o, v);
+            o[3] = 8192.0f - (v[0] * v[0] + v[1] * v[1]) * 0.125f;
+            if (o[3] < 0) {
+                o[3] = 0;
+            } else if (o[3] > 0xFF0) {
+                o[3] = 0xFF0;
+            }
+            if ((u32)o[2] > 0xFFFFFF || ((o[0] | o[1]) & 0xFFFF0000)) {
+                o[3] |= 0x8000;
+            }
+            o += 4;
+            v += 4;
+        }
+        cnt = *(u16 *)(p + 0x30);
+        s = *(char **)(p + 0x34);
+        do {
+            fl = 0;
+            idx = s + 0x20;
+            pk = D_0035B920[D_0035B898];
+            j = *(u16 *)s;
+            tag2.x0 = j | 0x8000;
+            *(T10AAA0 *)pk = tag1;
+            pk += 0x10;
+            ((s64 *)pk)[2] = *(s64 *)(s + 8);
+            ((s64 *)pk)[3] = 6;
+            ((s64 *)pk)[0] = *(s64 *)(s + 0x18);
+            ((s64 *)pk)[1] = 0x14;
+            ((s64 *)pk)[5] = 8;
+            ((s64 *)pk)[4] = 0;
+            t = f | 0x30004000;
+            tag2.x4 = ((*(u16 *)(s + 6) & 0x7FF) << 15) | t;
+            pk += 0x30;
+            ((s64 *)pk)[0] = 4;
+            ((s64 *)pk)[1] = 0x1C;
+            ((s64 *)pk)[2] = *(s64 *)(s + 8);
+            ((s64 *)pk)[3] = 0x16;
+            pk += 0x20;
+            *(T10AAA0 *)pk = tag2;
+            pk += 0x10;
+            do {
+                o = (s32 *)0x70000000 + *(u16 *)idx * 4;
+                __asm__ __volatile__(
+                    "lqc2 $vf16, 0x0(%1)\n"
+                    "lqc2 $vf17, 0x0(%2)\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "sqc2 $vf16, 0x20(%0)\n"
+                    "sqc2 $vf17, 0x10(%0)\n"
+                    : : "r"(pk), "r"(o), "r"(&b));
+                fl = ((fl << 1) & 7) | ((o[3] & 0x8000) >> 15);
+                if (fl != 0) {
+                    *(s32 *)(pk + 0x2C) |= 0x8000;
+                }
+                *(float *)(pk + 8) = 1.0f;
+                *(s64 *)pk = *(s64 *)(idx + 8);
+                *(s32 *)(pk + 0x1C) = 0x80;
+                idx += 0x20;
+                pk += 0x30;
+            } while (--j != 0);
+            s = idx;
+            if (first != 0) {
+                first = 0;
+                func_001CEC80(0, 0);
+            }
+            func_00104478((s32)D_0035B920[D_0035B898], (pk - D_0035B920[D_0035B898]) >> 4);
+            D_0035B898 = D_0035B898 == 0;
+        } while (--cnt != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010B188);
 
@@ -978,7 +1182,6 @@ void func_0010CAF0(void *arg0, char *arg1, float *arg2) {
     func_001D7588(arg2, arg2, arg1 + 0x40);
 }
 
-extern void func_001C9EE8(float *, float *, char *);
 
 /* ER-189: early exit first (recipes 2.43); the else path keeps its own float local (the game gives each path its own
    registers and literals). Names, types and offsets are Unconfirmed readings. */
@@ -1042,7 +1245,6 @@ void func_0010CD98(void *arg0, s32 arg1, s32 arg2) {
 
 extern void func_001CA018(void *, void *, void *);
 extern void func_001CA0C0(void *, void *);
-extern void func_001CA048(float *, float *, float);
 extern void func_001C9FE8(void *, void *, void *);
 extern void func_001C9B18(void *, void *);
 extern f32 D_0035B948[];
@@ -1246,7 +1448,6 @@ void func_0010E350(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00108A18(sp, &sp[4], (void *)0x21234000);
 }
 
-extern s32 func_001CEC80(s32, s32);
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
    Names, types and offsets are Unconfirmed readings. */
@@ -1280,9 +1481,247 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E690);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010EC20);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F1A0);
+/* ER-314: a 128-bit word, as Sony's eetypes.h spells u_long128: ruling 3.28 (LuciDin, Thu 3 Dec 2026). Unofficial name. */
+typedef unsigned int T10F1A0Q __attribute__((mode(TI)));
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F488);
+typedef struct {
+    u64 NLOOP : 15;
+    u64 EOP : 1;
+    u64 pad16 : 16;
+    u64 id : 14;
+    u64 PRE : 1;
+    u64 PRIM : 11;
+    u64 FLG : 2;
+    u64 NREG : 4;
+    u64 REGS0 : 4;
+    u64 REGS1 : 4;
+    u64 REGS2 : 4;
+    u64 REGS3 : 4;
+    u64 REGS4 : 4;
+    u64 REGS5 : 4;
+    u64 REGS6 : 4;
+    u64 REGS7 : 4;
+    u64 REGS8 : 4;
+    u64 REGS9 : 4;
+    u64 REGS10 : 4;
+    u64 REGS11 : 4;
+    u64 REGS12 : 4;
+    u64 REGS13 : 4;
+    u64 REGS14 : 4;
+    u64 REGS15 : 4;
+} T10F1A0Tag; /* Unofficial: GIFtag fields as the GS manual lays them out; only NLOOP, EOP, NREG, REGS0 are used */
+
+typedef struct {
+    u32 d[2];
+    u32 a[2];
+} T10F1A0Ad; /* Unofficial: one A+D pair, data words then register address words */
+
+typedef union {
+    T10F1A0Q q;
+    T10F1A0Tag t;
+} T10F1A0U; /* Unofficial: the GIF tag as one 128-bit word or its fields */
+
+typedef struct {
+    T10F1A0U tag;
+    T10F1A0Ad ad[32];
+} T10F1A0Pk; /* Unofficial: the packet, 0x210 bytes */
+
+extern 
+
+/* ER-314: by a helper from the asm; a GIF A+D packet built on the stack (the tag, then 19 register / data pairs
+   written high word first), sent through the GIF DMA channel. The tag cleared as one 128-bit word (ruling 3.28),
+   hardware registers ruling 3.16. Names, types and offsets are Unconfirmed readings. */
+void func_001D03E0(s32);
+
+void func_0010F1A0(void) {
+    T10F1A0Pk pk;
+
+    pk.tag.q = 0;
+    pk.tag.t.NLOOP = 0x13;
+    pk.tag.t.EOP = 1;
+    pk.tag.t.NREG = 1;
+    pk.tag.t.REGS0 = 0xE;
+    pk.ad[0].a[1] = 0;
+    pk.ad[0].a[0] = 0x1A;
+    pk.ad[0].d[1] = 0x0;
+    pk.ad[0].d[0] = 0x1;
+    pk.ad[1].a[1] = 0;
+    pk.ad[1].a[0] = 0x4C;
+    pk.ad[1].d[1] = 0x0;
+    pk.ad[1].d[0] = 0xA0000;
+    pk.ad[2].a[1] = 0;
+    pk.ad[2].a[0] = 0x47;
+    pk.ad[2].d[1] = 0x0;
+    pk.ad[2].d[0] = 0x0;
+    pk.ad[3].a[1] = 0;
+    pk.ad[3].a[0] = 0x40;
+    pk.ad[3].d[1] = 0xDF0000;
+    pk.ad[3].d[0] = 0x27F0000;
+    pk.ad[4].a[1] = 0;
+    pk.ad[4].a[0] = 0x42;
+    pk.ad[4].d[1] = 0x30;
+    pk.ad[4].d[0] = 0x64;
+    pk.ad[5].a[1] = 0;
+    pk.ad[5].a[0] = 0x8;
+    pk.ad[5].d[1] = 0x0;
+    pk.ad[5].d[0] = 0x5;
+    pk.ad[6].a[1] = 0;
+    pk.ad[6].a[0] = 0x18;
+    pk.ad[6].d[1] = 0x0;
+    pk.ad[6].d[0] = 0x0;
+    pk.ad[7].a[1] = 0;
+    pk.ad[7].a[0] = 0x46;
+    pk.ad[7].d[1] = 0x0;
+    pk.ad[7].d[0] = 0x1;
+    pk.ad[8].a[1] = 0;
+    pk.ad[8].a[0] = 0x49;
+    pk.ad[8].d[1] = 0x0;
+    pk.ad[8].d[0] = 0x0;
+    pk.ad[9].a[1] = 0;
+    pk.ad[9].a[0] = 0x6;
+    pk.ad[9].d[1] = 0x6;
+    pk.ad[9].d[0] = 0xA80288C0;
+    pk.ad[10].a[1] = 0;
+    pk.ad[10].a[0] = 0x14;
+    pk.ad[10].d[1] = 0x0;
+    pk.ad[10].d[0] = 0x60;
+    pk.ad[11].a[1] = 0;
+    pk.ad[11].a[0] = 0x3B;
+    pk.ad[11].d[1] = 0x80;
+    pk.ad[11].d[0] = 0x80;
+    pk.ad[12].a[1] = 0;
+    pk.ad[12].a[0] = 0x1;
+    pk.ad[12].d[1] = 0x3F800000;
+    pk.ad[12].d[0] = 0x80808080;
+    pk.ad[13].a[1] = 0;
+    pk.ad[13].a[0] = 0x0;
+    pk.ad[13].d[1] = 0x0;
+    pk.ad[13].d[0] = 0x15E;
+    pk.ad[14].a[1] = 0;
+    pk.ad[14].a[0] = 0x3;
+    pk.ad[14].d[1] = 0x0;
+    pk.ad[14].d[0] = 0x100000;
+    pk.ad[15].a[1] = 0;
+    pk.ad[15].a[0] = 0x4;
+    pk.ad[15].d[1] = 0x1;
+    pk.ad[15].d[0] = 0x0;
+    pk.ad[16].a[1] = 0;
+    pk.ad[16].a[0] = 0x3;
+    pk.ad[16].d[1] = 0x0;
+    pk.ad[16].d[0] = 0xE102800;
+    pk.ad[17].a[1] = 0;
+    pk.ad[17].a[0] = 0x4;
+    pk.ad[17].d[1] = 0x0;
+    pk.ad[17].d[0] = 0xE002800;
+    pk.ad[18].a[1] = 0;
+    pk.ad[18].a[0] = 0x3F;
+    pk.ad[18].d[1] = 0x0;
+    pk.ad[18].d[0] = 0x0;
+    func_001D03E0(0);
+    *(volatile s32 *)0x1000A020 = (s32)pk.tag.t.NLOOP + 1; /* ruling 3.16 */
+    *(volatile s32 *)0x1000A010 = (s32)&pk & 0x0FFFFFFF; /* ruling 3.16 */
+    func_001D03E0(0);
+    *(volatile s32 *)0x1000A000 = 0x101; /* ruling 3.16 */
+    while (*(volatile s32 *)0x1000A000 & 0x100) { /* ruling 3.16 */
+    }
+}
+
+/* ER-314: by a helper from the asm; a GIF A+D packet built on the stack (the tag, then 19 register / data pairs
+   written high word first), sent through the GIF DMA channel. The tag cleared as one 128-bit word (ruling 3.28),
+   hardware registers ruling 3.16. Names, types and offsets are Unconfirmed readings. */
+
+void func_0010F488(void) {
+    T10F1A0Pk pk;
+
+    pk.tag.q = 0;
+    pk.tag.t.NLOOP = 0x13;
+    pk.tag.t.EOP = 1;
+    pk.tag.t.NREG = 1;
+    pk.tag.t.REGS0 = 0xE;
+    pk.ad[0].a[1] = 0;
+    pk.ad[0].a[0] = 0x1A;
+    pk.ad[0].d[1] = 0x0;
+    pk.ad[0].d[0] = 0x1;
+    pk.ad[1].a[1] = 0;
+    pk.ad[1].a[0] = 0x4C;
+    pk.ad[1].d[1] = 0x0;
+    pk.ad[1].d[0] = 0xA0046;
+    pk.ad[2].a[1] = 0;
+    pk.ad[2].a[0] = 0x47;
+    pk.ad[2].d[1] = 0x0;
+    pk.ad[2].d[0] = 0x0;
+    pk.ad[3].a[1] = 0;
+    pk.ad[3].a[0] = 0x40;
+    pk.ad[3].d[1] = 0xDF0000;
+    pk.ad[3].d[0] = 0x27F0000;
+    pk.ad[4].a[1] = 0;
+    pk.ad[4].a[0] = 0x42;
+    pk.ad[4].d[1] = 0x30;
+    pk.ad[4].d[0] = 0x64;
+    pk.ad[5].a[1] = 0;
+    pk.ad[5].a[0] = 0x8;
+    pk.ad[5].d[1] = 0x0;
+    pk.ad[5].d[0] = 0x5;
+    pk.ad[6].a[1] = 0;
+    pk.ad[6].a[0] = 0x18;
+    pk.ad[6].d[1] = 0x0;
+    pk.ad[6].d[0] = 0x0;
+    pk.ad[7].a[1] = 0;
+    pk.ad[7].a[0] = 0x46;
+    pk.ad[7].d[1] = 0x0;
+    pk.ad[7].d[0] = 0x1;
+    pk.ad[8].a[1] = 0;
+    pk.ad[8].a[0] = 0x49;
+    pk.ad[8].d[1] = 0x0;
+    pk.ad[8].d[0] = 0x0;
+    pk.ad[9].a[1] = 0;
+    pk.ad[9].a[0] = 0x6;
+    pk.ad[9].d[1] = 0x6;
+    pk.ad[9].d[0] = 0xA8028000;
+    pk.ad[10].a[1] = 0;
+    pk.ad[10].a[0] = 0x14;
+    pk.ad[10].d[1] = 0x0;
+    pk.ad[10].d[0] = 0x60;
+    pk.ad[11].a[1] = 0;
+    pk.ad[11].a[0] = 0x3B;
+    pk.ad[11].d[1] = 0x80;
+    pk.ad[11].d[0] = 0x80;
+    pk.ad[12].a[1] = 0;
+    pk.ad[12].a[0] = 0x1;
+    pk.ad[12].d[1] = 0x3F800000;
+    pk.ad[12].d[0] = 0x80808080;
+    pk.ad[13].a[1] = 0;
+    pk.ad[13].a[0] = 0x0;
+    pk.ad[13].d[1] = 0x0;
+    pk.ad[13].d[0] = 0x15E;
+    pk.ad[14].a[1] = 0;
+    pk.ad[14].a[0] = 0x3;
+    pk.ad[14].d[1] = 0x0;
+    pk.ad[14].d[0] = 0x0;
+    pk.ad[15].a[1] = 0;
+    pk.ad[15].a[0] = 0x4;
+    pk.ad[15].d[1] = 0x1;
+    pk.ad[15].d[0] = 0x0;
+    pk.ad[16].a[1] = 0;
+    pk.ad[16].a[0] = 0x3;
+    pk.ad[16].d[1] = 0x0;
+    pk.ad[16].d[0] = 0xE002800;
+    pk.ad[17].a[1] = 0;
+    pk.ad[17].a[0] = 0x4;
+    pk.ad[17].d[1] = 0x0;
+    pk.ad[17].d[0] = 0xE002800;
+    pk.ad[18].a[1] = 0;
+    pk.ad[18].a[0] = 0x3F;
+    pk.ad[18].d[1] = 0x0;
+    pk.ad[18].d[0] = 0x0;
+    func_001D03E0(0);
+    *(volatile s32 *)0x1000A020 = (s32)pk.tag.t.NLOOP + 1; /* ruling 3.16 */
+    *(volatile s32 *)0x1000A010 = (s32)&pk & 0x0FFFFFFF; /* ruling 3.16 */
+    func_001D03E0(0);
+    *(volatile s32 *)0x1000A000 = 0x101; /* ruling 3.16 */
+    while (*(volatile s32 *)0x1000A000 & 0x100) { /* ruling 3.16 */
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F768);
 
@@ -1290,8 +1729,6 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F898);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F9C8);
 
-extern void func_001C9B38(void *);
-extern void func_001C9B88(void *, void *);
 
 /* ER-308: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): one block for the run in
    the loop (transform three vectors by vf1-vf4 and divide by w into the scratchpad, as func_001C9D00),
@@ -2208,7 +2645,7 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00117630);
 
 /* ER-196: three bytes of D_001FF890 at 0x294-0x297 read through a struct type (recipes 2.45: the game rebuilds the
    global's address after the loop; a byte-offset cast folds the offset). T890 and its field names are Unofficial. */
-typedef struct { char pad[0x294]; u8 x294[3]; u8 x297; } T890;
+typedef struct { char pad[0x288]; s32 x288; char pad28C[8]; u8 x294[3]; u8 x297; } T890; /* x288: ER-314 (func_001245A8) */
 
 /* ER-196: by hand from the m2c draft: shift three bytes down one place and clear the last; names, types and offsets
    are Unconfirmed readings. */
@@ -3387,7 +3824,240 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00123DF8);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00124370);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001245A8);
+/* ER-314: the loop-C angle wrap as a static inline helper (Unofficial name; drafted by a helper,
+   placed on LuciDin's go in the ER-314 session, Thu 3 Dec 2026).
+   Its argument and return copies give loop C 62 real insns in loop.c's second pass, so -50.0f is hoisted and
+   &D_001FF340 is not, as in the game. */
+static inline float inline_001245A8(float d) {
+    if (3.1415927f < d) {
+        d -= 6.2831855f;
+    }
+    if (d < -3.1415927f) {
+        d += 6.2831855f;
+    }
+    return d;
+}
+
+extern char *D_0035B8A8;
+extern char *D_0035B8A4;
+extern char *D_0035B8AC;
+extern const Vec4 D_00354380;
+extern int func_00123BA8(float *a0, float *a1, float r);
+extern void func_00123DF8(void *, void *, void *, float, float, float);
+extern float func_00111548(float *, float *);
+
+
+/* ER-314: from ER-308's draft (VU0 loop: one block, ruling 3.3, recipes 2.74 / 2.77) and two helpers' rounds:
+   loop C reads D_001FF890 + 0x288 through a struct type (its base becomes a loop-hoisted temporary, recipe 2.45),
+   and its angle wrap goes through inline_001245A8 (loop.c's move threshold, recipes 2.78). The scratchpad through a
+   pointer local (2.77). Names, types and offsets are Unconfirmed readings. */
+void func_001245A8(void) {
+    Vec4 p;
+    Vec4 c;
+    float m[4][4];
+    float a;
+    float ry;
+    float d;
+    float best;
+    float lim;
+    float dy;
+    s32 cntA;
+    s32 cntB;
+    s32 cntC;
+    s32 side;
+    s32 i;
+    s32 k;
+    s32 j;
+    char *obj;
+    char *fc;
+    char *fc2;
+    char *mesh;
+    char *src;
+    char *dst;
+    char *strip;
+    char *v;
+    char *t;
+    u16 fl;
+    s32 *sp = (s32 *)0x70000000;
+
+    a = 3.1415927f - D_001FF340[5];
+    side = D_001FFAA9[0];
+    c = D_00354380;
+    best = D_001FF390.xF4;
+    lim = best;
+    ry = D_001FF340[4];
+    if (3.1415927f < a) {
+        a -= 6.2831855f;
+    }
+    if (a < -3.1415927f) {
+        a += 6.2831855f;
+    }
+    func_001D7778(m[0], D_001F5780, ry);
+    func_001D7820(m[0], m[0], -a);
+    func_001C9B18(p.v, D_001FF340);
+    func_001C9F60(c.v, m, c.v);
+    cntB = *(u16 *)(D_0035B8F0 + 2);
+    cntA = *(u16 *)(D_0035B8F0 + 4);
+    cntC = *(u16 *)(D_0035B8F0 + 6);
+    obj = D_0035B8A8;
+    for (i = 0; i < cntA; i++, obj += 0x180) {
+        fc = *(char **)(obj + 0xFC);
+        if (*(u16 *)(fc + 0x6C) == 0) {
+            continue;
+        }
+        fl = *(u16 *)(obj + 2);
+        if (fl & 4) {
+            continue;
+        }
+        if (fl & 1) {
+            continue;
+        }
+        if (!(fl & 0x100)) {
+            if (fl & 2) {
+                continue;
+            }
+        }
+        if ((*(u16 *)(fc + 0x34) & 1) != side) {
+            continue;
+        }
+        if (func_00123BA8((float *)obj, p.v, lim + *(float *)(obj + 0x114))) {
+            continue;
+        }
+        sp[4] = 0;
+        func_00123DF8(obj + 0x90, p.v, c.v, *(float *)(obj + 0x114), *(float *)(obj + 0x118), best);
+        if (sp[4] != 0) {
+            best = *(float *)&sp[5];
+            D_001FF390.xF8 = obj;
+        }
+    }
+    obj = D_0035B8A4;
+    for (i = 0; i < cntB; i++, obj += 0x180) {
+        fc = *(char **)(obj + 0xFC);
+        if (*(u16 *)(fc + 0x6C) == 0) {
+            continue;
+        }
+        fl = *(u16 *)(obj + 2);
+        if (fl & 1) {
+            continue;
+        }
+        if (fl & 2) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        if (mesh == NULL) {
+            continue;
+        }
+        if ((*(u16 *)(fc + 0x34) & 1) != side) {
+            continue;
+        }
+        if (func_00123BA8((float *)obj, p.v, lim + *(float *)(mesh + 0x10))) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        k = *(s32 *)(mesh + 0xC);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        do {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        } while (--k != 0);
+        strip = *(char **)(mesh + 4);
+        k = *(s32 *)mesh;
+        while (--k != -1) {
+            v = strip + 0x20;
+            for (j = *(u16 *)strip - 3; j != -1; j--) {
+                sp[4] = 0;
+                func_00123708(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, c.v, best);
+                if (sp[4] != 0) {
+                    best = *(float *)&sp[5];
+                    D_001FF390.xF8 = obj;
+                }
+                v += 0x10;
+            }
+            strip = v + 0x20;
+        }
+    }
+    best = D_001FF390.xE0 + 50.0f;
+    obj = D_0035B8AC;
+    for (i = 0; i < cntC; i++, obj += 0x180) {
+        if (*(u16 *)(obj + 2) & 1) {
+            continue;
+        }
+        fc2 = *(char **)(obj + 0xFC);
+        if ((*(u16 *)(fc2 + 0x34) & 1) != side) {
+            continue;
+        }
+        if (*(u8 *)(fc2 + 0x3D) != 0 && !(((T890 *)D_001FF890)->x288 & 0x1000)) {
+            continue;
+        }
+        if (!(func_001114E8(p.v, (float *)(obj + 0x90)) < D_001FF390.xF4)) {
+            continue;
+        }
+        dy = D_001FF390.xE4 - *(float *)(obj + 0x94);
+        if (!(-50.0f < dy)) {
+            continue;
+        }
+        if (!(dy < best)) {
+            continue;
+        }
+        d = inline_001245A8(func_00111548(p.v, (float *)(obj + 0x90)) - D_001FF340[5]);
+        if (!(0.0f < d)) {
+            d = -d;
+        }
+        if (d < 1.0f) {
+            D_001FF390.bits[0x20] = i;
+            D_001FF390.xF8 = obj;
+        }
+    }
+    if (D_001FF390.bits[0x21] != 0xFF) {
+        t = (char *)D_00210F30;
+        for (i = 0; i < 0x80; i++, t += 0x30) {
+            if (*(u16 *)(t + 8) == 0) {
+                continue;
+            }
+            obj = *(char **)t;
+            if (!(func_001114E8(p.v, (float *)(obj + 0x90)) < D_001FF390.xF4)) {
+                continue;
+            }
+            dy = D_001FF390.xE4 - *(float *)(obj + 0x94);
+            if (!(-20.0f < dy)) {
+                continue;
+            }
+            if (!(dy < best)) {
+                continue;
+            }
+            d = func_00111548(p.v, (float *)(obj + 0x90)) - D_001FF340[5];
+            if (3.1415927f < d) {
+                d -= 6.2831855f;
+            }
+            if (d < -3.1415927f) {
+                d += 6.2831855f;
+            }
+            if (!(0.0f < d)) {
+                d = -d;
+            }
+            if (d < 1.0f) {
+                D_001FF390.xF8 = obj;
+                D_001FF390.bits[0x21] = 1;
+                D_001FF390.bits[0x20] = i;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00124BE8);
 
@@ -3500,7 +4170,6 @@ void func_00125A38(void) {
     func_00115700(p, *(void **)(p + 0xEC), &v);
 }
 
-extern char *D_0035B8A8;
 
 /* ER-188: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00125AF0(void) {
@@ -3678,7 +4347,6 @@ void func_00126190(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00126250);
 
-extern s32 D_0035B824;
 extern void (*D_0032F210[])(void);
 extern f32 D_002059F0[];
 extern void func_0012AA70(s16);
@@ -3798,7 +4466,6 @@ void func_00126968(void) {
 void func_001269A0(void) {
 }
 
-extern char *D_0035B8A4;
 
 /* ER-301: by hand from the m2c draft: the angle at 0xA8 stepped and wrapped into [-pi, pi]; the reread after the first
    wrap in its own local (the game keeps it in another register). Names, types and offsets are Unconfirmed readings. */
@@ -5066,7 +5733,49 @@ void func_0012DB88(char *arg0, f32 *arg1, f32 *arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012DC10);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012DDA0);
+extern f32 D_0032F530[];
+
+/* ER-314: by a helper. The body is a static inline helper (Unofficial name, LuciDin's go in the ER-314 session,
+   Thu 3 Dec 2026): gcc puts an inlined function's frame in a stack temp addressed through one pseudo, which gives
+   the game's &m in $s3 and every other helper local rebuilt per call; the outer c[4][4] (rows 0-2 used, row 3 the
+   untouched 0x30-0x3F) is passed in by pointer. The record addresses are integer sums (base as s32: the game's
+   addu operand order). Names, types and offsets are Unconfirmed readings. */
+static inline void inline_0012DDA0(void *arg0, s32 arg1, s32 arg2, void *arg3, f32 *arg4, f32 (*c)[4]) {
+    f32 m[4][4];
+    f32 t[4];
+    f32 pad[4]; /* ruling 3.13: frame-sizing local */
+    f32 d[4];
+    f32 e[4];
+    f32 *p;
+
+    p = (f32 *)(arg2 * 0xA0 + *(s32 *)((char *)arg0 + 0xE0));
+    func_001C9F60(t, p, (void *)(arg1 * 0xA0 + *(s32 *)((char *)arg0 + 0xE0) + 0x40));
+    func_0012EAF8(m, (f32 (*)[4])p);
+    func_001CA018(d, t, arg3);
+    func_001C9F60(c[2], m, d);
+    if (arg4 != NULL) {
+        func_0012D600(c[2], c[2], arg4[0], arg4[1], arg4[2], arg4[3]);
+    }
+    func_001CA0C0(c[2], c[2]);
+    d[0] = 0.0f;
+    d[1] = 1.0f;
+    d[2] = 0.0f;
+    d[3] = 0.0f;
+    func_001C9F60(d, m, D_0032F530);
+    func_001CA048(e, c[2], c[2][0] * d[0] + c[2][1] * d[1] + c[2][2] * d[2]);
+    func_001CA018(c[1], d, e);
+    func_001CA0C0(c[1], c[1]);
+}
+
+extern void func_0012F160(s8 *arg0, f32 *arg1, f32 fparg0);
+
+void func_0012DDA0(void *arg0, s32 arg1, s32 arg2, void *arg3, f32 *arg4, f32 arg5) {
+    f32 c[4][4];
+
+    inline_0012DDA0(arg0, arg1, arg2, arg3, arg4, c);
+    func_001CA078(c[0], c[1], c[2]);
+    func_0012F160((s8 *)(*(char **)((char *)arg0 + 0xE0) + arg1 * 0xA0 + 0x50), c[0], arg5);
+}
 
 extern void func_0012DDA0(void *, s32, s32, void *, f32 *, f32);
 

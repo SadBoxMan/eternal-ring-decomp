@@ -101,15 +101,111 @@ void func_0013A888(s8 *arg0) {
     func_001C9FE8(o + 0x90, o + 0x90, arg0 + 0x90);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013AA28);
-
-INCLUDE_RODATA("asm/nonmatchings/text_0013A410", D_00354800);
-extern int func_0012E568(int, int);
 extern void func_00130CE0(char *, float);
+extern void func_0013AFC8(s8 *, void *);
+extern s32 func_0012F938(void *, s32);
+extern s32 func_0012F7E0(void *, s32, s32);
+extern void func_001C9B18(void *, void *);
+void func_0013AD40(s8 *arg0, void *arg1);
+void func_0013B370(void *arg0);
+extern s32 D_0035B828;
+extern s32 D_0035B82C;
+extern f32 D_0035BA90;
+extern f32 D_0035BA94;
+extern f32 D_0035BA98;
+extern const f32 D_0035BA9C;
+extern const f32 D_0035BAA0;
+
+static inline float maxf(float a, float b)
+{
+    return (b < a) ? a : b;
+}
+
+/* ER-292 (from ER-222 / ER-290 drafts): case 2 reuses the one float temporary `v`, first for the sum and then
+   for D_0035BA9C. Set in two blocks, `v` is a global pseudo: global-alloc gives it $f2 for both, and the
+   D_0035BA9C load stays ahead of the 0x54 load with the game's registers (recipes 2.80). The double literal
+   128.599 replaces the .rodata double D_00354800 (ruling 3.10). Names, types and offsets are Unconfirmed
+   readings; `maxf`, `v`, `q`, `m` are Unofficial. */
+void func_0013AA28(char *a0, char *a1)
+{
+    float v;
+    char *q;
+
+    *(s32 *)(a0 + 0x48) = 0;
+    func_00130CE0(a0, 30.0f);
+    switch (*(s16 *)(a0 + 0x6E)) {
+    case 0:
+        *(f32 *)(a0 + 0x30) = 0.0f;
+        *(s16 *)(a0 + 0x6E) = 1;
+    case 1:
+        *(f32 *)(a0 + 0x30) = maxf(*(f32 *)(a0 + 0x30) + D_0035BA94, D_0035BA98);
+        if (func_0012F8C8((s8 *)a0, 9, *(s16 *)(a0 + 0x6C), 0x14, 0, 0.2f) != 0 && func_0012F938(a1, 9) != 0) {
+            func_0012F7E0(a1, 0xA, 0);
+            *(f32 *)(a1 + 0x94) += 128.599;
+            *(s16 *)(a0 + 0x6E) = 2;
+            *(s16 *)(a0 + 0x6C) = 0;
+        }
+        break;
+    case 2:
+        *(u8 *)(a1 + 0x147) &= 0xFE;
+        v = *(f32 *)(a0 + 0x30) + D_0035BA94;
+        *(f32 *)(a0 + 0x30) = maxf(v, D_0035BA98);
+        v = D_0035BA9C;
+        if (*(f32 *)(a1 + 0x94) >= *(f32 *)(a0 + 0x54) - v) {
+            func_0012F7E0(a1, 0xA, 0);
+            *(s16 *)(a0 + 0x6E) = 3;
+        }
+        break;
+    case 3:
+        {
+            float m = maxf(*(f32 *)(a0 + 0x30) + D_0035BA94, D_0035BA98);
+            q = *(char **)(a1 + 0xE0);
+            *(f32 *)(a0 + 0x30) = m;
+        }
+        if (*(u16 *)(q + 0x4EC) >= 0x3D) {
+            *(s16 *)(a0 + 0x6E) = 4;
+            *(f32 *)(a0 + 0x30) -= D_0035BAA0;
+        }
+        break;
+    case 4:
+        *(f32 *)(a0 + 0x30) = maxf(*(f32 *)(a0 + 0x30) + D_0035BA94, D_0035BA98);
+        if (*(f32 *)(a0 + 0x54) <= *(f32 *)(a1 + 0x94)) {
+            *(f32 *)(a0 + 0x4C) = 0.0f;
+            *(f32 *)(a0 + 0x30) = 0.0f;
+            *(s16 *)(a0 + 0x6C) = 0;
+            *(s16 *)(a0 + 0x6E) = 5;
+            func_0013B370(a0);
+        }
+        break;
+    case 5:
+        if (func_0012F8C8((s8 *)a0, 0xB, *(s16 *)(a0 + 0x6C), 4, 0, 0.2f) != 0 && func_0012F938(a1, 0xB) != 0) {
+            func_00131000(a0, func_0013AD40);
+        }
+        break;
+    case 6:
+        if (D_0035B828 & D_0035B82C & 0x2000) {
+            func_001C9B18(a1 + 0x90, a0 + 0x80);
+            func_00131000(a0, func_0013A490);
+        }
+        break;
+    case 7:
+        if (D_0035B828 & D_0035B82C & 0x2000) {
+            func_00131000(a0, func_0013AFC8);
+        }
+        break;
+    }
+    *(f32 *)(a0 + 0x4C) *= D_0035BA90;
+    func_00130848(a0, *(f32 *)(a0 + 0x4C));
+    func_001C9FE8(a1 + 0x90, a1 + 0x90, a0 + 0x90);
+    if (*(s16 *)(a0 + 0x6E) < 5) {
+        *(f32 *)(a1 + 0x94) += *(f32 *)(a0 + 0x30);
+    }
+}
+
+extern int func_0012E568(int, int);
 extern int func_00130780(char *);
 extern void func_0013AEA0(s8 *, s32);
 extern int func_00131020(char *, int, void *, void *);
-extern void func_0013AFC8(s8 *, void *);
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_0013AD40(s8 *arg0, void *arg1) {
@@ -149,7 +245,6 @@ void func_0013AD40(s8 *arg0, void *arg1) {
 }
 
 extern void *func_0012C360(void *, s32, s32, s32, void *);
-extern s32 func_0012F938(void *, s32);
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the u16 counter updated then tested as
    s16; an explicit return at the end keeps the last call a sibling call. Names, types and offsets are Unconfirmed
@@ -192,7 +287,6 @@ void func_0013AEA0(s8 *arg0, s32 arg1) {
 extern f32 D_0035BAA4;
 extern f32 D_0035BAA8;
 extern f32 D_0035BAAC;
-extern s32 func_0012F7E0(void *, s32, s32);
 
 /* ER-289 (ER-106 add-on): ER-106's m2c draft with every field access in index form, ((T *)p)[off / sizeof(T)],
    which alias analysis takes as in-struct (docs/toolchain.md 5.2); the cast form is 22 words off. Names, types and
