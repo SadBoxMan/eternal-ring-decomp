@@ -5501,7 +5501,49 @@ void func_0012DB88(char *arg0, f32 *arg1, f32 *arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012DC10);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012DDA0);
+extern f32 D_0032F530[];
+
+/* ER-314: by a helper. The body is a static inline helper (Unofficial name, LuciDin's go in the ER-314 session,
+   Thu 3 Dec 2026): gcc puts an inlined function's frame in a stack temp addressed through one pseudo, which gives
+   the game's &m in $s3 and every other helper local rebuilt per call; the outer c[4][4] (rows 0-2 used, row 3 the
+   untouched 0x30-0x3F) is passed in by pointer. The record addresses are integer sums (base as s32: the game's
+   addu operand order). Names, types and offsets are Unconfirmed readings. */
+static inline void inline_0012DDA0(void *arg0, s32 arg1, s32 arg2, void *arg3, f32 *arg4, f32 (*c)[4]) {
+    f32 m[4][4];
+    f32 t[4];
+    f32 pad[4]; /* ruling 3.13: frame-sizing local */
+    f32 d[4];
+    f32 e[4];
+    f32 *p;
+
+    p = (f32 *)(arg2 * 0xA0 + *(s32 *)((char *)arg0 + 0xE0));
+    func_001C9F60(t, p, (void *)(arg1 * 0xA0 + *(s32 *)((char *)arg0 + 0xE0) + 0x40));
+    func_0012EAF8(m, (f32 (*)[4])p);
+    func_001CA018(d, t, arg3);
+    func_001C9F60(c[2], m, d);
+    if (arg4 != NULL) {
+        func_0012D600(c[2], c[2], arg4[0], arg4[1], arg4[2], arg4[3]);
+    }
+    func_001CA0C0(c[2], c[2]);
+    d[0] = 0.0f;
+    d[1] = 1.0f;
+    d[2] = 0.0f;
+    d[3] = 0.0f;
+    func_001C9F60(d, m, D_0032F530);
+    func_001CA048(e, c[2], c[2][0] * d[0] + c[2][1] * d[1] + c[2][2] * d[2]);
+    func_001CA018(c[1], d, e);
+    func_001CA0C0(c[1], c[1]);
+}
+
+extern void func_0012F160(s8 *arg0, f32 *arg1, f32 fparg0);
+
+void func_0012DDA0(void *arg0, s32 arg1, s32 arg2, void *arg3, f32 *arg4, f32 arg5) {
+    f32 c[4][4];
+
+    inline_0012DDA0(arg0, arg1, arg2, arg3, arg4, c);
+    func_001CA078(c[0], c[1], c[2]);
+    func_0012F160((s8 *)(*(char **)((char *)arg0 + 0xE0) + arg1 * 0xA0 + 0x50), c[0], arg5);
+}
 
 extern void func_0012DDA0(void *, s32, s32, void *, f32 *, f32);
 
