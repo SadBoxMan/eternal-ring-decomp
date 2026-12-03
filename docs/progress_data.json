@@ -3161,11 +3161,11 @@
     {
       "code": "ER-319",
       "title": "Packet-builder family near misses (ER-314 f2)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, xhigh",
       "waits_on": "",
-      "notes": "func_001145F8, func_001045E8, func_00109738 / func_00109B88 in text_001000C0. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "func_001145F8, func_001045E8, func_00109738 / func_00109B88 in text_001000C0. Filed by DISP-08, Thu 3 Dec 2026. Started Thu 3 Dec 09:38 Eastern by DISP-08 on LuciDin's word (local_762bd221, Opus xhigh)."
     },
     {
       "code": "ER-320",
@@ -3188,11 +3188,11 @@
     {
       "code": "ER-322",
       "title": "Helper round over text_00150878's parked drafts (ER-312 f4)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "ER-312's 48 + ER-301b's 30-130-word parked; AGENT312.md; expect 20-40%. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "ER-312's 48 + ER-301b's 30-130-word parked; AGENT312.md; expect 20-40%. Filed by DISP-08, Thu 3 Dec 2026. Started Thu 3 Dec 09:38 Eastern by DISP-08 on LuciDin's word (local_ad4bef3f)."
     },
     {
       "code": "ER-323",
