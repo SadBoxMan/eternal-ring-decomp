@@ -15,3 +15,14 @@ dptoli = 0x001E8C78; // type:func
 dptoul = 0x001E8D10; // type:func
 dptofp = 0x001E8E18; // type:func
 fptodp = 0x001E9A10; // type:func
+// ER-311 (Thu 3 Dec 2026), LuciDin's ruling in the ER-311 session: libgcc2's __fixunssfdi by its code (line for line
+// L_fixunssfdi of our ee-gcc's libgcc2.c: fptodp, 0 for a < 0, high word by a * 2^-32 and dptoul, back through
+// __floatdidf (func_001E6F08), low word added or subtracted). The game's (s64) float casts call it (their shape
+// is the (s64) one; our gcc names that libcall __fixsfdi): aliases.ld gives __fixsfdi the same address. Why the
+// game's libgcc has no __fixsfdi of its own is Unconfirmed.
+__fixunssfdi = 0x001E6E10; // type:func
+// fp-bit float_to_usi (census 4.4 layout); proven by func_001BF290's (u32) casts (ER-311):
+fptoui = 0x001E9910; // type:func
+// ER-311: two u16 variables, not one 4-byte one: func_00157E40 stores each with sh, and D_003305F8 points at each.
+D_0035C4A0 = 0x0035C4A0; // type:u16 size:0x2
+D_0035C4A2 = 0x0035C4A2; // type:u16 size:0x2

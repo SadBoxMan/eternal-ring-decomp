@@ -10,7 +10,7 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libgcc", func_001E6630);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libgcc", func_001E6D20);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libgcc", func_001E6E10);
+INCLUDE_ASM("asm/nonmatchings/sdk/libgcc", __fixunssfdi);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libgcc", func_001E6F08);
 
@@ -74,7 +74,7 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libgcc", func_001E97C8);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libgcc", func_001E9880);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libgcc", func_001E9910);
+INCLUDE_ASM("asm/nonmatchings/sdk/libgcc", fptoui);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libgcc", func_001E99A8);
 

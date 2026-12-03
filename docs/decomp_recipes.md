@@ -2828,11 +2828,12 @@ func_001BF290 (calls libgcc's `__fixsfdi` by its address name func_001E6E10, as 
 Closest left: func_001BAD68, func_001671A0, func_00167998, func_00155CA8 (2 words, sched2 / cse ties), func_00159F58,
 func_00166BE8, func_001A8C70 (3), func_00163158, func_001C78A0 (4), func_00153798, func_00176A98 (5).
 
-### 2.83 The return-type flip sweep over the other files: a callee's definition type, not only void / s32; a timer setup by hand (ER-321, Thu 3 Dec 2026; Confirmed by `make regress`, 2 functions)
+### 2.83 The return-type flip sweep over the other files: a callee's definition type, not only void / s32; a timer setup by hand; parallel scratch compiles need unique stems (ER-321, Thu 3 Dec 2026; Confirmed by `make regress`, 3 functions)
 
-Branch `er-321` (worktree `C:\rs\wt\er321`), commits `7454c55`, `cbb5afc`, `7d4c7ee` (main merged at `6d25149`):
-**2 functions, 568 bytes** (func_00138E90 in `text_001388E8`, 444; func_001CA0F0 in `text_001CA0F0`, 124) and one
-declaration aligned. Model: Opus 5.5, medium. Scratch (our C, scripts, notes; outside git): `C:\rs\wt\er321_runs\`
+Branch `er-321` (worktree `C:\rs\wt\er321`), commits `7454c55`, `cbb5afc`, `7d4c7ee` (main merged at `6d25149`; merged into main by DISP-08), then
+DISP-08's add-on `text_001000C0`: `9fdc9cb` (main merged again before the docs): **3 functions, 920 bytes**
+(func_00138E90 in `text_001388E8`, 444; func_001CA0F0 in `text_001CA0F0`, 124; func_00130DF0 in `text_001000C0`,
+352) and one declaration aligned. Model: Opus 5.5, medium. Scratch (our C, scripts, notes; outside git): `C:\rs\wt\er321_runs\`
 (`placed.txt`, `listed.md` the rest, `fl\<func>\flip2.txt` per draft, `u\<func>\` the deduped drafts with
 `score.tsv`, `tools\`). Scoring root: the detached worktree `C:\rs\wt\er321s`. The card's files (every game file but
 `text_001000C0`, `text_00150878`, `text_001CA8D8`, `text_001C9B18`) held only 36 `INCLUDE_ASM` functions, in eight
@@ -2843,9 +2844,12 @@ files; the five ER-054 files and `text_00145120` have none left.
 | **Flip a callee to its definition's type, not only void <-> s32.** ER-312's `flip.py` tries the other one of `void` / `s32`; func_0012D3E8 is defined `f32` in `text_001000C0` and ER-301's draft declared it `s32`, so `flip.py` would only have tried `void` (which also matches, but is not what the callee returns). `tools\flip2.py F cand.c` tries, per callee, void <-> s32, the definition's return type and every return type another `src/` file declares, then every callee at its definition type at once (scoring-only `#define` casts, as `flip.py`). With `f32 func_0012D3E8(void *, void *, f32)` (the definition's signature) ER-301's 6-word helper draft matches: the `f32` return keeps `$v0` free across the call, so case 0's registers are the game's | func_00138E90 |
 | **Rescore every old draft against today's file before flipping.** One grep over `C:\rs\wt\*_runs` for the pool's names (16 s; a Python walk of the same folders timed out at 15 minutes) found 3,700+ scratch files; cut to the definition plus file-scope declarations and deduped by text, 2,343 drafts. Scored with the home file's declarations winning above the function (`var3.py`: the draft's extern of a name the home file declares earlier is dropped; `INCLUDE_*` lines declare nothing in C), func_0013F748's best draft (ER-202) is 5 words today (8 under ruling 3.6). Raw m2c drafts mostly do not compile in today's files (`M2C_UNK`, `saved_reg_s0`, conflicting prototypes): they are not near misses, and no flip will make them so | func_0013F748 (listed) |
 | **A word-indexed hardware register pair**: `((volatile u32 *)0x10000010)[arg0 << 11] = arg1;` gives the game's separate `lui` / `ori` for each address and the shared `sll 13`; the byte-offset form `*(s32 *)(0x10000010 + (arg0 << 13))` lets gcc fold both addresses into one `lui` with offsets 0x10 / 0x20 (23 words), and the `\|` form is 2 words off. Without `volatile` 3 words differ (ruling 3.16). The addresses read as EE Timer 0's mode / compare registers and `arg0 + 9` as the INTC timer cause (Unconfirmed); the stride, 0x2000 bytes, is kept as shipped | func_001CA0F0 |
-| **No other flip moved a draft.** `flip2.py` ran on 21 drafts of 20 functions (the recorded bests, the rescore's finds and the notes' named bests; func_00134690 and func_001427F0 call nothing): every other variant left the words unchanged, made them worse, or did not compile (a `void` callee whose value the draft uses). The remaining near misses in these files are register / schedule shapes, ruling questions or tooling waits (`listed.md`) | listed |
+| **Parallel scratch compiles need unique file stems.** `tools/cmpfunc.py` compiles a scratch file into `build/scratch/<stem>.s` / `.o` of the scoring root, so two runs whose files share a stem (`c__v3__full.c` in four flip runners, `u000__v3__full.c` in every function's folder) read each other's objects: the first parallel flip of `text_001000C0` reported three false MATCHes (func_0012CC68, func_001155C8, func_00115C08; 10, 41 and 24 words when rerun alone). `var3.py` / `flip2.py` now put the function's address in every stem; both rescores were rerun (same best scores) and the flips rerun (the three gone). Every placement here was proven by the regress anyway | the three false MATCHes (rerun) |
+| **A matched raw draft rewritten with typed locals**: ER-138's plain m2c draft of func_00130DF0 matched as it stood with one `s32 sp[32]` frame array whose words 20-23 are never used. It is the body of ER-314's `inline_0012DDA0` without the inlining: `f32 m[4][4]; f32 t[4]; f32 pad[4]; f32 d[4]; f32 e[4];` with ruling 3.13's frame pad in the same place, and the dot product re-reading `arg0 + 0x20` (through the `c2` pointer: 2 words). Without the pad: 29 words | func_00130DF0 |
+| **Raw drafts from old runs need their headers**: m2c_bulk drafts include `C:/rs/wt/erNNN[s]/build/m2c_bulk/.../m2c_extra.h` and the protos header of their run's scoring root (map to `C:\rs\wt\erNNN_runs\`), and `m2c_macros.h`, which a scratch builder that drops `#include` lines must inline. Even so, 108 of `text_001000C0`'s 218 functions have no draft that compiles against today's file (m2c's argument counts and types clash with the file's placed declarations): their flips wait on a hand draft | listed |
+| **No other flip moved a draft.** `flip2.py` ran on 21 drafts of 20 functions in the first files (the recorded bests, the rescore's finds and the notes' named bests; func_00134690 and func_001427F0 call nothing) and on 72 drafts of `text_001000C0` (best per function at 80 words or fewer): every other variant left the words unchanged, made them worse, or did not compile (a `void` callee whose value the draft uses). The remaining near misses in these files are register / schedule shapes, ruling questions or tooling waits (`listed.md`) | listed |
 
-Rulings used: **3.16** (func_001CA0F0). No new ruling. Declaration changed: `text_00145120` func_00158480 `void *`
+Rulings used: **3.16** (func_001CA0F0), **3.13** (func_00130DF0). No new ruling. Declaration changed: `text_00145120` func_00158480 `void *`
 (its code returns the record in `$v0`; as `text_00150878` / `text_001343E8` since ER-312; its caller func_00149AB8
 ignores the value and still matches). func_00138E90's file-scope externs follow its draft; `func_0012D3E8` is new to
 `text_001388E8`, declared as its definition.
@@ -2854,8 +2858,10 @@ Readings (Unconfirmed): every name, type and offset of the placed C; 0x10000010 
 compare; func_001CFE40 / func_001D09B8 as an interrupt handler add and enable. Unofficial: none new.
 
 Ready but blocked (MATCH in scratch today): func_00134F70, func_00137A10, func_00137CE0 (S3 cut, ER-238) and the jump
-tables func_00135DC0 / func_00137028 (the same cut). Ruling questions unchanged: func_001430E0, func_0013B170,
-func_00138540 (ER-307 a), func_00140698 (frame form). Not drafted in compiling form: func_001CA408, func_001CA6E8,
+tables func_00135DC0 / func_00137028 (the same cut). Ruling questions: func_001430E0, func_0013B170,
+func_00138540 (ER-307 a), func_00140698 (frame form) unchanged; func_00103BA0 (ER-307 b) matches as drafted; new:
+func_0010E550 matches with the same-file asm func_00108A18 seen as `s32` (its code ends `$v0 = (D_0035B898 < 1)`, stored
+back, which a `void` toggle also leaves: the code does not decide; ER-310's asm-callee question). Not drafted in compiling form: func_001CA408, func_001CA6E8,
 func_0013C510, func_0013B5B0, func_0013EBA8, func_00140160; no compiling draft: func_0013BD90, func_0013A490. Not
 placed: `C:\rs\wt\er321_runs\listed.md`.
 
@@ -2895,6 +2901,39 @@ write, func_001D7030 the pressure-mode query (libpad shapes, from the call patte
 
 Not verified: why `slot + 1` outranks the x17E store at cycle 1 of case 0xFF's exit (seen in the sched dump, not
 traced); the libpad readings above against an SDK header.
+
+### 2.86 Float-to-integer casts call libgcc by name; a migrated string is a literal; a split symbol's halves (ER-311, Thu 3 Dec 2026; Confirmed by `make regress` in a test build, 4 functions; placed by ER-333)
+
+Branch `er-311` (worktree `C:\rs\wt\er311`), commit `40c2bc9` (tooling only; `src/text_00150878.c` belongs to
+ER-333). Runs and the four functions' C: `C:\rs\wt\er311_runs\` (`place\`, `regress*.log`). Model: Opus 5.5, medium.
+
+- **`(s64)` float cast.** Our ee-gcc compiles `(s64)f` to a call to `__fixsfdi` (optabs.c `fixsfdi_libfunc`; the
+  r5900 has no DImode float conversion). The game's call sites (func_001BF418, func_001BF290; 5 more callers still
+  asm: func_00110CB0, func_00118FF8, func_00128EB8, func_00129F78, func_001C9680) call `0x001E6E10`, whose code is
+  libgcc2's `__fixunssfdi` line for line (`L_fixunssfdi` in `C:\rs\toolchain\src-lf\ee\gcc\libgcc2.c`: `fptodp`,
+  0 for a negative value, the high word by `a * 2^-32` and `dptoul`, back through `__floatdidf` = `func_001E6F08`,
+  the low word added or subtracted). `(u64)` casts give a different shape (0x170 bytes against the game's 0x178),
+  so the game's source used `(s64)`. **LuciDin's ruling (Thu 3 Dec 2026, before noon, in the ER-311 session): both
+  names (numbered ruling 3.32 by DISP-09).** `symbol_addrs.txt` names the address `__fixunssfdi` and the new `aliases.ld` (appended to the linker
+  script by `tools/gen_ld.py`) says `__fixsfdi = __fixunssfdi;`. Write the cast, never a call by address name.
+  Control: with the four placed and `aliases.ld` emptied, the link fails on undefined `__fixsfdi`. Why the game's
+  libgcc has no `__fixsfdi` of its own (a libgcc built without it, or an SCE alias) is Unconfirmed.
+- **`(u32)` float cast.** Compiles to a call to `fptoui` (fp-bit's `float_to_usi` under US_SOFTWARE_GOFAST):
+  func_001BF290's three `(u32)f[i]` match the game's calls to `0x001E9910`, now named `fptoui` (census 4.4's layout
+  reading, proven by this placement). Write the cast, not `func_001E9910(x)`.
+- **A string spimdisasm migrated into the function's own file** (`D_003558F0` "Save Data" sits in
+  func_00174C30's INCLUDE_ASM `.rodata`) is a string literal in the C, not an `extern char D_x[]`: the symbol goes
+  away with the INCLUDE_ASM line. The function uses the literal twice and gcc emits it once, where the symbol was
+  (the split's order check passes and `make regress` is green; what makes the 4 zero bytes after it was not checked). The card's "split
+  `D_003558F0` out of `D_003558D8`" was already true in today's split: no yaml change was needed.
+- **Two variables in one split symbol.** `D_0035C4A0` was one 4-byte `.sbss` symbol; the code stores and loads
+  `D_0035C4A0` and `D_0035C4A0 + 2` with `sh` / `lhu`, and the table `D_003305F8` points at each. Name both halves in
+  `symbol_addrs.txt` (`// type:u16 size:0x2`): splat then writes two labels, the table says `.word D_0035C4A2`, and
+  func_00157E40's C can declare `extern u16 D_0035C4A2;` (ER-322's reading, Unconfirmed: reorg would not put a
+  store to `sym + 2` in the jal delay slot; with its own symbol the draft matches).
+
+Not verified: the other five `0x001E6E10` callers (still asm) against `(s64)` casts; `func_001E6D20` (`__fixunsdfdi`
+by its code) and `func_001E6F08` (`__floatdidf` by its code) stay address-named (no C caller needs them).
 
 ## 3. Rulings (LuciDin)
 
@@ -2987,7 +3026,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** | An unused local variable or array (func_00113C30, func_00113ED8: e.g. `float buf[16];`) whose only effect is the stack frame size, when nothing else in plain C gives the original frame and the rest of the function matches; read as a leftover from the original source (a removed or debug use). Each use carries a comment naming this ruling. Not a licence for other dead code: code that only steers register choice or scheduling, `volatile` keep-alives and `asm()` still need their own ruling. Used so far: func_00113C30 (ER-089, 2.23); three by ER-100 (2.24); func_001668E0, func_001668A8 (ER-095, 2.25: `char buf[0x80]`); func_00113ED8 (ER-115, 2.27); func_001198C0, func_00101ED0 (ER-125, 2.29); func_001033F0, func_00103470 (ER-149, 2.33); func_001636A0 (ER-153, 2.35: `s32 buf[4]`; its ruling-3.14 `(void)&buf` dropped by ER-286, 2.70: the frame alone stops the sibling call); func_0011C518 (ER-189, 2.46: `f32 buf[4]`); func_0013E410, func_0013D378 (ER-196 / ER-198, 2.47: `f32 buf[4]`); func_00152778 (ER-286, 2.70: `f32 buf[4]`, the game's 16 spare bytes); func_00100EC0, func_00100ED0 (`s32 buf[32]`), func_001576C8 (`s32 buf[4]`), func_0016B5D8 (`s32 buf[16]`), func_00104378 (`s32 buf[8]`) (ER-289, 2.72: frame-only bodies); func_00164890 (`s32 buf[32]`), func_001BDAC0 (`s32 buf[20]`) (ER-302, 2.75); func_001635F8, func_00166370, func_0016E180, func_0016E7C8, func_001717A8, func_001727D0, func_00172C20, func_001BD028, func_001BD0C0, func_001BE380, func_001BE3D0, func_001C1CA8 (ER-301 part 2, 2.76); func_0010AAA0 (`s32 pad[8]`), func_0012DDA0 (`f32 pad[4]` in its inline helper) (ER-314, 2.78); func_001729E0 (ER-312, 2.79: `s32 buf[20]`); func_001BAE58 (`s32 buf[4]`), func_00166838, func_001BE4D8 (`char buf[0x80]`), func_001C5188 (`s32 pad[8]`), func_00166260 (`char buf[0x20]`) (ER-322, 2.82) |
+| **Accepted, narrowly** | An unused local variable or array (func_00113C30, func_00113ED8: e.g. `float buf[16];`) whose only effect is the stack frame size, when nothing else in plain C gives the original frame and the rest of the function matches; read as a leftover from the original source (a removed or debug use). Each use carries a comment naming this ruling. Not a licence for other dead code: code that only steers register choice or scheduling, `volatile` keep-alives and `asm()` still need their own ruling. Used so far: func_00113C30 (ER-089, 2.23); three by ER-100 (2.24); func_001668E0, func_001668A8 (ER-095, 2.25: `char buf[0x80]`); func_00113ED8 (ER-115, 2.27); func_001198C0, func_00101ED0 (ER-125, 2.29); func_001033F0, func_00103470 (ER-149, 2.33); func_001636A0 (ER-153, 2.35: `s32 buf[4]`; its ruling-3.14 `(void)&buf` dropped by ER-286, 2.70: the frame alone stops the sibling call); func_0011C518 (ER-189, 2.46: `f32 buf[4]`); func_0013E410, func_0013D378 (ER-196 / ER-198, 2.47: `f32 buf[4]`); func_00152778 (ER-286, 2.70: `f32 buf[4]`, the game's 16 spare bytes); func_00100EC0, func_00100ED0 (`s32 buf[32]`), func_001576C8 (`s32 buf[4]`), func_0016B5D8 (`s32 buf[16]`), func_00104378 (`s32 buf[8]`) (ER-289, 2.72: frame-only bodies); func_00164890 (`s32 buf[32]`), func_001BDAC0 (`s32 buf[20]`) (ER-302, 2.75); func_001635F8, func_00166370, func_0016E180, func_0016E7C8, func_001717A8, func_001727D0, func_00172C20, func_001BD028, func_001BD0C0, func_001BE380, func_001BE3D0, func_001C1CA8 (ER-301 part 2, 2.76); func_0010AAA0 (`s32 pad[8]`), func_0012DDA0 (`f32 pad[4]` in its inline helper) (ER-314, 2.78); func_001729E0 (ER-312, 2.79: `s32 buf[20]`); func_001BAE58 (`s32 buf[4]`), func_00166838, func_001BE4D8 (`char buf[0x80]`), func_001C5188 (`s32 pad[8]`), func_00166260 (`char buf[0x20]`) (ER-322, 2.82); func_00130DF0 (`f32 pad[4]`, as func_0012DDA0's helper) (ER-321, 2.83) |
 
 ### 3.14 ER-100: an address-taken local that only stops a sibling call (Sun 22 Nov 2026, 16:40 Eastern, LuciDin in the ER-100 session)
 
@@ -3101,6 +3140,12 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** (LuciDin: "Place it") | A test that can never be true in C's own logic but whose code the game's binary really contains (func_00158AD8: `if (i >= 0x200) return 0;` after the search loop): the C reproduces code the original had, as 3.18 does for stores. Not for tests the game does not have, nor for code that only steers registers or scheduling. Used: func_00158AD8 (ER-322, recipes 2.82) |
+
+### 3.32 ER-311: two names for libgcc's float-to-s64 routine; `fptoui` named (Thu 3 Dec 2026, before noon, LuciDin in the ER-311 session; numbered by DISP-09)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "both names"; and his yes to naming `fptoui`) | 0x001E6E10, whose code is libgcc2's `__fixunssfdi` line for line, is named `__fixunssfdi` in `symbol_addrs.txt`, and `aliases.ld` (appended to the linker script by `tools/gen_ld.py`) gives it the second name `__fixsfdi`, the libcall our ee-gcc emits for an `(s64)` float cast: the game's call sites match only as `(s64)` casts, and the ELF has no `__fixsfdi` of its own (why is Unconfirmed). A naming / link fact, not a matching trick: C writes the cast, never a call by address name. 0x001E9910 is named `fptoui` (fp-bit `float_to_usi`), which `(u32)` float casts call. Evidence and control (the link fails on `__fixsfdi` with the alias emptied): recipes 2.86. Users: func_001BF418, func_001BF290 (placed by ER-333 from ER-311's C); the five other callers of 0x001E6E10 (func_00110CB0, func_00118FF8, func_00128EB8, func_00129F78, func_001C9680) are still asm |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.

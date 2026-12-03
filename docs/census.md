@@ -257,7 +257,11 @@ multiply, divide, `__fpcmp_parts`, compare, `si_to_float`, `float_to_si`, `float
 `func_001E99A8`, `__make_fp` `func_001E99E0`, then `fptodp`). Functions nobody calls (negate, the float arithmetic)
 are present because each file is one whole object (`LIB2FUNCS_EXTRA`, no `FINE_GRAINED_LIBRARIES`); internals are
 `__pack_d` / `__unpack_d` / `__fpcmp_parts_d` (and `_f`), `_fpadd_parts` is static. `func_001E6D20` / `func_001E6E10` /
-`func_001E6F08` (libgcc2 64-bit conversions calling the dp routines) are not identified.
+`func_001E6F08` (libgcc2 64-bit conversions calling the dp routines): by their code (ER-311, Thu 3 Dec 2026)
+`__fixunsdfdi`, `__fixunssfdi` and `__floatdidf` (libgcc2.c's `L_fixunsdfdi`, `L_fixunssfdi`, `L_floatdidf`);
+only `__fixunssfdi` is named (`symbol_addrs.txt`, with `__fixsfdi` as a second name in `aliases.ld`: the game's
+`(s64)` casts call it), and `fptoui` (`func_001E9910`) is named too; both proven by ER-311's test build with
+func_001BF418 / func_001BF290 placed (`docs/decomp_recipes.md` 2.86). The other two stay address-named.
 
 **Census tool (ER-068, Sun 22 Nov 2026):** `tools/census.py` knew only `func_` names, so these 11 units showed as kind `?`;
 it now takes any identifier (`glabel`, INCLUDE_ASM, C definitions) and counts them as `asm` (0 units of kind `?`, totals
