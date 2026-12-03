@@ -2765,6 +2765,37 @@ names, `T1045E8`, `T10C970`.
 block-local temporary that does not die at the add (or loses its REG_DEAD note before local-alloc) while the
 loaded value is a global variable. Whatever works in func_0010C970 should carry over unchanged.
 
+### 2.83 The return-type flip sweep over the other files: a callee's definition type, not only void / s32; a timer setup by hand (ER-321, Thu 3 Dec 2026; Confirmed by `make regress`, 2 functions)
+
+Branch `er-321` (worktree `C:\rs\wt\er321`), commits `7454c55`, `cbb5afc`, `7d4c7ee` (main merged at `6d25149`):
+**2 functions, 568 bytes** (func_00138E90 in `text_001388E8`, 444; func_001CA0F0 in `text_001CA0F0`, 124) and one
+declaration aligned. Model: Opus 5.5, medium. Scratch (our C, scripts, notes; outside git): `C:\rs\wt\er321_runs\`
+(`placed.txt`, `listed.md` the rest, `fl\<func>\flip2.txt` per draft, `u\<func>\` the deduped drafts with
+`score.tsv`, `tools\`). Scoring root: the detached worktree `C:\rs\wt\er321s`. The card's files (every game file but
+`text_001000C0`, `text_00150878`, `text_001CA8D8`, `text_001C9B18`) held only 36 `INCLUDE_ASM` functions, in eight
+files; the five ER-054 files and `text_00145120` have none left.
+
+| Lesson | Proved by |
+|---|---|
+| **Flip a callee to its definition's type, not only void <-> s32.** ER-312's `flip.py` tries the other one of `void` / `s32`; func_0012D3E8 is defined `f32` in `text_001000C0` and ER-301's draft declared it `s32`, so `flip.py` would only have tried `void` (which also matches, but is not what the callee returns). `tools\flip2.py F cand.c` tries, per callee, void <-> s32, the definition's return type and every return type another `src/` file declares, then every callee at its definition type at once (scoring-only `#define` casts, as `flip.py`). With `f32 func_0012D3E8(void *, void *, f32)` (the definition's signature) ER-301's 6-word helper draft matches: the `f32` return keeps `$v0` free across the call, so case 0's registers are the game's | func_00138E90 |
+| **Rescore every old draft against today's file before flipping.** One grep over `C:\rs\wt\*_runs` for the pool's names (16 s; a Python walk of the same folders timed out at 15 minutes) found 3,700+ scratch files; cut to the definition plus file-scope declarations and deduped by text, 2,343 drafts. Scored with the home file's declarations winning above the function (`var3.py`: the draft's extern of a name the home file declares earlier is dropped; `INCLUDE_*` lines declare nothing in C), func_0013F748's best draft (ER-202) is 5 words today (8 under ruling 3.6). Raw m2c drafts mostly do not compile in today's files (`M2C_UNK`, `saved_reg_s0`, conflicting prototypes): they are not near misses, and no flip will make them so | func_0013F748 (listed) |
+| **A word-indexed hardware register pair**: `((volatile u32 *)0x10000010)[arg0 << 11] = arg1;` gives the game's separate `lui` / `ori` for each address and the shared `sll 13`; the byte-offset form `*(s32 *)(0x10000010 + (arg0 << 13))` lets gcc fold both addresses into one `lui` with offsets 0x10 / 0x20 (23 words), and the `\|` form is 2 words off. Without `volatile` 3 words differ (ruling 3.16). The addresses read as EE Timer 0's mode / compare registers and `arg0 + 9` as the INTC timer cause (Unconfirmed); the stride, 0x2000 bytes, is kept as shipped | func_001CA0F0 |
+| **No other flip moved a draft.** `flip2.py` ran on 21 drafts of 20 functions (the recorded bests, the rescore's finds and the notes' named bests; func_00134690 and func_001427F0 call nothing): every other variant left the words unchanged, made them worse, or did not compile (a `void` callee whose value the draft uses). The remaining near misses in these files are register / schedule shapes, ruling questions or tooling waits (`listed.md`) | listed |
+
+Rulings used: **3.16** (func_001CA0F0). No new ruling. Declaration changed: `text_00145120` func_00158480 `void *`
+(its code returns the record in `$v0`; as `text_00150878` / `text_001343E8` since ER-312; its caller func_00149AB8
+ignores the value and still matches). func_00138E90's file-scope externs follow its draft; `func_0012D3E8` is new to
+`text_001388E8`, declared as its definition.
+
+Readings (Unconfirmed): every name, type and offset of the placed C; 0x10000010 / 0x10000020 as EE Timer 0 mode /
+compare; func_001CFE40 / func_001D09B8 as an interrupt handler add and enable. Unofficial: none new.
+
+Ready but blocked (MATCH in scratch today): func_00134F70, func_00137A10, func_00137CE0 (S3 cut, ER-238) and the jump
+tables func_00135DC0 / func_00137028 (the same cut). Ruling questions unchanged: func_001430E0, func_0013B170,
+func_00138540 (ER-307 a), func_00140698 (frame form). Not drafted in compiling form: func_001CA408, func_001CA6E8,
+func_0013C510, func_0013B5B0, func_0013EBA8, func_00140160; no compiling draft: func_0013BD90, func_0013A490. Not
+placed: `C:\rs\wt\er321_runs\listed.md`.
+
 ### 2.84 `text_001CA8D8`: func_001CAB10 placed: copies with no call cross-jump, a base cursor against cse and PRE, exit store order (ER-318, Thu 3 Dec 2026; Confirmed by `make regress`, 1 function)
 
 Branch `er-318` (worktree `C:\rs\wt\er318`), commit `a44c65b`: **func_001CAB10 placed, 1,796 bytes** (the per-pad
@@ -2912,7 +2943,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** (first ruled "not accepted" at about 18:45, reversed after the explanation) | `volatile` only on reads and writes of memory-mapped hardware register addresses (EE timers, DMA, GIF / VIF, GS privileged registers and the like: e.g. func_00178C60's busy-wait on `0x1000A000` / `0x10003020`), where the game's code re-reads the register each time as the hardware changes it. It states a fact about the location, as Sony's own register access macros do (Unconfirmed until checked against an SDK header). Each use carries a comment naming this ruling. **Never on ordinary variables**: `volatile` keep-alives that only force a load or store stay forbidden. LuciDin: the goal stays a true 100% decomp as in Twinblade (3.1); every use of the narrow rulings (3.13-3.16) is listed here so it can be reviewed later. Used so far: func_001116D0, func_001116E0 (ER-125, 2.29: EE Timer 0 count `0x10000000`); func_00101DC8, func_00101CC0, func_00104478, func_001044D8, func_00104548, func_00111D28 (ER-301, 2.73: the GIF DMA channel and GIF registers); func_00166410, func_001666D8, func_00166788, func_001672D8, func_00167858, func_00168E28, func_0016C760, func_00177350, func_00177480, func_001775B0, func_001C7578, func_001C75C0, func_001C7BD8, func_001CA170 (ER-301 part 2, 2.76: the GIF DMA / STAT, DMAC enable and SIF channel registers); func_0016ACF0, func_0016AE58, func_001C7CD8, func_00167410, func_0016BC38 (ER-312, 2.79: GIF busy-waits; the IPU / DMA registers of func_001C7CD8) |
+| **Accepted, narrowly** (first ruled "not accepted" at about 18:45, reversed after the explanation) | `volatile` only on reads and writes of memory-mapped hardware register addresses (EE timers, DMA, GIF / VIF, GS privileged registers and the like: e.g. func_00178C60's busy-wait on `0x1000A000` / `0x10003020`), where the game's code re-reads the register each time as the hardware changes it. It states a fact about the location, as Sony's own register access macros do (Unconfirmed until checked against an SDK header). Each use carries a comment naming this ruling. **Never on ordinary variables**: `volatile` keep-alives that only force a load or store stay forbidden. LuciDin: the goal stays a true 100% decomp as in Twinblade (3.1); every use of the narrow rulings (3.13-3.16) is listed here so it can be reviewed later. Used so far: func_001116D0, func_001116E0 (ER-125, 2.29: EE Timer 0 count `0x10000000`); func_00101DC8, func_00101CC0, func_00104478, func_001044D8, func_00104548, func_00111D28 (ER-301, 2.73: the GIF DMA channel and GIF registers); func_00166410, func_001666D8, func_00166788, func_001672D8, func_00167858, func_00168E28, func_0016C760, func_00177350, func_00177480, func_001775B0, func_001C7578, func_001C75C0, func_001C7BD8, func_001CA170 (ER-301 part 2, 2.76: the GIF DMA / STAT, DMAC enable and SIF channel registers); func_0016ACF0, func_0016AE58, func_001C7CD8, func_00167410, func_0016BC38 (ER-312, 2.79: GIF busy-waits; the IPU / DMA registers of func_001C7CD8); func_001CA0F0 (ER-321, 2.83: EE Timer 0 mode / compare, word-indexed) |
 
 ### 3.17 ER-150: `do { ... } while (0)` that only stops a sibling call (Mon 23 Nov 2026, about 12:05 Eastern, LuciDin in the DISP-03 session)
 
