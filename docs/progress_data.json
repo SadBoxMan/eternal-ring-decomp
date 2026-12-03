@@ -3161,11 +3161,11 @@
     {
       "code": "ER-319",
       "title": "Packet-builder family near misses (ER-314 f2)",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, xhigh",
       "waits_on": "",
-      "notes": "func_001145F8, func_001045E8, func_00109738 / func_00109B88 in text_001000C0. Filed by DISP-08, Thu 3 Dec 2026. Started Thu 3 Dec 09:38 Eastern by DISP-08 on LuciDin's word (local_762bd221, Opus xhigh)."
+      "notes": "Thu 3 Dec 2026: nothing placed (delta 0; m-dec-funcs 2,056 / 3,609 as main 9f9346c). All four parked with insn and pass named (recipes 2.81). func_001045E8 6 words, size right (was 210, 4 bytes short); func_001145F8 1 word; twins 274/276. Shared cause: the x101 lookup's addu tie, 11 unplaced functions (test bed func_0010C970 9 words). Notes C:\\rs\\wt\\er319_runs\\NOTES.md."
     },
     {
       "code": "ER-320",

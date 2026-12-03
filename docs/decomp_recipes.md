@@ -2729,6 +2729,42 @@ the original's temporary. Unofficial: `maxf`, `v`, `q`, `m`.
 |---|---|
 | func_001CAB10 | **Placed by ER-318 (2.84).** Was: The 0xFE node's `$a1` / `$v0` (ER-204, 2.66) is solved in scratch, but not as one block of code. The game's `ready:` code reuses the compare tree's 0xC8 register, which cse can do only if no `goto` targets `ready:` while it runs (the row above). The game's single `ready:` block, entered by jumps from cases 0xFF / 0xFE and by fall-through from 0xFD, therefore reads as three copies merged by jump2's cross-jumping. Three copies (written out, `cab\c2.c`, or a `static inline` helper, `cab\c7.c`) give every reload register of the game, but jump2 merges only two (0x784 bytes, 434 / 481 register-blind; ER-192's 0x6F8, 429 / 449). The cause: case 0xFD's copy falls into the loop latch, so flow puts a USE after its call and edge LCM's `slot + 1` stays after the call. The other copies end in `break`, so sched1 moves the increment above their call, and `find_cross_jump` stops at the call. Not found: a source shape whose three copies have identical tails (tried: `break`, `continue`, `goto next` endings; a `default: break;`). Still left from ER-192: the `addu` operand order at +0x5C; with three copies the 2 / 6 constants trade `$fp` / `$s7` (more uses), which a full merge should undo |
 
+### 2.81 The packet builders' near misses: the shared `x101` lookup's `addu` tie, PRE on a small-data address, call-crossing pointer reuse (ER-319, Thu 3 Dec 2026; nothing placed, 4 functions parked with their causes)
+
+Branch `er-319` (worktree `C:\rs\wt\er319`), docs only. Model: Opus 5.5, xhigh. Scratch, dumps and the best files:
+`C:\rs\wt\er319_runs\` (`NOTES.md`; `a\` func_001145F8, `b\` func_001045E8, `c\` func_0010C970, `d\` the twins,
+`e\` func_00120EF0; `tools\dl.py` (differing lines with registers), `tools\scanpat.py` (the pattern scan below)).
+Read in `C:\rs\toolchain\src-lf\ee\gcc` (`local-alloc.c`, `global.c`, `cse.c`, `gcse.c`, `loop.c`, `regmove.c`,
+`optabs.c`, `expr.c`) and checked in the `-da` dumps.
+
+| Lesson | Proved by |
+|---|---|
+| **The `x101` table lookup (`tab[x101] + i * 64 + 4`, then `== 0xFFFF` / `continue`) has two game forms.** func_00113C30 (placed) has `addu rA, rA, rB` (the sum tied to the shift); **11 unplaced functions** have `sll rA, i, 6` ... `lw rB, 0x80(...)` ... `addu rB, rA, rB` (the sum tied to `tab`, the shift still the first operand): func_00103F68, func_001045E8, func_00104D48, func_0010C970, func_001145F8, func_0012BA30 (`text_001000C0`), func_00165B48, func_00165CA0, func_00165D68, func_00165E08, func_00165EA8 (`text_00150878`). No C form found gives the second (open problem below) | `tools\scanpat.py`; func_0010C970 `c\d1.c` (9 words, all in that block) |
+| **The operand order comes from the source; the destination from local-alloc's tie.** Pointer forms (`tab + (i << 6)` in any order: `pointer_int_sum` puts the pointer first) give `(plus tab ishift)`; integer forms, `i * 64` (expand_expr's EXPAND_SUM puts a MULT first) and array indexes give `(plus ishift tab)`. `block_alloc` then ties the output to the first input operand that dies there (`combine_regs`, which fails only for a non-local or non-dying operand, a class or mode mismatch, or an output that already has a quantity) | func_001145F8 `a\pA.c`, `a\iA.c`, `a\y_best.c` |
+| **local-alloc sorts 2-3 quantities with a fixed exchange that can only give the orders [0,1,2], [0,2,1], [2,1,0]** (recipes 2.80); 4 or more get a qsort by priority. The lookup block's game registers (index `$v0`, tab / sum `$v1`, the xE4 pointer `$a0`) need [1,2,0], so the game had **four** local quantities there: the shift was a block-local temporary (with it, `c\f1.c` gets exactly those registers) whose tie at the add nevertheless failed | func_0010C970 `c\d1.c` vs `c\f1.c` |
+| **A global `n = i << 6` gives the right `addu` but only three local quantities** (wrong block registers; in func_001145F8 the local 0xFFFF constant then takes `$a1`). `x = load; n = x;` before the test does not keep `x` local: cse.c 7745 swaps a copy whose destination outlives the source (`n` then loads directly). A separate loaded-value variable survives only when it outlives the index (func_001145F8's `b`, reused as the flush pointer) | `c\e1.c`, `c\g1.c`, `a\jA.c` |
+| **gcse's PRE treats a small-data address as an expression** (`want_to_gcse_p` excludes REG, SUBREG, CONST_INT, CONST_DOUBLE and CALL, not SYMBOL_REF): under ruling 3.11's classic Morel-Renvoise PRE a `la D_0035B920` computed every iteration is inserted at the earliest anticipatable point (`PRE/HOIST: end of bb 2`), which can lie outside several loops; gcse's copy propagation also folds a pointer variable set from the symbol back into the reaching register. A copy that cse ties to an `la` in the same extended block survives, and loop.c moves it when it has two uses (loop.c 900-935 substitutes single-use copies with no label between) | the twins, `d\g1_dump`, `d\g4\V6_dump`, `d\g3\v00.c` |
+| **A packet loop's record pointer in a call-crossing variable** (`o`, the vertex loops' pointer) gets a saved register (the game's `$s0`), which also changed which registers the -1 constant and the counter's save copy took, and so the entry `beq`'s delay-slot fill: func_001045E8's missing word | func_001045E8 `b\w2.c` (size right) |
+| **The 3.22 int cast is not neutral in the buffer toggle**: func_001045E8 needs func_00104478 called as its `void` definition (the cast swaps `D_0035B898`'s `$v0` / `$v1`), where func_001145F8's draft has the cast | `b\t2.c` vs `b\x6.c` |
+
+Rulings used: none new; the drafts keep 3.3, 3.18 and 3.22 where ER-314 had them. Readings (Unconfirmed): every
+name, type and offset in the drafts; the lookup as an animation table selected by `x101`. Unofficial: the locals'
+names, `T1045E8`, `T10C970`.
+
+**Parked** (best files and full readings in `C:\rs\wt\er319_runs\NOTES.md`):
+
+| Function | Best | Cause |
+|---|---|---|
+| func_001145F8 | 1 word (`BEST_func_001145F8_1word_ER314.c`) | the shared lookup's `addu` (above) |
+| func_001045E8 | **6 words, size right** (`BEST_func_001045E8_6words.c`; was 210 words, 4 bytes short) | (1) the shared lookup's `addu`; (2) the loaded value gets `$t0` where the game has `$v0` (159 variable combinations tried, `b\g6\`); (3) the second func_001C9EE8 call's rematerialised `lui %hi(D_001F5880)` gets reload register `$t3` (game `$a1`): loop.c hoists the high part, it gets no hard register, reload's round-robin choice differs |
+| func_00109738 / func_00109B88 | 274/276 (`BEST_func_00109738_274of276.c`) | the game has no function-top `la D_0035B920`: the top rebuilds `la $v1` each iteration, the bottom uses `la $s2` hoisted only to the packet loop, `p` (scratchpad) in `$fp`. Ours: PRE hoists the address out of the outer loop, and its register either takes `$fp` (`p` spilled, 278 words) or is spilled (275). `LEAD_func_00109738_mirrored_v00.c` (`pb = D_0035B920;` right after the top) gives the game's structure mirrored (`$s2` used at the top) |
+| func_0010C970 (test bed, not on the card) | 9 words (`BEST_func_0010C970_9words.c`) | only the shared lookup's block |
+| func_00120EF0 | not advanced | the pointer local changes nothing (the draft already has one `lui` per access); 262 words are ER-131's lost rounds |
+
+**Open problem for a Fable batch:** a natural C shape for the 11-function lookup in which the shift is a
+block-local temporary that does not die at the add (or loses its REG_DEAD note before local-alloc) while the
+loaded value is a global variable. Whatever works in func_0010C970 should carry over unchanged.
+
 ### 2.84 `text_001CA8D8`: func_001CAB10 placed: copies with no call cross-jump, a base cursor against cse and PRE, exit store order (ER-318, Thu 3 Dec 2026; Confirmed by `make regress`, 1 function)
 
 Branch `er-318` (worktree `C:\rs\wt\er318`), commit `a44c65b`: **func_001CAB10 placed, 1,796 bytes** (the per-pad
