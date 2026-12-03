@@ -86,6 +86,8 @@ Checked (ER-015): every placed function tried (`func_0014D918`, `func_0014F618`,
 `func_0014A948`) reports MATCH with the jal, `%hi` / `%lo`, `$gp` and `.lit4` checks all ok; a deliberate wrong
 offset is reported at the right word.
 
+**Parallel runs (ER-321, recipes 2.83; line added by ER-330):** a scratch compile writes `build/scratch/<stem>.s` / `.o` in the scoring root, so two runs whose files share a stem read each other's objects and can report false MATCHes: give every parallel scratch file a unique stem (the function's address in it). A clean `regress` deletes `build/`, so score in a separate worktree while a regress may run.
+
 ## 3. `tools/place.py`
 
 ```
