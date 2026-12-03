@@ -2066,10 +2066,74 @@ void func_001550C8(void **arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001551E8);
+extern f32 D_0035C0E0;
+extern f32 func_00130258(char *);
+extern double fabs(double);
 
-INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354AF8);
-INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354B00);
+/* ER-312: from ER-301 part 2's m2c draft by a fan-out helper (batch eC); the two angle limits written as float
+   literals compared through fabs (ruling 3.10: they take the place of the standalone doubles D_00354AF8 /
+   D_00354B00, whose INCLUDE_RODATA lines are dropped); case 3 with its own temporaries. Names, types and offsets
+   are Unconfirmed readings. */
+void func_001551E8(s8 *arg0, s8 *arg1) {
+    f32 f;
+    f32 t;
+    f32 u;
+    s32 r;
+
+    switch (*(s16 *)(arg0 + 0x6E)) {
+    case 0:
+        *(s16 *)(arg0 + 0x74) = 0;
+        *(s16 *)(arg0 + 0x6E) += 1;
+    case 1:
+        r = func_00130780((char *)arg0);
+        if (r != 0) {
+            if (r >= 0) {
+                if (r < 4 && func_0012C190(arg0) != 0) {
+                    func_00131000((char *)arg0, func_00154DD8);
+                    return;
+                }
+            }
+        } else {
+            func_00131000((char *)arg0, func_00155820);
+            return;
+        }
+        if ((s32)D_0035C0E0 < *(s16 *)(arg0 + 0x74) || func_00155B78(arg0) == (s32)func_001554F8) {
+            func_00131000((char *)arg0, func_001554F8);
+            return;
+        }
+        func_0012B7C0((void **)arg0, 3, 0xB, *(s16 *)(arg0 + 0x6C), 0x14, 1, 0.1f);
+        f = func_00130258((char *)arg0);
+        if (fabs(f) < 0.17453293f) {
+            if (fabs(f) < 0.017453292f) {
+                break;
+            }
+            if (*(s16 *)(arg0 + 0x6C) < 0x79) {
+                break;
+            }
+        }
+        *(s16 *)(arg0 + 0x6C) = 0;
+        *(f32 *)(arg0 + 0x30) = *(f32 *)(arg1 + 0xA4);
+        *(s16 *)(arg0 + 0x6E) += 1;
+        break;
+    case 2:
+        if (func_0012B7C0((void **)arg0, 3, 0xC, *(s16 *)(arg0 + 0x6C), 6, 0, 0.3f) != 0) {
+            *(s16 *)(arg0 + 0x6C) = 0;
+            *(s16 *)(arg0 + 0x6E) += 1;
+        }
+        break;
+    case 3:
+        t = func_00130378((char *)(arg1 + 0x90), *(s32 *)(arg0 + 0x130)) + 6.2831855f;
+        u = func_0012E7B0((t - ((f32)(s32)(t / 6.2831855f) * 6.2831855f)) - 3.1415927f, *(f32 *)(arg0 + 0x30));
+        *(f32 *)(arg0 + 0x34) = u;
+        if (func_0012DA68((void **)arg0, *(f32 *)(arg0 + 0x30), u, *(s16 *)(arg0 + 0x6C), 0x28) != 0) {
+            *(s16 *)(arg0 + 0x6E) = 0;
+            *(s16 *)(arg0 + 0x6C) = 0;
+        }
+        break;
+    }
+    *(s16 *)(arg0 + 0x74) += 1;
+}
+
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001554F8);
 
 
@@ -3880,7 +3944,6 @@ void func_0015BAE0(char *arg0) {
     }
 }
 
-extern double fabs(double);
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; fabs declared; the wraps in place. Names,
    types and offsets are Unconfirmed readings. */
