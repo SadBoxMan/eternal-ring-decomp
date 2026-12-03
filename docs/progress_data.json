@@ -3107,11 +3107,11 @@
     {
       "code": "ER-313",
       "title": "CLUT loads in parallel on the GPU (ER-281 f1)",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "the recomp build slot",
-      "notes": "gs_clut.comp from one invocation to one workgroup; about 30 of the ER-142 corridor's 54 ms GPU. Filed by DISP-08, Wed 2 Dec 2026. Started Wed 2 Dec 14:42 Eastern by DISP-08 on LuciDin's word (local_2d42dd57)."
+      "notes": "Patch 31 er313_gs_clut_parallel.patch (EX, inside the Hardware renderer, off by default; PS2X_GS_HW_CLUT=serial keeps patch 27): one CLUT load as one workgroup (gs_clut_par.comp), stale lead per design 4.5. One load 0.170 -> 0.007 ms; ER-142 corridor GPU 43 -> 14 ms; gameplay GPU below Software on every gameplay/cutscene capture (0.10-0.68x). Matrix 812 replays, 377/377 Hardware/Software equal; fuzz 350,000 steps 0 differences (161,348 stale CLUT reads, new --clut); self-test 61 steps; 8 plants caught. Recomp spike 40."
     },
     {
       "code": "ER-314",
