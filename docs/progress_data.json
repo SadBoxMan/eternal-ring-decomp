@@ -3256,6 +3256,24 @@
       "model": "Opus, xhigh or Fable",
       "waits_on": "",
       "notes": "gcse PRE hoists la D_0035B920; mirrored lead. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-330",
+      "title": "Hand drafts for never-drafted functions in ER-321's files (ER-321 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "8 functions, 58-173 insns. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-331",
+      "title": "flip2 sweep over text_001000C0 (ER-321 f2)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "226 asm functions; recipe 2.83's tools. Filed by DISP-08, Thu 3 Dec 2026."
     }
   ]
 }
