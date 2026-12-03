@@ -7040,7 +7040,39 @@ void func_00130D68(char *arg0, f32 arg4, s32 arg1, s32 arg2, void *arg3) {
     func_0012DC10((s32)arg0, arg1, arg2, (s32)v, arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00130DF0);
+/* ER-321: found by the rescore (ER-138's plain m2c draft matched as it stood, with one s32 sp[32] frame array);
+   rewritten as func_0012DDA0's inlined helper is (ER-314): a 4x4 matrix, three vectors and the unused 16 bytes
+   between them as a ruling-3.13 frame-sizing local; the dot product re-reads arg0 + 0x20. Names, types and offsets
+   are Unconfirmed readings. */
+void func_00130DF0(void *arg0, void *arg1, void *arg2, void *arg3, f32 *arg4) {
+    f32 m[4][4];
+    f32 t[4];
+    f32 pad[4]; /* ruling 3.13: frame-sizing local */
+    f32 d[4];
+    f32 e[4];
+    f32 *c2;
+    f32 *c1;
+
+    func_001C9F60(t, arg1, arg2);
+    c2 = (f32 *)((char *)arg0 + 0x20);
+    func_0012EAF8(m, (f32 (*)[4])arg1);
+    func_001CA018(d, t, arg3);
+    func_001C9F60(c2, m, d);
+    if (arg4 != NULL) {
+        func_0012D600(c2, c2, arg4[0], arg4[1], arg4[2], arg4[3]);
+    }
+    func_001CA0C0(c2, c2);
+    c1 = (f32 *)((char *)arg0 + 0x10);
+    d[0] = 0.0f;
+    d[1] = 1.0f;
+    d[2] = 0.0f;
+    d[3] = 0.0f;
+    func_001C9F60(d, m, D_0032F530);
+    func_001CA048(e, c2, ((f32 *)((char *)arg0 + 0x20))[0] * d[0] + ((f32 *)((char *)arg0 + 0x20))[1] * d[1] + ((f32 *)((char *)arg0 + 0x20))[2] * d[2]);
+    func_001CA018(c1, d, e);
+    func_001CA0C0(c1, c1);
+    func_001CA078(arg0, c1, c2);
+}
 
 /* ER-035. Wraps *a0 into [-pi, pi], then clamps it to [lo, hi] (a reading). Names and types Unconfirmed. */
 void func_00130F50(float *a0, float lo, float hi) {
