@@ -7793,7 +7793,8 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166CD0);
 
 /* ER-333: the stack stores in a plain order (floats 12-15, then colours 10, 9, 8, 11, as func_00167998): sched1
    breaks equal-priority store ties by register weight and then insn order (one of the orders of the eight stores
-   that give the game's, found by tools/permst.py). Names, types and offsets are Unconfirmed readings. */
+   that give the game's, found by tools/permst.py); the GIF busy-wait as a volatile loop (ruling 3.16: hardware
+   registers). Names, types and offsets are Unconfirmed readings. */
 void func_001671A0(s32 arg0, s32 arg1) {
     s32 sp[16];
 
@@ -7976,8 +7977,8 @@ void func_00167858(s32 arg0, s32 arg1, s32 arg2) {
 extern void func_0016B438(s32, s32, s32, s32, s32);
 /* ER-333: the stack stores in a plain order (floats 12-15, then colours 10, 9, 8, 11 as the placed siblings write
    them): sched1 breaks equal-priority store ties by register weight and then insn order, so this order gives the
-   game's (found by trying all 40,320 orders of the eight stores, tools/permst.py). Names, types and offsets are
-   Unconfirmed readings. */
+   game's (found by trying all 40,320 orders of the eight stores, tools/permst.py); the GIF busy-wait as a volatile
+   loop (ruling 3.16: hardware registers). Names, types and offsets are Unconfirmed readings. */
 void func_00167998(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp[16];
     f32 t;
