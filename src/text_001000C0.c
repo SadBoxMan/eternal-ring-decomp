@@ -294,7 +294,8 @@ typedef struct {
     float xE4;
     float xE8;
     float xEC;
-    char padF0[8];
+    char padF0[4];
+    float xF4;
     char *xF8;
     char *fc;
     u8 x100;
@@ -2644,7 +2645,7 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00117630);
 
 /* ER-196: three bytes of D_001FF890 at 0x294-0x297 read through a struct type (recipes 2.45: the game rebuilds the
    global's address after the loop; a byte-offset cast folds the offset). T890 and its field names are Unofficial. */
-typedef struct { char pad[0x294]; u8 x294[3]; u8 x297; } T890;
+typedef struct { char pad[0x288]; s32 x288; char pad28C[8]; u8 x294[3]; u8 x297; } T890; /* x288: ER-314 (func_001245A8) */
 
 /* ER-196: by hand from the m2c draft: shift three bytes down one place and clear the last; names, types and offsets
    are Unconfirmed readings. */
@@ -3823,7 +3824,240 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00123DF8);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00124370);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001245A8);
+/* ER-314: the loop-C angle wrap as a static inline helper (Unofficial name; drafted by a helper,
+   placed on LuciDin's go in the ER-314 session, Thu 3 Dec 2026).
+   Its argument and return copies give loop C 62 real insns in loop.c's second pass, so -50.0f is hoisted and
+   &D_001FF340 is not, as in the game. */
+static inline float inline_001245A8(float d) {
+    if (3.1415927f < d) {
+        d -= 6.2831855f;
+    }
+    if (d < -3.1415927f) {
+        d += 6.2831855f;
+    }
+    return d;
+}
+
+extern char *D_0035B8A8;
+extern char *D_0035B8A4;
+extern char *D_0035B8AC;
+extern const Vec4 D_00354380;
+extern int func_00123BA8(float *a0, float *a1, float r);
+extern void func_00123DF8(void *, void *, void *, float, float, float);
+extern float func_00111548(float *, float *);
+
+
+/* ER-314: from ER-308's draft (VU0 loop: one block, ruling 3.3, recipes 2.74 / 2.77) and two helpers' rounds:
+   loop C reads D_001FF890 + 0x288 through a struct type (its base becomes a loop-hoisted temporary, recipe 2.45),
+   and its angle wrap goes through inline_001245A8 (loop.c's move threshold, recipes 2.78). The scratchpad through a
+   pointer local (2.77). Names, types and offsets are Unconfirmed readings. */
+void func_001245A8(void) {
+    Vec4 p;
+    Vec4 c;
+    float m[4][4];
+    float a;
+    float ry;
+    float d;
+    float best;
+    float lim;
+    float dy;
+    s32 cntA;
+    s32 cntB;
+    s32 cntC;
+    s32 side;
+    s32 i;
+    s32 k;
+    s32 j;
+    char *obj;
+    char *fc;
+    char *fc2;
+    char *mesh;
+    char *src;
+    char *dst;
+    char *strip;
+    char *v;
+    char *t;
+    u16 fl;
+    s32 *sp = (s32 *)0x70000000;
+
+    a = 3.1415927f - D_001FF340[5];
+    side = D_001FFAA9[0];
+    c = D_00354380;
+    best = D_001FF390.xF4;
+    lim = best;
+    ry = D_001FF340[4];
+    if (3.1415927f < a) {
+        a -= 6.2831855f;
+    }
+    if (a < -3.1415927f) {
+        a += 6.2831855f;
+    }
+    func_001D7778(m[0], D_001F5780, ry);
+    func_001D7820(m[0], m[0], -a);
+    func_001C9B18(p.v, D_001FF340);
+    func_001C9F60(c.v, m, c.v);
+    cntB = *(u16 *)(D_0035B8F0 + 2);
+    cntA = *(u16 *)(D_0035B8F0 + 4);
+    cntC = *(u16 *)(D_0035B8F0 + 6);
+    obj = D_0035B8A8;
+    for (i = 0; i < cntA; i++, obj += 0x180) {
+        fc = *(char **)(obj + 0xFC);
+        if (*(u16 *)(fc + 0x6C) == 0) {
+            continue;
+        }
+        fl = *(u16 *)(obj + 2);
+        if (fl & 4) {
+            continue;
+        }
+        if (fl & 1) {
+            continue;
+        }
+        if (!(fl & 0x100)) {
+            if (fl & 2) {
+                continue;
+            }
+        }
+        if ((*(u16 *)(fc + 0x34) & 1) != side) {
+            continue;
+        }
+        if (func_00123BA8((float *)obj, p.v, lim + *(float *)(obj + 0x114))) {
+            continue;
+        }
+        sp[4] = 0;
+        func_00123DF8(obj + 0x90, p.v, c.v, *(float *)(obj + 0x114), *(float *)(obj + 0x118), best);
+        if (sp[4] != 0) {
+            best = *(float *)&sp[5];
+            D_001FF390.xF8 = obj;
+        }
+    }
+    obj = D_0035B8A4;
+    for (i = 0; i < cntB; i++, obj += 0x180) {
+        fc = *(char **)(obj + 0xFC);
+        if (*(u16 *)(fc + 0x6C) == 0) {
+            continue;
+        }
+        fl = *(u16 *)(obj + 2);
+        if (fl & 1) {
+            continue;
+        }
+        if (fl & 2) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        if (mesh == NULL) {
+            continue;
+        }
+        if ((*(u16 *)(fc + 0x34) & 1) != side) {
+            continue;
+        }
+        if (func_00123BA8((float *)obj, p.v, lim + *(float *)(mesh + 0x10))) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        k = *(s32 *)(mesh + 0xC);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        do {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        } while (--k != 0);
+        strip = *(char **)(mesh + 4);
+        k = *(s32 *)mesh;
+        while (--k != -1) {
+            v = strip + 0x20;
+            for (j = *(u16 *)strip - 3; j != -1; j--) {
+                sp[4] = 0;
+                func_00123708(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, c.v, best);
+                if (sp[4] != 0) {
+                    best = *(float *)&sp[5];
+                    D_001FF390.xF8 = obj;
+                }
+                v += 0x10;
+            }
+            strip = v + 0x20;
+        }
+    }
+    best = D_001FF390.xE0 + 50.0f;
+    obj = D_0035B8AC;
+    for (i = 0; i < cntC; i++, obj += 0x180) {
+        if (*(u16 *)(obj + 2) & 1) {
+            continue;
+        }
+        fc2 = *(char **)(obj + 0xFC);
+        if ((*(u16 *)(fc2 + 0x34) & 1) != side) {
+            continue;
+        }
+        if (*(u8 *)(fc2 + 0x3D) != 0 && !(((T890 *)D_001FF890)->x288 & 0x1000)) {
+            continue;
+        }
+        if (!(func_001114E8(p.v, (float *)(obj + 0x90)) < D_001FF390.xF4)) {
+            continue;
+        }
+        dy = D_001FF390.xE4 - *(float *)(obj + 0x94);
+        if (!(-50.0f < dy)) {
+            continue;
+        }
+        if (!(dy < best)) {
+            continue;
+        }
+        d = inline_001245A8(func_00111548(p.v, (float *)(obj + 0x90)) - D_001FF340[5]);
+        if (!(0.0f < d)) {
+            d = -d;
+        }
+        if (d < 1.0f) {
+            D_001FF390.bits[0x20] = i;
+            D_001FF390.xF8 = obj;
+        }
+    }
+    if (D_001FF390.bits[0x21] != 0xFF) {
+        t = (char *)D_00210F30;
+        for (i = 0; i < 0x80; i++, t += 0x30) {
+            if (*(u16 *)(t + 8) == 0) {
+                continue;
+            }
+            obj = *(char **)t;
+            if (!(func_001114E8(p.v, (float *)(obj + 0x90)) < D_001FF390.xF4)) {
+                continue;
+            }
+            dy = D_001FF390.xE4 - *(float *)(obj + 0x94);
+            if (!(-20.0f < dy)) {
+                continue;
+            }
+            if (!(dy < best)) {
+                continue;
+            }
+            d = func_00111548(p.v, (float *)(obj + 0x90)) - D_001FF340[5];
+            if (3.1415927f < d) {
+                d -= 6.2831855f;
+            }
+            if (d < -3.1415927f) {
+                d += 6.2831855f;
+            }
+            if (!(0.0f < d)) {
+                d = -d;
+            }
+            if (d < 1.0f) {
+                D_001FF390.xF8 = obj;
+                D_001FF390.bits[0x21] = 1;
+                D_001FF390.bits[0x20] = i;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00124BE8);
 
@@ -3936,7 +4170,6 @@ void func_00125A38(void) {
     func_00115700(p, *(void **)(p + 0xEC), &v);
 }
 
-extern char *D_0035B8A8;
 
 /* ER-188: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00125AF0(void) {
@@ -4233,7 +4466,6 @@ void func_00126968(void) {
 void func_001269A0(void) {
 }
 
-extern char *D_0035B8A4;
 
 /* ER-301: by hand from the m2c draft: the angle at 0xA8 stepped and wrapped into [-pi, pi]; the reread after the first
    wrap in its own local (the game keeps it in another register). Names, types and offsets are Unconfirmed readings. */
