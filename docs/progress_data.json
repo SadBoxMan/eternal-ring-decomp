@@ -3157,6 +3157,15 @@
       "model": "Fable (or Opus, xhigh)",
       "waits_on": "a Thursday / Friday Fable batch",
       "notes": "Reload cause found by ER-283 (every reload register matches); blocker: jump2 cross-jumping merges two of the game's three ready: copies. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-319",
+      "title": "Packet-builder family near misses (ER-314 f2)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, xhigh",
+      "waits_on": "",
+      "notes": "func_001145F8, func_001045E8, func_00109738 / func_00109B88 in text_001000C0. Filed by DISP-08, Thu 3 Dec 2026."
     }
   ]
 }

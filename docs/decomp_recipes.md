@@ -2854,5 +2854,11 @@ Standing rulings; each applies until LuciDin changes it.
 |---|---|
 | **Accepted** (asked as a ruling question with its evidence; LuciDin: "Accept") | `typedef unsigned int T __attribute__((mode(TI)));`, the 128-bit integer type as Sony's eetypes.h spells `u_long128`, as a data type: in a union with the GIFtag bitfields so `tag.q = 0;` gives ee-gcc's own `por $2,$0,$0` + `sq` (no other spelling found: u64 halves give `sd` pairs). A type reading like 3.15 / 3.25's union, not for steering code generation. Each use carries a comment naming this ruling. Used so far: func_0010F1A0, func_0010F488 (ER-314, 2.78: `T10F1A0Q`, Unofficial name) |
 
+### 3.29 ER-306 / ER-314: a static inline helper where the game's code reads as an inlined helper (Wed 2 - Thu 3 Dec 2026, LuciDin in the ER-308 and ER-314 sessions; numbered by DISP-08 from recipes 2.77 / 2.78)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin allowed a static inline helper for the func_00111AB0 family in the ER-308 session, Wed 2 Dec 2026; in the ER-314 session, Thu 3 Dec 2026, "Both" for func_0012DDA0 / func_0012DF90 and "Place it" for func_001245A8) | A `static inline` helper function with an Unofficial name, where the game's code reads as an inlined helper (two copies of a base pointer; an inlined function's frame as a stack temp addressed through one pseudo, recipes 2.78; a loop-C angle wrap) and the rest of the function matches; each use carries a comment naming the helper as Unofficial. Used: func_0012DDA0 (`inline_0012DDA0`), func_001245A8 (`inline_001245A8`) (ER-314, recipes 2.78). Waiting: func_00111CB0 (`inline_00111C10`, after ER-307 (d)), func_0012DF90 (`inline_0012DF30` + `inline_0012DDA0`, after ER-215). Not a licence for helpers that only steer the compiler without the inlined-code reading |
+
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
