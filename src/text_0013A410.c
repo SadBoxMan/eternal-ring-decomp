@@ -483,7 +483,41 @@ s32 func_0013B438(char *arg0, char *arg1) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013B5B0);
+extern float sqrtf(float);
+extern void func_001CA018(void *, void *, void *);
+
+/* ER-330: by hand. Unconfirmed reading: a recursive search over a tree (children at 0xEC / 0xF0) for the nearest
+   node of the same kind (0x4) in front of arg0 (positive dot product with arg0 0x70 / 0x78) and closer than *arg2.
+   The game stores an uninitialised f20 into *arg2, not the distance: `m` is read uninitialised (ruling 3.30).
+   PORT NOTE: on a PC compiler `m` is undefined; the port must supply an as-shipped-equivalent value on its side.
+   Names, types and offsets are Unconfirmed readings. */
+s32* func_0013B5B0(char *arg0, s32 arg1, f32 *arg2) {
+    char *n = (char *)arg1;
+    s32 *r;
+    f32 v[4];
+    f32 d;
+    f32 m;
+
+    if (n == NULL) {
+        return NULL;
+    }
+    r = NULL;
+    if (*(s32 *)(n + 0xEC) != 0) {
+        r = func_0013B5B0(arg0, *(s32 *)(n + 0xEC), arg2);
+    }
+    if (*(s32 *)(n + 0xF0) != 0) {
+        r = func_0013B5B0(arg0, *(s32 *)(n + 0xF0), arg2);
+    }
+    if (*(s16 *)(n + 0x64) > 0 && arg0 != n && *(u16 *)(n + 4) == *(u16 *)(arg0 + 4)) {
+        func_001CA018(v, *(char **)n + 0x90, *(char **)arg0 + 0x90);
+        d = sqrtf(v[0] * v[0] + v[2] * v[2]);
+        if (d < *arg2 && v[0] * *(f32 *)(*(char **)arg0 + 0x70) + v[2] * *(f32 *)(*(char **)arg0 + 0x78) > 0.0f) {
+            *arg2 = m; /* ruling 3.30: m is never set; the game stores the uninitialised $f20 */
+            r = (s32 *)n;
+        }
+    }
+    return r;
+}
 
 extern void func_0012F9C0(void **, s32);
 
