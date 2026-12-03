@@ -88,7 +88,47 @@ void func_001CA370(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     g[0] = (s32)D_01B325D0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA408);
+/* ER-338: ER-330's hand draft with the packet written in qword order and the cursor slot D_01B31D80[0] read and
+   written as a pointer (recipes 2.89; 2.85's store-type lesson): as an s32 the cursor store chains with the packet
+   stores and comes out in another place. Reads as one character of a 16-per-row font sheet sent as a GS sprite (UV,
+   RGBA, XYZ words per vertex; characters up to 0x20 drawn as 0x80). Names, types and offsets are Unconfirmed
+   readings. */
+void func_001CA408(s8 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 *g = D_01B31D80;
+    s32 *p;
+    s32 c;
+    s32 t;
+    s32 u;
+    s32 v;
+
+    p = *(s32 **)g;
+    c = arg0;
+    if (c <= 0x20) {
+        c = 0x80;
+    }
+    t = c - 0x21;
+    u = ((t & 0xF) << 8) | 0x10;
+    v = ((t / 16) << 8) | 0x10;
+    p[4] = g[12];
+    p[5] = g[13];
+    p[6] = g[14];
+    p[7] = 0x80;
+    p[0] = u;
+    p[1] = v;
+    p[8] = arg1 << 4;
+    p[9] = arg2 << 4;
+    p[10] = arg3 << 4;
+    p[16] = g[12];
+    p[17] = g[13];
+    p[18] = g[14];
+    p[19] = 0x80;
+    p[12] = u + 0x100;
+    p[13] = v + 0x100;
+    p[20] = (arg1 + 0x10) << 4;
+    p[21] = (arg2 + 8) << 4;
+    p[22] = arg3 << 4;
+    *(s32 **)g = p + 24;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA4F0);
 
