@@ -946,7 +946,39 @@ void func_001365A0(s8 *arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00136760);
+extern void *func_0012C3E8(void *, s32, s32, s32, f32, f32);
+
+/* ER-312: an ER-301 part 2 near miss finished; helper bP's candidate with func_0012C3E8 declared as returning a
+   pointer (Unconfirmed: its code ends by returning func_0012C360's pointer, as its siblings in text_001000C0 are
+   written; void: 42 words). Names, types and offsets are Unconfirmed readings. */
+void func_00136760(s8 *arg0, void *arg1) {
+    f32 f;
+
+    switch (*(s16 *)(arg0 + 0x6E)) {
+    case 0:
+        f = 0.1f;
+        func_00130CE0(arg0, 10.0f);
+        func_0012B890((void **)arg0, 0, 0xA, *(s16 *)(arg0 + 0x6C), 0x1E, f, 0);
+        if (func_0012B890((void **)arg0, 1, 0xA, *(s16 *)(arg0 + 0x6C), 0x1E, f, 0) != 0) {
+            *(s16 *)(arg0 + 0x6C) = 0;
+            *(s16 *)(arg0 + 0x6E) = *(s16 *)(arg0 + 0x6E) + 1;
+        }
+        break;
+    case 1:
+        if (*(s16 *)(arg0 + 0x6C) == 0x1A) {
+            func_0012C3E8(arg0, 0x83, 2, *(s32 *)((char *)arg1 + 0xE0) + 0x670, 0.0f, 0.0f);
+            *(s16 *)(arg0 + 0x6E) = *(s16 *)(arg0 + 0x6E) + 1;
+        }
+        break;
+    case 2:
+        if (func_0012F938(arg1, 0xA) != 0) {
+            func_00131000(arg0, func_00135A50);
+            return;
+        }
+        break;
+    }
+    return;
+}
 
 extern void func_00136D88(void **arg0);
 
