@@ -220,7 +220,64 @@ void func_00138D50(s8 *arg0, void *arg1) {
     func_00139560(arg0, (s32) arg1, 10.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001388E8", func_00138E90);
+extern f32 D_0035BA4C;
+extern f32 D_0035BA50;
+extern f32 D_0035BA54;
+extern f32 D_0035BA58;
+extern f32 func_0012D3E8(void *, void *, f32);
+extern s32 func_0012D9B8(void *, f32);
+extern s32 func_0012F7E0(s32, s32, s32);
+extern f32 func_001302C8(void *);
+extern f32 func_00130BF8(char *, f32);
+extern void func_00130CE0(char *, float);
+extern s32 func_00130FE0(char *arg0, void *arg1);
+extern void func_00139C28(void **arg0, s32 arg1, s32 arg2);
+
+/* ER-321: ER-301 part 2's helper draft (bP, 6 words); func_0012D3E8 declared f32 (void *, void *, f32) as its
+   definition in text_001000C0 says, which keeps case 0's registers as the game's (found by flip2.py). Names, types
+   and offsets are Unconfirmed readings. */
+void func_00138E90(s8 *arg0, s32 arg1) {
+    f32 a;
+    f32 b;
+
+    switch (*(s16 *)(arg0 + 0x6E)) {
+    case 0:
+        if (1.5707964f <= func_001302C8(arg0)) {
+            func_00130FE0((char *)arg0, func_00138CB0);
+            return;
+        }
+        func_0012F9C0((void **)arg0, 2);
+        *(s8 *)(arg0 + 8) = 0;
+        func_00130CE0((char *)arg0, 10.0f);
+        func_0012F7E0(arg1, 9, 0);
+        func_0012D3E8(arg0, *(void **)(arg0 + 0x130), D_0035BA4C);
+        *(u8 *)(arg0 + 0x5A) |= 8;
+        *(s16 *)(arg0 + 0x6E) = *(s16 *)(arg0 + 0x6E) + 1;
+        a = D_0035BA54;
+        b = D_0035BA58;
+        *(f32 *)(arg0 + 0xB0) = b;
+        *(f32 *)(arg0 + 0x94) = -a;
+    case 1:
+        func_00130BF8((char *)arg0, D_0035BA50);
+        *(f32 *)(arg0 + 0x94) = *(f32 *)(arg0 + 0x94) + *(f32 *)(arg0 + 0xB0);
+        if (*(s8 *)(arg0 + 8) == 0 && func_0012FC38((void **)arg0, 1, 0x17, 0x2D) != 0) {
+            *(s8 *)(arg0 + 8) = 1;
+        }
+        if (func_0012D9B8(arg0, *(f32 *)(arg0 + 0x94)) != 0) {
+            *(f32 *)(arg0 + 0x94) = 0.0f;
+            *(u8 *)(arg0 + 0x5A) &= 0xF7;
+            *(s16 *)(arg0 + 0x6E) = *(s16 *)(arg0 + 0x6E) + 1;
+        }
+        break;
+    case 2:
+        if (func_0012F8C8(arg0, 0xC, *(s16 *)(arg0 + 0x6C), 0x3C, 0, 0.25f) != 0) {
+            *(s32 *)(arg0 + 0x44) = 0;
+            func_00131000((char *)arg0, func_00138A20);
+        }
+        break;
+    }
+    func_00139C28((void **)arg0, 0x2C, 0x37);
+}
 
 extern void func_00139450(void **);
 extern s32 func_0014FF38(void *arg0, s32 arg1);
@@ -419,7 +476,6 @@ void func_00139640(void *arg0) {
 
 extern void func_00130848(s8 **, f32);
 extern f32 func_00130AD0(s8 *, f32, f32);
-extern f32 func_00130BF8(char *, f32);
 extern f32 D_0035BA18;
 extern f32 D_0035BA1C;
 extern f32 D_0035BA20;
@@ -478,7 +534,6 @@ void func_001397D0(void *arg0) {
 
 extern f32 func_001E3DE0(f32);
 extern f32 func_001E3EC8(f32);
-extern void func_00130CE0(char *, float);
 extern f32 func_00130B60(void *, float);
 float func_001399B8(char *a0, char *a1, float f);
 void func_00139C28(void **arg0, s32 arg1, s32 arg2);
@@ -799,7 +854,6 @@ void func_0013A050(s8 *arg0, void *arg1) {
     }
 }
 
-extern s32 func_00130FE0(char *arg0, void *arg1);
 extern void func_00139E70(s8 *arg0);
 
 /* ER-154: drafted with m2c (tools/m2c_bulk.py --plain), fixed by hand; names, types and offsets are Unconfirmed readings. */
