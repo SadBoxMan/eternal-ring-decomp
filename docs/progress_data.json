@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -2810,11 +2810,11 @@
     {
       "code": "ER-280",
       "title": "GS compute renderer e: GS-thread integration, live proof",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "ER-279",
-      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md Next after ER-313 (LuciDin, Wed 2 Dec 2026). Started Wed 2 Dec 20:06 Eastern by DISP-08 on LuciDin's word (local_b7529aa0)."
+      "notes": "Patch 32 er280_gs_live.patch (Recomp 28bddfd, spike 41): Hardware renderer on the GS thread live (early submission, presenter-thread snapshot waits, 16-deep ring, Software fallback on a lost device). Matrix 377/377; live check mode 0 mismatches (HF/SF/serial; boot, NEWGAME cutscene, corridor gameplay; 44,397 frames); 5 captures cross-replay equal; fallback proven live. A/B: cutscene heavy part 18-20 -> 30 FPS. Not default yet: ER-304 blocks CONTINUE / pause Options live."
     },
     {
       "code": "ER-281",
