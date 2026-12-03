@@ -762,7 +762,7 @@ void func_00152628(void *arg0, f32 fparg0) {
     }
 }
 
-extern void func_00158480(s32, void *, void *, s32, f32, f32);
+extern void *func_00158480(s32, void *, void *, s32, f32, f32);
 extern f32 D_0035BF68;
 extern f32 D_0035BF6C;
 extern f32 D_0035BF70;
@@ -17612,7 +17612,84 @@ s32 func_001C20B0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C20E8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C2258);
+/* ER-312: an ER-301 part 2 near miss finished; helper bL's candidate with case -3 setting 0x7D0 (the game's beq
+   lands on the b whose delay slot loads 0x7D0; the candidate had 0x5208). Names, types and offsets are Unconfirmed
+   readings. */
+#define EC00 ((TEC00 *)D_001FEC00)
+s32 func_001C2258(void) {
+    s32 r = -1;
+    s32 v;
+
+    if (EC00->x4 == 0 && func_001C20B0() == 0) {
+        EC00->x28 = 0;
+        EC00->x4 = 1;
+    }
+    if (EC00->x4 == 1 && EC00->x28 != 0) {
+        v = EC00->x8;
+        switch (v) {
+        case 0:
+            EC00->x4 = 0;
+            r = 0;
+            EC00->x28 = 0;
+            break;
+        case -1:
+            EC00->x4 = 0;
+            EC00->x28 = 0;
+            switch (EC00->x14) {
+            case 0:
+                return 0x7D0;
+            case 1:
+            case 3:
+                return 0x5208;
+            default:
+                return 0x3E8;
+            }
+        case -2:
+            EC00->x4 = 0;
+            EC00->x28 = 0;
+            switch (EC00->x14) {
+            case 0:
+                return 0x7D0;
+            case 1:
+                return 0x5208;
+            case 2:
+                if (EC00->x10 == 200) {
+                    return 0;
+                }
+                EC00->x2C = 1;
+                return 100;
+            case 3:
+                return 0x5208;
+            default:
+                return 0x5208;
+            }
+        case -3:
+            r = 0x7D0;
+            break;
+        default:
+            if (v < -10) {
+                switch (EC00->x14) {
+                case 0:
+                    r = 0x7D0;
+                    break;
+                case 1:
+                    r = 0x5208;
+                    break;
+                case 3:
+                    r = 0x5208;
+                    break;
+                default:
+                    r = 0x5208;
+                    break;
+                }
+            }
+            break;
+        }
+    }
+    return r;
+}
+#undef EC00
+
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00356530);
 
 

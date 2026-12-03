@@ -785,7 +785,70 @@ void func_001360E8(void **arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_001361B0);
+extern f32 D_001FF46C[];
+extern f32 D_0035B9F4;
+extern f32 D_0035B9F8;
+extern f32 D_0035B9FC;
+extern f32 D_0035BA00;
+extern s16 func_0012C208(void **, s32);
+extern s32 func_0012FAE8(void *arg0, int arg1, int arg2, int arg3, float f);
+extern void func_0012FB48(void *arg0, s32 arg1);
+extern s32 func_0012FEB8(s8 arg0, s32 arg1, s32 arg2);
+extern f32 func_001302C8(char *arg0);
+extern f32 func_00130B60(void *arg0, f32 fparg0);
+extern s32 func_001501E0(float *arg0);
+extern void *func_00158480(s32, void *, void *, s32, f32, f32);
+
+/* ER-312: an ER-301 part 2 near miss finished; helper bP's candidate with func_00158480 declared as returning a
+   pointer, as its code does (it returns the record in $v0; void: 3 words, the +0x8 increment's register). Names,
+   types and offsets are Unconfirmed readings. */
+void func_001361B0(void **arg0, void *arg1) {
+    char *a = (char *)arg0;
+    char *b = (char *)arg1;
+    char *p;
+
+    switch (*(s16 *)(a + 0x6E)) {
+    case 0:
+        func_00130AD0(a, 0.4f, 2.0f);
+        if (func_0012B890(arg0, 1, 0x10, *(s16 *)(a + 0x6C), 0x3C, 0.05f, 0) != 0) {
+            *(s8 *)(a + 8) = 0;
+            *(s32 *)(a + 0x10) = 0;
+            func_00130848((s8 **)arg0, D_0035B9F4);
+            func_0012FAE8(arg0, 3, 0x7F, (s32)(b + 0x90), D_0035BA00);
+            *(s16 *)(a + 0x6E) = *(s16 *)(a + 0x6E) + 1;
+        }
+        break;
+    case 1:
+        func_0012B890(arg0, 0, 0x11, *(s16 *)(a + 0x6C), 4, 0.2f, 0);
+        *(s32 *)(a + 0x10) = *(s32 *)(a + 0x10) - 1;
+        if (*(s32 *)(a + 0x10) < 0) {
+            if (func_00130758(a) <= *(f32 *)(b + 0x114) + D_001FF46C[0] + 5.0f && func_001302C8(a) <= 1.2217306f) {
+                if (*(s8 *)(a + 8) == 0) {
+                    func_0012C208(arg0, 3);
+                    *(s32 *)(a + 0x10) = 0xC;
+                } else {
+                    func_0012C208(arg0, 4);
+                    *(s32 *)(a + 0x10) = 6;
+                }
+                func_00158480(0, b + 0x90, b + 0xA0, 0x1E, 30.0f, 1024.0f);
+                *(s8 *)(a + 8) = *(s8 *)(a + 8) + 1;
+            }
+        }
+        if (func_00130B60(arg0, D_0035B9F8) <= D_0035B9FC) {
+            func_00131000(a, func_00135A50);
+            func_0012FB48(arg0, 1);
+        }
+        if ((*(u16 *)(a + 0x6C) & 7) == 0) {
+            p = b + 0x90;
+            if (func_001501E0((float *)p) != 0) {
+                func_0012FEB8(0x19, (s32)p, (s32)(b + 0xA0));
+                return;
+            }
+        }
+        break;
+    }
+    return;
+}
 
 extern void func_001365A0();
 
