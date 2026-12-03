@@ -3125,11 +3125,11 @@
     {
       "code": "ER-315",
       "title": "Hardware on the CONTINUE route live + gameplay A/B (ER-280 f2)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, medium",
-      "waits_on": "ER-304",
-      "notes": "Save room, corridor, beach, pause Options in live check mode; then LuciDin decides the default. Filed by DISP-08, Thu 3 Dec 2026."
+      "waits_on": "",
+      "notes": "Save room, corridor, beach, pause Options in live check mode; then LuciDin decides the default. Filed by DISP-08, Thu 3 Dec 2026. Started Thu 3 Dec 09:23 Eastern by DISP-08 on LuciDin's word (local_4109f728)."
     },
     {
       "code": "ER-316",
