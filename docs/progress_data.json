@@ -3328,6 +3328,24 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "Done Thu 3 Dec 2026 (DISP-09), branch er-337, commit a726511 + docs: 1 placed, 60 bytes (func_00134690, text_001343E8: callback stores in offset order). Nine files held 13 asm functions; 8 out of scope (ER-238 five still MATCH; ER-307 a; ER-243). Listed: func_001378D8 (9, float regs), func_001CB918 (7) / func_001CBA08 (35) loop base, func_001CB808 varargs. Recipes 2.88; list C:/rs/wt/er337_runs/listed.md."
+    },
+    {
+      "code": "ER-338",
+      "title": "ER-330's two parked hand drafts in text_001CA0F0 (ER-330 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "func_001CA408 (18 words, store order), func_001CA6E8 (35, base pointer register). Filed by DISP-09, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-339",
+      "title": "108 never-compiling text_001000C0 functions + near flips (ER-321 add-on f-a)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "text_001000C0 after the Fable batch",
+      "notes": "Split out of ER-330 by DISP-09, Thu 3 Dec 2026."
     }
   ]
 }
