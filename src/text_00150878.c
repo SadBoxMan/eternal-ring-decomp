@@ -3304,7 +3304,47 @@ void func_00157CF0(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00157E40);
+extern s32 D_003305F8[];
+extern u16 D_0035C4A0;
+extern u16 D_0035C4A2;
+extern s16 D_0035C4A4;
+extern s16 D_0035C4A6;
+
+/* ER-333: ER-322's match (helper A), placed once ER-311 split D_0035C4A0 into the two u16 D_0035C4A0 / D_0035C4A2
+   (recipes 2.86). Names, types and offsets are Unconfirmed readings. */
+void func_00157E40(void *arg0, void **arg1, void *arg2) {
+    f32 x;
+    f32 y;
+    char *q;
+    s32 a;
+    s32 b;
+    u16 c;
+    u16 d;
+
+    a = *(f32 *)((char *)arg2 + 0);
+    b = *(f32 *)((char *)arg2 + 4);
+    c = *(u16 *)((char *)arg2 + 0x1A2);
+    d = *(u16 *)((char *)arg2 + 0x19E);
+    D_0035C4A2 = d;
+    D_0035C4A0 = c;
+    D_0035C4A4 = a;
+    D_0035C4A6 = b;
+    func_0012F1D8(D_003305F8, 4, D_0035C1B8, 0);
+    x = D_0035C4A4;
+    y = D_0035C4A6;
+    q = *arg1;
+    c = D_0035C4A0;
+    d = D_0035C4A2;
+    *(f32 *)((char *)arg2 + 0) = x;
+    *(f32 *)(q + 0x114) = x;
+    *(f32 *)((char *)arg2 + 4) = y;
+    *(f32 *)(q + 0x118) = y;
+    *(u16 *)((char *)arg2 + 0x19E) = d;
+    *(u16 *)((char *)arg2 + 0x1A2) = c;
+    if (D_0035B830 & D_0035B834 & 0x4000) {
+        func_00157B50(arg0, (s32)func_00157B60);
+    }
+}
 
 extern s32 D_00330638[];
 extern void func_0012F540(s32 arg0, s32 arg1);
@@ -8903,7 +8943,60 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00174AD0);
 
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_003558C0);
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_003558D8);
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00174C30);
+extern s32 D_001F6BBC[];
+extern s16 D_001FFB1E[];
+extern s32 D_0035B88C;
+extern s32 D_0035C520;
+extern void func_001686A8(s32, s32, s32, s32, s32);
+extern void func_0016AFB8(s32, s32, s32);
+
+typedef struct { s32 x0, x4, x8, xC; char pad0[8]; s16 x18; char pad1[0x90 - 0x1A]; s16 x90; } T174C30;
+#define G174C30 ((T174C30 *)D_01ADE810)
+
+/* ER-333: ER-301 part 2's match (helper bL), placed once ER-311 freed the string: "Save Data" as a literal in place
+   of D_003558F0 (recipes 2.86); ruling 3.13's frame-sizing local. Names, types and offsets are Unconfirmed readings. */
+void func_00174C30(void) {
+    s32 buf[20]; /* ruling 3.13: frame-sizing local */
+    s32 t;
+
+    if (G174C30->x4 == 0) {
+        func_0016B5E8(6, G174C30->x18);
+        func_001C16C0(D_001FFB1E[0] + 0x4B0, D_0035B88C, 1, 0);
+    }
+    G174C30->x4++;
+    if (G174C30->x90 == 0) {
+        func_00166CD0();
+        func_001686A8(0xB0, 8, 0x80, 0xC0, 2);
+        func_00177858(0x10A, 0xA, (u8 *)"Save Data");
+        t = func_0016B6F0(6, 0);
+        if (t == 0) {
+            func_001663D0();
+            if (D_0035C4D0 == 0) {
+                G174C30->x0 = 1;
+            } else {
+                G174C30->xC = -1;
+            }
+            return;
+        }
+        if (t & 0x100) {
+            G174C30->x18 = t & 0xFF;
+            G174C30->x90 = 1;
+            D_0035C520 = t & 0xFF;
+            func_00168328(0x294, 0x70, 0xC);
+        }
+    } else {
+        func_00166CD0();
+        func_001686A8(0xB0, 8, 0x80, 0xC0, 2);
+        func_00177858(0x10A, 0xA, (u8 *)"Save Data");
+        func_0016AFB8(0x18, 0xB8, 0);
+        if (D_001F6BBC[0] == D_001FFB1E[0] + 0x4B1) {
+            func_001663D0();
+            G174C30->x0 = 0x17;
+        }
+        func_00176370();
+    }
+}
+#undef G174C30
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00174DC0);
 
@@ -19695,7 +19788,6 @@ void func_001BE4B0(s32 *arg0) {
     *arg0 = 0;
 }
 
-extern s32 D_001F6BBC[];
 extern s32 func_00164398(void);
 
 /* ER-322: helper A: func_00164240 and func_00164378 called as returning int (ruling 3.22: both defined void earlier
@@ -20024,10 +20116,73 @@ void func_001BF260(void *arg0) {
     *(f32 *)((char *)D_001FF100 + 0x14) = (f32) (*(f32 *)((char *)arg0 + 8) * 0.5f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BF290);
+extern s64 D_00202C00[];
+extern s64 D_00202E30[];
+
+/* ER-333: ER-322's match (helper E), placed once ER-311 named libgcc's __fixunssfdi (alias __fixsfdi) and fptoui:
+   plain (s64) / (u32) float casts (recipes 2.86). Names, types and offsets are Unconfirmed readings. */
+void func_001BF290(void *arg0) {
+    u64 a;
+    u64 b;
+    u64 x0, x1, x2, x3;
+    u64 y0, y1, y2, y3;
+    char *q;
+    s64 *p0 = D_00202C00;
+    s64 *p1 = D_00202E30;
+    f32 *f = (f32 *)arg0;
+
+    b = (u64)0x8000 << 16;
+    a = (u64)0x8000 << 17;
+    q = (char *)D_0035B8F0 + 0x80;
+    x0 = (s64)f[2] | a;
+    y0 = (s64)f[6] << 16;
+    y0 |= (s64)f[4] << 8;
+    x0 |= y0;
+    x0 |= b;
+    p0[0] = x0;
+    x1 = (s64)f[2] | a;
+    y1 = (s64)f[6] << 16;
+    y1 |= (s64)f[4] << 8;
+    x1 |= y1;
+    x1 |= b;
+    p0[30] = x1;
+    x2 = (s64)f[2] | a;
+    y2 = (s64)f[6] << 16;
+    y2 |= (s64)f[4] << 8;
+    x2 |= y2;
+    x2 |= b;
+    p1[0] = x2;
+    x3 = (s64)f[2] | a;
+    y3 = (s64)f[6] << 16;
+    y3 |= (s64)f[4] << 8;
+    x3 |= y3;
+    x3 |= b;
+    p1[30] = x3;
+    *(s32 *)(q + 0x50) = (u32)f[2];
+    *(s32 *)(q + 0x54) = (u32)f[4];
+    *(s32 *)(q + 0x58) = (u32)f[6];
+    *(s32 *)arg0 = 0;
+}
 
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BF418);
+extern s32 D_001FF320[];
+extern f32 D_001FF300[];
+extern void func_001C9B28(s32, void *);
+
+/* ER-333: ER-301 part 2's match (helper bR), placed once ER-311 named libgcc's __fixunssfdi (alias __fixsfdi):
+   plain (s64) float casts (recipes 2.86). Names, types and offsets are Unconfirmed readings. */
+void func_001BF418(s32 *arg0) {
+    f32 *v = D_001FF300;
+    s64 c16 = (s64)0x8000 << 16;
+    s64 c17 = (s64)0x8000 << 17;
+
+    func_001C9B28(D_0035B8F0 + 0xD0, D_001FF320);
+    D_00202C00[0] = ((s64)v[0] | c17) | (((s64)v[2] << 16) | ((s64)v[1] << 8)) | c16;
+    D_00202C00[30] = ((s64)v[0] | c17) | (((s64)v[2] << 16) | ((s64)v[1] << 8)) | c16;
+    D_00202E30[0] = ((s64)v[0] | c17) | (((s64)v[2] << 16) | ((s64)v[1] << 8)) | c16;
+    D_00202E30[30] = ((s64)v[0] | c17) | (((s64)v[2] << 16) | ((s64)v[1] << 8)) | c16;
+    *arg0 = 0;
+}
 
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
