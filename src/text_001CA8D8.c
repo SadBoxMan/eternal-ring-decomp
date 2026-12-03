@@ -139,7 +139,257 @@ s32 func_001CAAC0(s32 arg0, s32 arg1) {
     return func_001D6530(arg0, arg1, b + ((arg0 * 4) + arg1) * 0x1C0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001CA8D8", func_001CAB10);
+extern s32 func_001D6810(s32, s32);
+extern s32 func_001D6978(s32, s32);
+extern s32 func_001D6A18(s32, s32, s32, s32);
+extern s32 func_001D6BF0(s32, s32, s32, s32);
+extern s32 func_001D6CF8(s32, s32, s32, u8);
+extern s32 func_001D6DA8(s32, s32, u8 *);
+extern s32 func_001D6E40(s32, s32, u8 *);
+extern s32 func_001D7030(s32, s32);
+extern s32 func_001D7060(s32, s32);
+extern s32 func_001D7080(s32, s32);
+
+/* ER-192: the flag byte at D_01B72600 + port + 0xE00 read as a field, so the address is built as (base + port) first (recipes 2.48); Unofficial type. */
+typedef struct { char pad[0xE00]; u8 f; } F;
+
+/* ER-192 drafted it, ER-283 read the reload registers, ER-318 placed it by hand (recipes 2.48, 2.80, 2.84). The pad state code, once per open
+   port / slot. What the match needs: (1) the states 0xFF / 0xFE / 0xFD each hold their own copy of the actuator-alignment test and share
+   the pad read through `read:` (cse carries the compare tree's 0xC8 into each copy, jump2's cross-jumping merges the three); (2) their
+   early exits store x17E before x17A; (3) `d` is a cursor: it holds the block's base for the open-flag test, is advanced to the pad and
+   set back to the base (a base pointer that is never set in the slot loop has its `d + port` moved out of that loop by gcse; a direct
+   `D_01B72600 + port` is built as port + base); (4) `n` holds case 0xC8's loop count. Names, types and offsets are Unconfirmed
+   readings; `d`, `n`, `read`, `buf`, `old`, `r`, `a`, `b` are Unofficial names. */
+void func_001CAB10(void) {
+    u8 buf[6];
+    s32 port;
+    s32 slot;
+    P1C0 *p;
+    s32 a;
+    s32 b;
+    s32 i;
+    u16 old;
+    s32 r;
+    char *d;
+    s32 n;
+
+    d = D_01B72600;
+    for (port = 0; port < 2; port++) {
+        for (slot = 0; slot < 4; slot++) {
+            if ((((F *)(d + port))->f >> slot) & 1) {
+                d += ((port * 4) + slot) * 0x1C0;
+                p = (P1C0 *)d;
+                d = D_01B72600;
+                p->x168 = func_001D6810(port, slot);
+                if (p->x168 == 0) {
+                    p->x17A = 0;
+                }
+                p->x16C = func_001D6978(port, slot);
+                switch (p->x17A) {
+                case 0:
+                    p->x17E = 0xFF;
+                    if (p->x168 != 0) {
+                        a = func_001D6BF0(port, slot, 1, 0);
+                        if (a != 0) {
+                            b = func_001D6BF0(port, slot, 2, 0);
+                            p->x17D = 0;
+                            if (b > 0) {
+                                a = b;
+                            }
+                            p->x181 = 0;
+                            switch (a) {
+                            case 2:
+                            case 3:
+                                break;
+                            case 4:
+                                p->x17A = 0x28;
+                                break;
+                            case 5:
+                            case 6:
+                                break;
+                            case 7:
+                                p->x17A = 0x46;
+                                break;
+                            case 0x100:
+                                break;
+                            case 0x200: /* ruling 3.9: the empty cases shape the compare tree (2, 3, 5, 6, 0x100 as the game tests them); this one must be 0x102 or more and its value is Unofficial (recipes 2.48) */
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                case 0x28:
+                case 0x46:
+                    if (p->x17A != 0x28 || func_001D6BF0(port, slot, 4, -1) != 0) {
+                        p->x17D |= 1;
+                    }
+                    p->x170 = func_001D6A18(port, slot, -1, 0);
+                    if (p->x170 != 0) {
+                        p->x17D |= 2;
+                    }
+                    if (func_001D7030(port, slot) == 1) {
+                        p->x17D |= 4;
+                    }
+                    if ((p->x17D & 1) && (p->x17F == 1 || p->x17F == 2)) {
+                        p->x17A = 0x6E;
+                    } else if (p->x17F == 0) {
+                        p->x17A = 0x64;
+                    } else if (p->x17A == 0x28) {
+                        p->x17A = -3;
+                    } else {
+                        p->x17A = -2;
+                    }
+                    break;
+                case 0x64:
+                    if (func_001D6CF8(port, slot, 0, p->x180) == 1) {
+                        p->x17A = 0x65;
+                    }
+                    break;
+                case 0x65:
+                    if (p->x16C == 1) {
+                        p->x17A = 0x64;
+                    }
+                    if (p->x16C == 0 && (p->x168 == 6 || p->x168 == 2)) {
+                        p->x181 = 0;
+                        p->x17A = -3;
+                    }
+                    break;
+                case 0x6E:
+                    if (func_001D6CF8(port, slot, 1, p->x180) == 1) {
+                        p->x17A = 0x6F;
+                    }
+                    break;
+                case 0x6F:
+                    if (p->x16C == 1) {
+                        p->x17A = 0x6E;
+                    }
+                    if (p->x16C == 0 && (p->x168 == 6 || p->x168 == 2)) {
+                        p->x181 = 0;
+                        if (func_001D7030(port, slot) == 1) {
+                            p->x17D |= 4;
+                        }
+                        p->x17A = -2;
+                    }
+                    break;
+                case 0x78:
+                    if (func_001D7060(port, slot) == 1) {
+                        p->x17A = 0x79;
+                    }
+                    break;
+                case 0x79:
+                    if (p->x16C == 1) {
+                        p->x17A = 0x78;
+                    }
+                    if (p->x16C == 0 && (p->x168 == 6 || p->x168 == 2)) {
+                        p->x17A = 0xFF;
+                    }
+                    break;
+                case 0x82:
+                    if (func_001D7080(port, slot) == 1) {
+                        p->x17A = 0x83;
+                    }
+                    break;
+                case 0x83:
+                    if (p->x16C == 1) {
+                        p->x17A = 0x82;
+                    }
+                    if (p->x16C == 0 && (p->x168 == 6 || p->x168 == 2)) {
+                        p->x17A = -2;
+                    }
+                    break;
+                case 0xC8:
+                    for (i = 0; i < 6; i++) {
+                        buf[i] = 0xFF;
+                        p->x174[i] = 0;
+                    }
+                    n = p->x170;
+                    for (i = 0; i < n; i++) {
+                        buf[i] = i;
+                    }
+                    if (func_001D6E40(port, slot, buf) == 1) {
+                        p->x17A++;
+                    }
+                    break;
+                case 0xC9:
+                    if (p->x16C == 1) {
+                        p->x17A = 0xC8;
+                    }
+                    if (p->x16C == 0) {
+                        p->x181 = 1;
+                        p->x17A = p->x17B;
+                    }
+                    break;
+                case 0xFF:
+                    if (p->x17F == 2) {
+                        p->x17F = 0xFF;
+                    }
+                    if (p->x17F < 2) {
+                        p->x17E = 0xFF;
+                        p->x17A = 0x82;
+                        break;
+                    }
+                    p->x17E = 2;
+                    if (p->x181 == 0 && (p->x17D & 2)) {
+                        p->x17B = p->x17A;
+                        p->x17A = 0xC8;
+                        break;
+                    }
+                    goto read;
+                case 0xFE:
+                    if (p->x17F == 1) {
+                        p->x17F = 0xFF;
+                    }
+                    if (p->x17F == 0) {
+                        p->x17E = 0xFF;
+                        p->x17A = 0;
+                        break;
+                    }
+                    if (p->x17F == 2) {
+                        p->x17E = 0xFF;
+                        p->x17A = 0x78;
+                        break;
+                    }
+                    p->x17E = 1;
+                    if (p->x181 == 0 && (p->x17D & 2)) {
+                        p->x17B = p->x17A;
+                        p->x17A = 0xC8;
+                        break;
+                    }
+                    goto read;
+                case 0xFD:
+                    if (p->x17F == 0) {
+                        p->x17F = 0xFF;
+                    }
+                    if (p->x17F == 1 || p->x17F == 2) {
+                        p->x17E = 0xFF;
+                        p->x17A = 0;
+                        break;
+                    }
+                    p->x17E = 0;
+                    if (p->x181 == 0 && (p->x17D & 2)) {
+                        p->x17B = p->x17A;
+                        p->x17A = 0xC8;
+                        break;
+                    }
+                read:
+                    old = p->x102;
+                    r = func_001CA8D8(p, port, slot);
+                    if (r != 0) {
+                        if (r == -1) {
+                            p->x17A = 0;
+                        }
+                        p->x120 = p->x102 & ~old;
+                        func_001CA9A8(p);
+                        if ((p->x17D & 2) && p->x168 == 6) {
+                            func_001D6DA8(port, slot, p->x174);
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    }
+}
 
 /* ER-154: drafted with m2c (tools/m2c_bulk.py --plain), base pointer by hand (recipes 2.25); names, types and offsets are Unconfirmed readings. */
 s32 func_001CB218(s32 arg0, s32 arg1) {

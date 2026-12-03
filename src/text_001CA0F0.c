@@ -1,6 +1,25 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA0F0);
+extern void func_001CFE40(s32, s32, s32);
+extern void func_001D09B8(s32);
+
+/* ER-321: by hand (no compiling draft existed). 0x10000010 / 0x10000020 read as the EE's Timer 0 mode and compare
+   registers, so volatile (ruling 3.16: hardware registers); the game indexes them as words (arg0 << 11, a stride of
+   0x2000 bytes, where the timer blocks are usually given as 0x800 apart: kept as shipped). arg0 + 9 reads as the
+   INTC timer causes, so the two callees read as an interrupt handler add and enable. All Unconfirmed; names, types
+   and offsets are Unconfirmed readings. */
+s32 func_001CA0F0(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg0 >= 4) {
+        return -1;
+    }
+    ((volatile u32 *)0x10000010)[arg0 << 11] = arg1; /* ruling 3.16: hardware register */
+    ((volatile u32 *)0x10000020)[arg0 << 11] = arg2; /* ruling 3.16: hardware register */
+    if (arg0 < 2) {
+        func_001CFE40(arg0 + 9, arg3, -1);
+        func_001D09B8(arg0 + 9);
+    }
+    return 0;
+}
 
 extern s32 D_0034D1D0[];
 extern s32 D_0034D210[];

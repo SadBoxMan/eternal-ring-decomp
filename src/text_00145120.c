@@ -2307,7 +2307,7 @@ void func_00149978(void **arg0, void *arg1) {
     }
 }
 
-extern void func_00158480(s32, void *, void *, s32, f32, f32);
+extern void *func_00158480(s32, void *, void *, s32, f32, f32);
 extern f32 D_0035BDC4;
 extern f32 D_0035BDC8;
 extern f32 D_0035BDCC;
