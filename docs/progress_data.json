@@ -3084,7 +3084,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "LuciDin's rulings",
-      "notes": "Groups and evidence in ER-301 part 2's listed.md (er301b_runs); several MATCH in the ruled form. Filed by DISP-08, Wed 2 Dec 2026. + 7 more from ER-312 (3.22 with an asm callee, call casts, argument counts, an empty nested loop)."
+      "notes": "Groups and evidence in ER-301 part 2's listed.md (er301b_runs); several MATCH in the ruled form. Filed by DISP-08, Wed 2 Dec 2026. + 7 more from ER-312 (3.22 with an asm callee, call casts, argument counts, an empty nested loop). + func_001CAB10's cursor-local reading (ER-318, placed; accept or refuse)."
     },
     {
       "code": "ER-311",
@@ -3229,6 +3229,15 @@
       "model": "Opus, medium",
       "waits_on": "the recomp build slot",
       "notes": "Small tooling. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-327",
+      "title": "Scan parked near misses for recipes 2.84's three shapes (ER-318 f2)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Cross-jump copies with a call, swapped base + index addu / hoisted base sum, mult + addu vs madd. Filed by DISP-08, Thu 3 Dec 2026."
     }
   ]
 }
