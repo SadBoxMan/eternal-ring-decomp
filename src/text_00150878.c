@@ -453,7 +453,7 @@ void func_00151AA8(s8 *arg0, void *arg1) {
     }
 }
 
-extern void func_00130CE0(char *, float);
+extern float func_00130CE0(char *, float);
 extern f32 D_0035BFD4;
 extern f32 D_0035BFD8;
 extern void func_0012FD10(void *, s32, s32, s32);
@@ -1622,9 +1622,78 @@ void func_001541C0(void **arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001543B0);
+extern f32 D_0035C090;
+extern f32 D_0035C094;
+extern f32 D_0035C098;
+extern f32 D_0035C09C;
+extern f32 D_0035C0A0;
+extern f32 D_0035C0A4;
+extern void func_00130848(char *a0, float a);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00154598);
+/* ER-312: an ER-301 part 2 near miss finished; helper's candidate (bO) with func_00130CE0 declared float as its
+   definition in text_001000C0 (the call's $f0 keeps the float global out of $f0, so cvt.w.s writes $f0 as in the
+   game). Names, types and offsets are Unconfirmed readings. */
+void func_001543B0(void *arg0, void *arg1) {
+    switch (*(s16 *)((char *)arg0 + 0x6E)) {
+    case 0:
+        (*(s16 *)((char *)arg0 + 0x6E))++;
+        *(s32 *)((char *)arg0 + 0x10) = (*(s8 *)((char *)arg0 + 0xE) != 0) ? 9 : 0xC;
+        *(s8 *)((char *)arg0 + 9) = 0;
+    case 1:
+        func_00130CE0(arg0, 15.0f);
+        if (func_0012B7C0(arg0, 3, *(u8 *)((char *)arg0 + 0x10), *(s16 *)((char *)arg0 + 0x6C), (s16)(s32)D_0035C090, 0, D_0035C094) != 0) {
+            func_0012F9C0(arg0, 2);
+            func_00130848(arg0, D_0035C098);
+            (*(s16 *)((char *)arg0 + 0x6E))++;
+        }
+        break;
+    case 2:
+        if (*(s8 *)((char *)arg0 + 9) == 0 && func_0012FC38(arg0, 1, 1, 0x14) != 0) {
+            *(s8 *)((char *)arg0 + 9) = 1;
+        }
+        if (*(u16 *)((char *)*(void **)((char *)arg1 + 0xE0) + 0x8C) < 0x12) {
+            func_00130AD0(arg0, D_0035C09C, D_0035C0A0);
+        }
+        if (func_0012BA30(arg1, 0, *(s32 *)((char *)arg0 + 0x10)) != 0) {
+            *(s16 *)((char *)arg0 + 0x6C) = 0;
+            *(u8 *)((char *)arg0 + 0xE) ^= 1;
+            (*(s16 *)((char *)arg0 + 0x6E))++;
+            *(s16 *)((char *)arg0 + 0x74) = D_0035C0A4;
+        }
+        break;
+    case 3:
+        if (*(s16 *)((char *)arg0 + 0x6C) > *(s16 *)((char *)arg0 + 0x74)) {
+            func_00131140(arg0, func_001541C0, func_001543B0, func_00154598, func_001540C0, func_00154050);
+        }
+        break;
+    }
+}
+
+extern f32 D_0035C0C4;
+extern f32 D_0035C0C8;
+extern s32 func_0012C578(s8 **arg0, u16 arg1, s32 arg2, s32 arg3);
+
+/* ER-312: an ER-301 part 2 near miss finished; helper's candidate (bA) with func_00130CE0 declared float as its
+   definition in text_001000C0 (the call's $f0 keeps the float global out of $f0, so cvt.w.s writes $f0 as in the
+   game). Names, types and offsets are Unconfirmed readings. */
+void func_00154598(s8 *arg0) {
+    switch (*(s16 *)((char *)arg0 + 0x6E)) {
+    case 0:
+        func_00130CE0(arg0, 20.0f);
+        if (func_0012B7C0((void **)arg0, 3U, 0xA, *(s16 *)((char *)arg0 + 0x6C), (s32)D_0035C0C4, 0, D_0035C0C8) != 0) {
+            func_0012F9C0((void **)arg0, 4);
+            func_0012C578((s8 **)arg0, 0x99U, 2, 0xF);
+            *(s16 *)((char *)arg0 + 0x6C) = 0;
+            *(s16 *)((char *)arg0 + 0x6E) = *(s16 *)((char *)arg0 + 0x6E) + 1;
+        }
+        break;
+    case 1:
+        if (*(s16 *)((char *)arg0 + 0x6C) >= 0x1F) {
+            func_00131140(arg0, func_001541C0, func_001543B0, func_001540C0, func_001540C0, func_00154050);
+        }
+        break;
+    }
+}
 
 extern s32 func_0014FF98(void *arg0, s32 arg1, s32 arg2);
 
@@ -1707,7 +1776,6 @@ extern f32 D_0035C080;
 extern f32 D_0035C084;
 extern f32 D_0035C088;
 extern f32 D_0035C08C;
-extern void func_00130848(char *a0, float a);
 extern f32 func_00130BF8(void *arg0, f32 fparg0);
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; case 0's choice as if / else;
