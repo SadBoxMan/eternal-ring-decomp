@@ -3084,7 +3084,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "LuciDin's rulings",
-      "notes": "Groups and evidence in ER-301 part 2's listed.md (er301b_runs); several MATCH in the ruled form. Filed by DISP-08, Wed 2 Dec 2026. + 7 more from ER-312 (3.22 with an asm callee, call casts, argument counts, an empty nested loop). + func_001CAB10's cursor-local reading: accepted by LuciDin (3 Dec, 10:27)."
+      "notes": "Groups and evidence in ER-301 part 2's listed.md (er301b_runs); several MATCH in the ruled form. Filed by DISP-08, Wed 2 Dec 2026. + 7 more from ER-312 (3.22 with an asm callee, call casts, argument counts, an empty nested loop). + func_001CAB10's cursor-local reading: accepted by LuciDin (3 Dec, 10:27). + the section(\".data\") extern form (6 uses, no numbered ruling)."
     },
     {
       "code": "ER-311",
@@ -3093,7 +3093,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Unblocks func_001BF418 and func_00174C30 (C ready in er301b_runs). Filed by DISP-08, Wed 2 Dec 2026."
+      "notes": "Unblocks func_001BF418 and func_00174C30 (C ready in er301b_runs). Filed by DISP-08, Wed 2 Dec 2026. + func_00157E40 (D_0035C4A2 split) and func_001BF290 (__fixsfdi) from ER-322."
     },
     {
       "code": "ER-312",
@@ -3192,7 +3192,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Done Thu 3 Dec 2026 (09:38-11:20 ET, Opus medium + ten Opus-medium helper batches), branch er-322, commits 5198feb..c383191 + docs: 40 text_00150878 drafts placed, 12,808 bytes, make regress PASS at every commit (ER-312's parked 5 of 34, ER-301 part 2's 4-29 words 19 of 35, 30-130 words 16 of 43). LuciDin placed two by answer (func_00166838 uninitialised local, func_00158AD8 redundant test). Two MATCH wait on tooling (func_00157E40 split symbol, func_001BF290 __fixsfdi). m-dec-funcs 2058 -> 2098, m-dec-bytes 339,312 -> 352,120 on main at 6197046. Recipes 2.82; the rest in C:/rs/wt/er322_runs/listed.md."
+      "notes": "Done Thu 3 Dec 2026 (09:38-11:20 ET, Opus medium + ten Opus-medium helper batches), branch er-322, commits 5198feb..c383191 + docs: 40 text_00150878 drafts placed, 12,808 bytes, make regress PASS at every commit (ER-312's parked 5 of 34, ER-301 part 2's 4-29 words 19 of 35, 30-130 words 16 of 43). LuciDin placed two by answer (func_00166838 uninitialised local, func_00158AD8 redundant test). Two MATCH wait on tooling (func_00157E40 split symbol, func_001BF290 __fixsfdi). m-dec-funcs 2058 -> 2098, m-dec-bytes 339,312 -> 352,120 on main at 6197046. Recipes 2.82; the rest in C:/rs/wt/er322_runs/listed.md. Scope widened by DISP-08 to the 4-29-word band (19 of 35 placed)."
     },
     {
       "code": "ER-323",
@@ -3283,6 +3283,15 @@
       "model": "Opus, medium",
       "waits_on": "the recomp build slot; LuciDin drives",
       "notes": "16-20 FPS stretches with both threads half idle. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-333",
+      "title": "Stubborn ties left in text_00150878 (ER-322 f3, f5)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "11 near misses of 2-5 words; ER-312's large drafts later. Filed by DISP-08, Thu 3 Dec 2026."
     }
   ]
 }

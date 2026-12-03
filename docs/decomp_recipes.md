@@ -3090,5 +3090,17 @@ Standing rulings; each applies until LuciDin changes it.
 |---|---|
 | **Accepted** (LuciDin allowed a static inline helper for the func_00111AB0 family in the ER-308 session, Wed 2 Dec 2026; in the ER-314 session, Thu 3 Dec 2026, "Both" for func_0012DDA0 / func_0012DF90 and "Place it" for func_001245A8) | A `static inline` helper function with an Unofficial name, where the game's code reads as an inlined helper (two copies of a base pointer; an inlined function's frame as a stack temp addressed through one pseudo, recipes 2.78; a loop-C angle wrap) and the rest of the function matches; each use carries a comment naming the helper as Unofficial. Used: func_0012DDA0 (`inline_0012DDA0`), func_001245A8 (`inline_001245A8`) (ER-314, recipes 2.78). Waiting: func_00111CB0 (`inline_00111C10`, after ER-307 (d)), func_0012DF90 (`inline_0012DF30` + `inline_0012DDA0`, after ER-215). Not a licence for helpers that only steer the compiler without the inlined-code reading |
 
+### 3.30 ER-322: a local read uninitialised where the game reads it (Thu 3 Dec 2026, about 10:17 Eastern, LuciDin in the ER-322 session; numbered by DISP-08)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Place it") | A local that the C reads before any assignment on some path, where the game's code reads the same register or slot there uninitialised (func_00166838: for `arg0` outside 0-3 the game uses whatever the register holds). Old-style C the original compiler accepted; marked with a `PORT NOTE`, because on a PC compiler the read is undefined, so the port supplies an as-shipped-equivalent value on its side only (as 3.4 / 3.20 / 3.27). Used: func_00166838 (ER-322, recipes 2.82) |
+
+### 3.31 ER-322: a redundant test the game makes (Thu 3 Dec 2026, about 10:55 Eastern, LuciDin in the ER-322 session; numbered by DISP-08)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Place it") | A test that can never be true in C's own logic but whose code the game's binary really contains (func_00158AD8: `if (i >= 0x200) return 0;` after the search loop): the C reproduces code the original had, as 3.18 does for stores. Not for tests the game does not have, nor for code that only steers registers or scheduling. Used: func_00158AD8 (ER-322, recipes 2.82) |
+
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
