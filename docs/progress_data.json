@@ -3084,7 +3084,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "LuciDin's rulings",
-      "notes": "Groups and evidence in ER-301 part 2's listed.md (er301b_runs); several MATCH in the ruled form. Filed by DISP-08, Wed 2 Dec 2026."
+      "notes": "Groups and evidence in ER-301 part 2's listed.md (er301b_runs); several MATCH in the ruled form. Filed by DISP-08, Wed 2 Dec 2026. + 7 more from ER-312 (3.22 with an asm callee, call casts, argument counts, an empty nested loop)."
     },
     {
       "code": "ER-311",
@@ -3166,6 +3166,33 @@
       "model": "Opus, xhigh",
       "waits_on": "",
       "notes": "func_001145F8, func_001045E8, func_00109738 / func_00109B88 in text_001000C0. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-320",
+      "title": "Fade-clamp family in text_00150878 (ER-312 f2)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, xhigh",
+      "waits_on": "",
+      "notes": "10 functions, best 2 words at high; recipes 2.79. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-321",
+      "title": "Return-type flip sweep over other files' parked drafts (ER-312 f3, f5)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "flip.py from er312_runs; also text_00145120's func_00158480 declaration. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-322",
+      "title": "Helper round over text_00150878's parked drafts (ER-312 f4)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-312's 48 + ER-301b's 30-130-word parked; AGENT312.md; expect 20-40%. Filed by DISP-08, Thu 3 Dec 2026."
     }
   ]
 }
