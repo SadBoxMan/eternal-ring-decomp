@@ -6915,9 +6915,36 @@ void func_00166788(s32 arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166838);
-
 extern void func_001766F8();
+/* ER-322: helper D: two parameters (its callers set only $a0 / $a1); the value v set only for arg0 0-3 and read
+   uninitialised otherwise, as the game (LuciDin's go); ruling 3.13's frame-sizing buf[0x80] (28 words without).
+   Names, types and offsets are Unconfirmed readings. */
+void func_00166838(s32 arg0, s32 arg1) {
+    s32 v;
+    char buf[0x80]; /* ruling 3.13: frame-sizing local */
+
+    if (arg1 != 0) {
+        if (arg0 == 0) {
+            v = arg1 + 0x44C;
+        }
+        if (arg0 == 1) {
+            v = arg1 + 0x64;
+        }
+        if (arg0 == 2) {
+            v = arg1 + 0x3E8;
+        }
+        if (arg0 == 3) {
+            v = arg1 + 0x384;
+        }
+        if (arg0 == 1 && arg1 == 0x7F) {
+            v = 0x64;
+        }
+        /* PORT NOTE: for arg0 outside 0-3, v is read uninitialised (the game passes whatever its register holds;
+           LuciDin: "Place it", Thu 3 Dec 2026, ER-322); a PC build must give it a defined value */
+        func_001766F8(v, D_0035C4E4 + 0x2200);
+    }
+}
+
 /* ER-098: by hand from the m2c draft (recipes 2.20); the 0x80-byte frame is an unused local (ruling 3.13).
    Names, types and offsets are Unconfirmed readings. */
 void func_001668A8(s32 arg0) {
