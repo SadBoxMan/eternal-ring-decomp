@@ -3152,11 +3152,11 @@
     {
       "code": "ER-318",
       "title": "func_001CAB10: three ready: copies cross-jumping (ER-283 f1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Fable (or Opus, xhigh)",
       "waits_on": "a Thursday / Friday Fable batch",
-      "notes": "Reload cause found by ER-283 (every reload register matches); blocker: jump2 cross-jumping merges two of the game's three ready: copies. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "Reload cause found by ER-283 (every reload register matches); blocker: jump2 cross-jumping merges two of the game's three ready: copies. Filed by DISP-08, Thu 3 Dec 2026. Started Thu 3 Dec 09:27 Eastern by DISP-08 (local_b9649c26; waits for LuciDin's switch to Fable)."
     },
     {
       "code": "ER-319",
@@ -3179,11 +3179,11 @@
     {
       "code": "ER-321",
       "title": "Return-type flip sweep over other files' parked drafts (ER-312 f3, f5)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "flip.py from er312_runs; also text_00145120's func_00158480 declaration. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "flip.py from er312_runs; also text_00145120's func_00158480 declaration. Filed by DISP-08, Thu 3 Dec 2026. Started Thu 3 Dec 09:27 Eastern by DISP-08 (local_bc4eba25)."
     },
     {
       "code": "ER-322",
