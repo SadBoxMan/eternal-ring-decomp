@@ -6312,7 +6312,98 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00162D80);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00162E28);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00163158);
+/* ER-333: f32 as its code reads: the decay path returns the third channel's new value in $f0 (as `void` the
+   result cannot take $f0 and the function is 4 words off). The grow path falls off the end of the non-void
+   function after the if / else (LuciDin, Thu 3 Dec 2026, about 16:03, in the ER-333 session: "Accept, place it";
+   the 3.4 / 3.27 kind, number to be given by the dispatcher). PORT NOTE: on that path the caller gets whatever
+   $f0 holds (the 0x8C load); a PC build returns that as-shipped value explicitly. Names, types and offsets are
+   Unconfirmed readings. */
+f32 func_00163158(void *arg0) {
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f0_3;
+    f32 temp_f0_4;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f1_3;
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 temp_f5;
+    f32 temp_f5_2;
+    f32 temp_f6;
+    f32 temp_f6_2;
+    f32 temp_f7;
+    f32 temp_f8;
+    f32 var_f0;
+    f32 var_f1;
+    f32 var_f1_2;
+    u32 temp_3;
+    u32 temp_5;
+
+    temp_f3 = (*(f32 *)((char *)arg0 + 0x78));
+    temp_f7 = (f32) (*(s32 *)((char *)arg0 + 0x5C));
+    temp_f5 = temp_f3 - 0.294f;
+    temp_f0 = (*(f32 *)((char *)arg0 + 0x14)) - temp_f3;
+    temp_f8 = (*(f32 *)((char *)arg0 + 0x74));
+    temp_f6 = (*(f32 *)((char *)arg0 + 0x7C));
+    (*(f32 *)((char *)arg0 + 0x14)) = temp_f0;
+    (*(f32 *)((char *)arg0 + 0x78)) = temp_f5;
+    (*(f32 *)((char *)arg0 + 0x10)) = (f32) ((*(f32 *)((char *)arg0 + 0x10)) - temp_f8);
+    (*(f32 *)((char *)arg0 + 0x18)) = (f32) ((*(f32 *)((char *)arg0 + 0x18)) - temp_f6);
+    (*(f32 *)((char *)arg0 + 0x20)) = (f32) ((*(f32 *)((char *)arg0 + 0x20)) * 0.98f);
+    if (temp_f7 < temp_f0) {
+        (*(f32 *)((char *)arg0 + 0x14)) = temp_f7;
+        (*(f32 *)((char *)arg0 + 0x74)) = (f32) (temp_f8 * 0.5f);
+        (*(f32 *)((char *)arg0 + 0x78)) = (f32) (temp_f5 * -0.25f);
+        (*(f32 *)((char *)arg0 + 0x7C)) = (f32) (temp_f6 * 0.5f);
+    }
+    temp_3 = (*(u32 *)((char *)arg0 + 0xC));
+    temp_5 = (*(u32 *)((char *)arg0 + 0x54));
+    if (temp_5 < temp_3) {
+        temp_f1 = (*(f32 *)((char *)arg0 + 0x40)) + (*(f32 *)((char *)arg0 + 0x84));
+        if (temp_f1 < 255.0f) {
+            (*(f32 *)((char *)arg0 + 0x40)) = temp_f1;
+        }
+        temp_f1_2 = (*(f32 *)((char *)arg0 + 0x44)) + (*(f32 *)((char *)arg0 + 0x88));
+        if (temp_f1_2 < 255.0f) {
+            (*(f32 *)((char *)arg0 + 0x44)) = temp_f1_2;
+        }
+        temp_f1_3 = (*(f32 *)((char *)arg0 + 0x48)) + (*(f32 *)((char *)arg0 + 0x8C));
+        if (temp_f1_3 < 255.0f) {
+            (*(f32 *)((char *)arg0 + 0x48)) = temp_f1_3;
+        }
+    } else {
+        temp_f4 = (*(f32 *)((char *)arg0 + 0x40));
+        temp_f5_2 = (*(f32 *)((char *)arg0 + 0x44));
+        temp_f6_2 = (*(f32 *)((char *)arg0 + 0x48));
+        if (temp_3 == temp_5) {
+            temp_f0_2 = 1.0f / (f32)(s32) temp_3;
+            (*(f32 *)((char *)arg0 + 0x84)) = (f32) (temp_f4 * temp_f0_2);
+            (*(f32 *)((char *)arg0 + 0x88)) = (f32) (temp_f5_2 * temp_f0_2);
+            (*(f32 *)((char *)arg0 + 0x8C)) = (f32) (temp_f6_2 * temp_f0_2);
+        }
+        temp_f0_3 = temp_f4 - (*(f32 *)((char *)arg0 + 0x84));
+        if (!(temp_f0_3 > 0.0f)) {
+            var_f1 = 0.0f;
+        } else {
+            var_f1 = temp_f0_3;
+        }
+        (*(f32 *)((char *)arg0 + 0x40)) = var_f1;
+        temp_f0_4 = temp_f5_2 - (*(f32 *)((char *)arg0 + 0x88));
+        if (!(temp_f0_4 > 0.0f)) {
+            var_f1_2 = 0.0f;
+        } else {
+            var_f1_2 = temp_f0_4;
+        }
+        var_f0 = temp_f6_2 - (*(f32 *)((char *)arg0 + 0x8C));
+        (*(f32 *)((char *)arg0 + 0x44)) = var_f1_2;
+        if (!(var_f0 > 0.0f)) {
+            var_f0 = 0.0f;
+        }
+        (*(f32 *)((char *)arg0 + 0x48)) = var_f0;
+        return var_f0;
+    }
+}
 
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
