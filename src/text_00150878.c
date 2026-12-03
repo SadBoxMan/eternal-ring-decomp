@@ -7501,7 +7501,34 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166BE8);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166CD0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001671A0);
+/* ER-333: the stack stores in a plain order (floats 12-15, then colours 10, 9, 8, 11, as func_00167998): sched1
+   breaks equal-priority store ties by register weight and then insn order (one of the orders of the eight stores
+   that give the game's, found by tools/permst.py). Names, types and offsets are Unconfirmed readings. */
+void func_001671A0(s32 arg0, s32 arg1) {
+    s32 sp[16];
+
+    sp[3] = 0;
+    sp[2] = 0;
+    sp[7] = 0;
+    sp[6] = 0;
+    func_00110748(0, 1, 0, 1, 0, 1);
+    func_00166410(8, 0, 0);
+    (*(f32 *)&sp[12]) = 0.001f;
+    (*(f32 *)&sp[13]) = 0.001f;
+    (*(f32 *)&sp[14]) = 0.999f;
+    (*(f32 *)&sp[15]) = 0.999f;
+    sp[10] = 0x80;
+    sp[9] = 0x80;
+    sp[8] = 0x80;
+    sp[11] = 0x80;
+    sp[0] = (arg0 + 0x6C0) * 0x10;
+    sp[1] = (arg1 + 0x790) * 0x10;
+    sp[4] = (arg0 + 0x740) * 0x10;
+    sp[5] = (arg1 + 0x7D0) * 0x10;
+    func_00178700(&sp[8], sp, 0x40078805DD30A640LL, &sp[12], 0x302B4000, 1);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+}
 
 /* ER-301: s32 (Unconfirmed reading): func_00110748 ends in a tail call, and func_0016AB80 / func_00169E80 match only
    with the call setting $v0; if its definition in text_001000C0 is placed as void, this extern is a ruling 3.19 case. */
@@ -7656,7 +7683,41 @@ void func_00167858(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00167998);
+extern void func_0016B438(s32, s32, s32, s32, s32);
+/* ER-333: the stack stores in a plain order (floats 12-15, then colours 10, 9, 8, 11 as the placed siblings write
+   them): sched1 breaks equal-priority store ties by register weight and then insn order, so this order gives the
+   game's (found by trying all 40,320 orders of the eight stores, tools/permst.py). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00167998(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 sp[16];
+    f32 t;
+
+    if (arg0 != -1) {
+        func_0016B438(arg0, arg2, arg3, 0x80, 0x80);
+    }
+    t = (f32)arg1 * 0.0625f;
+    sp[3] = 0;
+    sp[2] = 0;
+    sp[7] = 0;
+    sp[6] = 0;
+    func_00110748(0, 1, 0, 1, 0, 1);
+    (*(f32 *)&sp[12]) = 0.001f;
+    (*(f32 *)&sp[13]) = t;
+    (*(f32 *)&sp[14]) = 0.999f;
+    (*(f32 *)&sp[15]) = t + 0.0624f;
+    sp[10] = 0x60;
+    sp[9] = 0x60;
+    sp[8] = 0x60;
+    sp[11] = 0x68;
+    func_00166410(0x35, 0, 0);
+    sp[0] = (arg2 + 0x6DC) * 0x10;
+    sp[1] = (arg3 + 0x792) * 0x10;
+    sp[4] = (arg2 + 0x75C) * 0x10;
+    sp[5] = (arg3 + 0x79A) * 0x10;
+    func_00178700(&sp[8], sp, 0x400788061D30A640LL, &sp[12], 0x302B4000, 1);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00167B20);
 
@@ -18071,7 +18132,25 @@ s32 func_001BAC18(void *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BAD68);
+/* ER-333: the 0xFFFF case clears and returns on its own (a second copy of the clear tail; jump2 merges the two):
+   the table test then begins after a label, a new cse block in the dump, so the index is read again as in the
+   game (one shared clear tail: 2-3 words, ER-312 / ER-322). Names, types and offsets are Unconfirmed readings. */
+s32 func_001BAD68(char **arg0) {
+    char *p;
+    s32 buf[4]; /* ruling 3.13: frame-sizing local */
+
+    p = *arg0;
+    if (*(u16 *)(p + 0x158) == 0xFFFF) {
+        *(u16 *)(p + 2) &= 0xFFDF;
+        return 0;
+    }
+    if (*(u16 *)(D_0035B8A0 + *(u16 *)(p + 0x158) * 0x180 + 2) & 0x20) {
+        *(u16 *)(p + 2) |= 0x20;
+        return 1;
+    }
+    *(u16 *)(p + 2) &= 0xFFDF;
+    return 0;
+}
 
 void func_001BADC8(void) {
 }
