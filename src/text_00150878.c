@@ -16577,7 +16577,96 @@ s32 func_001BD370(void *arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BD4C0);
+extern void func_001BDAC0(void *, u32 *, s32 *);
+
+/* ER-312: from ER-301 part 2's m2c draft by a fan-out helper (batch eA); two C switches whose jump tables take the
+   place of jtbl_00356330 / jtbl_00356350; the float operands loaded before the float switch; r = r || res[i] and r
+   = r && res[i] loops. Names, types and offsets are Unconfirmed readings. */
+s32 func_001BD4C0(void *arg0, u32 *arg1) {
+    s32 res[32];
+    s32 a[4];
+    s32 b[4];
+    s32 i;
+    s32 n;
+    s32 mode;
+    s32 ret;
+    u32 op;
+    s32 r;
+    f32 fa;
+    f32 fb;
+
+    i = 0;
+    n = ((u8 *)arg1)[1];
+    mode = ((u8 *)arg1)[0];
+    arg1++;
+    ret = *arg1++;
+    for (; i < n; i++) {
+        func_001BDAC0(arg0, arg1, a);
+        arg1 += 2;
+        op = *arg1++;
+        func_001BDAC0(arg0, arg1, b);
+        arg1 += 2;
+        if (a[0] == 6 || b[0] == 6) {
+            fa = *(f32 *)&a[1];
+            fb = *(f32 *)&b[1];
+            switch (op) {
+            case 0:
+                res[i] = fa == fb;
+                break;
+            case 1:
+                res[i] = fa != fb;
+                break;
+            case 2:
+                res[i] = fa > fb;
+                break;
+            case 3:
+                res[i] = fa < fb;
+                break;
+            case 4:
+                res[i] = fa >= fb;
+                break;
+            case 5:
+                res[i] = fa <= fb;
+                break;
+            }
+        } else {
+            switch (op) {
+            case 0:
+                res[i] = a[1] == b[1];
+                break;
+            case 1:
+                res[i] = a[1] != b[1];
+                break;
+            case 2:
+                res[i] = a[1] > b[1];
+                break;
+            case 3:
+                res[i] = a[1] < b[1];
+                break;
+            case 4:
+                res[i] = a[1] >= b[1];
+                break;
+            case 5:
+                res[i] = a[1] <= b[1];
+                break;
+            }
+        }
+    }
+    r = res[0];
+    if (n != 1) {
+        if (mode == 0) {
+            for (i = 1; i < n; i++) {
+                r = r || res[i];
+            }
+        } else {
+            for (i = 1; i < n; i++) {
+                r = r && res[i];
+            }
+        }
+    }
+    *(u32 **)((char *)arg0 + 4) = arg1;
+    return (r == 0) ? ret : 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BD790);
 
