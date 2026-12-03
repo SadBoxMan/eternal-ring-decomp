@@ -817,7 +817,46 @@ void func_00152778(void *arg0, char *arg1) {
     func_00158480(2, arg1 + 0x90, arg1 + 0xA0, (s32)D_0035BF70, D_0035BF68, D_0035BF6C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001527B0);
+extern f32 D_003302A0[];
+extern f32 D_0035BF8C;
+extern f32 D_0035BF90;
+extern s32 func_00165170(s32, s32, void *, f32);
+/* ER-322: helper G: the flag guard as an early return before the switch (each case's call stays a jal), h read
+   before k, the record pointer read inline in each call. Names, types and offsets are Unconfirmed readings. */
+void func_001527B0(void *arg0, void *arg1) {
+    char *e;
+    f32 *p;
+    u32 i;
+    u16 h;
+    u8 k;
+    if (!(*(u8 *)((char *)arg1 + 0x147) & 2)) {
+        return;
+    }
+    e = *(char **)((char *)arg1 + 0xE0);
+    h = *(u16 *)(e + 0x198C);
+    k = *(u8 *)(e + 0x1989);
+    switch (k) {
+    case 11:
+        p = D_003302A0;
+        for (i = 0; i < 4; i++) {
+            if (h == (s32)*p++) {
+                func_00165170(*(s16 *)(*(char **)(*(char **)arg0 + 0x11C) + 0x1C8), 0x7F, *(char **)(*(char **)arg0 + 0xE0) + 0xCB0, D_0035BF88);
+                break;
+            }
+        }
+        break;
+    case 0:
+        if (h == (s32)D_0035BF8C) {
+            func_00165170(*(s16 *)(*(char **)(*(char **)arg0 + 0x11C) + 0x1C8), 0x7F, *(char **)(*(char **)arg0 + 0xE0) + 0xCB0, D_0035BF88);
+        }
+        break;
+    case 9:
+        if (h == (s32)D_0035BF90) {
+            func_00165170(*(s16 *)(*(char **)(*(char **)arg0 + 0x11C) + 0x1CC), 0x7F, *(char **)(*(char **)arg0 + 0xE0) + 0xCB0, D_0035BF88);
+        }
+        break;
+    }
+}
 
 extern s32 func_0012B180(void *, s32);
 extern f32 func_001E3EC8(f32);
@@ -9471,7 +9510,40 @@ u16* func_0017D0B8(s32 *arg0) {
     return (u16 *)p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017D108);
+extern const Vec4A D_00355A50;
+
+typedef struct { f32 x0; f32 x4; f32 x8; f32 xC; f32 x10; f32 x14; } T17D108;
+#define H ((T17D108 *)D_001FF340)
+
+/* ER-322: helper G: D_001FF340 through a record typedef T17D108 (Unofficial; the layout of the file's later
+   T1BFAC8b) and macro H, the D_002488A0 zeros as direct f32 stores. Names, types and offsets are Unconfirmed
+   readings. */
+void func_0017D108(void *arg0, f32 fparg0) {
+    float p[4];
+    Vec4A c;
+    f32 k;
+    s32 a;
+    s32 b;
+
+    func_001E9B0C(p, 0, 0x10);
+    p[3] = 1.0f;
+    c = D_00355A50;
+    D_002488A0[1] = 0.0f;
+    D_002488A0[2] = 0.0f;
+    D_002488A0[3] = 0.0f;
+    a = (s32)((H->x10 * 4096.0f) / 6.2831855f) & 0xFFF;
+    b = (s32)((H->x14 * 4096.0f) / 6.2831855f) & 0xFFF;
+    D_00248880[0] = 1;
+    k = D_001F0380[a + 0x400] * 16.0f;
+    p[0] = H->x0 - k * D_001F0380[b];
+    p[1] = H->x4 - D_001F0380[a] * 16.0f;
+    p[2] = H->x8 - k * D_001F0380[b + 0x400];
+    D_00248880[1] = 0;
+    D_00248880[7] = 0;
+    *(f32 *)((char *)arg0 + 0xC) = fparg0 * 255.0f;
+    func_00158AD8(0x6A, 0xA, p, &H->x10, &c, arg0);
+}
+#undef H
 
 extern char D_0034C0D0[];
 extern f32 D_001FF474[];
@@ -9840,7 +9912,6 @@ void func_0017DBE8(void *arg0) {
     D_0034C0E0[*(s32 *)((char *)arg0 + 0x18)](arg0);
 }
 
-extern s32 func_00165170(s32, s32, void *, f32);
 extern s32 func_001651C0(s32, s32, s32, f32);
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
@@ -13411,7 +13482,32 @@ void func_0019C1C8(void *arg0, f32 *arg1) {
     arg1[0] = v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019C2A0);
+extern s32 (*D_0034BFA8[])(s8 *);
+/* ER-322: helper G: cases 1, 2, then 0 beside default holding the func_0017C738 test (ruling 3.9), so the second
+   func_0017D968 copy is not merged; arg0 + 0x50 inline. Names, types and offsets are Unconfirmed readings. */
+s32 func_0019C2A0(s8 *arg0) {
+    void *p;
+    func_001C9B18((s32)D_0034C0B0, arg0 + 0x50);
+    switch (D_0034BFA8[0](arg0)) {
+    case 1:
+        *(s32 *)(arg0 + 4) = 1;
+        return 1;
+    case 2:
+        p = func_0017D968(0x10, (s32)(arg0 + 0x50), (s32)(arg0 + 0x60), *(s32 *)(arg0 + 0x70), *(s32 *)(arg0 + 0xC));
+        *(s32 *)(arg0 + 4) = 1;
+        *(s32 *)((char *)p + 0x74) = *(s32 *)(arg0 + 0x74);
+        return 1;
+    case 0: /* ruling 3.9: explicit case label beside default (the game's compare tree) */
+    default:
+        if (func_0017C738(arg0, 2, 1.0f) != 0) {
+            p = func_0017D968(0x10, (s32)(arg0 + 0x50), (s32)(arg0 + 0x60), *(s32 *)(arg0 + 0x70), *(s32 *)(arg0 + 0xC));
+            *(s32 *)(arg0 + 4) = 1;
+            *(s32 *)((char *)p + 0x74) = *(s32 *)(arg0 + 0x74);
+            return 1;
+        }
+    }
+    return 0;
+}
 
 extern void func_00113C30(char *a0, s32 a1, void *a2);
 
@@ -14886,7 +14982,38 @@ void func_001A6AD8(void *arg0) {
     func_00158AD8(0xC, 9, (char *)arg0 + 0x50, (char *)arg0 + 0x60, &v[0], &v[1]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A6BA0);
+extern s32 D_001FF350[];
+
+/* ER-322: helper G: the + 0x400 table indices in their own locals (add then shift, not folded), the 0x60 angle
+   converted first; D_001FF350 as an array extern. Names, types and offsets are Unconfirmed readings. */
+void func_001A6BA0(void *arg0, s32 arg1) {
+    f32 *t8;
+    f32 r;
+    f32 v;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+
+    func_001C9B18(arg0 + 0x60, D_001FF350);
+    if (arg1 >= 0x1E) {
+        v = ((f32)(0x3C - arg1) * 96.0f) / 30.0f;
+    } else {
+        v = 96.0f;
+    }
+    r = -v;
+    b = (s32)((*(f32 *)((char *)arg0 + 0x60) * 4096.0f) / 6.2831855f) & 0xFFF;
+    a = (s32)((*(f32 *)((char *)arg0 + 0x64) * 4096.0f) / 6.2831855f) & 0xFFF;
+    c = b + 0x400;
+    d = a + 0x400;
+    t8 = &D_001F0380[c];
+    *(f32 *)((char *)arg0 + 0x50) = r * D_001F0380[a] * *t8;
+    *(f32 *)((char *)arg0 + 0x54) = r * D_001F0380[b];
+    *(f32 *)((char *)arg0 + 0x58) = r * D_001F0380[d] * *t8;
+    func_001C9FE8(arg0 + 0x50, arg0 + 0x50, D_001FF340);
+    *(f32 *)((char *)arg0 + 0x64) = *(f32 *)((char *)arg0 + 0x64) + ((f32)(0x3C - arg1) * 3.1415927f) / 60.0f;
+    *(f32 *)((char *)arg0 + 0x60) = -*(f32 *)((char *)arg0 + 0x60);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A6D30);
 
@@ -19699,7 +19826,41 @@ void func_001C05E8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C0690);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C0900);
+extern f32 func_001C0A90(void *);
+
+#define H ((T1BFAC8b *)D_001FF340)
+
+/* ER-322: helper G: D_001FF340 through the file's T1BFAC8b record (local macro H, recipes 2.45), plain if / else
+   with the n <= 0 path storing 0 and returning. Names, types and offsets are Unconfirmed readings. */
+void func_001C0900(void *arg0) {
+    f32 f;
+    s32 n;
+    s32 c;
+
+    n = *(s32 *)((char *)arg0 + 0x28);
+    c = *(s32 *)((char *)arg0 + 0x88) + 1;
+    *(s32 *)((char *)arg0 + 0x88) = c;
+    if (c < n) {
+        if (n <= 0) {
+            *(s32 *)arg0 = 0;
+            return;
+        }
+        f = (f32)c / (f32)n;
+        H->x10 = H->x10 + *(f32 *)((char *)arg0 + 0x94) * f;
+        H->x14 = H->x14 + *(f32 *)((char *)arg0 + 0x98) * f;
+    } else {
+        H->x10 = H->x10 + *(f32 *)((char *)arg0 + 0x94);
+        H->x14 = H->x14 + *(f32 *)((char *)arg0 + 0x98);
+    }
+    if (func_001C0A90(arg0) <= *(f32 *)((char *)arg0 + 0x20) * *(f32 *)((char *)arg0 + 0x20)) {
+        *(s32 *)arg0 = 0;
+        H->x10 = *(f32 *)((char *)arg0 + 0x9C);
+        H->x14 = *(f32 *)((char *)arg0 + 0xA0);
+    } else if (*(s32 *)((char *)arg0 + 0x88) >= 0x4B0) {
+        *(s32 *)arg0 = 0;
+    }
+}
+#undef H
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C0A10);
 
