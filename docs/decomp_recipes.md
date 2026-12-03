@@ -2970,6 +2970,24 @@ ER-333). Runs and the four functions' C: `C:\rs\wt\er311_runs\` (`place\`, `regr
 Not verified: the other five `0x001E6E10` callers (still asm) against `(s64)` casts; `func_001E6D20` (`__fixunsdfdi`
 by its code) and `func_001E6F08` (`__floatdidf` by its code) stay address-named (no C caller needs them).
 
+### 2.88 The store-order sweep over the other files: two callback stores in offset order (ER-337, Thu 3 Dec 2026; Confirmed by `make regress`, 1 function)
+
+Branch `er-337` (worktree `C:\rs\wt\er337`), commit `a726511`: **func_00134690 placed, 60 bytes** (`text_001343E8`).
+Model: Opus 5.5, medium; no helpers. Scratch (our C, scripts, the list; outside git): `C:\rs\wt\er337_runs\`
+(`listed.md`, `w\<func>\`, `tools\` = ER-321's `var3.py` / `sc.py` re-pointed at the er337 worktree and ER-333's
+`permst.py` / `permclimb.py`). The card's nine files held 13 asm functions; 8 were out of scope (ER-238's five S3-cut
+MATCHes, all five still MATCH today; ER-307 a's func_00138540; ER-243's two libvu0 copies). Of the other five only
+func_00134690 had a store-order cause; func_001378D8 (9 words) is a float register choice, func_001CB918 /
+func_001CBA08 the pad-buffer loop base (ER-282), func_001CB808 varargs (not drafted): `listed.md`.
+
+| Lesson | Proved by |
+|---|---|
+| **Callback pointer stores in ascending offset order**, as 2.85's callback table: `*(void **)(arg0 + 0xCC) = func_00134718;` before `*(void **)(arg0 + 0xD4) = func_001346D0;` gives the game's registers (`$a2` for 0xCC in the return's delay slot, `$v0` for 0xD4); the other order swaps the two `addiu` and stores (4 words). All 24 orders of the function's four statements compiled in today's file (`w\34690\p*.c`): one matches. The store types do not decide it here (an `s64` 0x70 field or a function-pointer slot type match as well). ER-301 had listed "all 24 store orders tried" with m2c's drafts (an int `0x8000 << 0x22`); why those missed it was not checked | func_00134690 |
+
+Rulings used: none (plain C). Declarations added above it: `extern s32 func_001346D0();` (old-style: its record type
+is defined after it) and `extern void func_00134718(void *, void *);` as the definitions say. Readings (Unconfirmed):
+every name, type and offset of the placed C. Unofficial: none.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
