@@ -3201,7 +3201,7 @@
       "track": "port",
       "model": "Opus, high",
       "waits_on": "the recomp build slot",
-      "notes": "Menus and movies are upload-bound (pause Options 70 of 77 ms GPU). Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "Menus and movies are upload-bound (pause Options 70 of 77 ms GPU). Filed by DISP-08, Thu 3 Dec 2026. Now the blocker for Hardware as default (ER-315: menus 13-24 FPS live in Hardware)."
     },
     {
       "code": "ER-324",
@@ -3274,6 +3274,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "226 asm functions; recipe 2.83's tools. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-332",
+      "title": "Hardware cutscene dips, live CMDPROF (ER-315 f2)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "the recomp build slot; LuciDin drives",
+      "notes": "16-20 FPS stretches with both threads half idle. Filed by DISP-08, Thu 3 Dec 2026."
     }
   ]
 }
