@@ -6448,9 +6448,71 @@ void func_0016AB80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) { }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016ACF0);
+/* ER-312: an ER-301 part 2 near miss finished; helper bH's candidate, matching since func_00110748 is s32 (the 0x80
+   constant's register follows the call's $v0); the GIF busy-wait as a volatile loop (ruling 3.16: hardware
+   registers; Unconfirmed names). Names, types and offsets are Unconfirmed readings. */
+void func_0016ACF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 sp[16];
+    f32 temp_f20;
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016AE58);
+    temp_f20 = (f32) arg3 * 0.125f;
+    sp[3] = 0;
+    sp[2] = 0;
+    sp[7] = 0;
+    sp[6] = 0;
+    func_00110748(0, 1, 0, 1, 0, 1);
+    sp[11] = 128U;
+    sp[10] = arg4;
+    sp[9] = arg4;
+    sp[8] = arg4;
+    func_00166410(arg2 + 0x21, 0, 0);
+    *(f32 *)&sp[14] = temp_f20 + 0.096f;
+    *(f32 *)&sp[15] = 0.78f;
+    sp[0] = (arg0 + 0x6C0) * 0x10;
+    sp[1] = (arg1 + 0x790) * 0x10;
+    sp[4] = (arg0 + 0x6D0) * 0x10;
+    sp[5] = (arg1 + 0x798) * 0x10;
+    *(f32 *)&sp[12] = temp_f20;
+    sp[13] = 0;
+    func_00178700(&sp[8], sp, 0x4007880561312640LL, &sp[12], 0x306B4000, 1);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) { }
+}
+
+/* ER-312: an ER-301 part 2 near miss finished; helper bK's candidate, matching since func_00110748 is s32 (the 0x80
+   constant's register follows the call's $v0); the GIF busy-wait as a volatile loop (ruling 3.16: hardware
+   registers; Unconfirmed names). Names, types and offsets are Unconfirmed readings. */
+void func_0016AE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 sp[16];
+
+    sp[3] = 0;
+    sp[2] = 0;
+    sp[7] = 0;
+    sp[6] = 0;
+    func_00110748(0, 1, 0, 1, 0, 1);
+    sp[10] = arg3;
+    sp[11] = 0x80;
+    sp[9] = arg3;
+    sp[8] = arg3;
+    func_00166410(0x34, 0, 0);
+    *(f32 *)&sp[12] = 0.001f;
+    if (arg0 != 0) {
+        *(f32 *)&sp[13] = 0.5f;
+    } else {
+        *(f32 *)&sp[13] = 0.001f;
+    }
+    *(f32 *)&sp[14] = 0.999f;
+    if (arg0 == 0) {
+        *(f32 *)&sp[15] = 0.499f;
+    } else {
+        *(f32 *)&sp[15] = 0.999f;
+    }
+    sp[0] = (arg1 + 0x6C0) * 0x10;
+    sp[1] = (arg2 + 0x78C) * 0x10;
+    sp[4] = (arg1 + 0x700) * 0x10;
+    sp[5] = (arg2 + 0x79C) * 0x10;
+    func_00178700(&sp[8], sp, 0x400788059930A640LL, &sp[12], 0x302B4000, 1);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) { }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016AFB8);
 
@@ -13089,7 +13151,7 @@ void func_001A8888(void *arg0, void *arg1, void *arg2, f32 fparg0) {
     (*(f32 *)((char *)arg2 + 8)) = (f32) ((*(f32 *)((char *)arg0 + 0x58)) - (fparg0 * *temp_4 * *temp_2_2));
 }
 
-extern void func_001A8C70(s32, s32, s32, f32 fparg0);
+extern void func_001A8C70(char *, char *, f32 *, f32);
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; a cleared vector with w = 1.0f; two random
    table indices in locals. Names, types and offsets are Unconfirmed readings. */
@@ -13113,7 +13175,7 @@ void func_001A8A00(void *arg0, f32 fparg0) {
     v[0] = *(f32 *)((char *)arg0 + 0x50) - k * D_001F0380[b];
     v[1] = *(f32 *)((char *)arg0 + 0x54) - r * D_001F0380[a];
     v[2] = *(f32 *)((char *)arg0 + 0x58) - k * D_001F0380[d];
-    func_001A8C70((s32)arg0, (s32)((char *)arg0 + 0x50), (s32)v, fparg0);
+    func_001A8C70((char *)arg0, (char *)arg0 + 0x50, v, fparg0);
 }
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; Vec4A copies (ruling 3.15's type); pointer
@@ -15164,7 +15226,22 @@ void func_001BAB00(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BAB58);
+extern s16 D_001FFB06[];
+
+/* ER-312: an ER-301 part 2 near miss finished; helper bE's candidate (the triangle wave of func_001BAAA8), matching
+   since func_00110748 is s32. Names, types and offsets are Unconfirmed readings. */
+void func_001BAB58(s32 arg0) {
+    s32 t;
+
+    if (arg0 != 0) {
+        func_00110748(0, 1, 0, 1, 0, 2);
+        t = 0x80 - (s16)(D_001FFB06[0] % 128);
+        if (t > 0x40) {
+            t = 0x80 - t;
+        }
+        func_0010E350(0xA0, 0xA0, 0xA0, t);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BABE8);
 
