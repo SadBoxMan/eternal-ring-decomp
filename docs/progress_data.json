@@ -2810,11 +2810,11 @@
     {
       "code": "ER-280",
       "title": "GS compute renderer e: GS-thread integration, live proof",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "ER-279",
-      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md Next after ER-313 (LuciDin, Wed 2 Dec 2026)."
+      "notes": "ER-144 design follow-up; Recomp docs/gs_compute_design.md Next after ER-313 (LuciDin, Wed 2 Dec 2026). Started Wed 2 Dec 20:06 Eastern by DISP-08 on LuciDin's word (local_b7529aa0)."
     },
     {
       "code": "ER-281",
