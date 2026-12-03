@@ -89,7 +89,17 @@ void func_00134618(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00134690);
+extern s32 func_001346D0();
+extern void func_00134718(void *arg0, void *arg1);
+
+/* ER-337: ER-301's draft with the two callback stores in ascending offset order (0xCC, then 0xD4): the order the
+   game's registers need (sched tie, recipes 2.85 / 2.88); names, types and offsets are Unconfirmed readings. */
+void func_00134690(char *arg0) {
+    *(u8 *)(arg0 + 0x5A) |= 4;
+    *(u64 *)(arg0 + 0x70) |= (u64)0x8000 << 34;
+    *(void **)(arg0 + 0xCC) = func_00134718;
+    *(void **)(arg0 + 0xD4) = func_001346D0;
+}
 
 extern s32 func_00111660(void *);
 
