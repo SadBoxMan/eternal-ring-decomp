@@ -3264,16 +3264,16 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "8 functions, 58-173 insns. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "8 functions, 58-173 insns. Filed by DISP-08, Thu 3 Dec 2026. + 108 never-compiling text_001000C0 functions and a matching_tools line on distinct scratch stems (ER-321 add-on)."
     },
     {
       "code": "ER-331",
       "title": "flip2 sweep over text_001000C0 (ER-321 f2)",
-      "status": "Queued",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "226 asm functions; recipe 2.83's tools. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "226 asm functions; recipe 2.83's tools. Filed by DISP-08, Thu 3 Dec 2026. Done by ER-321's add-on (Thu 3 Dec 2026): 218 swept, 72 flips, func_00130DF0 placed (9fdc9cb); merged by DISP-09 as 86fd024."
     },
     {
       "code": "ER-332",
