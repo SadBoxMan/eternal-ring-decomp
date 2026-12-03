@@ -3035,11 +3035,11 @@
     {
       "code": "ER-305",
       "title": "Gameplay's extra GPU passes (ER-279 f2)",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "ER-281",
-      "notes": "ER-279 follow-up 3 Started Thu 3 Dec 04:12 Eastern by DISP-08 on LuciDin's standing word (local_3ad5a70b; waits for the build slot after ER-304)."
+      "notes": "Patch 34 (Recomp 2ca21af, spike 43): stale set + 256 boxes per block in HF passes + keys in the blob copy + CMDPROF; 25 gameplay/cutscene captures GPU 324 -> 240 ms (-26%), passes 1,785 -> 570; matrix 442/442, fuzz 526,000 steps 0 diffs, 3 plants caught; menus/movies upload-bound"
     },
     {
       "code": "ER-306",
