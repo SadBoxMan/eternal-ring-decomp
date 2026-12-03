@@ -3182,5 +3182,11 @@ Standing rulings; each applies until LuciDin changes it.
 |---|---|
 | **Accepted** (LuciDin: "both names"; and his yes to naming `fptoui`) | 0x001E6E10, whose code is libgcc2's `__fixunssfdi` line for line, is named `__fixunssfdi` in `symbol_addrs.txt`, and `aliases.ld` (appended to the linker script by `tools/gen_ld.py`) gives it the second name `__fixsfdi`, the libcall our ee-gcc emits for an `(s64)` float cast: the game's call sites match only as `(s64)` casts, and the ELF has no `__fixsfdi` of its own (why is Unconfirmed). A naming / link fact, not a matching trick: C writes the cast, never a call by address name. 0x001E9910 is named `fptoui` (fp-bit `float_to_usi`), which `(u32)` float casts call. Evidence and control (the link fails on `__fixsfdi` with the alias emptied): recipes 2.86. Users: func_001BF418, func_001BF290 (placed by ER-333 from ER-311's C); the five other callers of 0x001E6E10 (func_00110CB0, func_00118FF8, func_00128EB8, func_00129F78, func_001C9680) are still asm |
 
+### 3.33 ER-333: a non-void function that falls off the end after an if / else (Thu 3 Dec 2026, about 16:03 Eastern, LuciDin in the ER-333 session; numbered by DISP-09)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Accept, place it") | Ruling 3.4 / 3.27's fall-off-the-end shape where the function's last statement is an `if` / `else` and one path returns a value while the other ends with no `return`, when the function's code reads as returning that type (func_00163158: `f32`, its decay path returns the third channel's new value in `$f0`; as `void` it is 4 words off) and that is the only C shape found that matches. Same conditions and `PORT NOTE` as 3.4 / 3.27: on the path with no `return` the caller gets whatever `$f0` holds (the 0x8C load), and a PC build returns that as-shipped value explicitly. Each use carries a comment naming this ruling. Used so far: func_00163158 (ER-333, recipes 2.85) |
+
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.

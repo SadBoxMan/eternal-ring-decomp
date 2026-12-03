@@ -3310,6 +3310,24 @@
       "model": "Opus, high",
       "waits_on": "the recomp build slot (ER-323)",
       "notes": "LuciDin, Thu 3 Dec 2026 ~16:01: fix the FMV bugs immediately next. ER-323's R4b froze on the opening FMV at ~86 s. With ER-136 / ER-288 / ER-059. Filed by DISP-09."
+    },
+    {
+      "code": "ER-336",
+      "title": "ER-333's close ones and reworks in text_00150878 (ER-333 f1, f2, f4)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "text_00150878 after the Fable batch",
+      "notes": "func_001A8C70 (2 words), func_001A8F58 (40 words), func_0016AFB8 / func_0017B380 (rework). Filed by DISP-09, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-337",
+      "title": "Store-order / scheduler-tie sweep of other files (ER-333 f5)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "permst.py + recipes 2.85's store-type lesson over parked drafts in the other files. Filed by DISP-09, Thu 3 Dec 2026."
     }
   ]
 }
