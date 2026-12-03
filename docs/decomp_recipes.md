@@ -2598,6 +2598,48 @@ func_0010B188, func_00106A38, func_0011F818, func_0011E488, func_00104D48. `text
 Readings (Unconfirmed): every prototype, arg4 / arg5 of func_00122FD8 as radius / height, the triangle / sphere /
 cylinder readings. Unofficial: local names (`q`, `a`, `b`, `c`, `n`, `t`, `u`, `v`, `w`, `sp`, `p`).
 
+### 2.78 The packet-builder family: GIF packets as typed stack structs, inline-helper frames, loop.c's move threshold (ER-314, Thu 3 Dec 2026; Confirmed by `make regress`, 5 functions; rulings 3.28 and the 3.22 extension, and the inline helpers, by LuciDin in the ER-314 session)
+
+Branch `er-314` (worktree `C:\rs\wt\er314`), commits `86d4b83`, `3f9291e`, `da1a9e3`, `a543ba3`: **5 functions, 5,240 bytes** in
+`text_001000C0` (func_0010F1A0 744, func_0010F488 736, func_0010AAA0 1,764, func_0012DDA0 400, func_001245A8 1,596). Model:
+Opus 5.5, high; all five were drafted or finished by fan-out helpers (method `C:\rs\wt\er314_runs\AGENT.md`) and checked and placed here.
+Scratch, notes and evidence: `C:\rs\wt\er314_runs\` (`NOTES.md`; `h\<tag>\` the helpers' files; `tools\loopinfo.py`).
+
+| Lesson | Proved by |
+|---|---|
+| **A GIF A+D packet on the stack is a typed struct**: the tag as a union of a 128-bit word and the GS manual's u64 GIFtag bitfields, cleared with `tag.q = 0` (ee-gcc's own `por $2,$0,$0` + `sq`; the 128-bit type needs `mode(TI)`, ruling 3.28), then the bitfield stores; the pairs as `struct { u32 d[2]; u32 a[2]; }`, **written high word first** (`a[1]`, `a[0]`, `d[1]`, `d[0]`): u64 fields give `sd` and 64-bit constants (182 words), ascending order 78-130 words. The QWC `(s32)tag.NLOOP + 1` is the `andi 0x7FFF` + `dsll32` / `dsra32` pair. Hardware registers 3.16 | func_0010F1A0, func_0010F488 |
+| **An inlined function's frame is a stack temp addressed through one pseudo**: a `static inline` helper's locals are rebuilt (`addiu $aN, $sp, k`) at each call while one of them (the first used) keeps a saved register, and a slot the helper never touches is a frame hole; the outer function's arrays passed into it by pointer stay in saved registers. func_0012DDA0's mix (`&m` in `$s3`, `d[1]` as `0x64($s3)`, `&a` / `&b` in `$s1` / `$s0`, the rest rebuilt) and both holes (one the unused row 3 of the outer `c[4][4]`, one a 3.13 pad) come out only this way: plain C keeps every address in a register (104 words), a whole-body helper rebuilds every address (98) | func_0012DDA0 (helper `inline_0012DDA0`, Unofficial) |
+| **`addu $d, prod, base` (base second) needs integer arithmetic**: `(f32 *)(arg2 * 0xA0 + *(s32 *)(arg0 + 0xE0))`; with a `char *` base gcc's `pointer_int_sum` always puts the pointer first whatever the source order | func_0012DDA0 |
+| **loop.c's move threshold decides which invariants are hoisted** (`loop.c` 697 / 1827 / 1924): a movable moves when `threshold * savings * lifetime >= insn_count`, threshold `1 + n_non_fixed_regs` with a call in the loop (64 read from the dumps), **lowered by 3 after each move**, counted again in loop pass 2. A user variable set after the loop's `continue` branches is never movable (`maybe_never`); a struct-cast access (`((T890 *)D_001FF890)->x288`, recipe 2.45) puts the base in a temporary that is. `tools\loopinfo.py` in the notes folder prints the counts and decisions. **func_001245A8 needed loop C at 62 insns in pass 2** (ours 60: -50.0f hoisted at 64 >= 60, then `&D_001FF340` at 61 >= 60 into a saved register): its angle wrap written through a `static inline float` helper (LuciDin's go) adds an argument and a return copy that survive to pass 2 and coalesce later, so only -50.0f moves; the same helper in its other two wraps adds a word | func_001245A8, func_00177098 |
+| **A hand-reversed counter is an up-counting `for` in the source** (recipes 2.45 again): `n = 0x7F; do ... while (--n >= 0)` and `for (i = 0; i < 0x80; i++)` give the same final loop, but different pass-2 insn counts (64 vs 66), which moved a hoisted `&D_002CEAC0` into a 9th saved register; with the `for` the size and every instruction match register-blind, and a separate counter (not the later packet-count variable) gives the pointer its `$a0` | func_00177098 (scratch, 7 words) |
+| **The packet builders' statement shapes** (func_0010AAA0): the scratchpad pointer local reused as the packet loop's vertex pointer (recipe 2.23); the packet vertex count its own local; the GIF tag's constant part its own local (`t = f | 0x30004000;`: as one expression fold reassociates it and loop.c does not hoist it); the six header stores in a searched order; `func_001C9FB8` takes two arguments | func_0010AAA0 |
+| **A store's type can free sched1**: the 0xD4 scratchpad store written as `s32` (not `char *`) is no longer ordered after the `char *` record load under -fstrict-aliasing, which puts the two multiplies together (the second gets HI1 / LO1: the game's `mult1`) and lets the PRE-inserted `la D_0035B920` move past the first call as in the game | func_001045E8 (parked, 1 word short) |
+
+Rulings used: **3.3** (func_0010AAA0's one block), **3.13** (func_0010AAA0 `s32 pad[8]`; func_0012DDA0's helper `f32 pad[4]`),
+**3.16** (func_0010F1A0 / func_0010F488), **3.22** extended (func_0010AAA0 calling func_0010CAF0, defined later),
+**3.28** new (the 128-bit type), and LuciDin's go for `static inline` helpers (Unofficial names) in func_0012DDA0 /
+func_0012DF90 and func_001245A8 (Thu 3 Dec 2026, 04:32 and about 05:10 Eastern). func_001245A8 also changed two
+shared types layout-neutrally: `G390`'s `padF0[8]` split for `xF4`, `T890` extended with `x288`.
+Declarations added: `extern f32 D_0032F530[]`, `extern const Vec4 D_00354140` / `D_00354170` (INCLUDE_RODATA kept, as
+D_003540D0), `D_0035B898`, `D_0035B920[2]`, `D_001F58F0`, `D_001F5910[][8]`, and func_001119B8 / func_0010DC60 /
+func_001C9FB8 / func_001C9B78 / func_001C9C58 / func_0012F160 as their definitions.
+
+Readings (Unconfirmed): every name, type and offset of the placed C; the GIFtag field layout (only NLOOP, EOP, NREG,
+REGS0 are used), func_0010AAA0's flag `f` as the PRIM FGE bit, func_0012DDA0's split into helper and caller and its
+`c` as a 4x4 matrix, func_001245A8's wrap as a helper. Unofficial: the typedefs T10F1A0Q / Tag / Ad / U / Pk, T10AAA0,
+`inline_0012DDA0`, `inline_001245A8`, the locals' names.
+
+**Parked** (readings and best files in `C:\rs\wt\er314_runs\NOTES.md`):
+
+| Function | Best | Cause |
+|---|---|---|
+| func_0012DF90 | MATCH but 2 nops (`h\w\BEST_func_0012DF90_2nops.c`) | `inline_0012DF30` + `inline_0012DDA0` + func_0012EB60 rebuild it; ee-as's hazard nops after `mtc1` at the loop's `.align 3` (2.50, ER-215): place after ER-215 |
+| func_001145F8 | **1 word**, 421/421 register-blind (`h\y\F_best.c`) | the address `addu`'s operand order at +0x13c (`$v1, $v1, $a1` vs the game's `$v1, $a1, $v1`); the index `n` doubles as the flush count (func_00104478's second argument: `$a1`) and the u16 is read into `b`, the s32 packet pointer reused (a global pseudo: `$v0`, its copy kept) |
+| func_001045E8 | 210 words, 469/471 register-blind (`h\q\F_best2.c`) | one delay-slot fill in the packet loop (the size word), register swaps |
+| func_00109738 / func_00109B88 | 274/276 register-blind (`h\x\f3.c`) | gcse's PRE merges the bottom `la D_0035B920` into a copy at the outer loop's entry; the game hoists it only to the packet loop |
+| func_00177098 (`text_00150878`) | 7 words (`v\BEST_func_00177098_7words.c`) | the buffer toggle's `$v0` / `$v1`; not placed (ER-312 owns the file) |
+| func_00120EF0 | not retried | ER-131's 72-word start file is in no notes folder; only ER-086's 265-word draft survives |
+
 ### 2.80 local-alloc's three-quantity sort; a reused temporary makes a global pseudo; a shared constant keeps a reload register busy (ER-283 + ER-292, Thu 3 Dec 2026; Confirmed by `make regress`, 1 function placed, 1 parked with its cause)
 
 Branch `er-283` (worktree `C:\rs\wt\er283`), commit `c82380c`: **func_0013AA28 placed, 792 bytes** (`text_0013A410`).
@@ -2650,7 +2692,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** | SDK units that were hand-written assembly in Sony's SDK (158 syscall stubs and 28 other routines, `docs/census.md`) and the 4 crt0 routines stay as faithful `.s` files and count as matched, listed apart from C (their original source was assembly) |
-| **Accepted** | Inline `__asm__` only for VU0 macro / MMI instructions that C cannot express (Sony's libvu0 used it), in SDK and game code alike; each use marked with a comment and listed here; everything else in such functions stays plain C. **Convention: recipes 2.74** (ER-299, confirmed by LuciDin Tue 1 Dec 2026). Used so far: `text_001C9B18`'s 26 VU0 helpers, func_001C9B38 to func_001CA0C0 except func_001C9B18 / func_001C9B28 (ER-299, 2.74). Inside C functions (ER-308, 2.77; LuciDin's two additions, Wed 2 Dec 2026: C-expression operands written destination first, no clobbers; a run inside a loop split by operation where the game's short-loop padding shows more statements): func_0010DFD0, func_0010FE20, func_0010FEB0, func_00107A60 (split, 6 statements), func_0010FB18, func_00122B68, func_00122FD8, func_00123708, func_001239B0. Not covered: the `lq` / `sq` copies func_001C9B18 / func_001C9B28 (ER-243: "not now, park them", LuciDin, Tue 1 Dec 2026) |
+| **Accepted** | Inline `__asm__` only for VU0 macro / MMI instructions that C cannot express (Sony's libvu0 used it), in SDK and game code alike; each use marked with a comment and listed here; everything else in such functions stays plain C. **Convention: recipes 2.74** (ER-299, confirmed by LuciDin Tue 1 Dec 2026). Used so far: `text_001C9B18`'s 26 VU0 helpers, func_001C9B38 to func_001CA0C0 except func_001C9B18 / func_001C9B28 (ER-299, 2.74). Inside C functions (ER-308, 2.77; LuciDin's two additions, Wed 2 Dec 2026: C-expression operands written destination first, no clobbers; a run inside a loop split by operation where the game's short-loop padding shows more statements): func_0010DFD0, func_0010FE20, func_0010FEB0, func_00107A60 (split, 6 statements), func_0010FB18, func_00122B68, func_00122FD8, func_00123708, func_001239B0; func_0010AAA0 (ER-314, 2.78: one 6-instruction block in the packet loop), func_001245A8 (ER-314, 2.78: ER-308's one-block vertex loop). Not covered: the `lq` / `sq` copies func_001C9B18 / func_001C9B28 (ER-243: "not now, park them", LuciDin, Tue 1 Dec 2026) |
 | **Scope** | The SDK libraries (775 units) are in the matching scope (true 100%), matched after the 2,830 game functions |
 
 ### 3.4 ER-014 rulings (Wed 18 Nov 2026, about 16:20 Eastern, via DISP-01)
@@ -2715,7 +2757,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** | An unused local variable or array (func_00113C30, func_00113ED8: e.g. `float buf[16];`) whose only effect is the stack frame size, when nothing else in plain C gives the original frame and the rest of the function matches; read as a leftover from the original source (a removed or debug use). Each use carries a comment naming this ruling. Not a licence for other dead code: code that only steers register choice or scheduling, `volatile` keep-alives and `asm()` still need their own ruling. Used so far: func_00113C30 (ER-089, 2.23); three by ER-100 (2.24); func_001668E0, func_001668A8 (ER-095, 2.25: `char buf[0x80]`); func_00113ED8 (ER-115, 2.27); func_001198C0, func_00101ED0 (ER-125, 2.29); func_001033F0, func_00103470 (ER-149, 2.33); func_001636A0 (ER-153, 2.35: `s32 buf[4]`; its ruling-3.14 `(void)&buf` dropped by ER-286, 2.70: the frame alone stops the sibling call); func_0011C518 (ER-189, 2.46: `f32 buf[4]`); func_0013E410, func_0013D378 (ER-196 / ER-198, 2.47: `f32 buf[4]`); func_00152778 (ER-286, 2.70: `f32 buf[4]`, the game's 16 spare bytes); func_00100EC0, func_00100ED0 (`s32 buf[32]`), func_001576C8 (`s32 buf[4]`), func_0016B5D8 (`s32 buf[16]`), func_00104378 (`s32 buf[8]`) (ER-289, 2.72: frame-only bodies); func_00164890 (`s32 buf[32]`), func_001BDAC0 (`s32 buf[20]`) (ER-302, 2.75); func_001635F8, func_00166370, func_0016E180, func_0016E7C8, func_001717A8, func_001727D0, func_00172C20, func_001BD028, func_001BD0C0, func_001BE380, func_001BE3D0, func_001C1CA8 (ER-301 part 2, 2.76) |
+| **Accepted, narrowly** | An unused local variable or array (func_00113C30, func_00113ED8: e.g. `float buf[16];`) whose only effect is the stack frame size, when nothing else in plain C gives the original frame and the rest of the function matches; read as a leftover from the original source (a removed or debug use). Each use carries a comment naming this ruling. Not a licence for other dead code: code that only steers register choice or scheduling, `volatile` keep-alives and `asm()` still need their own ruling. Used so far: func_00113C30 (ER-089, 2.23); three by ER-100 (2.24); func_001668E0, func_001668A8 (ER-095, 2.25: `char buf[0x80]`); func_00113ED8 (ER-115, 2.27); func_001198C0, func_00101ED0 (ER-125, 2.29); func_001033F0, func_00103470 (ER-149, 2.33); func_001636A0 (ER-153, 2.35: `s32 buf[4]`; its ruling-3.14 `(void)&buf` dropped by ER-286, 2.70: the frame alone stops the sibling call); func_0011C518 (ER-189, 2.46: `f32 buf[4]`); func_0013E410, func_0013D378 (ER-196 / ER-198, 2.47: `f32 buf[4]`); func_00152778 (ER-286, 2.70: `f32 buf[4]`, the game's 16 spare bytes); func_00100EC0, func_00100ED0 (`s32 buf[32]`), func_001576C8 (`s32 buf[4]`), func_0016B5D8 (`s32 buf[16]`), func_00104378 (`s32 buf[8]`) (ER-289, 2.72: frame-only bodies); func_00164890 (`s32 buf[32]`), func_001BDAC0 (`s32 buf[20]`) (ER-302, 2.75); func_001635F8, func_00166370, func_0016E180, func_0016E7C8, func_001717A8, func_001727D0, func_00172C20, func_001BD028, func_001BD0C0, func_001BE380, func_001BE3D0, func_001C1CA8 (ER-301 part 2, 2.76); func_0010AAA0 (`s32 pad[8]`), func_0012DDA0 (`f32 pad[4]` in its inline helper) (ER-314, 2.78) |
 
 ### 3.14 ER-100: an address-taken local that only stops a sibling call (Sun 22 Nov 2026, 16:40 Eastern, LuciDin in the ER-100 session)
 
@@ -2773,6 +2815,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** (the same-file case 3.19 left open) | A call through a cast to an `int`-returning function type, `((s32 (*)(void))func_X)();`, when the callee is defined `void` earlier in the same `src/` file (so no `extern` with another return type can be written there) and the caller matches only with the call setting `$v0` (func_0017BC40: the int return moves its clear loop's registers to the game's, 2.53). Read as the original caller seeing the callee undeclared (implicit `int`) or declared so in another source file (Unconfirmed). The definition keeps its own type. Each use carries the comment `ruling 3.22`. Used so far: func_0017BC40 (ER-212, 2.53); func_001BE678 calling func_00164890 (ER-302, 2.75); func_0017BBB8 calling func_0017A2E0 (ER-301 part 2, 2.76, as func_0017BC40) |
+| **Accepted** (extension, Thu 3 Dec 2026, 04:39 Eastern, LuciDin in the ER-314 session: "Extend 3.22") | The same cast where the `void` callee is defined **later** in the same file: an `s32` extern above would conflict with the definition, so no declaration with another return type can be written there either. Used: func_0010AAA0 calling func_0010CAF0 (ER-314, 2.78; 3 words without) |
 
 ### 3.23 ER-206: -fedge-lcm for `text_001CB528` too (Tue 24 Nov 2026, 19:08 Eastern, LuciDin in the DISP-05 session)
 
@@ -2804,6 +2847,12 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** (asked as a ruling question with its evidence; LuciDin: "Accept as 3.27") | Ruling 3.4's fall-off-the-end shape where the function's last statement is a `switch` (each case ends in a store, a `break` or a call) rather than a plain call, when that is the only C shape found that matches: func_0013D088 (`text_0013C510`, `s32` as the file's extern says; its caller in the file ignores the value; a `void` return loses the game's `ld $ra` in a branch delay slot, 1 word short). Same conditions and `PORT NOTE` as 3.4: the caller gets whatever is left in `$v0`, a PC build returns that as-shipped value explicitly. Each use carries the comment `ruling 3.27`. Used so far: func_0013D088 (ER-290, 2.71; it also uses 3.20 in case 0) |
+
+### 3.28 ER-314: a 128-bit integer type (Thu 3 Dec 2026, 04:32 Eastern, LuciDin in the ER-314 session)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (asked as a ruling question with its evidence; LuciDin: "Accept") | `typedef unsigned int T __attribute__((mode(TI)));`, the 128-bit integer type as Sony's eetypes.h spells `u_long128`, as a data type: in a union with the GIFtag bitfields so `tag.q = 0;` gives ee-gcc's own `por $2,$0,$0` + `sq` (no other spelling found: u64 halves give `sd` pairs). A type reading like 3.15 / 3.25's union, not for steering code generation. Each use carries a comment naming this ruling. Used so far: func_0010F1A0, func_0010F488 (ER-314, 2.78: `T10F1A0Q`, Unofficial name) |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
