@@ -7403,7 +7403,89 @@ void func_00177070(void *arg0) {
     *(f32 *)((char *)arg0 + 4) = (f32) (*(f32 *)((char *)arg0 + 4) - 4.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00177098);
+typedef struct { f32 a[4]; f32 b[4]; s32 x20; s32 x24; s32 x28; char pad[0x90 - 0x2C]; } T177098;
+
+extern T177098 *D_0035B8D8;
+extern s32 D_0035B898;
+extern char *D_0035B920[2];
+extern char D_002CEAC0[];
+extern s32 D_001FF200[];
+extern void func_001C9B38(void *);
+/* ruling 3.19: func_00104478 is defined void in text_001000C0; this caller matches only with the call setting $v0
+   (the buffer toggle after it takes the game's registers) and ignores the value. */
+extern s32 func_00104478(s32, s32);
+
+/* ER-312: finished from ER-314's draft (one VU0 block per record, destination-first
+   operands, the up-counting record loop; C:\rs\wt\er314_runs\v\BEST_func_00177098_7words.c) with func_00104478
+   declared s32 under ruling 3.19 (the buffer toggle's registers); T177098 is an Unofficial record type. Names,
+   types and offsets are Unconfirmed readings. */
+void func_00177098(void) {
+    T177098 *e;
+    char *o;
+    char *pk;
+    s32 n;
+    s32 i;
+    s32 *sp = (s32 *)0x70000000;
+
+    e = D_0035B8D8;
+    func_001C9B38(D_001FF200);
+    sp[0x90 / 4] = 0x8000;
+    sp[0x94 / 4] = 0x20204000;
+    sp[0x98 / 4] = 0x41;
+    sp[0x9C / 4] = 0;
+    do {
+        o = D_002CEAC0;
+        pk = D_0035B920[D_0035B898];
+        *(T157C58 *)pk = *(T157C58 *)&sp[0x90 / 4];
+        pk += 0x10;
+        for (i = 0; i < 0x80; i++, e++) {
+            if (e->x20 != 0) {
+                /* ER-312: VU0 macro inline asm, ruling 3.3 (recipes 2.74, 2.77) */
+                __asm__ __volatile__(
+                    "lqc2 $vf16, 0x0(%2)\n"
+                    "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                    "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                    "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                    "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                    "lqc2 $vf17, 0x0(%3)\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vdiv Q, $vf0w, $vf16w\n"
+                    "sqc2 $vf17, 0x0(%0)\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vmulq.xyzw $vf26, $vf16, Q\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vftoi4.xyzw $vf16, $vf26\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "sqc2 $vf16, 0x0(%1)\n"
+                    : : "r"(pk), "r"(o), "r"(e->a), "r"(e->b));
+                if (!((((s32 *)o)[0] | ((s32 *)o)[1]) & 0xFFFF0000) && ((s32 *)o)[2] >= 0 && !(((s32 *)o)[2] > 0xFFFFFF)) {
+                    *(T157C58 *)(pk + 0x10) = *(T157C58 *)o;
+                    pk += 0x20;
+                    o += 0x10;
+                }
+                if (e->x28 == 0) {
+                    e->x20 = 0;
+                }
+            }
+        }
+        n = (o - D_002CEAC0) >> 4;
+        if (n != 0) {
+            *(s32 *)D_0035B920[D_0035B898] = n | 0x8000;
+            func_00104478((s32)D_0035B920[D_0035B898], (pk - D_0035B920[D_0035B898]) >> 4);
+            D_0035B898 = D_0035B898 == 0;
+            *(char **)0x700000E0 = D_0035B920[D_0035B898];
+        }
+    } while (e - D_0035B8D8 < 0x800);
+}
 
 extern s32 D_0035C544;
 extern s32 D_0035C33C;
