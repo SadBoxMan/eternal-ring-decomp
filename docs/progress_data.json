@@ -3238,6 +3238,24 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "Cross-jump copies with a call, swapped base + index addu / hoisted base sum, mult + addu vs madd. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-328",
+      "title": "Shared x101 lookup addu tie, 11 functions (ER-319 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Fable",
+      "waits_on": "a Thursday / Friday Fable batch; text_00150878 after ER-322",
+      "notes": "Test bed func_0010C970. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-329",
+      "title": "func_00109738 / func_00109B88 round 3 (ER-319 f2)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, xhigh or Fable",
+      "waits_on": "",
+      "notes": "gcse PRE hoists la D_0035B920; mirrored lead. Filed by DISP-08, Thu 3 Dec 2026."
     }
   ]
 }
