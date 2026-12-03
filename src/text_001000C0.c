@@ -1280,9 +1280,247 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E690);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010EC20);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F1A0);
+/* ER-314: a 128-bit word, as Sony's eetypes.h spells u_long128: ruling 3.28 (LuciDin, Thu 3 Dec 2026). Unofficial name. */
+typedef unsigned int T10F1A0Q __attribute__((mode(TI)));
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F488);
+typedef struct {
+    u64 NLOOP : 15;
+    u64 EOP : 1;
+    u64 pad16 : 16;
+    u64 id : 14;
+    u64 PRE : 1;
+    u64 PRIM : 11;
+    u64 FLG : 2;
+    u64 NREG : 4;
+    u64 REGS0 : 4;
+    u64 REGS1 : 4;
+    u64 REGS2 : 4;
+    u64 REGS3 : 4;
+    u64 REGS4 : 4;
+    u64 REGS5 : 4;
+    u64 REGS6 : 4;
+    u64 REGS7 : 4;
+    u64 REGS8 : 4;
+    u64 REGS9 : 4;
+    u64 REGS10 : 4;
+    u64 REGS11 : 4;
+    u64 REGS12 : 4;
+    u64 REGS13 : 4;
+    u64 REGS14 : 4;
+    u64 REGS15 : 4;
+} T10F1A0Tag; /* Unofficial: GIFtag fields as the GS manual lays them out; only NLOOP, EOP, NREG, REGS0 are used */
+
+typedef struct {
+    u32 d[2];
+    u32 a[2];
+} T10F1A0Ad; /* Unofficial: one A+D pair, data words then register address words */
+
+typedef union {
+    T10F1A0Q q;
+    T10F1A0Tag t;
+} T10F1A0U; /* Unofficial: the GIF tag as one 128-bit word or its fields */
+
+typedef struct {
+    T10F1A0U tag;
+    T10F1A0Ad ad[32];
+} T10F1A0Pk; /* Unofficial: the packet, 0x210 bytes */
+
+extern 
+
+/* ER-314: by a helper from the asm; a GIF A+D packet built on the stack (the tag, then 19 register / data pairs
+   written high word first), sent through the GIF DMA channel. The tag cleared as one 128-bit word (ruling 3.28),
+   hardware registers ruling 3.16. Names, types and offsets are Unconfirmed readings. */
+void func_001D03E0(s32);
+
+void func_0010F1A0(void) {
+    T10F1A0Pk pk;
+
+    pk.tag.q = 0;
+    pk.tag.t.NLOOP = 0x13;
+    pk.tag.t.EOP = 1;
+    pk.tag.t.NREG = 1;
+    pk.tag.t.REGS0 = 0xE;
+    pk.ad[0].a[1] = 0;
+    pk.ad[0].a[0] = 0x1A;
+    pk.ad[0].d[1] = 0x0;
+    pk.ad[0].d[0] = 0x1;
+    pk.ad[1].a[1] = 0;
+    pk.ad[1].a[0] = 0x4C;
+    pk.ad[1].d[1] = 0x0;
+    pk.ad[1].d[0] = 0xA0000;
+    pk.ad[2].a[1] = 0;
+    pk.ad[2].a[0] = 0x47;
+    pk.ad[2].d[1] = 0x0;
+    pk.ad[2].d[0] = 0x0;
+    pk.ad[3].a[1] = 0;
+    pk.ad[3].a[0] = 0x40;
+    pk.ad[3].d[1] = 0xDF0000;
+    pk.ad[3].d[0] = 0x27F0000;
+    pk.ad[4].a[1] = 0;
+    pk.ad[4].a[0] = 0x42;
+    pk.ad[4].d[1] = 0x30;
+    pk.ad[4].d[0] = 0x64;
+    pk.ad[5].a[1] = 0;
+    pk.ad[5].a[0] = 0x8;
+    pk.ad[5].d[1] = 0x0;
+    pk.ad[5].d[0] = 0x5;
+    pk.ad[6].a[1] = 0;
+    pk.ad[6].a[0] = 0x18;
+    pk.ad[6].d[1] = 0x0;
+    pk.ad[6].d[0] = 0x0;
+    pk.ad[7].a[1] = 0;
+    pk.ad[7].a[0] = 0x46;
+    pk.ad[7].d[1] = 0x0;
+    pk.ad[7].d[0] = 0x1;
+    pk.ad[8].a[1] = 0;
+    pk.ad[8].a[0] = 0x49;
+    pk.ad[8].d[1] = 0x0;
+    pk.ad[8].d[0] = 0x0;
+    pk.ad[9].a[1] = 0;
+    pk.ad[9].a[0] = 0x6;
+    pk.ad[9].d[1] = 0x6;
+    pk.ad[9].d[0] = 0xA80288C0;
+    pk.ad[10].a[1] = 0;
+    pk.ad[10].a[0] = 0x14;
+    pk.ad[10].d[1] = 0x0;
+    pk.ad[10].d[0] = 0x60;
+    pk.ad[11].a[1] = 0;
+    pk.ad[11].a[0] = 0x3B;
+    pk.ad[11].d[1] = 0x80;
+    pk.ad[11].d[0] = 0x80;
+    pk.ad[12].a[1] = 0;
+    pk.ad[12].a[0] = 0x1;
+    pk.ad[12].d[1] = 0x3F800000;
+    pk.ad[12].d[0] = 0x80808080;
+    pk.ad[13].a[1] = 0;
+    pk.ad[13].a[0] = 0x0;
+    pk.ad[13].d[1] = 0x0;
+    pk.ad[13].d[0] = 0x15E;
+    pk.ad[14].a[1] = 0;
+    pk.ad[14].a[0] = 0x3;
+    pk.ad[14].d[1] = 0x0;
+    pk.ad[14].d[0] = 0x100000;
+    pk.ad[15].a[1] = 0;
+    pk.ad[15].a[0] = 0x4;
+    pk.ad[15].d[1] = 0x1;
+    pk.ad[15].d[0] = 0x0;
+    pk.ad[16].a[1] = 0;
+    pk.ad[16].a[0] = 0x3;
+    pk.ad[16].d[1] = 0x0;
+    pk.ad[16].d[0] = 0xE102800;
+    pk.ad[17].a[1] = 0;
+    pk.ad[17].a[0] = 0x4;
+    pk.ad[17].d[1] = 0x0;
+    pk.ad[17].d[0] = 0xE002800;
+    pk.ad[18].a[1] = 0;
+    pk.ad[18].a[0] = 0x3F;
+    pk.ad[18].d[1] = 0x0;
+    pk.ad[18].d[0] = 0x0;
+    func_001D03E0(0);
+    *(volatile s32 *)0x1000A020 = (s32)pk.tag.t.NLOOP + 1; /* ruling 3.16 */
+    *(volatile s32 *)0x1000A010 = (s32)&pk & 0x0FFFFFFF; /* ruling 3.16 */
+    func_001D03E0(0);
+    *(volatile s32 *)0x1000A000 = 0x101; /* ruling 3.16 */
+    while (*(volatile s32 *)0x1000A000 & 0x100) { /* ruling 3.16 */
+    }
+}
+
+/* ER-314: by a helper from the asm; a GIF A+D packet built on the stack (the tag, then 19 register / data pairs
+   written high word first), sent through the GIF DMA channel. The tag cleared as one 128-bit word (ruling 3.28),
+   hardware registers ruling 3.16. Names, types and offsets are Unconfirmed readings. */
+
+void func_0010F488(void) {
+    T10F1A0Pk pk;
+
+    pk.tag.q = 0;
+    pk.tag.t.NLOOP = 0x13;
+    pk.tag.t.EOP = 1;
+    pk.tag.t.NREG = 1;
+    pk.tag.t.REGS0 = 0xE;
+    pk.ad[0].a[1] = 0;
+    pk.ad[0].a[0] = 0x1A;
+    pk.ad[0].d[1] = 0x0;
+    pk.ad[0].d[0] = 0x1;
+    pk.ad[1].a[1] = 0;
+    pk.ad[1].a[0] = 0x4C;
+    pk.ad[1].d[1] = 0x0;
+    pk.ad[1].d[0] = 0xA0046;
+    pk.ad[2].a[1] = 0;
+    pk.ad[2].a[0] = 0x47;
+    pk.ad[2].d[1] = 0x0;
+    pk.ad[2].d[0] = 0x0;
+    pk.ad[3].a[1] = 0;
+    pk.ad[3].a[0] = 0x40;
+    pk.ad[3].d[1] = 0xDF0000;
+    pk.ad[3].d[0] = 0x27F0000;
+    pk.ad[4].a[1] = 0;
+    pk.ad[4].a[0] = 0x42;
+    pk.ad[4].d[1] = 0x30;
+    pk.ad[4].d[0] = 0x64;
+    pk.ad[5].a[1] = 0;
+    pk.ad[5].a[0] = 0x8;
+    pk.ad[5].d[1] = 0x0;
+    pk.ad[5].d[0] = 0x5;
+    pk.ad[6].a[1] = 0;
+    pk.ad[6].a[0] = 0x18;
+    pk.ad[6].d[1] = 0x0;
+    pk.ad[6].d[0] = 0x0;
+    pk.ad[7].a[1] = 0;
+    pk.ad[7].a[0] = 0x46;
+    pk.ad[7].d[1] = 0x0;
+    pk.ad[7].d[0] = 0x1;
+    pk.ad[8].a[1] = 0;
+    pk.ad[8].a[0] = 0x49;
+    pk.ad[8].d[1] = 0x0;
+    pk.ad[8].d[0] = 0x0;
+    pk.ad[9].a[1] = 0;
+    pk.ad[9].a[0] = 0x6;
+    pk.ad[9].d[1] = 0x6;
+    pk.ad[9].d[0] = 0xA8028000;
+    pk.ad[10].a[1] = 0;
+    pk.ad[10].a[0] = 0x14;
+    pk.ad[10].d[1] = 0x0;
+    pk.ad[10].d[0] = 0x60;
+    pk.ad[11].a[1] = 0;
+    pk.ad[11].a[0] = 0x3B;
+    pk.ad[11].d[1] = 0x80;
+    pk.ad[11].d[0] = 0x80;
+    pk.ad[12].a[1] = 0;
+    pk.ad[12].a[0] = 0x1;
+    pk.ad[12].d[1] = 0x3F800000;
+    pk.ad[12].d[0] = 0x80808080;
+    pk.ad[13].a[1] = 0;
+    pk.ad[13].a[0] = 0x0;
+    pk.ad[13].d[1] = 0x0;
+    pk.ad[13].d[0] = 0x15E;
+    pk.ad[14].a[1] = 0;
+    pk.ad[14].a[0] = 0x3;
+    pk.ad[14].d[1] = 0x0;
+    pk.ad[14].d[0] = 0x0;
+    pk.ad[15].a[1] = 0;
+    pk.ad[15].a[0] = 0x4;
+    pk.ad[15].d[1] = 0x1;
+    pk.ad[15].d[0] = 0x0;
+    pk.ad[16].a[1] = 0;
+    pk.ad[16].a[0] = 0x3;
+    pk.ad[16].d[1] = 0x0;
+    pk.ad[16].d[0] = 0xE002800;
+    pk.ad[17].a[1] = 0;
+    pk.ad[17].a[0] = 0x4;
+    pk.ad[17].d[1] = 0x0;
+    pk.ad[17].d[0] = 0xE002800;
+    pk.ad[18].a[1] = 0;
+    pk.ad[18].a[0] = 0x3F;
+    pk.ad[18].d[1] = 0x0;
+    pk.ad[18].d[0] = 0x0;
+    func_001D03E0(0);
+    *(volatile s32 *)0x1000A020 = (s32)pk.tag.t.NLOOP + 1; /* ruling 3.16 */
+    *(volatile s32 *)0x1000A010 = (s32)&pk & 0x0FFFFFFF; /* ruling 3.16 */
+    func_001D03E0(0);
+    *(volatile s32 *)0x1000A000 = 0x101; /* ruling 3.16 */
+    while (*(volatile s32 *)0x1000A000 & 0x100) { /* ruling 3.16 */
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F768);
 
