@@ -2557,7 +2557,62 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00156420);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00156678);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00156890);
+extern s32 D_01ADE510[];
+extern void func_001570F8(void *, void *);
+extern void func_00157258(void *, void *);
+
+/* ER-322: helper F: the first loop sets its D_01ADE510 pointer local inside the body (the %hi kept, the base
+   rebuilt after the loop); the else branch's own local, 0x18E8 stored before 0x1988. Names, types and offsets are
+   Unconfirmed readings. */
+void func_00156890(void *arg0, void *arg1) {
+    char *a = (char *)arg0;
+    char *b = (char *)arg1;
+    char *p;
+    char *g;
+    char *e;
+    s32 i;
+    s32 o;
+    s32 j;
+
+    o = 0x820;
+    i = 5;
+    j = 0;
+    do {
+        i -= 1;
+        g = (char *)D_01ADE510;
+        func_001C9B18((s32)(g + j), *(char **)(b + 0xE0) + o + 0x30);
+        o += 0xA0;
+        *(f32 *)(g + j + 4) = *(f32 *)(b + 0x94);
+        j += 0x10;
+    } while (i >= 0);
+    g = (char *)D_01ADE510;
+    p = g + 0x60;
+    *(s32 *)(g + 0x60) = 0;
+    *(f32 *)(p + 8) = -90.0f;
+    *(s32 *)(p + 4) = 0;
+    *(s32 *)(p + 0xC) = 0;
+    func_001C9F60(p, *(char **)(b + 0xE0) + 0xB40, p);
+    func_001C9FE8(p, p, *(char **)(b + 0xE0) + 0xB70);
+    *(f32 *)(p + 4) = *(f32 *)(b + 0x94);
+    func_0012B218(arg0, 2);
+    func_0012B218(arg0, 1);
+    func_0012C788(arg1);
+    func_001570F8(arg1, g);
+    *(s32 *)(a + 0x28) += 1;
+    (*(void (**)(void *))(a + 0x4C))(arg0);
+    func_0012B218(arg0, 4);
+    if (*(s8 *)(a + 0xF) != 0) {
+        func_00157258(arg0, arg1);
+    } else {
+        e = *(char **)(b + 0xE0);
+        *(s8 *)(e + 0x18E8) = 0;
+        *(s8 *)(e + 0x1988) = 0;
+        func_0012B218(arg0, 8);
+    }
+    *(s8 *)(a + 0xC) = 0;
+    *(s32 *)(a + 0x20) -= 1;
+    *(f32 *)(a + 0x44) *= 0.8f;
+}
 
 extern float func_00111480(float *, char *);
 extern f32 D_0035C134;
@@ -2721,7 +2776,44 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00157018);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001570F8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00157258);
+extern f32 D_0035C0E8;
+extern f32 D_00330340[];
+extern f32 D_00330350[];
+extern f32 D_0035C100;
+extern f32 D_0035C104;
+extern void func_0012DF90(void *, s32, s32, void *, f32 *, f32, f32);
+extern f32 func_001E3DE0(f32);
+
+/* ER-322: helper F: the 0.01f literal promoted to double takes the place of D_00354B88 (ruling 3.10; its
+   INCLUDE_RODATA line dropped), the record pointer set inside the test; callees declared as their definitions.
+   Names, types and offsets are Unconfirmed readings. */
+void func_00157258(void *arg0, void *arg1) {
+    f32 sp[4];
+    double d;
+    char *p;
+    f32 a;
+    f32 r;
+    f32 t;
+
+    func_001C9B18((s32)sp, *(void **)((char *)arg0 + 0x130));
+    d = *(f32 *)((char *)arg0 + 0x48);
+    if (d < 0.0) {
+        d = 0.0 - d;
+    }
+    if (d > 0.01f) {
+        p = (char *)arg1 + 0x90;
+        a = func_00131608(func_00130378(p, (s32)sp), *(f32 *)((char *)arg0 + 0x48));
+        r = func_001114E8(p, sp);
+        t = 1.5707964f - a;
+        sp[0] = *(f32 *)((char *)arg1 + 0x90) + r * func_001E3DE0(t);
+        sp[2] = *(f32 *)((char *)arg1 + 0x98) + r * func_001E3EC8(t);
+    }
+    func_0012C788(arg1);
+    func_0012DF30(arg1, 0x27, 0xB, sp, D_00330350, D_0035C100);
+    func_0012C788(arg1);
+    func_0012DF90(arg1, 0x28, 0x27, sp, D_00330340, D_0035C104, -D_0035C0E8 * *(f32 *)((char *)arg0 + 0x44));
+    func_0012C788(arg1);
+}
 
 extern f32 D_00330360[];
 extern f32 D_00330370[];
@@ -2806,7 +2898,6 @@ s32 func_00157458(void **arg0, s8 *arg1, s32 arg2) {
     return ret;
 }
 
-extern f32 D_0035C0E8;
 extern f32 D_0035C0EC;
 extern f32 D_0035C0F0;
 extern f32 D_0035C0F4;
@@ -3065,7 +3156,44 @@ void func_00157C58(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00157CF0);
+extern T157C58 D_003304C8[];
+
+/* ER-322: helper H: the record offset t * 0x30 + 0x10 in a local (arg2 first in the addu), the call's argument
+   D_0035B830 & D_0035B834, the last test read into a local before the store. Names, types and offsets are
+   Unconfirmed readings. */
+void func_00157CF0(void *arg0, s32 arg1, s32 arg2) {
+    s32 t;
+    s32 b;
+    s32 c;
+    s32 o;
+    u32 i;
+
+    if (*(s32 *)((char *)arg0 + 4) == 0) {
+        *(s32 *)((char *)arg0 + 0xC) = 0;
+        *(s32 *)((char *)arg0 + 4) = 1;
+    }
+    func_0012F5F8(D_0035B830 & D_0035B834, 0x200, 0x100, (s32 *)((char *)arg0 + 0xC), 1, 0, 7, 1);
+    t = *(s32 *)((char *)arg0 + 0xC);
+    o = t * 0x30 + 0x10;
+    b = arg2 + o;
+    i = 0;
+    do {
+        D_003304C8[i].x4 = b + i * 2;
+        i += 1;
+    } while (i < 8);
+    i = 0;
+    do {
+        D_003304C8[i * 2 + 7].x4 = b + 0x10 + i * 4;
+        D_003304C8[i * 2 + 8].x4 = b + 0x12 + i * 4;
+        i += 1;
+    } while (i < 8);
+    func_0012F1D8(D_003304C8, 0x13, D_0035C1B8, 0);
+    c = D_0035B830 & D_0035B834 & 0x4000;
+    *(s32 *)((char *)arg0 + 0xC) = t;
+    if (c) {
+        func_00157B50(arg0, (s32)func_00157B60);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00157E40);
 
@@ -3295,7 +3423,47 @@ void func_00158988(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001589C0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00158AD8);
+extern s32 D_0021E880[];
+extern char D_00230880[];
+extern s32 D_00248880[];
+extern s32 D_0035C1BC;
+extern void func_00101200(int *p, u32 n);
+extern void func_00158C38(void *);
+extern void func_00162CB8(s32 *, s32);
+
+/* ER-322: helper F: the search as a for loop that returns 0 at 0x200, then the game's own redundant i >= 0x200 test
+   (kept on LuciDin's go); the stores in the game's order. Names, types and offsets are Unconfirmed readings. */
+s32 func_00158AD8(s32 arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void *arg5) {
+    char *p;
+    s32 i;
+
+    p = (char *)D_0021E880 + D_0035C1BC * 0x90;
+    for (i = 0; *(s16 *)p != 0; ) {
+        p += 0x90;
+        if ((u32)p >= (u32)D_00230880) {
+            p = (char *)D_0021E880;
+        }
+        if (++i >= 0x200) {
+            return 0;
+        }
+    }
+    if (i >= 0x200) { /* never true after the loop, but the game has this test (LuciDin: "Place it", Thu 3 Dec 2026) */
+        return 0;
+    }
+    D_0035C1BC = i;
+    func_00101200((int *)p, 0x24);
+    *(s16 *)p = i + 1;
+    *(s32 *)(p + 8) = arg1;
+    *(char **)(p + 4) = D_00230880 + arg0 * 0x180;
+    func_001C9B18((s32)(p + 0x10), arg2);
+    func_001C9B18((s32)(p + 0x20), arg3);
+    func_001C9B18((s32)(p + 0x30), arg4);
+    func_001C9B18((s32)(p + 0x40), arg5);
+    func_00162CB8(D_00248880, (s32)(p + 0x50));
+    *(u8 *)(p + 3) = *(u8 *)(p + 0x6E);
+    func_00158C38(p);
+    return (s32)p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00158C38);
 
@@ -3381,7 +3549,6 @@ void func_00158F18(char *arg0) {
     *(f32 *)(arg0 + 0x28) = x;
 }
 
-extern f32 func_001E3DE0(f32);
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; func_00159188's shape (a Vec4A copy of
    D_00354D70, ruling 3.15's type), the byte store last. Names, types and offsets are Unconfirmed readings. */
@@ -4111,10 +4278,8 @@ void func_0015BAA8(char *arg0) {
     *(f32 *)(arg0 + 0x20) = -f;
 }
 
-extern s32 D_00248880[];
 extern s32 func_00158AD8(s32, s32, void *, void *, void *, void *);
 extern void func_0015BE00(void *, void *);
-extern void func_00162CB8(s32 *, s32);
 extern const Vec4A D_00354D80;
 extern const Vec4A D_00354D90;
 
@@ -5003,7 +5168,6 @@ void func_0015F000(void *arg0) {
     }
     (*(f32 *)((char *)arg0 + 0x14)) = (f32) ((*(f32 *)((char *)arg0 + 0x14)) - (*(f32 *)((char *)arg0 + 0x70)));
 }
-INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354B88);
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354B90);
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354BA0);
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354BB0);
@@ -6944,12 +7108,49 @@ void func_00165F68(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166130);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166260);
+extern u8 D_001FFAF2[];
+extern char D_00343420[];
+extern char D_003436E8[];
+extern char D_0035C1E0[];
+extern s32 D_0035C1E8[];
+extern s32 D_0035B8DC;
+
+/* ER-322: helper F: loop 1 indexes D_001FFAF2[i] and passes D_00343420 + i * 0x50 (a giv); loop 2 rebuilds base +
+   0x267 from a local each pass; ruling 3.13's frame-sizing buf[0x20] (14 words without). Names, types and offsets
+   are Unconfirmed readings. */
+void func_00166260(void) {
+    char buf[0x20]; /* ruling 3.13: frame-sizing local */
+    s32 i;
+    u8 c;
+    u8 *t;
+    char *p;
+    u8 *g;
+
+    for (i = 0; i < 5; i++) {
+        c = D_001FFAF2[i];
+        if (c == 0) {
+            func_001E9D08(D_00343420 + i * 0x50, D_0035C1E0, D_0035B8DC);
+        } else {
+            func_001E9D08(D_00343420 + i * 0x50, D_0035C1E8, D_0035B8DC + (c << 8) + 0x40);
+        }
+    }
+    p = D_003436E8;
+    t = (u8 *)D_001FF890;
+    g = t + 0x267;
+    for (i = 0; i < 5; i++) {
+        c = *g;
+        if (c == 0) {
+            func_001E9D08(p, D_0035C1E0, D_0035B8DC);
+        } else {
+            func_001E9D08(p, D_0035C1E8, D_0035B8DC + (c << 8) + 0x40);
+        }
+        p += 0x50;
+        g++;
+    }
+}
 
 extern u8 D_001FF502[];
 extern char D_00344A60[];
-extern char D_0035C1E0[];
-extern s32 D_0035C1E8[];
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the flag byte read once into a local; if /
    else calls; an unused 0x20-byte local that only sizes the frame (ruling 3.13). Names, types and offsets are
@@ -9369,7 +9570,6 @@ void func_0017CC28(f32 *arg0, s32 arg1, f32 s) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017CC98);
 
-extern void func_00101200(int *p, u32 n);
 
 /* ER-113: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_0017CD10(s32 arg0) {
@@ -15019,7 +15219,74 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A6D30);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A7000);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A7130);
+extern void func_001A7000(s32, void *, s32);
+
+/* ER-322: helper F: the table loads after the second func_001E9C70 call (no extra saved FPR), the + 0x400 index in
+   its own local, the final stores in the game's order. Names, types and offsets are Unconfirmed readings. */
+void func_001A7130(s32 arg0, f32 fparg0) {
+    s32 sp[12];
+    f32 *temp_16_2;
+    f32 *temp_18;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f1_3;
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f24;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f5;
+    f32 temp_f7;
+    s32 temp_16;
+    s32 temp_2;
+    s32 k;
+
+    func_001E9B0C(sp, 0, 0x10);
+    (*(f32 *)&sp[3]) = 1.0f;
+    func_001E9B0C(&sp[4], 0, 0x10);
+    temp_f24 = 6.2831855f;
+    (*(f32 *)&sp[7]) = 1.0f;
+    func_001E9B0C(&sp[8], 0, 0x10);
+    (*(f32 *)&sp[11]) = 1.0f;
+    temp_f21 = fparg0 * 512.0f;
+    temp_f20 = 3.1415927f - ((f32) (func_001E9C70() & 0xFFFF) * 0.000015258789f * temp_f24);
+    temp_16 = (s32) ((temp_f20 * 4096.0f) / temp_f24) & 0xFFF;
+    func_001C9B18(sp, arg0 + 0x50);
+    (*(f32 *)&sp[9]) = temp_f20;
+    (*(f32 *)&sp[8]) = -0.7853982f;
+    sp[10] = 0;
+    (*(f32 *)&sp[1]) -= 1024.0f;
+    temp_f0 = ((f32) (func_001E9C70() & 0xFFFF) * 0.000015258789f * 256.0f) + 384.0f;
+    k = temp_16 + 0x400;
+    temp_18 = &D_001F0380[k];
+    temp_f7 = *temp_18;
+    temp_16_2 = &D_001F0380[temp_16];
+    temp_f5 = *temp_16_2;
+    temp_f3 = (*(f32 *)&sp[0]) - (temp_f21 * temp_f7);
+    temp_f1 = (*(f32 *)&sp[2]) - (temp_f21 * temp_f5);
+    temp_f2 = temp_f0 * (*(f32 *)((char *)D_001F0380 + 0x4800));
+    temp_f0_2 = temp_f0 * (*(f32 *)((char *)D_001F0380 + 0x3800));
+    (*(f32 *)&sp[0]) = temp_f3;
+    (*(f32 *)&sp[2]) = temp_f1;
+    (*(f32 *)&sp[5]) = (*(f32 *)&sp[1]) - temp_f0_2;
+    (*(f32 *)&sp[4]) = temp_f3 - (temp_f2 * temp_f7);
+    (*(f32 *)&sp[6]) = temp_f1 - (temp_f2 * temp_f5);
+    func_001A7000((s32) sp, &sp[8], (s32) &sp[4]);
+    func_001C9B18(sp, &sp[4]);
+    temp_f1_2 = -1.3744469f - ((f32) (func_001E9C70() & 0xFFFF) * 0.000015258789f * 0.3926991f);
+    (*(f32 *)&sp[8]) = temp_f1_2;
+    temp_2 = (s32) ((temp_f1_2 * 4096.0f) / temp_f24) & 0xFFF;
+    temp_f1_3 = D_001F0380[temp_2 + 0x400] * 1024.0f;
+    (*(f32 *)&sp[4]) = (*(f32 *)&sp[0]) - (temp_f1_3 * *temp_18);
+    (*(f32 *)&sp[5]) = (*(f32 *)&sp[1]) - (D_001F0380[temp_2] * 1024.0f);
+    (*(f32 *)&sp[6]) = (*(f32 *)&sp[2]) - (temp_f1_3 * *temp_16_2);
+    func_001A7000((s32) sp, &sp[8], (s32) &sp[4]);
+    if (!(D_0035B810 & 7)) {
+        func_00165170(0x20A, 0x3E0050, sp, 2560.0f);
+    }
+}
 
 extern const Vec4A D_00355F40;
 
