@@ -2902,6 +2902,39 @@ write, func_001D7030 the pressure-mode query (libpad shapes, from the call patte
 Not verified: why `slot + 1` outranks the x17E store at cycle 1 of case 0xFF's exit (seen in the sched dump, not
 traced); the libpad readings above against an SDK header.
 
+### 2.86 Float-to-integer casts call libgcc by name; a migrated string is a literal; a split symbol's halves (ER-311, Thu 3 Dec 2026; Confirmed by `make regress` in a test build, 4 functions; placed by ER-333)
+
+Branch `er-311` (worktree `C:\rs\wt\er311`), commit `40c2bc9` (tooling only; `src/text_00150878.c` belongs to
+ER-333). Runs and the four functions' C: `C:\rs\wt\er311_runs\` (`place\`, `regress*.log`). Model: Opus 5.5, medium.
+
+- **`(s64)` float cast.** Our ee-gcc compiles `(s64)f` to a call to `__fixsfdi` (optabs.c `fixsfdi_libfunc`; the
+  r5900 has no DImode float conversion). The game's call sites (func_001BF418, func_001BF290; 5 more callers still
+  asm: func_00110CB0, func_00118FF8, func_00128EB8, func_00129F78, func_001C9680) call `0x001E6E10`, whose code is
+  libgcc2's `__fixunssfdi` line for line (`L_fixunssfdi` in `C:\rs\toolchain\src-lf\ee\gcc\libgcc2.c`: `fptodp`,
+  0 for a negative value, the high word by `a * 2^-32` and `dptoul`, back through `__floatdidf` = `func_001E6F08`,
+  the low word added or subtracted). `(u64)` casts give a different shape (0x170 bytes against the game's 0x178),
+  so the game's source used `(s64)`. **LuciDin's ruling (Thu 3 Dec 2026, before noon, in the ER-311 session): both
+  names.** `symbol_addrs.txt` names the address `__fixunssfdi` and the new `aliases.ld` (appended to the linker
+  script by `tools/gen_ld.py`) says `__fixsfdi = __fixunssfdi;`. Write the cast, never a call by address name.
+  Control: with the four placed and `aliases.ld` emptied, the link fails on undefined `__fixsfdi`. Why the game's
+  libgcc has no `__fixsfdi` of its own (a libgcc built without it, or an SCE alias) is Unconfirmed.
+- **`(u32)` float cast.** Compiles to a call to `fptoui` (fp-bit's `float_to_usi` under US_SOFTWARE_GOFAST):
+  func_001BF290's three `(u32)f[i]` match the game's calls to `0x001E9910`, now named `fptoui` (census 4.4's layout
+  reading, proven by this placement). Write the cast, not `func_001E9910(x)`.
+- **A string spimdisasm migrated into the function's own file** (`D_003558F0` "Save Data" sits in
+  func_00174C30's INCLUDE_ASM `.rodata`) is a string literal in the C, not an `extern char D_x[]`: the symbol goes
+  away with the INCLUDE_ASM line. The function uses the literal twice and gcc emits it once, where the symbol was
+  (the split's order check passes and `make regress` is green; what makes the 4 zero bytes after it was not checked). The card's "split
+  `D_003558F0` out of `D_003558D8`" was already true in today's split: no yaml change was needed.
+- **Two variables in one split symbol.** `D_0035C4A0` was one 4-byte `.sbss` symbol; the code stores and loads
+  `D_0035C4A0` and `D_0035C4A0 + 2` with `sh` / `lhu`, and the table `D_003305F8` points at each. Name both halves in
+  `symbol_addrs.txt` (`// type:u16 size:0x2`): splat then writes two labels, the table says `.word D_0035C4A2`, and
+  func_00157E40's C can declare `extern u16 D_0035C4A2;` (ER-322's reading, Unconfirmed: reorg would not put a
+  store to `sym + 2` in the jal delay slot; with its own symbol the draft matches).
+
+Not verified: the other five `0x001E6E10` callers (still asm) against `(s64)` casts; `func_001E6D20` (`__fixunsdfdi`
+by its code) and `func_001E6F08` (`__floatdidf` by its code) stay address-named (no C caller needs them).
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
