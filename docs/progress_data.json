@@ -3121,6 +3121,33 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "text_001000C0: func_001245A8, func_00109738 / func_00109B88, func_0012DDA0 / func_0012DF90 (ask), five large bodies; then text_00150878's one VU0 function. Filed by DISP-08, Wed 2 Dec 2026."
+    },
+    {
+      "code": "ER-315",
+      "title": "Hardware on the CONTINUE route live + gameplay A/B (ER-280 f2)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "ER-304",
+      "notes": "Save room, corridor, beach, pause Options in live check mode; then LuciDin decides the default. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-316",
+      "title": "Hardware GS-thread host cost (ER-280 f3)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "the recomp build slot",
+      "notes": "GS thread 56-92% busy live in Hardware; measure per scene, then cut. Filed by DISP-08, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-317",
+      "title": "Pad input record / playback + timed captures (ER-280 f4, LuciDin's idea)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "after the speed work",
+      "notes": "Like Twinblade's tool; PS2X_GS_CAPTURE_AT in the run script. Filed by DISP-08, Thu 3 Dec 2026."
     }
   ]
 }
