@@ -3156,7 +3156,7 @@
       "track": "decomp",
       "model": "Fable 5.2, high",
       "waits_on": "",
-      "notes": "DONE Thu 3 Dec 2026, 09:27-10:35 Eastern (Fable 5.2, high): func_001CAB10 PLACED (1,796 bytes), make regress PASS; branch er-318, commit a44c65b + docs; recipes 2.84. Only the actuator-alignment test is copied in cases 0xFF / 0xFE / 0xFD and the pad read sits behind one label, so the copies hold no call and jump2 merges all three; exits store x17E before x17A; the base is a cursor d (cse puts a known constant second, PRE hoists base + port unless the base is set in the loop); case 0xC8's count in a local; ruling 3.9 (ER-192's empty cases). For LuciDin: the cursor d is a reading to confirm."
+      "notes": "DONE Thu 3 Dec 2026, 09:27-10:28 Eastern (Fable 5.2, high): func_001CAB10 PLACED (1,796 bytes), make regress PASS; branch er-318, commit a44c65b + docs; recipes 2.84. Only the actuator-alignment test is copied in cases 0xFF / 0xFE / 0xFD and the pad read sits behind one label, so the copies hold no call and jump2 merges all three; exits store x17E before x17A; the base is a cursor d (cse puts a known constant second, PRE hoists base + port unless the base is set in the loop); case 0xC8's count in a local; ruling 3.9 (ER-192's empty cases). For LuciDin: the cursor d is a reading to confirm."
     },
     {
       "code": "ER-319",
