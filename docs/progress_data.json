@@ -3125,11 +3125,11 @@
     {
       "code": "ER-315",
       "title": "Hardware on the CONTINUE route live + gameplay A/B (ER-280 f2)",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Save room, corridor, beach, pause Options in live check mode; then LuciDin decides the default. Filed by DISP-08, Thu 3 Dec 2026. Started Thu 3 Dec 09:23 Eastern by DISP-08 on LuciDin's word (local_4109f728)."
+      "notes": "Hardware live on the CONTINUE route: matrix 442/442 (patch 34), live check 0 mismatches (CONTINUE, slot list, save room, pause Options, corridor, beach); A/B Software->Hardware FPS combat 25->51, corridor 39->55, beach 33->45, cutscene 18.9->25.7, but slot list 60->13, pause menus 19-24: not ready as default (menus). Recomp 2b2f73c, spike 44."
     },
     {
       "code": "ER-316",
