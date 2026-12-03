@@ -3292,6 +3292,15 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "11 near misses of 2-5 words; ER-312's large drafts later. Filed by DISP-08, Thu 3 Dec 2026. Started Thu 3 Dec 2026 11:34 (DISP-09), local_f4600bdf, worktree C:/rs/wt/er333, owns text_00150878.c; recipes 2.85; places ER-311's four after its tooling merges."
+    },
+    {
+      "code": "ER-334",
+      "title": "Five other __fixunssfdi callers as (s64) casts (ER-311 f2)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Optional. func_00110CB0, func_00118FF8, func_00128EB8, func_00129F78 (text_001000C0), func_001C9680 (text_00150878); ruling 3.32, recipes 2.86. Filed by DISP-09, Thu 3 Dec 2026."
     }
   ]
 }

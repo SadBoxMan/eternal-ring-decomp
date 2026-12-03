@@ -2914,7 +2914,7 @@ ER-333). Runs and the four functions' C: `C:\rs\wt\er311_runs\` (`place\`, `regr
   0 for a negative value, the high word by `a * 2^-32` and `dptoul`, back through `__floatdidf` = `func_001E6F08`,
   the low word added or subtracted). `(u64)` casts give a different shape (0x170 bytes against the game's 0x178),
   so the game's source used `(s64)`. **LuciDin's ruling (Thu 3 Dec 2026, before noon, in the ER-311 session): both
-  names.** `symbol_addrs.txt` names the address `__fixunssfdi` and the new `aliases.ld` (appended to the linker
+  names (numbered ruling 3.32 by DISP-09).** `symbol_addrs.txt` names the address `__fixunssfdi` and the new `aliases.ld` (appended to the linker
   script by `tools/gen_ld.py`) says `__fixsfdi = __fixunssfdi;`. Write the cast, never a call by address name.
   Control: with the four placed and `aliases.ld` emptied, the link fails on undefined `__fixsfdi`. Why the game's
   libgcc has no `__fixsfdi` of its own (a libgcc built without it, or an SCE alias) is Unconfirmed.
@@ -3140,6 +3140,12 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** (LuciDin: "Place it") | A test that can never be true in C's own logic but whose code the game's binary really contains (func_00158AD8: `if (i >= 0x200) return 0;` after the search loop): the C reproduces code the original had, as 3.18 does for stores. Not for tests the game does not have, nor for code that only steers registers or scheduling. Used: func_00158AD8 (ER-322, recipes 2.82) |
+
+### 3.32 ER-311: two names for libgcc's float-to-s64 routine; `fptoui` named (Thu 3 Dec 2026, before noon, LuciDin in the ER-311 session; numbered by DISP-09)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "both names"; and his yes to naming `fptoui`) | 0x001E6E10, whose code is libgcc2's `__fixunssfdi` line for line, is named `__fixunssfdi` in `symbol_addrs.txt`, and `aliases.ld` (appended to the linker script by `tools/gen_ld.py`) gives it the second name `__fixsfdi`, the libcall our ee-gcc emits for an `(s64)` float cast: the game's call sites match only as `(s64)` casts, and the ELF has no `__fixsfdi` of its own (why is Unconfirmed). A naming / link fact, not a matching trick: C writes the cast, never a call by address name. 0x001E9910 is named `fptoui` (fp-bit `float_to_usi`), which `(u32)` float casts call. Evidence and control (the link fails on `__fixsfdi` with the alias emptied): recipes 2.86. Users: func_001BF418, func_001BF290 (placed by ER-333 from ER-311's C); the five other callers of 0x001E6E10 (func_00110CB0, func_00118FF8, func_00128EB8, func_00129F78, func_001C9680) are still asm |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
