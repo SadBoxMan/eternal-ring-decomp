@@ -43,10 +43,111 @@ void func_0013A410(s8 *arg0) {
     func_00131000(arg0, func_0013A490);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013A490);
+extern const f32 D_0035BA68;
+extern f32 D_0035BA7C;
+extern f32 D_0035BA80;
+extern f32 D_0035BA84;
+extern f32 D_0035BA88;
+extern f32 D_01ADE4C0[];
+extern void func_001C9B18(void *, void *);
+extern f32 func_001E3DE0(f32);
+extern f32 func_001E3EC8(f32);
+extern void func_0013B3D0(void *arg0, void *arg1, f32 arg2);
+extern s32 func_0013B438(char *arg0, char *arg1);
+extern s32 func_0013B3F0(char *arg0);
+extern float func_00130378(char *, s32);
+extern float func_0012E7B0(float, float);
+extern float func_0012E820(char *, float, float);
+extern void func_0013A888(s8 *arg0);
+extern int func_00130780(char *);
+extern f32 func_001301F8(char *, char *);
+extern void func_0013AA28(char *a0, char *a1);
+extern void func_0013B700(void **arg0);
+
+/* ER-330: by hand. A per-frame steering handler: builds a target point in D_01ADE4C0 from 0x130 and the cos / sin
+   (func_001E3DE0 / func_001E3EC8, Unconfirmed) of 0x134 + 4, then turns 0x48 towards it (func_0013B438 first,
+   else a clamped step, else a scaled turn kept at least D_0035BA80 degrees by the ternary), adds 0x48 to arg1 0xA4
+   wrapped to -pi..pi, and picks the next state from func_00130780. D_01ADE4C0[0] is written directly and [1] / [2]
+   through a pointer (the game uses %lo(D)($s0) for one and $s1 for the others); separate clamp locals and the
+   shared store of z give the game layout. -0.69813174f is the .lit4 value (-40 degrees). Names, types and offsets
+   are Unconfirmed readings. */
+void func_0013A490(void **arg0, void *arg1) {
+    char *a0 = (char *)arg0;
+    char *a1 = (char *)arg1;
+    f32 *g;
+    f32 sum;
+    f32 d;
+    f32 lim;
+    f32 lim2;
+    f32 y;
+    f32 x;
+    f32 z;
+    s32 t;
+
+    if (*(s16 *)(a0 + 0x6E) == 0) {
+        *(s16 *)(a0 + 0x6E) += 1;
+        *(s32 *)(a0 + 0x10) = 0;
+        *(f32 *)(a0 + 0x4C) = D_0035BA68 * 0.5f;
+    }
+    g = D_01ADE4C0;
+    func_001C9B18(g, *(void **)(a0 + 0x130));
+    D_01ADE4C0[0] -= func_001E3DE0(1.5707964f - *(f32 *)(*(char **)(a0 + 0x134) + 4)) * 500.0f;
+    g[1] = *(f32 *)(a0 + 0x84);
+    g[2] -= func_001E3EC8(1.5707964f - *(f32 *)(*(char **)(a0 + 0x134) + 4)) * 500.0f;
+    func_0013B3D0(a0, g, 100.0f);
+    if (func_0013B438(a0, a1) == 0) {
+        if (func_0013B3F0(a0) == 0) {
+            sum = func_00130378(a1 + 0x90, *(s32 *)(a0 + 0x2C)) + 6.2831855f;
+            d = func_0012E7B0((sum - (f32)(s32)(sum / 6.2831855f) * 6.2831855f) - 3.1415927f, *(f32 *)(a1 + 0xA4));
+            x = *(f32 *)(a0 + 0x48);
+            if (d >= 0.0f) {
+                *(f32 *)(a0 + 0x48) = x + (D_0035BA84 * 3.1415927f) / 180.0f;
+            } else {
+                *(f32 *)(a0 + 0x48) = x - (D_0035BA84 * 3.1415927f) / 180.0f;
+            }
+            lim = (D_0035BA7C * 3.1415927f) / 180.0f;
+            z = *(f32 *)(a0 + 0x48);
+            if (z < -lim) {
+                z = -lim;
+            } else if (lim < z) {
+                z = lim;
+            }
+        } else {
+            lim2 = (D_0035BA80 * 3.1415927f) / 180.0f;
+            y = *(f32 *)(a0 + 0x48) * D_0035BA88;
+            *(f32 *)(a0 + 0x48) = y;
+            z = (lim2 <= y) ? y : (y <= -lim2) ? y : (y < 0.0f) ? -lim2 : lim2;
+        }
+        *(f32 *)(a0 + 0x48) = z;
+    }
+    if (*(f32 *)(a0 + 0x84) < *(f32 *)(a1 + 0x94)) {
+        func_0012E820(a1 + 0xA0, -0.69813174f, 50.0f);
+    } else {
+        func_0012E820(a1 + 0xA0, 0.0f, 30.0f);
+    }
+    *(f32 *)(a1 + 0xA4) += *(f32 *)(a0 + 0x48);
+    while (3.1415927f < *(f32 *)(a1 + 0xA4)) {
+        *(f32 *)(a1 + 0xA4) -= 6.2831855f;
+    }
+    while (*(f32 *)(a1 + 0xA4) < -3.1415927f) {
+        *(f32 *)(a1 + 0xA4) += 6.2831855f;
+    }
+    func_0013A888((s8 *)a0);
+    t = func_00130780(a0);
+    if (t == 4) {
+        *(s32 *)(a0 + 0x10) = 0;
+        return;
+    }
+    *(s32 *)(a0 + 0x10) += 1;
+    if (t == 3 && *(s32 *)(a0 + 0x10) >= 0x3D && *(s8 *)(a0 + 0xF) != 0
+        && func_001301F8(a0, a1 + 0x90) <= 0.7853982f) {
+        func_00131000(a0, func_0013AA28);
+        return;
+    }
+    func_0013B700(arg0);
+}
 
 extern s32 func_0012F8C8(s8 *, s32, s32, s32, s32, f32);
-extern const f32 D_0035BA68;
 extern const f32 D_0035BA6C;
 extern const f32 D_0035BA70;
 extern const f32 D_0035BA74;
@@ -105,7 +206,6 @@ extern void func_00130CE0(char *, float);
 extern void func_0013AFC8(s8 *, void *);
 extern s32 func_0012F938(void *, s32);
 extern s32 func_0012F7E0(void *, s32, s32);
-extern void func_001C9B18(void *, void *);
 void func_0013AD40(s8 *arg0, void *arg1);
 void func_0013B370(void *arg0);
 extern s32 D_0035B828;
@@ -203,7 +303,6 @@ void func_0013AA28(char *a0, char *a1)
 }
 
 extern int func_0012E568(int, int);
-extern int func_00130780(char *);
 extern void func_0013AEA0(s8 *, s32);
 extern int func_00131020(char *, int, void *, void *);
 
@@ -364,7 +463,6 @@ void func_0013B268(s8 *arg0) {
 }
 
 extern f32 func_00130BF8(char *, f32);
-extern float func_0012E820(char *, float, float);
 extern s32 func_0012FAA8(void *);
 extern s32 func_0012D9B8(void *, f32);
 extern void func_001321E8(char *);
@@ -436,10 +534,6 @@ s32 func_0013B3F0(char *arg0) {
 
 extern s32 func_001313A8(char *);
 extern s32 *func_0013B5B0(char *, s32, f32 *);
-extern float func_00130378(char *, s32);
-extern float func_0012E7B0(float, float);
-extern f32 D_0035BA7C;
-extern f32 D_0035BA84;
 
 /* ER-198: by hand from the m2c draft; both early exits written first (2.43), 500.0f is v[0] of a stack vector passed
    to func_0013B5B0 (2.46; its prototype s32 *(char *, s32, f32 *) is a reading), the step stored in each arm (gcc
