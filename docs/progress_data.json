@@ -3026,11 +3026,11 @@
     {
       "code": "ER-304",
       "title": "Menu captures' full-screen prim on the one-thread path (ER-279 f1)",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "ER-279 follow-up 2 Started Thu 3 Dec 04:07 Eastern by DISP-08 on LuciDin's word (local_b19633eb)."
+      "notes": "Patch 33 er304_gs_zpages.patch (Recomp d637ed3, spike 42): Z pages only when Z is read or written; the menus' full-screen sprite (texture = its own unused Z area) takes the tile path. Replays memory-card 3,508->20 ms, pause Options 4,542->81 ms, menu 2 4,726->53 ms. Matrix 986 replays 442/442 equal; fuzz 370,000 steps 0 diffs; 3 negative controls caught. Not run live (ER-315)."
     },
     {
       "code": "ER-305",
