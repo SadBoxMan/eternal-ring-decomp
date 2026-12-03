@@ -15341,7 +15341,41 @@ s32 func_001BAEE0(void *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BAF58);
+extern s32 D_0034C860[];
+extern void func_001BB030(void);
+/* ER-312: an ER-301 part 2 near miss finished; the second clear loop sets the pointer local inside the loop: loop.c
+   hoists it as a fresh lui / addiu pair and keeps the 0x30 with the index (the game's base then + 0x3C; recipes
+   2.72's pointer local). Names, types and offsets are Unconfirmed readings. */
+void func_001BAF58(void) {
+    s32 i;
+    char *g;
+
+    *(s16 *)((char *)D_001FF890 + 0) = 1;
+    *(s32 *)((char *)D_001FF890 + 0xC) = 0;
+    *(s16 *)((char *)D_001FF890 + 4) = 0x40;
+    *(s32 *)((char *)D_001FF890 + 0x18) = D_0034C860[0];
+    *(s16 *)((char *)D_001FF890 + 6) = 0x40;
+    *(s8 *)((char *)D_001FF890 + 0x1C) = 0x1B;
+    *(s8 *)((char *)D_001FF890 + 0x1D) = 0x20;
+    *(s8 *)((char *)D_001FF890 + 0x74) = 8;
+    *(s16 *)((char *)D_001FF890 + 8) = 0;
+    *(s16 *)((char *)D_001FF890 + 0xA) = 0;
+    *(s8 *)((char *)D_001FF890 + 0x1E) = 0;
+    *(s8 *)((char *)D_001FF890 + 0x75) = 0;
+    *(s8 *)((char *)D_001FF890 + 0x71) = 1;
+    *(s8 *)((char *)D_001FF890 + 0x70) = 1;
+    *(s8 *)((char *)D_001FF890 + 0x73) = 0;
+    *(s8 *)((char *)D_001FF890 + 0x72) = 0;
+    for (i = 15; i >= 0; i--) {
+        *(s16 *)((char *)D_001FF890 + 0x40 + i * 2) = 0;
+    }
+    for (i = 6; i >= 0; i--) {
+        g = (char *)D_001FF890;
+        *(s16 *)(g + 0x30 + i * 2) = 0;
+    }
+    func_001BB030();
+    func_001772D0();
+}
 
 extern s32 D_0021E7C0[];
 extern void func_001BB1D8(s32, u16 *);
@@ -18901,7 +18935,32 @@ s32 func_001C89F8(void *arg0) {
     return v[1] + v[3];
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C8A30);
+typedef struct { u8 b[4]; } T1C8A30;
+extern T1C8A30 D_0035C400[];
+extern void func_001C80D0(void *);
+extern s32 func_001C8DA0(s32, s32, s32, s32, void *, s32, s32, s32);
+
+/* ER-312: an ER-301 part 2 near miss finished; helper bD's candidate with func_001C80D0 declared void (void *)
+   (Unconfirmed: its code ends in a tail call to func_001D0180 and nothing here uses a value; an s32 call keeps the
+   0xA8 load out of $v0). Names, types and offsets are Unconfirmed readings. */
+s32 func_001C8A30(void *arg0) {
+    T1C8A30 buf;
+    s32 v[4];
+    s32 t;
+
+    buf = D_0035C400[0];
+    func_001C8920(arg0, &v[0], &v[1], &v[2], &v[3]);
+    if (v[1] + v[3] < 4) {
+        return 0;
+    }
+    t = func_001C8DA0((v[0] & 0x0FFFFFFF) | 0x20000000, v[1], (v[2] & 0x0FFFFFFF) | 0x20000000, v[3], &buf, 4, 0, 0);
+    func_001C8928(D_0034D068, t);
+    func_001C80D0((char *)arg0 + 0x48);
+    if (*(s32 *)((char *)arg0 + 0xA8) == 0) {
+        *(s32 *)((char *)arg0 + 0xA8) = 2;
+    }
+    return 1;
+}
 
 s32 func_001C89D8(s32 arg0);
 extern s32 func_001DBC40(s32);
