@@ -2752,7 +2752,7 @@ Shape placed: `d = D_01B72600;` before the loops; `if ((((F *)(d + port))->f >> 
 RTL as a plain `p = (P1C0 *)(d + ...)` followed by a redundant `d = D_01B72600;` (`cab\c1n.c`, also a match); as
 a cursor every statement has an effect. No form with a single assignment of the base was found, and by the two rows
 above there is none (the base must be unknown to cse at the sum and set in the loop after it; `cab\t13.c`, which
-reads `d` before it is ever set, matches and is not valid C). **Put to LuciDin as a reading to confirm.**
+reads `d` before it is ever set, matches and is not valid C). Put to LuciDin as a reading to confirm: **Accepted by LuciDin** (Thu 3 Dec 2026, 10:27 Eastern, in the ER-318 session: "Accept it"); it stays an Unconfirmed reading of the source, not a ruling for other functions.
 
 Rulings used: **3.9** (the inner switch's empty cases beside the implicit default, ER-192's shape; `case 0x200`'s
 value is Unofficial), 3.21 (the file's flag). No `asm`, `volatile`, dead code or new flag.
