@@ -112,8 +112,8 @@ $(BUILD)/asm/%.o: asm/%.s $(GP_INC) include/macro.inc
 	@mkdir -p $(@D)
 	$(AS) $(ASFLAGS) -o $@ $<
 
-$(LD_SCRIPT): $(SPLAT_LD) tools/gen_ld.py
-	$(PY) tools/gen_ld.py $(SPLAT_LD) $@ linker/undefined_funcs_auto.txt linker/undefined_syms_auto.txt
+$(LD_SCRIPT): $(SPLAT_LD) tools/gen_ld.py aliases.ld
+	$(PY) tools/gen_ld.py $(SPLAT_LD) $@ linker/undefined_funcs_auto.txt linker/undefined_syms_auto.txt aliases.ld
 
 # Two links of the same objects: the stripped ELF is the comparison target; the one with symbols feeds
 # the per-function check and later tools.

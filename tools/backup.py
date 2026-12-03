@@ -31,8 +31,8 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = sys.argv[1] if len(sys.argv) > 1 else r'E:\Claude\Project Ringsmith\backups'
 DIRS = ('src/', 'include/', 'tools/', 'docs/', 'Programs/')
-FILES = ('slus_200.15.yaml', 'symbol_addrs.txt', 'reloc_addrs.txt', 'Makefile', 'requirements.txt', 'CLAUDE.md',
-         '.gitignore', '.gitattributes')
+FILES = ('slus_200.15.yaml', 'symbol_addrs.txt', 'reloc_addrs.txt', 'aliases.ld', 'Makefile', 'requirements.txt',
+         'CLAUDE.md', '.gitignore', '.gitattributes')
 SKIP = ('tools/compilers/', 'tools/bin/')          # downloaded binaries (also gitignored), re-fetchable
 DENY_PREFIX = ('disc/', 'asm/', 'assets/', 'baserom/', 'linker/', 'build/', 'build_logs/', 'captures/', 'screens/',
                '.venv/')

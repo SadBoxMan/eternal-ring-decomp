@@ -31,7 +31,7 @@ FULL = ROOT / "build" / "SLUS_200.15.syms.elf"
 BASELINE = ROOT / "tools" / "regress_baseline.txt"
 SPLIT_DIRS = ("asm", "linker", "baserom", "assets", "build")
 
-BUILD_PATHS = ("src/", "include/", "asm/", "slus_200.15.yaml", "symbol_addrs.txt", "reloc_addrs.txt",
+BUILD_PATHS = ("src/", "include/", "asm/", "slus_200.15.yaml", "symbol_addrs.txt", "reloc_addrs.txt", "aliases.ld",
                "Makefile", "requirements.txt",
                "tools/split.py", "tools/gen_ld.py", "tools/gen_gp_externs.py", "tools/gen_elf_extras.py",
                "tools/extract_rom.py", "tools/elfutil.py", "tools/func_check.py", "tools/regress.py",
