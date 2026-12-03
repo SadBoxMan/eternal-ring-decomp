@@ -3089,11 +3089,11 @@
     {
       "code": "ER-311",
       "title": "__fixsfdi symbol + D_003558F0 split (ER-301b f2)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Unblocks func_001BF418 and func_00174C30 (C ready in er301b_runs). Filed by DISP-08, Wed 2 Dec 2026. + func_00157E40 (D_0035C4A2 split) and func_001BF290 (__fixsfdi) from ER-322."
+      "notes": "Unblocks func_001BF418 and func_00174C30 (C ready in er301b_runs). Filed by DISP-08, Wed 2 Dec 2026. + func_00157E40 (D_0035C4A2 split) and func_001BF290 (__fixsfdi) from ER-322. Started Thu 3 Dec 2026 11:34 (DISP-09), local_7fa2fb2d, worktree C:/rs/wt/er311; tooling only (symbol files, split, yaml); its four matches placed by ER-333; recipes 2.86."
     },
     {
       "code": "ER-312",
@@ -3246,7 +3246,7 @@
       "track": "decomp",
       "model": "Fable",
       "waits_on": "a Thursday / Friday Fable batch; text_00150878 after ER-322",
-      "notes": "Test bed func_0010C970. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "Test bed func_0010C970. Filed by DISP-08, Thu 3 Dec 2026. Fable batch with ER-284 + ER-285 starts Friday 4 Dec 2026 (LuciDin, Thu 3 Dec)."
     },
     {
       "code": "ER-329",
@@ -3287,11 +3287,11 @@
     {
       "code": "ER-333",
       "title": "Stubborn ties left in text_00150878 (ER-322 f3, f5)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "11 near misses of 2-5 words; ER-312's large drafts later. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "11 near misses of 2-5 words; ER-312's large drafts later. Filed by DISP-08, Thu 3 Dec 2026. Started Thu 3 Dec 2026 11:34 (DISP-09), local_f4600bdf, worktree C:/rs/wt/er333, owns text_00150878.c; recipes 2.85; places ER-311's four after its tooling merges."
     }
   ]
 }
