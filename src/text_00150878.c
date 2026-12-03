@@ -5716,7 +5716,7 @@ void func_00161BC0(void *arg0) {
     *(f32 *)((char *)arg0 + 0x20) = -*(f32 *)((char *)arg0 + 0x20);
 }
 
-extern s32 func_00161EA8(void *);
+extern void func_00161EA8(void *); /* its code never sets $v0 (ER-322) */
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; each component decayed toward zero by a
    conditional; void with a plain last call (nothing in the file calls it). Names, types and offsets are Unconfirmed
@@ -5760,7 +5760,60 @@ void func_00161E00(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00161EA8);
+/* ER-322: helper J: func_00159F58's body, the third add-clamp through its own temporary, the stores 84 / 88 / 8C;
+   void (its code never sets $v0; the file's extern changed from s32, its caller func_00161CB8 unchanged). Names,
+   types and offsets are Unconfirmed readings. */
+void func_00161EA8(void *arg0) {
+    u32 n;
+    u32 c;
+    f32 a;
+    f32 b;
+    f32 d;
+    f32 r;
+    f32 lim;
+    f32 v1;
+    f32 v2;
+    f32 v3;
+    f32 v4;
+    f32 t1;
+    f32 t2;
+    f32 t3;
+
+    n = *(u32 *)((char *)arg0 + 0xC);
+    c = *(u32 *)((char *)arg0 + 0x54);
+    if (c < n) {
+        lim = 255.0f;
+        v1 = *(f32 *)((char *)arg0 + 0x40) + *(f32 *)((char *)arg0 + 0x84);
+        if (!(v1 < lim)) t1 = lim; else t1 = v1;
+        *(f32 *)((char *)arg0 + 0x40) = t1;
+        v2 = *(f32 *)((char *)arg0 + 0x44) + *(f32 *)((char *)arg0 + 0x88);
+        if (!(v2 < lim)) t1 = lim; else t1 = v2;
+        t2 = *(f32 *)((char *)arg0 + 0x48) + *(f32 *)((char *)arg0 + 0x8C);
+        *(f32 *)((char *)arg0 + 0x44) = t1;
+        if (!(t2 < lim)) v3 = lim; else v3 = t2;
+        *(f32 *)((char *)arg0 + 0x48) = v3;
+    } else {
+        a = *(f32 *)((char *)arg0 + 0x40);
+        b = *(f32 *)((char *)arg0 + 0x44);
+        d = *(f32 *)((char *)arg0 + 0x48);
+        if (n == c) {
+            r = 1.0f / (f32)(s32)n;
+            *(f32 *)((char *)arg0 + 0x84) = a * r;
+            *(f32 *)((char *)arg0 + 0x88) = b * r;
+            *(f32 *)((char *)arg0 + 0x8C) = d * r;
+        }
+        lim = 0.0f;
+        v3 = a - *(f32 *)((char *)arg0 + 0x84);
+        if (!(lim < v3)) t3 = lim; else t3 = v3;
+        *(f32 *)((char *)arg0 + 0x40) = t3;
+        v4 = b - *(f32 *)((char *)arg0 + 0x88);
+        if (!(lim < v4)) t3 = lim; else t3 = v4;
+        *(f32 *)((char *)arg0 + 0x44) = t3;
+        v3 = d - *(f32 *)((char *)arg0 + 0x8C);
+        if (!(lim < v3)) v3 = lim;
+        *(f32 *)((char *)arg0 + 0x48) = v3;
+    }
+}
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the shifted table index from a pointer
    local; stores in a climbed order. Names, types and offsets are Unconfirmed readings. */
@@ -6398,7 +6451,52 @@ void func_00164220(void) {
     func_00164120();
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00164240);
+extern s32 func_001CD468(s32);
+extern s32 func_001CD570(u32 arg0);
+
+/* ER-322: helper J: the index products in their own locals so the sums take the base register, every access through
+   D_0035C4A8, the second loop's -1 in a local set just before the loop. Names, types and offsets are Unconfirmed
+   readings. */
+void func_00164240(void) {
+    s8 *g;
+    s32 i;
+    s32 n;
+    s32 t;
+    s32 o;
+    s32 k;
+    s32 m;
+
+    n = 0;
+    k = ((s32 *)D_0035C4A8)[0x18] * 4;
+    func_001CD570(*(u32 *)((char *)D_0035C4A8 + k + 0x20));
+    for (i = 3; i >= 0; i--) {
+        o = i * 4;
+        t = *(s32 *)((char *)D_0035C4A8 + o + 0x20);
+        if (t != -1) {
+            n += func_001CD468(t);
+        }
+    }
+    n += func_001CC9B0(((u32 *)D_0035C4A8)[4]);
+    ((s32 *)D_0035C4A8)[0x18] = -1;
+    ((s32 *)D_0035C4A8)[0x1A] = 0;
+    for (i = 3; i >= 0; i--) {
+        ((s32 *)D_0035C4A8)[4 + i] = 0;
+    }
+    m = -1;
+    for (i = 3; i >= 0; i--) {
+        ((s32 *)D_0035C4A8)[8 + i] = m;
+    }
+    for (i = 3; i >= 0; i--) {
+        ((s32 *)D_0035C4A8)[i] = 0;
+    }
+    ((s32 *)D_0035C4A8)[0x19] = 0;
+    if (n != 0) {
+        g = (s8 *)D_001FF890;
+        g[0x167] = 1;
+    }
+    func_001D03E0(0);
+    func_001CEBE8(0);
+}
 
 extern s32 D_0035C4B4;
 extern s32 D_0035C4AC;
@@ -8144,7 +8242,18 @@ void func_0016C760(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016C9A0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016C9F0);
+extern s32 D_0035C4DC;
+
+/* ER-322: helper J: the count read as an array element ((s16 *)D_0035C4E4)[0x119] each pass, so the lh schedules
+   before the sum's store and the sw fills the delay slot. Names, types and offsets are Unconfirmed readings. */
+void func_0016C9F0(void) {
+    s32 i;
+
+    D_0035C4DC = 0;
+    for (i = 0; i < ((s16 *)D_0035C4E4)[0x119]; i++) {
+        D_0035C4DC += *(s8 *)(D_0035C4E4 + i + 0x1840);
+    }
+}
 
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -11632,7 +11741,35 @@ void func_001929F0(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00192AB0);
+extern const Vec4A D_00355D30;
+extern void func_00192BB0(void);
+
+/* ER-322: helper J: the D_00355D30 struct copy first, the last test rereading through a second pointer local (t not
+   reused); func_00192BB0 declared void (asm, result unused). Names, types and offsets are Unconfirmed readings. */
+void func_00192AB0(void *arg0) {
+    Vec4A sp;
+    s32 t;
+    u8 *a;
+    u8 *b;
+
+    sp = D_00355D30;
+    a = (u8 *)D_001FF390;
+    t = *(s32 *)(a + 0x198);
+    if (t >= 0x1A4) {
+        func_0017D108(&sp, (f32)(0x1E0 - t) / 60.0f);
+    } else if (t < 0x3C) {
+        func_0017D108(&sp, (f32)t / 60.0f);
+    } else {
+        func_0017D108(&sp, 1.0f);
+    }
+    if (!(D_0035B810 & 0x1F)) {
+        func_00192BB0();
+    }
+    b = (u8 *)D_001FF390;
+    if (*(s32 *)(b + 0x198) != 0) {
+        (*(s32 *)((char *)arg0 + 4)) = 2;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00192BB0);
 
@@ -19321,12 +19458,11 @@ void func_001BE4B0(s32 *arg0) {
 }
 
 extern s32 D_001F6BBC[];
-extern s32 func_00164240(void); /* tail-calls func_001CEBE8 (s32): returns its value */
 extern s32 func_00164398(void);
 
-/* ER-322: helper A: func_00164240 declared s32 (its code tail-calls the s32 func_001CEBE8); func_00164378 called as
-   returning int (ruling 3.22: defined void earlier in this file); ruling 3.13's frame-sizing buf[0x80]. Names,
-   types and offsets are Unconfirmed readings. */
+/* ER-322: helper A: func_00164240 and func_00164378 called as returning int (ruling 3.22: both defined void earlier
+   in this file; func_00164240 tail-calls the s32 func_001CEBE8, so its caller sees a value); ruling 3.13's frame-
+   sizing buf[0x80]. Names, types and offsets are Unconfirmed readings. */
 void func_001BE4D8(void *arg0) {
     s32 t;
     char buf[0x80]; /* ruling 3.13: frame-sizing local */
@@ -19334,7 +19470,7 @@ void func_001BE4D8(void *arg0) {
     t = D_0035B848[1];
     switch (*(u32 *)((char *)arg0 + 0x88)) {
     case 0:
-        func_00164240();
+        ((s32 (*)(void))func_00164240)(); /* ruling 3.22 */
         (*(u32 *)((char *)arg0 + 0x88))++;
         break;
     case 1:
