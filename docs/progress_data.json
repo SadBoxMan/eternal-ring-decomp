@@ -2841,7 +2841,7 @@
       "track": "decomp",
       "model": "Fable (batch only)",
       "waits_on": "",
-      "notes": "Done Fri 4 Dec 2026 (15:21-16:27 ET, Fable high, in ER-284's session), branch er-284, commits 58eb002, f1154e8, 6ebbc5f + docs. 3 of 7 placed, 472 bytes, make regress PASS at each: func_00164068 (92; func_001649C0 called as returning int, ruling 3.22's extension), func_00151670 (116; func_0012CC68 declared f32, ruling 3.19), func_00176A98 (264; the indexed byte read through the global, the table value in v first). Parked again, causes unchanged, little worked: func_001C8600 (2 words), func_001C8758 (2), func_0019D090 (2), func_00159F58 (3). ER-334's func_001C9680: a first hand draft only (0x48C / 0x498), not placed. Recipes 2.93."
+      "notes": "Done Fri 4 Dec 2026 (15:21-16:24 ET, Fable high, in ER-284's session), branch er-284, commits 58eb002, f1154e8, 6ebbc5f + docs. 3 of 7 placed, 472 bytes, make regress PASS at each: func_00164068 (92; func_001649C0 called as returning int, ruling 3.22's extension), func_00151670 (116; func_0012CC68 declared f32, ruling 3.19), func_00176A98 (264; the indexed byte read through the global, the table value in v first). Parked again, causes unchanged, little worked: func_001C8600 (2 words), func_001C8758 (2), func_0019D090 (2), func_00159F58 (3). ER-334's func_001C9680: a first hand draft only (0x48C / 0x498), not placed. Recipes 2.93."
     },
     {
       "code": "ER-283",
@@ -2868,7 +2868,7 @@
       "track": "decomp",
       "model": "Opus, xhigh",
       "waits_on": "",
-      "notes": "Done Fri 4 Dec 2026 (15:21-16:27 ET, Fable high, no helpers; one session with ER-285), branch er-284, commit 78efd11 + docs, main merged at c07211a. func_00178C60 placed, 3,608 bytes, plain C under ruling 3.16 only, make regress PASS: 370 words to MATCH (each bar's length in a local between its colour and corner stores: a division's zero check is a store barrier for the scheduler; digit loops indexed; the quad's z / w before its x / y; separate locals and full expressions for the gauge colours). Recipes 2.93; scratch C:/rs/wt/er284_runs."
+      "notes": "Done Fri 4 Dec 2026 (15:21-16:24 ET, Fable high, no helpers; one session with ER-285), branch er-284, commit 78efd11 + docs, main merged at c07211a. func_00178C60 placed, 3,608 bytes, plain C under ruling 3.16 only, make regress PASS: 370 words to MATCH (each bar's length in a local between its colour and corner stores: a division's zero check is a store barrier for the scheduler; digit loops indexed; the quad's z / w before its x / y; separate locals and full expressions for the gauge colours). Recipes 2.93; scratch C:/rs/wt/er284_runs."
     },
     {
       "code": "ER-287",
