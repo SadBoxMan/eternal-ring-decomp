@@ -3325,7 +3325,93 @@ s32 func_00112638(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001126A0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001129B0);
+typedef struct {
+    char *a[32];
+    s32 b[32];
+    u8 x100;
+    u8 x101;
+    s16 x102;
+} T1129B0; /* Unofficial: the 0x110-byte record at 0xE4 (two 32-entry tables, a count, the selected index) */
+
+/* ER-339: by hand. Aligns the cursor at *arg2 to 16, takes a 0x110-byte record for arg1 + 0xE4 (cleared with
+   func_00101200), selects its next slot, stores arg0's two tables there, then fills arg1's 0xA0-byte records at 0xE0
+   (links at 0x70 / 0x74 as record pointers, three 128-bit rows, ruling 3.28's type) and resolves the 16-byte entries
+   at 0xF4 against the table. Names, types and offsets are Unconfirmed readings. */
+s32 func_001129B0(s32 arg0, char *arg1, s32 *arg2) {
+    s32 x;
+    s32 r;
+    s32 t;
+    T1129B0 *tt;
+    u8 v;
+    s32 q;
+    s32 i;
+    s32 k;
+    char *rec;
+    char *ent;
+    u16 h;
+
+    x = *arg2;
+    r = x & 0xF;
+    if (r != 0) {
+        x += 0x10;
+        *arg2 = x - r;
+    }
+    t = *arg2;
+    *arg2 = t + 0x110;
+    *(s32 *)(arg1 + 0xE4) = t;
+    func_00101200((int *)t, 0x44);
+    tt = *(T1129B0 **)(arg1 + 0xE4);
+    v = tt->x100;
+    tt->x102 = 0;
+    tt->x101 = v;
+    tt->x100 = v + 1;
+    *(u16 *)(arg1 + 0xE8) |= 1;
+    q = arg0;
+    tt->a[tt->x101] = (char *)q;
+    q += 0x10;
+    *(u16 *)(arg1 + 4) = *(u16 *)(tt->a[tt->x101] + 8);
+    *arg2 = func_001037F8(*arg2, arg1);
+    tt->b[tt->x101] = q;
+    q += *(u16 *)(arg1 + 4) << 6;
+    for (i = 0; i < *(u16 *)(arg1 + 4); i++) {
+        rec = *(char **)(arg1 + 0xE0) + i * 0xA0;
+        *(s32 *)(rec + 0x7C) = 0;
+        if (*(s32 *)(tt->b[tt->x101] + i * 0x40 + 0x30) != 0) {
+            *(s32 *)(tt->b[tt->x101] + i * 0x40 + 0x30) = arg0 + *(s32 *)(tt->b[tt->x101] + i * 0x40 + 0x30);
+        }
+        x = *(s32 *)(tt->b[tt->x101] + i * 0x40 + 0x38);
+        if (x != 0) {
+            *(s32 *)(rec + 0x70) = ((u32)(x - 0x10) >> 6) * 0xA0 + *(s32 *)(arg1 + 0xE0);
+        } else {
+            *(s32 *)(rec + 0x70) = 0;
+        }
+        x = *(s32 *)(tt->b[tt->x101] + i * 0x40 + 0x3C);
+        if (x != 0) {
+            *(s32 *)(rec + 0x74) = ((u32)(x - 0x10) >> 6) * 0xA0 + *(s32 *)(arg1 + 0xE0);
+        } else {
+            *(s32 *)(rec + 0x74) = 0;
+        }
+        *(T10F1A0Q *)(rec + 0x40) = *(T10F1A0Q *)(*(char **)(tt->b[tt->x101] + i * 0x40 + 0x30) + 0x10);
+        *(T10F1A0Q *)(rec + 0x50) = *(T10F1A0Q *)(*(char **)(tt->b[tt->x101] + i * 0x40 + 0x30) + 0x40);
+        *(T10F1A0Q *)(rec + 0x60) = *(T10F1A0Q *)(*(char **)(tt->b[tt->x101] + i * 0x40 + 0x30) + 0x70);
+        q += *(u16 *)(tt->b[tt->x101] + i * 0x40) << 7;
+        *(u16 *)(rec + 0x7A) = *(u16 *)((*(T1129B0 **)(arg1 + 0xE4))->b[tt->x101] + i * 0x40 + 6);
+    }
+    for (i = 0; i < *(u16 *)(arg1 + 6); i++) {
+        if (*(s32 *)(*(char **)(arg1 + 0xF4) + i * 16 + 0xC) == 0) {
+            for (k = 0; k < *(u16 *)(arg1 + 4); k++) {
+                ent = (char *)((k << 6) + tt->b[tt->x101]);
+                h = *(u16 *)(ent + 4);
+                if (h != 0xFFFF && h == *(s32 *)(*(char **)(arg1 + 0xF4) + i * 16 + 8)) {
+                    *(s32 *)(*(char **)(arg1 + 0xF4) + i * 16 + 0xC) = 1;
+                    *(s32 *)(*(char **)(arg1 + 0xF4) + i * 16 + 8) = *(u16 *)(ent + 6);
+                    break;
+                }
+            }
+        }
+    }
+    return q;
+}
 
 /* ER-149: the twin of func_00112638 for MIX files; the string is its own .rodata (D_003541C8). Names Unconfirmed. */
 s32 func_00112CC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
