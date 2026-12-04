@@ -3197,11 +3197,11 @@
     {
       "code": "ER-323",
       "title": "Parallel uploads for non-disjoint rectangles (ER-305 f1)",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Menus and movies are upload-bound (pause Options 70 of 77 ms GPU). Filed by DISP-08, Thu 3 Dec 2026. Now the blocker for Hardware as default (ER-315: menus 13-24 FPS live in Hardware). Started Thu 3 Dec 11:16 Eastern by DISP-08 on LuciDin's word (local_5a9f840b)."
+      "notes": "Menus 60 FPS in Hardware: slot walk for uploads the rectangle rule cannot prove (patch 35, Recomp e3a41e3, spike 45); matrix 468/468, fuzz 290k 0 diff, live check 0 mismatches"
     },
     {
       "code": "ER-324",
@@ -3210,7 +3210,7 @@
       "track": "port",
       "model": "Opus, high",
       "waits_on": "the recomp build slot",
-      "notes": "The gameplay GPU bound: 167 of 240 ms over 25 captures. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "The gameplay GPU bound: 167 of 240 ms over 25 captures. Filed by DISP-08, Thu 3 Dec 2026. + ER-323 f1 / f3: Status Detail 50-60 FPS in Hardware; CMDPROF first-window GS-wait figure."
     },
     {
       "code": "ER-325",
@@ -3305,11 +3305,11 @@
     {
       "code": "ER-335",
       "title": "Fix the FMV freezes (LuciDin's next priority)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, high",
-      "waits_on": "the recomp build slot (ER-323)",
-      "notes": "LuciDin, Thu 3 Dec 2026 ~16:01: fix the FMV bugs immediately next. ER-323's R4b froze on the opening FMV at ~86 s. With ER-136 / ER-288 / ER-059. Filed by DISP-09."
+      "waits_on": "",
+      "notes": "LuciDin, Thu 3 Dec 2026 ~16:01: fix the FMV bugs immediately next. ER-323's R4b froze on the opening FMV at ~86 s. With ER-136 / ER-288 / ER-059. Filed by DISP-09. Started 20:29 (DISP-09), local_23a5833a, holds the build slot."
     },
     {
       "code": "ER-336",
@@ -3346,6 +3346,15 @@
       "model": "Opus, medium",
       "waits_on": "text_001000C0 after the Fable batch",
       "notes": "Split out of ER-330 by DISP-09, Thu 3 Dec 2026."
+    },
+    {
+      "code": "ER-340",
+      "title": "Barrier elision between page-disjoint uploads (ER-323 f2)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Optional, low priority; movie replay GPU time. Filed by DISP-09, Thu 3 Dec 2026."
     }
   ]
 }
