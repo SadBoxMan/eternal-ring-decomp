@@ -5,11 +5,101 @@ typedef struct {
     float v[4];
 } __attribute__((aligned(16))) Vec4;
 
+/* Unofficial layout of D_001FF390 (a camera / view work area, a reading): fields named by offset; the struct form
+   (not char-array offsets) gives the game's base register, a symbol plus field offset. fc and bits are read by
+   func_00120EF0. Moved to the top of the file by ER-339 (func_00100E00, func_001014F8). */
+typedef struct {
+    char pad0[0x40];
+    float x40[4];
+    char pad50[0x10];
+    float x60;
+    char pad64[4];
+    float x68;
+    char pad6C[4];
+    float x70;
+    float x74;
+    char pad78[8];
+    float x80;
+    char pad84[4];
+    float x88;
+    char pad8C[4];
+    float x90;
+    float x94;
+    char pad98[8];
+    s32 xA0;
+    char padA4[4];
+    s32 xA8;
+    char padAC[4];
+    s32 xB0;
+    s32 xB4;
+    char padB8[0xC];
+    u8 xC4;
+    char padC5[1];
+    s8 xC6;
+    char padC7[7];
+    s16 xCE;
+    char padD0[8];
+    char *xD8;
+    char padDC[4];
+    float xE0;
+    float xE4;
+    float xE8;
+    float xEC;
+    char padF0[4];
+    float xF4;
+    char *xF8;
+    char *fc;
+    u8 x100;
+    u8 x101;
+    char pad102[6];
+    float x108;
+    char pad10C[4];
+    float x110[4];
+    char pad120[0x20];
+    u8 bits[64];
+    char pad180[0x28];
+    s32 x1A8; /* ER-339 (func_001014F8) */
+    char pad1AC[0xC];
+    s16 x1B8; /* ER-339 */
+    s16 x1BA; /* ER-339 */
+} G390;
+extern G390 D_001FF390;
+
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001000C0);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00100C30);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00100E00);
+extern void func_001635E0(s32, s32);
+extern void func_001635F8(s8 *, s32, s32);
+extern s32 func_00111C10(s32, s32);
+extern s32 func_001C16C0(s32, void *, s32, s32);
+extern void func_001122E8(s32, s32);
+extern s32 D_0035B864;
+extern s32 D_0035B868;
+extern s32 D_0035B884;
+extern void *D_0035B8DC;
+extern char D_00204360[];
+extern u8 D_001FFAF2[];
+
+/* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
+void func_00100E00(void) {
+    u8 *g = (u8 *)&D_001FF390;
+    u8 *e;
+    s32 i;
+
+    if (g[0x172] != 0) {
+        func_001635E0(D_0035B864, g[0x172]);
+        func_001635F8((s8 *)D_00204360, D_0035B864, g[0x172]);
+    }
+    func_00111C10(D_0035B868, 1);
+    for (i = 0; i < 5; i++) {
+        e = (u8 *)D_0035B8DC + (D_001FFAF2[i] << 8);
+        if (*(s8 *)(e + 7) > 0) {
+            func_001C16C0(e[0] + 0x5DC, (void *)D_0035B884, 1, 1);
+            func_001122E8(D_0035B884, i);
+        }
+    }
+}
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; an empty body in the game's frame (ruling 3.13) (recipes
    2.72). Names, types and offsets are Unconfirmed readings. */
@@ -71,7 +161,6 @@ extern s32 D_0035B854;
 extern s32 D_0035B858;
 extern void func_00101270(void);
 extern void *D_0035B878;
-extern s32 D_0035B884;
 extern s32 D_0185C700[];
 extern s32 *D_0035B888;
 extern s32 *D_0035B88C;
@@ -173,65 +262,6 @@ void func_001014A8(void) {
     D_0035B834 = 0;
 }
 
-/* Unofficial layout of D_001FF390 (a camera / view work area, a reading): fields named by offset; the struct form
-   (not char-array offsets) gives the game's base register, a symbol plus field offset. fc and bits are read by
-   func_00120EF0. Moved above func_001014F8 by ER-339. */
-typedef struct {
-    char pad0[0x40];
-    float x40[4];
-    char pad50[0x10];
-    float x60;
-    char pad64[4];
-    float x68;
-    char pad6C[4];
-    float x70;
-    float x74;
-    char pad78[8];
-    float x80;
-    char pad84[4];
-    float x88;
-    char pad8C[4];
-    float x90;
-    float x94;
-    char pad98[8];
-    s32 xA0;
-    char padA4[4];
-    s32 xA8;
-    char padAC[4];
-    s32 xB0;
-    s32 xB4;
-    char padB8[0xC];
-    u8 xC4;
-    char padC5[1];
-    s8 xC6;
-    char padC7[7];
-    s16 xCE;
-    char padD0[8];
-    char *xD8;
-    char padDC[4];
-    float xE0;
-    float xE4;
-    float xE8;
-    float xEC;
-    char padF0[4];
-    float xF4;
-    char *xF8;
-    char *fc;
-    u8 x100;
-    u8 x101;
-    char pad102[6];
-    float x108;
-    char pad10C[4];
-    float x110[4];
-    char pad120[0x20];
-    u8 bits[64];
-    char pad180[0x28];
-    s32 x1A8; /* ER-339 (func_001014F8) */
-    char pad1AC[0xC];
-    s16 x1B8; /* ER-339 */
-    s16 x1BA; /* ER-339 */
-} G390;
-extern G390 D_001FF390;
 
 extern void *func_001CB268(s32, s32);
 extern void func_001CB410(s32, s32, u8);
@@ -323,12 +353,10 @@ void func_00101740(void) {
     D_001FF890[0x208] = 0;
 }
 
-extern s32 func_001C16C0(s32, void *, s32, s32);
 extern s32 func_001772E8(void *);
 extern s32 func_001653E0(void *);
 extern void *D_0035B8D4;
 extern void *D_0035B8E0;
-extern void *D_0035B8DC;
 extern void *D_0035B8EC;
 extern void *D_0035B8D0;
 extern void *D_0035B8E8;
@@ -579,8 +607,6 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001032D8);
 
 extern s32 func_001C4FF0(char *, s32, s32, s32);
 extern void func_00164760(void);
-extern s32 func_00111C10(s32, s32);
-extern s32 D_0035B868;
 
 /* ER-149: by hand from the m2c draft; the string is its own .rodata (D_00354080). Names and types are Unconfirmed readings. */
 s32 func_001033F0(void) {
@@ -2655,7 +2681,20 @@ void func_00110948(s32 arg0, s32 arg1, s32 arg2) {
     func_00104548((s32)D_01ADD9D0, ((s32 *)q - D_01ADD9D0) / 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001109C8);
+extern s32 D_01ADDA50[];
+void func_001109C8(s32 arg0, s32 arg1, s32 arg2) {
+    u32 *p = D_01ADDA50;
+    u64 *q;
+
+    *p++ = 0x8001;
+    *p++ = 0x10004000;
+    *p++ = 0xE;
+    *p++ = 0;
+    q = (u64 *)p;
+    *q++ = (u64)arg0 | ((u64)arg1 << 8) | ((u64)arg2 << 16);
+    *q++ = 0x3D;
+    func_00104548((s32)D_01ADDA50, ((u32 *)q - (u32 *)D_01ADDA50) / 4);
+}
 
 extern s32 D_01ADDAD0[];
 
@@ -6065,7 +6104,32 @@ s32 func_0012B890(void **arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, f32 fparg
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012B930);
+/* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
+s32 func_0012B930(char *arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, f32 fparg0, s32 arg5) {
+    char *p;
+    s32 m;
+
+    if (arg3 > arg4) {
+        return 1;
+    }
+    if (arg3 < arg4) {
+        if (func_0012B6B0((void **)arg0, arg1, arg2, fparg0, arg5) != 0) {
+            arg3 = arg4;
+        }
+    }
+    if (arg3 != arg4) {
+        return 0;
+    }
+    p = *(char **)arg0;
+    if (*(u8 *)(p + arg1 + 0x148) != arg2) {
+        return func_0012B540(p, arg1, arg2, arg5);
+    }
+    m = 1 << arg1;
+    *(u8 *)(p + 0x147) |= m;
+    *(u8 *)(*(char **)arg0 + 0x146) &= ~m;
+    *(u8 *)(*(char **)arg0 + 0x146) |= m;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012BA30);
 
