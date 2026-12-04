@@ -62,6 +62,8 @@ typedef struct {
     char pad1AC[0xC];
     s16 x1B8; /* ER-339 */
     s16 x1BA; /* ER-339 */
+    s16 x1BC;
+    s16 x1BE;
 } G390;
 extern G390 D_001FF390;
 
@@ -5703,8 +5705,9 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00126250);
 
 extern void (*D_0032F210[])(void);
 extern f32 D_002059F0[];
-extern void func_0012AA70(s16);
-extern void func_001BCE20(u16, void *, void *);
+extern void func_0012AA70(s32);
+
+extern void func_001BCE20(u16, void *); /* ER-339: two parameters, as its code reads (LuciDin, Fri 4 Dec 2026) */
 /* ER-265: ER-240's draft (er244_runs s240 in), const dropped, MATCH under ruling 3.25 as plain extern int D_0035B810 (5 words
    under -fno-strict-aliasing, where only an extern const matched: recipes 2.50). D_001FF390 read through G390
    (xF8, bits). Names, types and offsets are Unconfirmed readings. */
@@ -5725,7 +5728,7 @@ void func_00126338(void) {
             if ((D_0035B828 & 0x4000) && (D_0035B82C & 0x4000)) {
                 if (D_001FF390.bits[0x20] != 0xFF) {
                     if (*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x6C) != 0) {
-                        func_001BCE20(*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x6C), D_001FF390.xF8, &D_001FF390);
+                        func_001BCE20(*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x6C), D_001FF390.xF8);
                     } else {
                         D_001FF390.bits[0x22] = 0;
                         D_001FF890[0x214] = 1;
@@ -5733,7 +5736,7 @@ void func_00126338(void) {
                     }
                 } else if (D_001FF390.xF8 != NULL) {
                     if (*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x6C) != 0) {
-                        func_001BCE20(*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x6C), D_001FF390.xF8, &D_001FF390);
+                        func_001BCE20(*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x6C), D_001FF390.xF8);
                     }
                 }
             }
@@ -6408,7 +6411,211 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012A658);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012A8C8);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012AA70);
+extern s32 D_00210EB0[];
+extern s16 D_001FFB04[];
+extern s16 D_001FFB06[];
+extern s16 D_001FFB08[];
+void func_0012B020(s32 arg0);
+void func_0012B058(s32 arg0);
+void func_0012B090(s32 arg0, s32 arg1);
+
+/* ER-339: by hand. The record of D_0035B8D0 copied to D_00210EB0, its counter in D_0021E740 stepped down, then a
+   switch on the record's first byte (0x33-0x46), each case guarded by D_001FF390.x1BC. The counter written as an int
+   compared through (s8); the random roll reduced in its own statement; the D_0035B8D0 re-read written as an integer
+   sum. Needs G390.x1BC / x1BE, func_0012AA70 declared (s32) and func_001BCE20 with two arguments. Names, types and
+   offsets are Unconfirmed readings. */
+void func_0012AA70(s32 arg0) {
+    char *e;
+    s32 o;
+    s32 t;
+    s32 i;
+    s32 c;
+    s16 *q;
+    char *g;
+
+    if (D_001FF390.x1BC != 0) {
+        return;
+    }
+    o = arg0 << 7;
+    e = (char *)D_0035B8D0 + o;
+    func_00101238(D_00210EB0, (s32 *)e, 0x20);
+    if (*(u8 *)(e + 1) == 0) {
+        c = ((u8 *)D_0021E740)[arg0] - 1;
+        ((u8 *)D_0021E740)[arg0] = c;
+        if ((s8)c <= 0) {
+            ((u8 *)D_0021E740)[arg0] = 0;
+            g = D_001FF890;
+            if (arg0 == *(s16 *)(g + 0x26E)) {
+                *(s16 *)(g + 0x26E) = 0;
+            }
+        }
+    } else if (*(u8 *)(e + 1) != 1) {
+        t = func_001E9C70() % 256;
+        if (t < *(u8 *)(o + (s32)D_0035B8D0 + 2)) {
+            c = ((u8 *)D_0021E740)[arg0] - 1;
+            ((u8 *)D_0021E740)[arg0] = c;
+            if ((s8)c <= 0) {
+                ((u8 *)D_0021E740)[arg0] = 0;
+            }
+        }
+    }
+    if (D_001FF390.xF8 != NULL) {
+        if (*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x3E) != 0) {
+            func_001BCE20(*(u16 *)(*(char **)(D_001FF390.xF8 + 0xFC) + 0x3E), D_001FF390.xF8);
+        } else {
+            func_001BCE20(0x7FFE, D_001FF390.xF8);
+        }
+    } else {
+        func_001BCE20(0x7FFE, NULL);
+    }
+    switch (*(u8 *)e) {
+    case 0x33:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x204, 0x40007F);
+            func_0012B020(*(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x34:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x204, 0x3E007F);
+            func_0012B020(*(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x35:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x204, 0x3C007F);
+            func_0012B020(*(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x36:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x204, 0x4A007F);
+            func_0012B058(*(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x37:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x204, 0x48007F);
+            func_0012B058(*(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x38:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x204, 0x46007F);
+            func_0012B058(*(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x39:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x40007F);
+            func_0012B020(*(s32 *)(e + 0x58));
+            func_0012B058(*(s32 *)(e + 0x5C));
+        }
+        break;
+    case 0x3A:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x3C007F);
+            q = (s16 *)D_001FF890;
+            q[2] = q[3];
+            q[4] = q[5];
+        }
+        break;
+    case 0x3B:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x3E007F);
+            D_001FFB06[0] = 0;
+        }
+        break;
+    case 0x3C:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x3E007F);
+            D_001FFB08[0] = 0;
+        }
+        break;
+    case 0x3D:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x3E007F);
+            D_001FFB02[0] = 0;
+        }
+        break;
+    case 0x3E:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x3E007F);
+            D_001FFB04[0] = 0;
+        }
+        break;
+    case 0x3F:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x32007F);
+            D_001FF390.x1BE = *(u16 *)(e + 0x58);
+        }
+        break;
+    case 0x40:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x38007F);
+            func_0012B090(0, *(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x41:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x38007F);
+            func_0012B090(1, *(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x42:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x38007F);
+            func_0012B090(2, *(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x43:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x38007F);
+            func_0012B090(3, *(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x44:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x38007F);
+            func_0012B090(4, *(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x45:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x38007F);
+            func_0012B090(5, *(s32 *)(e + 0x58));
+        }
+        break;
+    case 0x46:
+        if (D_001FF390.x1BC == 0) {
+            D_001FF390.x1BC = 0x2A;
+            func_001650E8(0x214, 0x38007F);
+            for (i = 0; i < 7; i++) {
+                func_0012B090(i, *(s32 *)(e + 0x58));
+            }
+        }
+        break;
+    }
+}
 
 /* ER-196: by hand from the m2c draft, D_001FF890 read through one s16 pointer (recipes 2.45: the game keeps the base in a
    register); a halfword pair (value at +4, limit at +6) added to and clamped; names, types and offsets are Unconfirmed
