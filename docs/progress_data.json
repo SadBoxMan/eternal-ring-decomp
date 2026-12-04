@@ -3490,6 +3490,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "Filed by DISP-09, Fri 4 Dec 2026."
+    },
+    {
+      "code": "ER-356",
+      "title": "ER-328's rest and the packet builders after the lookup form (ER-328 f5, f6)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Filed by DISP-09, Fri 4 Dec 2026."
     }
   ]
 }
