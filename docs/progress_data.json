@@ -3472,6 +3472,15 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "Filed by DISP-09, Fri 4 Dec 2026."
+    },
+    {
+      "code": "ER-354",
+      "title": "Dip survey: where the port falls below 60 FPS and why (ER-347 f1)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Live, LuciDin drives; area -> FPS -> binding worker -> fixing card. Filed by DISP-09, Fri 4 Dec 2026."
     }
   ]
 }
