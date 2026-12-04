@@ -348,7 +348,27 @@ s32 func_00151658(void **arg0) {
     return *(u8 *)((char *)(*(void **)((char *)(*arg0) + 0xE0)) + 0xC58) == 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00151670);
+extern f32 D_0035BF34;
+/* ruling 3.19: func_0012CC68 (text_001000C0, still asm) leaves its last atan2 result in $f0; declared f32 here, where
+   the caller matches only with the call setting $f0 (4 words as void) and does not use the value. */
+extern f32 func_0012CC68(f32 *, void *, s32, void *);
+
+/* ER-162 / ER-263 / ER-268's draft; ER-285 (recipes 2.93): with the call setting $f0, local-alloc keeps the D_0035BF34
+   load (born in the next insn) out of $f0 and pi takes it, as in the game. Names, types and offsets are Unconfirmed
+   readings. */
+s32 func_00151670(void *arg0) {
+    f32 sp[4];
+    f32 t;
+    s32 r;
+
+    func_0012CC68(sp, ((void **)arg0)[0], 3, ((void **)arg0)[0x4C]);
+    t = (D_0035BF34 * 3.1415927f) / 180.0f;
+    r = 0;
+    if ((sp[0] <= t) && (sp[1] <= t)) {
+        r = 1;
+    }
+    return r;
+}
 
 extern s32 func_0012B540(void *, s32, s32, s32);
 extern void *func_0012C360(void *, s32, s32, s32, void *);
