@@ -173,7 +173,118 @@ void func_001014A8(void) {
     D_0035B834 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001014F8);
+/* Unofficial layout of D_001FF390 (a camera / view work area, a reading): fields named by offset; the struct form
+   (not char-array offsets) gives the game's base register, a symbol plus field offset. fc and bits are read by
+   func_00120EF0. Moved above func_001014F8 by ER-339. */
+typedef struct {
+    char pad0[0x40];
+    float x40[4];
+    char pad50[0x10];
+    float x60;
+    char pad64[4];
+    float x68;
+    char pad6C[4];
+    float x70;
+    float x74;
+    char pad78[8];
+    float x80;
+    char pad84[4];
+    float x88;
+    char pad8C[4];
+    float x90;
+    float x94;
+    char pad98[8];
+    s32 xA0;
+    char padA4[4];
+    s32 xA8;
+    char padAC[4];
+    s32 xB0;
+    s32 xB4;
+    char padB8[0xC];
+    u8 xC4;
+    char padC5[1];
+    s8 xC6;
+    char padC7[7];
+    s16 xCE;
+    char padD0[8];
+    char *xD8;
+    char padDC[4];
+    float xE0;
+    float xE4;
+    float xE8;
+    float xEC;
+    char padF0[4];
+    float xF4;
+    char *xF8;
+    char *fc;
+    u8 x100;
+    u8 x101;
+    char pad102[6];
+    float x108;
+    char pad10C[4];
+    float x110[4];
+    char pad120[0x20];
+    u8 bits[64];
+    char pad180[0x28];
+    s32 x1A8; /* ER-339 (func_001014F8) */
+    char pad1AC[0xC];
+    s16 x1B8; /* ER-339 */
+    s16 x1BA; /* ER-339 */
+} G390;
+extern G390 D_001FF390;
+
+extern void *func_001CB268(s32, s32);
+extern void func_001CB410(s32, s32, u8);
+extern s32 func_001CB478(s32, s32, s32);
+extern s32 func_001CB4C0(s32, s32);
+extern u8 func_001CB500(s32, s32);
+
+extern char D_001FF890[];
+
+/* ER-339: by hand (helper D): G390 fields x1A8 / x1B8 / x1BA (not char offsets) give the game's rebuilt base registers; the clamp written
+   `c = t; if (t >= 0xFF) c = 0xFF;` before the branches (a ternary folds to slti 0x100). Names, types and offsets
+   are Unconfirmed readings. */
+void func_001014F8(void) {
+    s32 v;
+    s32 t;
+    s32 c;
+
+    v = func_001CB500(0, 0);
+    D_001FF390.x1A8 = v;
+    if (D_001FF890[0x26C] == 0) {
+        if (D_001FF890[0x73] != 0) {
+            if (v == 0) {
+                func_001CB478(0, 0, 0);
+            } else if (v == 1) {
+                func_001CB4C0(0, 0);
+            }
+        } else if (v == 2) {
+            func_001CB478(0, 0, 0);
+        }
+    }
+    func_00101238(D_001F6590, func_001CB268(0, 0), 9);
+    if (D_001FF390.x1A8 == 0xFF) {
+        func_00101200(D_001F6590, 9);
+    }
+    if (D_001FF390.x1BA != 0) {
+        t = D_001FF390.x1B8 / (0x21 - D_001FF390.x1BA);
+        c = t;
+        if (t >= 0xFF) {
+            c = 0xFF;
+        }
+        if (D_001FF390.x1BA >= 2) {
+            if (D_001FF890[0x71] != 0) {
+                func_001CB410(0, 0, c);
+            } else {
+                func_001CB410(0, 0, 0);
+            }
+        } else {
+            func_001CB410(0, 0, 0);
+        }
+        (D_001FF390.x1BA)--;
+    }
+    D_001FF890[0x76] = D_001FF890[0x73];
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_001016B0(void) {
@@ -191,7 +302,6 @@ extern s32 func_001589C0(s32);
 extern void func_00163FC8(void);
 extern s32 func_001636A0(void); /* ruling 3.19: defined void in text_00150878; this caller matches only with s32 */
 extern void func_001017B0(void *);
-extern char D_001FF890[];
 extern s32 D_0035B86C;
 extern void *D_0035B874;
 extern char D_018DC700[];
@@ -254,60 +364,6 @@ void func_001017B0(void *arg0) {
     D_0035B8E8 = arg0 + *(s32 *)((char *)(sp[7]) + 4);
 }
 
-/* Unofficial layout of D_001FF390 (a camera / view work area, a reading): fields named by offset; the struct form
-   (not char-array offsets) gives the game's base register, a symbol plus field offset. fc and bits are read by
-   func_00120EF0. */
-typedef struct {
-    char pad0[0x40];
-    float x40[4];
-    char pad50[0x10];
-    float x60;
-    char pad64[4];
-    float x68;
-    char pad6C[4];
-    float x70;
-    float x74;
-    char pad78[8];
-    float x80;
-    char pad84[4];
-    float x88;
-    char pad8C[4];
-    float x90;
-    float x94;
-    char pad98[8];
-    s32 xA0;
-    char padA4[4];
-    s32 xA8;
-    char padAC[4];
-    s32 xB0;
-    s32 xB4;
-    char padB8[0xC];
-    u8 xC4;
-    char padC5[1];
-    s8 xC6;
-    char padC7[7];
-    s16 xCE;
-    char padD0[8];
-    char *xD8;
-    char padDC[4];
-    float xE0;
-    float xE4;
-    float xE8;
-    float xEC;
-    char padF0[4];
-    float xF4;
-    char *xF8;
-    char *fc;
-    u8 x100;
-    u8 x101;
-    char pad102[6];
-    float x108;
-    char pad10C[4];
-    float x110[4];
-    char pad120[0x20];
-    u8 bits[64];
-} G390;
-extern G390 D_001FF390;
 extern float D_001FF340[];
 extern char D_002608C0[];
 extern s32 D_0035B8E4;
@@ -870,7 +926,74 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00107E48);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00107F50);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001082A0);
+typedef struct { f32 x[4]; } T1082A0;
+extern T1082A0 D_001FF330;
+extern s32 D_001FF200[];
+extern u32 D_01ADCBB0[];
+extern void func_0010C790(char *);
+
+/* ER-339: by hand. The VIF1 DMA channel registers as volatile (ruling 3.16: hardware register). Names, types and
+   offsets are Unconfirmed readings. */
+void func_001082A0(s32 arg0, f32 *arg1, f32 *arg2, void *arg3) {
+    u32 *p = D_01ADCBB0;
+
+    *p++ = 0x10000001;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x6C040000;
+    *p++ = 0x30000004;
+    *p++ = (u32)D_001FF200;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x10000001;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x6C04000C;
+    *p++ = 0x30000004;
+    *p++ = (u32)arg1;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x10000001;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x6C040010;
+    *p++ = 0x30000004;
+    *p++ = (u32)arg2;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x10000002;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x6C010014;
+    *(T1082A0 *)p = D_001FF330;
+    p += 4;
+    *p++ = 0x20000000;
+    *p++ = arg0;
+    *p++ = 0;
+    *p = 0;
+    while (*(volatile s32 *)0x10009000 & 0x100) {
+    }
+    func_0010C790(arg3);
+    func_001D03E0(0);
+    *(volatile s32 *)0x10009030 = (s32)D_01ADCBB0;
+    *(volatile s32 *)0x10009000 = 0x105;
+}
 
 void func_00108508(void) {
 }
@@ -1852,8 +1975,6 @@ s32 func_0010FB18(char *arg0) {
     return n == *(u32 *)(arg0 + 0x100);
 }
 
-extern s32 D_001FF200[];
-extern void func_0010C790(char *);
 extern void func_0010C970(char *);
 
 /* ER-308: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): one block for the VU0 run,
@@ -2005,7 +2126,29 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001109C8);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110A50);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110B00);
+extern s32 D_01ADDB50[];
+
+/* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
+void func_00110B00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    s32 *p = D_01ADDB50;
+
+    *p = 0x8001;
+    p++;
+    *p = 0x10004000;
+    p++;
+    *p = 0xE;
+    p++;
+    *p = 0;
+    p++;
+    *(u64 *)p = ((u64)arg0 << 20) | ((u64)arg1 << 37) | ((u64)arg2 << 51) | ((u64)arg3 << 55) | ((u64)arg4 << 56) | ((u64)arg5 << 61);
+    if (arg6 == 1) {
+        *(u64 *)(p + 2) = 0x16;
+    } else {
+        *(u64 *)(p + 2) = 0x17;
+    }
+    p += 4;
+    func_00104548((s32)D_01ADDB50, (p - D_01ADDB50) / 4);
+}
 
 extern int D_0035B810;
 
@@ -2159,7 +2302,43 @@ void func_00111778(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111780);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001119B8);
+extern u32 D_01ADDBD0[];
+
+/* ER-339: by hand. The GIF DMA channel registers as volatile (ruling 3.16: hardware register), as func_00104548.
+   Names, types and offsets are Unconfirmed readings. */
+void func_001119B8(void) {
+    u32 *p = D_01ADDBD0;
+
+    *p = 0x70000002;
+    p++;
+    *p = 0;
+    p++;
+    *p = 0;
+    p++;
+    *p = 0;
+    p++;
+    *p = 0x8001;
+    p++;
+    *p = 0x10004000;
+    p++;
+    *p = 0xE;
+    p++;
+    *p = 0;
+    p++;
+    *p = 0xFFFFFFFF;
+    p++;
+    *p = 0;
+    p++;
+    *p = 0x3F;
+    p++;
+    *p = 0;
+    func_001D03E0(0);
+    while (*(volatile s32 *)0x1000A000 & 0x100) {
+    }
+    *(volatile s32 *)0x1000A010 = 0;
+    *(volatile s32 *)0x1000A030 = (s32)D_01ADDBD0;
+    *(volatile s32 *)0x1000A000 = 0x105;
+}
 
 typedef struct { s32 off; s32 pad[3]; } TblEnt; /* Unofficial: a 16-byte table entry, the offset at +0 (Unconfirmed) */
 typedef struct { s32 x0; u32 count; s32 pad[2]; TblEnt e[1]; } TblHdr; /* Unofficial: the table header, the count at +4 (Unconfirmed) */
@@ -4903,7 +5082,21 @@ void func_0012B090(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012B0D0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012B180);
+typedef struct { s32 x0, x4, x8, xC; } T12B180;
+typedef struct { T12B180 *e[64]; u8 n; } T12B180b;
+/* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
+s32 func_0012B180(char *arg0, s32 arg1) {
+    T12B180b *p;
+
+    if (arg1 < 0) {
+        return 0;
+    }
+    p = *(T12B180b **)(arg0 + 0xE4);
+    if (arg1 >= p->n) {
+        return 0;
+    }
+    return p->e[arg1]->xC;
+}
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; an int last parameter (the game does not sign-extend it;
    this file's extern now says s32) (recipes 2.72). Names, types and offsets are Unconfirmed readings. */
