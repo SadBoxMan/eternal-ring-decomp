@@ -1727,7 +1727,40 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F768);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F898);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010F9C8);
+/* ER-339: by hand (ER-321 flip draft rewritten): four VIF1 uploads, each followed by a busy-wait on 0x10009000 bit 8
+   (DMA channel 1 CHCR STR, Unconfirmed). The D_ symbols as arrays (lui / %lo addressing). Names, types and offsets are
+   Unconfirmed readings. */
+extern s32 D_00352770[];
+extern s32 D_00352E80[];
+extern s32 D_003533F0[];
+extern s32 D_003538D0[];
+extern s32 *func_001D4718(s32);
+extern void func_001D4A68(s32 *, s32 *);
+
+void func_0010F9C8(void) {
+    s32 *p;
+
+    p = func_001D4718(1);
+    *p |= 0x40;
+    func_001D4A68(p, D_00352E80);
+    while (*(volatile s32 *)0x10009000 & 0x100) { /* ruling 3.16: hardware register */
+    }
+    p = func_001D4718(1);
+    *p |= 0x40;
+    func_001D4A68(p, D_003533F0);
+    while (*(volatile s32 *)0x10009000 & 0x100) { /* ruling 3.16: hardware register */
+    }
+    p = func_001D4718(1);
+    *p |= 0x40;
+    func_001D4A68(p, D_00352770);
+    while (*(volatile s32 *)0x10009000 & 0x100) { /* ruling 3.16: hardware register */
+    }
+    p = func_001D4718(1);
+    *p |= 0x40;
+    func_001D4A68(p, D_003538D0);
+    while (*(volatile s32 *)0x10009000 & 0x100) { /* ruling 3.16: hardware register */
+    }
+}
 
 
 /* ER-308: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): one block for the run in
