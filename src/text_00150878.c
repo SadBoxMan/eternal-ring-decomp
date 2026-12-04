@@ -7413,12 +7413,57 @@ void func_00165670(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00165B48);
-
 typedef struct { u8 a; u8 b; u8 c; u8 d; } T165D68;
 extern s32 D_0021E7C0[];
 extern s32 D_0035C4F0;
+extern s32 D_0035B8DC;
+extern u8 D_001FFAF2[];
 extern s32 func_00166A60(s32);
+
+/* ER-328 (recipes 2.93), by hand from the asm: the list builder for the 4-byte records at D_0035C4EC that takes
+   the entries of D_0021E7C0 whose 0x100-byte record at D_0035B8DC has byte 6 == arg0, each count less its
+   occurrences in the ten bytes at D_001FFAF2 when arg1 is 1. The clear loop and the rereads as its siblings below;
+   the next index in its own local. Names, types and offsets are Unconfirmed readings; T165D68 is Unofficial. */
+void func_00165B48(s32 arg0, s32 arg1) {
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 n;
+    s32 next;
+    T165D68 *p;
+
+    for (i = 0; i < 0x80; i++) {
+        p = (T165D68 *)((i << 2) + D_0035C4EC);
+        p->b = 0;
+        p->c = 0;
+        p->a = 0;
+    }
+    n = 0;
+    for (i = 0; i < 0x80; i = next) {
+        next = i + 1;
+        if (((s8 *)D_0021E7C0)[i] != 0) {
+            if (*(s8 *)((i << 8) + D_0035B8DC + 6) != arg0) {
+                continue;
+            }
+            k = 0;
+            if (arg1 == 1) {
+                for (j = 0; j < 10; j++) {
+                    if (D_001FFAF2[j] == i) {
+                        k++;
+                    }
+                }
+            }
+            if (k != ((s8 *)D_0021E7C0)[i]) {
+                ((T165D68 *)D_0035C4EC)[n].b = i;
+                ((T165D68 *)D_0035C4EC)[n].c = ((u8 *)D_0021E7C0)[i] - k;
+                ((T165D68 *)D_0035C4EC)[n].a = func_00166A60(i);
+                n++;
+            }
+        }
+    }
+    D_0035C4F0 = n;
+}
+
 
 /* ER-328 (recipes 2.93), by hand from the asm: a list builder for the 4-byte records at D_0035C4EC (the third byte from func_00166A60).
    The clear loop takes the record through a pointer local (integer sum, the stores b, c, a: the last one kills
@@ -7597,12 +7642,10 @@ void func_00165F68(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166130);
 
-extern u8 D_001FFAF2[];
 extern char D_00343420[];
 extern char D_003436E8[];
 extern char D_0035C1E0[];
 extern s32 D_0035C1E8[];
-extern s32 D_0035B8DC;
 
 /* ER-322: helper F: loop 1 indexes D_001FFAF2[i] and passes D_00343420 + i * 0x50 (a giv); loop 2 rebuilds base +
    0x267 from a local each pass; ruling 3.13's frame-sizing buf[0x20] (14 words without). Names, types and offsets
