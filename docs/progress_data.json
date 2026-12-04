@@ -3305,11 +3305,11 @@
     {
       "code": "ER-335",
       "title": "Fix the FMV freezes (LuciDin's next priority)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "LuciDin, Thu 3 Dec 2026 ~16:01: fix the FMV bugs immediately next. ER-323's R4b froze on the opening FMV at ~86 s. With ER-136 / ER-288 / ER-059. Filed by DISP-09."
+      "notes": "LuciDin, Thu 3 Dec 2026 ~16:01: fix the FMV bugs immediately next. ER-323's R4b froze on the opening FMV at ~86 s. With ER-136 / ER-288 / ER-059. Filed by DISP-09. Started 20:29 (DISP-09), local_23a5833a, holds the build slot."
     },
     {
       "code": "ER-336",
