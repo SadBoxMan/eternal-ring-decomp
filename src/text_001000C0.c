@@ -1868,9 +1868,9 @@ void func_0010C8C0(char *arg0) {
 typedef struct { char pad[0x80]; char *tab[32]; u8 x100; u8 x101; } T10C970; /* Unofficial */
 extern s32 D_001F5840[];
 /* ER-314 / ER-319's draft; ER-328 (recipes 2.93): the x101 table lookup written out twice (the test, then the
-   assignment), with no local for the table pointer or the value read: gcse then leaves its reaching-register copy
-   before the branch, and the block's registers come out as the game's (9 words with locals). Names, types and
-   offsets are Unconfirmed readings; T10C970 is an Unofficial name. */
+   assignment), with no local for the table pointer or the value read: the second read survives to register
+   allocation (five block quantities, sorted by priority) and reload's cse turns it into the game's move (9 words
+   with locals). Names, types and offsets are Unconfirmed readings; T10C970 is an Unofficial name. */
 void func_0010C970(char *arg0) {
     s32 i;
     s32 n;
@@ -3927,7 +3927,7 @@ extern void *func_001E9B0C(void *, s32, s32);
    flush count (func_00104478's second argument) and b (s32, func_00104478's first argument) as the u16 looked up
    in arg0->xE4's table: Unconfirmed readings, as are names, types and offsets.
    ER-328 (recipes 2.93): the x101 table lookup written out twice (the test, then the assignment), integer order,
-   no local for the table pointer: the sum then ties to the table register as in the game (1 word otherwise). */
+   no local for the table pointer: the block's registers then come out as the game's (1 word otherwise). */
 void func_001145F8(char *arg0) {
     Vec4 v; /* ruling 3.18: filled, never read */
     T1145F8 tag;
