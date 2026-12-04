@@ -7243,7 +7243,33 @@ s32 func_0012B930(char *arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, f32 fparg0
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012BA30);
+/* ER-328 (recipes 2.93), by hand from the asm: 1 unless the record's xE8 bit 0 is set; then 0 when byte arg1 of the
+   0x148 table is not arg2, or when a 0xA0-byte record with the arg1 bit, x88 == 0 and x89 == arg2 has its x8C count
+   below the arg2 table entry's xC. Names, types and offsets are Unconfirmed readings. */
+s32 func_0012BA30(void *arg0, s32 arg1, s32 arg2) {
+    s32 i;
+    s32 mask;
+    char *r;
+    char **t;
+
+    if (!(*(u16 *)((char *)arg0 + 0xE8) & 1)) {
+        return 1;
+    }
+    if (*(u8 *)((char *)arg0 + arg1 + 0x148) != arg2) {
+        return 0;
+    }
+    mask = (0x10000 << arg1) >> 16;
+    t = *(char ***)((char *)arg0 + 0xE4);
+    r = *(char **)((char *)arg0 + 0xE0);
+    for (i = 0; i < *(u16 *)((char *)arg0 + 4); i++, r += 0xA0) {
+        if ((*(u8 *)(r + 0x8A) & mask) && *(u8 *)(r + 0x88) == 0 && *(u8 *)(r + 0x89) == arg2) {
+            if (*(u16 *)(r + 0x8C) < *(u32 *)(t[arg2] + 0xC)) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 /* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
 s32 func_0012BAE0(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
