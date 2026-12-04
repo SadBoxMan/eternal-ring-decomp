@@ -6636,7 +6636,20 @@ void func_00163FC8(void) {
     D_0035C1D0 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00164068);
+/* ER-262 / ER-268's draft; ER-285 (recipes 2.93): func_001649C0 called as returning int, so the call sets $v0 and
+   local-alloc keeps the D_00340960 address (born in the next insn) out of $v0: the -1 takes it, as in the game
+   (5 words with a void call). Names, types and offsets are Unconfirmed readings. */
+void func_00164068(void) {
+    func_001CB528();
+    func_001CB808(1, 0x100, 0xA, 0x800);
+    func_001649A0();
+    /* ruling 3.22 (extension: the void callee is defined later in this file) */
+    ((s32 (*)(void))func_001649C0)();
+    D_00340960[24] = -1;
+    D_0035C4A8 = D_00340960;
+    func_001CBB48();
+    D_0035C1D0 = 0;
+}
 
 extern s32 func_00163CA8();
 extern s32 D_01B7BA00[];
