@@ -3400,6 +3400,33 @@
       "model": "Opus, medium",
       "waits_on": "Hardware at full speed, then sound (ER-105); with or after ER-218",
       "notes": "LuciDin, Fri 4 Dec 2026; stylized launcher later by him. Filed by DISP-09."
+    },
+    {
+      "code": "ER-346",
+      "title": "Fewer passes on glyph screens: Status Detail (ER-324 f1)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "381 passes per frame; CLUT and TEXFLUSH inside a pass. Filed by DISP-09, Fri 4 Dec 2026."
+    },
+    {
+      "code": "ER-347",
+      "title": "Live frame counter in the run scripts (ER-324 f3)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Filed by DISP-09, Fri 4 Dec 2026."
+    },
+    {
+      "code": "ER-348",
+      "title": "HF raster per-pixel work at the 128-register cap (ER-324 f4)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Next GPU lever. Filed by DISP-09, Fri 4 Dec 2026."
     }
   ]
 }
