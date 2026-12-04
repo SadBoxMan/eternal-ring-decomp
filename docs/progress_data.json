@@ -2837,7 +2837,7 @@
     {
       "code": "ER-285",
       "title": "Four text_00150878 ties left (ER-263 f1, optional)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Fable (batch only)",
       "waits_on": "",
@@ -2864,7 +2864,7 @@
     {
       "code": "ER-284",
       "title": "func_00178C60 round 3 (ER-161 f1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, xhigh",
       "waits_on": "",
@@ -3413,7 +3413,7 @@
     {
       "code": "ER-347",
       "title": "Live frame counter in the run scripts (ER-324 f3)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
