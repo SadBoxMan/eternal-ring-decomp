@@ -3427,6 +3427,24 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "Next GPU lever. Filed by DISP-09, Fri 4 Dec 2026."
+    },
+    {
+      "code": "ER-349",
+      "title": "Is text_00150878 one original TU? (ER-342 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Optional, read-only. Filed by DISP-09, Fri 4 Dec 2026."
+    },
+    {
+      "code": "ER-350",
+      "title": "Draft repair for non-compiling drafts (ER-342 f2)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "With the next near-miss round per file. Filed by DISP-09, Fri 4 Dec 2026."
     }
   ]
 }
