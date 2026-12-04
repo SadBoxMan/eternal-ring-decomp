@@ -3093,6 +3093,26 @@ register (REGS 0xE); the five registers as TEX0_1 (0x06: base D_01B31D80[16], wi
 (func_001CA6E8 calls it). func_001CA6B0 as a printf-style wrapper over func_001CA630 (vsprintf into the text buffer).
 Unofficial: none.
 
+### 2.92 `-fedge-lcm` cannot be added to any other file; a stripped-file scorer for old drafts (ER-342, Fri 4 Dec 2026; Confirmed by scratch compiles and whole-ELF scratch builds, nothing placed)
+
+Read-only scan, branch `er-342` (worktree `C:\rs\wt\er342`, docs only). Scratch (our C, scripts, logs; outside git):
+`C:\rs\wt\er342_runs\` (`listed.md` the full listing). Model: Opus 5.5, medium; no helpers.
+
+| Lesson | Proved by |
+|---|---|
+| **No other file can take ruling 3.21 / 3.23 / 3.34's per-file `-fedge-lcm` today.** Of the files built under 3.11, the six that still hold asm all lose placed functions with the flag (single-object `cmpfunc` of main `f785d28`, same-file `j` / `jal` target shifts not counted): `text_001000C0` 32 of 345, `text_00150878` 163 of 1,036, `text_0013DBC0` 14, `text_001343E8` 5, `text_0013A410` 2, `text_0013C510` 2; a whole-ELF scratch build with the flag on each of them is not byte-identical. `text_001C9B18` is neutral (whole ELF SHA-1 identical, 3,606 / 3,606) but its two asm functions are `lq` / `sq` copies the flag cannot change. And over 4,492 old drafts of 355 asm functions that compile against today's files, none matches only with the flag (475 closer, 924 further, 3,093 the same) | `listed.md` tables; `placed\classified.txt`, `elf\summary.txt` |
+| **A draft can be scored in a stripped copy of its home file.** Cut every other function body to its prototype (static and inline functions kept whole, other `INCLUDE_ASM` lines dropped) and put the draft at the end: gcc 2.95 compiles each function on its own, so the result is the same as the whole-file compile (295 placed functions, both flags, 0 disagreements) at about 0.26 s a compile instead of about 6 s for `text_00150878`. Putting the draft last also lets it see names today's file declares only below the function; for names the file declares above it the file's declaration wins, for the rest the draft's (the file's later declaration is dropped) | `tools\var5.py`, `tools\strip.py`, `tools\valstrip.py` |
+| **A whole-ELF scratch build with a per-file flag needs no Makefile edit**: `make -f Makefile -f x.mk -j4 ...` with `build/src/<file>.s: CFLAGS += -fedge-lcm` in `x.mk`. Make does not track flags, so delete `build/src/<file>.*` first (a first run that globbed a relative path deleted nothing and gave seven identical ELFs) and check that the compile line in make's output carries `-fedge-lcm` last | `tools\elftest.py` |
+
+Reading (Unconfirmed): func_001C6FE0 (`text_00150878`) keeps `%hi(D_0034D068)` in `$s6` and rebuilds the address from
+it after a call, 2.89's edge-PRE pattern, and its old draft goes from 65 words (size off) to 21 with the flag; yet
+its neighbours func_001C5B38, func_001C73A8 and func_001C7CD8 are placed and lose with the flag. So either the split's
+`text_00150878` holds more than one original file, or the pattern has another cause; not checked.
+
+Limits: 350 of the 705 functions have no draft that compiles against today's files (mostly calls with other argument
+counts or types than today's declarations); for `text_001000C0` / `text_00150878` only up to 8 draft bodies per
+function were scored; the compare is a masked word count.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
