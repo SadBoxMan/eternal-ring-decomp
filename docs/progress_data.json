@@ -3398,7 +3398,7 @@
       "status": "Queued",
       "track": "recomp",
       "model": "Opus, medium",
-      "waits_on": "Hardware at full speed; with or after ER-218",
+      "waits_on": "Hardware at full speed, then sound (ER-105); with or after ER-218",
       "notes": "LuciDin, Fri 4 Dec 2026; stylized launcher later by him. Filed by DISP-09."
     }
   ]
