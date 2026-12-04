@@ -2878,7 +2878,107 @@ void func_00110BB0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110C00);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110CB0);
+extern char D_001FF2F0[];
+extern char D_0032EAF0[];
+extern char D_001FF280[];
+extern f32 D_001FF318[];
+extern s32 D_001FF320[];
+extern s64 D_00202C00[];
+extern s64 D_00202E30[];
+extern void func_001C9F90(void *, void *, void *);
+extern void func_001C9B28(void *, void *);
+
+/* ER-339: by hand: the clock bytes of D_001F65E8 from its second counter, then (when the 0x120 flag is set) two
+   hour-table colours blended, two hour-angle vectors, a light matrix and four RGBAQ words from (s64) float casts
+   (ruling 3.32 / recipes 2.86). The body reads the clock through a pointer local set after the float conversion
+   (gcse then shares only the %hi with the first block, as the game). Names, types and offsets are Unconfirmed
+   readings. */
+void func_00110CB0(void) {
+    f32 m[4][4];
+    f32 a[4];
+    f32 b[4];
+    f32 c[4];
+    f32 d[4];
+    s32 col[4];
+    u32 t;
+    f32 f;
+    f32 g;
+    f32 k;
+    f32 e;
+    f32 h;
+    f32 z;
+    s64 c17;
+    s64 c16;
+    u8 *q;
+
+    t = D_001F65E8[2];
+    ((u8 *)D_001F65E8)[5] = t % 60;
+    ((u8 *)D_001F65E8)[4] = (t / 60) % 60;
+    ((u8 *)D_001F65E8)[3] = (t / 3600 + 12) % 24;
+    ((s16 *)D_001F65E8)[6] = (t + 43200) / 86400;
+    if (((u8 *)D_0035B8F0)[0x120] != 0) {
+        f = (t % 3600) / 3600.0f;
+        q = (u8 *)D_001F65E8;
+        g = 1.0f - f;
+        z = 0.0f;
+        c17 = (s64)0x8000 << 17;
+        c16 = (s64)0x8000 << 16;
+        func_001CA048(c, (f32 *)(D_0032EAF0 + ((q[3] + 1) % 24) * 16), f);
+        func_001CA048(d, (f32 *)(D_0032EAF0 + q[3] * 16), g);
+        func_001C9FE8(c, c, d);
+        func_001C9F90(D_001F58F0, D_001FF2F0, c);
+        func_001C9F90((char *)D_001F58F0 - 0x30, D_001FF2F0 - 0x30, c);
+        func_001C9F90((char *)D_001F58F0 - 0x20, D_001FF2F0 - 0x20, c);
+        func_001C9F90((char *)D_001F58F0 - 0x10, D_001FF2F0 - 0x10, c);
+        a[0] = q[3] / 12.0f * 3.1415927f;
+        a[2] = z;
+        a[1] = z;
+        k = a[0] + 3.1415927f;
+        func_001D76D0(m[0], D_001F5780, k - (f32)(s32)(k / 6.2831855f) * 6.2831855f - 3.1415927f);
+        a[0] = z;
+        a[1] = 0.866f;
+        a[2] = 0.5f;
+        func_001C9F60(a, m, a);
+        b[0] = (q[3] + 1) % 24 / 12.0f * 3.1415927f;
+        b[2] = z;
+        b[1] = z;
+        e = b[0] + 3.1415927f;
+        func_001D76D0(m[0], D_001F5780, e - (f32)(s32)(e / 6.2831855f) * 6.2831855f - 3.1415927f);
+        b[0] = z;
+        b[1] = 0.866f;
+        b[2] = 0.5f;
+        func_001C9F60(b, m, b);
+        func_001CA048(a, a, g);
+        func_001CA048(b, b, f);
+        func_001C9FE8(a, a, b);
+        func_001CA048(a, a, 3.0f);
+        h = 1.0f - (c[1] + c[1]);
+        func_001CA048(a, a, 1.0f - h);
+        m[0][0] = ((f32 *)D_001FF280)[0] * h + a[0];
+        m[0][1] = ((f32 *)D_001FF280)[1] * h + a[0];
+        m[0][2] = ((f32 *)D_001FF280)[2] * h + a[0];
+        m[1][0] = ((f32 *)D_001FF280)[4] * h + a[1];
+        m[1][1] = ((f32 *)D_001FF280)[5] * h + a[1];
+        m[1][2] = ((f32 *)D_001FF280)[6] * h + a[1];
+        m[2][0] = ((f32 *)D_001FF280)[8] * h + a[2];
+        m[2][1] = ((f32 *)D_001FF280)[9] * h + a[2];
+        m[2][2] = ((f32 *)D_001FF280)[10] * h + a[2];
+        func_001C9B18(m[3], D_001FF280 + 0x30);
+        func_001CA048(m[0], m[0], 0.25f);
+        func_001CA048(m[1], m[1], 0.25f);
+        func_001CA048(m[2], m[2], 0.25f);
+        func_001D75C8(D_001F5880, m);
+        *(f32 *)(D_0035B8F0 + 0xC8) = D_001FF318[0] * ((0.5f - c[0]) * 5.0f + 1.0f);
+        col[0] = c[0] * (f32)D_001FF320[0];
+        col[1] = c[1] * (f32)D_001FF320[1];
+        col[2] = c[2] * (f32)D_001FF320[2];
+        func_001C9B28(D_0035B8F0 + 0xD0, col);
+        D_00202C00[0] = ((s64)(f32)col[0] | c17) | (((s64)(f32)col[2] << 16) | ((s64)(f32)col[1] << 8)) | c16;
+        D_00202C00[30] = ((s64)(f32)col[0] | c17) | (((s64)(f32)col[2] << 16) | ((s64)(f32)col[1] << 8)) | c16;
+        D_00202E30[0] = ((s64)(f32)col[0] | c17) | (((s64)(f32)col[2] << 16) | ((s64)(f32)col[1] << 8)) | c16;
+        D_00202E30[30] = ((s64)(f32)col[0] | c17) | (((s64)(f32)col[2] << 16) | ((s64)(f32)col[1] << 8)) | c16;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111348);
 
@@ -3644,7 +3744,6 @@ void func_00115700(void *arg0, void *arg1, void *arg2) {
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115800);
 
 extern void *func_001E9B0C(void *, s32, s32);
-extern void func_001C9F90(void *, void *, void *);
 
 /* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
 void func_00115968(void *arg0, void *arg1, void *arg2) {
@@ -3757,15 +3856,10 @@ void func_00117F88(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00117FC0);
 
-extern s64 D_00202C00[];
-extern s64 D_00202E30[];
-extern char D_001FF280[];
 extern char D_001FF2C0[];
 extern char D_001FF300[];
 extern char D_001FF310[];
-extern s32 D_001FF320[];
 extern s8 D_001FFAA9[];
-extern void func_001C9B28(void *, void *);
 typedef struct { s32 w[4]; } T118FF8; /* Unofficial: a 16-byte row copied whole */
 
 /* ER-339: by hand, as func_001BF418: four RGBAQ words from the record's colour floats (plain (s64) float casts,
