@@ -9373,7 +9373,52 @@ void func_00176818(s32 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001768F0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00176A98);
+typedef struct { s16 a; s16 b; s16 c; s16 pad[125]; } T176A98;
+
+
+/* ER-289 / ER-333's draft (the 0x100-byte table records at D_0035B8DC); ER-285 (recipes 2.93): the indexed byte read
+   through the global itself (cse then builds base + index from the pointer's register without its swap of a known
+   constant operand), and the table value in `v` before it is scaled (a variable set twice is not tied to the
+   product, so the load keeps the address's register). Names, types and offsets are Unconfirmed readings. */
+void func_00176A98(void) {
+    char *g = (char *)D_001FF890;
+    s32 m;
+    s32 v;
+    u8 k;
+
+    if (*(s16 *)(g + 0x276) > 0) {
+        *(s16 *)(g + 0x14) = -1;
+        return;
+    }
+    m = (*(s32 *)(g + 0x288) & 0x100) ? 8 : 10;
+    k = ((u8 *)D_001FF890)[*(u8 *)(g + 0x261) + 0x262];
+    if (k == 0 || k == 0x7F) {
+        *(s16 *)(g + 0x14) = 0;
+        *(u16 *)(g + 0x80) = 0;
+        return;
+    }
+    if (*(s16 *)(g + 0x14) <= 0) {
+        *(u16 *)(g + 0x80) = 1;
+        *(s16 *)(g + 0x14) = 1;
+        v = ((T176A98 *)D_0035B8DC)[k].c;
+        v = v * m / 8;
+        if (v <= 10) {
+            v = 10;
+        }
+        *(s16 *)(g + 0x16) = v;
+        return;
+    }
+    if (*(u8 *)(g + 0x21B) == 0) {
+        *(u16 *)(g + 0x80) += 1;
+    }
+    if (*(s16 *)(g + 0x80) >= *(s16 *)(g + 0x16)) {
+        *(u16 *)(g + 0x80) = *(u16 *)(g + 0x16);
+    }
+    *(s16 *)(g + 0x14) = *(s16 *)(g + 0x80) * 100 / *(s16 *)(g + 0x16);
+    if (*(s16 *)(g + 0x14) == 0) {
+        *(s16 *)(g + 0x14) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00176BA0);
 
@@ -9688,6 +9733,7 @@ extern s32 D_0035B8F0;
 extern s32 D_0035C338;
 extern char D_0035C350[];
 extern char D_0035C358[];
+extern void func_00176A98(void);
 extern void func_0017B810(void);
 extern void func_0017A300(void);
 extern s32 func_001E6FA0(s64, s32);
