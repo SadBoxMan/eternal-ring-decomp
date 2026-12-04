@@ -1523,11 +1523,11 @@
     {
       "code": "ER-136",
       "title": "Recomp: freeze after Start in the opening FMV",
-      "status": "Queued",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": ""
+      "notes": "Settled by ER-335 (Fri 4 Dec 2026): the skip freeze was the end-of-input write into a full video ring; fixed by patch 36 (spike 46)."
     },
     {
       "code": "ER-137",
@@ -2882,11 +2882,11 @@
     {
       "code": "ER-288",
       "title": "Port stopped at the Agetec logo (ER-260 run 2; only if it recurs)",
-      "status": "Queued",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "ER-276 (build slot); LuciDin 29 Nov: after ER-276",
-      "notes": "Recurred Sun 29 Nov 2026 in ER-276's run 1c (black after the attract loop's second Agetec logo, ~196 s); ask LuciDin first"
+      "notes": "Settled by ER-335 (Fri 4 Dec 2026) for the attract-loop freezes (same cause, reproduced twice, fixed by patch 36, spike 46); ER-260 run 2 (5 s after launch) same cause Unconfirmed (no log)."
     },
     {
       "code": "ER-289",
@@ -3305,11 +3305,11 @@
     {
       "code": "ER-335",
       "title": "Fix the FMV freezes (LuciDin's next priority)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "LuciDin, Thu 3 Dec 2026 ~16:01: fix the FMV bugs immediately next. ER-323's R4b froze on the opening FMV at ~86 s. With ER-136 / ER-288 / ER-059. Filed by DISP-09. Started 20:29 (DISP-09), local_23a5833a, holds the build slot."
+      "notes": "Done Fri 4 Dec 2026 (Recomp d944995, spike 46, patch 36 er335_mpeg_ipu_ring.patch): the HLE movie path never drained the game's video ring (no Nodata call, no IPU input DMA), so the end-of-input write found no room; six switchable As-Shipped parts. Proof: F8 13 movie endings, 10/10 auto skips, LuciDin's live L1-L4 no freeze."
     },
     {
       "code": "ER-336",
