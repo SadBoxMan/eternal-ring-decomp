@@ -3481,6 +3481,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "Live, LuciDin drives; area -> FPS -> binding worker -> fixing card. Filed by DISP-09, Fri 4 Dec 2026."
+    },
+    {
+      "code": "ER-355",
+      "title": "Lever sweep over parked drafts with recipes 2.93's levers (ER-284 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Filed by DISP-09, Fri 4 Dec 2026."
     }
   ]
 }
