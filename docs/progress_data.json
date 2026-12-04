@@ -3445,6 +3445,33 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "With the next near-miss round per file. Filed by DISP-09, Fri 4 Dec 2026."
+    },
+    {
+      "code": "ER-351",
+      "title": "Near-miss round in text_001000C0 (ER-339 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Filed by DISP-09, Fri 4 Dec 2026."
+    },
+    {
+      "code": "ER-352",
+      "title": "GS-packet helpers computing values before stores (ER-339 f3)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Filed by DISP-09, Fri 4 Dec 2026."
+    },
+    {
+      "code": "ER-353",
+      "title": "The five largest text_001000C0 functions (ER-339 f4)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Filed by DISP-09, Fri 4 Dec 2026."
     }
   ]
 }
