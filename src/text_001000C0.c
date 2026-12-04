@@ -2615,7 +2615,27 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110588);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110678);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110748);
+extern s32 D_01ADD850[];
+
+/* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
+void func_00110748(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 *p = D_01ADD850;
+
+    *p++ = 0x8002;
+    *p++ = 0x10004000;
+    *p++ = 0xE;
+    *p++ = 0;
+    ((s64 *)p)[0] = 0;
+    ((s64 *)p)[1] = 0x49;
+    ((s64 *)p)[2] = arg0 | ((s64)arg1 << 2) | ((s64)arg2 << 4) | ((s64)arg3 << 6) | ((s64)arg4 << 32);
+    if (arg5 == 1) {
+        ((s64 *)p)[3] = 0x42;
+    } else {
+        ((s64 *)p)[3] = 0x43;
+    }
+    p += 8;
+    func_00104548((s32)D_01ADD850, (p - D_01ADD850) / 4);
+}
 
 /* ER-339: by hand. Builds a 1-qword GIF packet in D_01ADD8D0 (tag 0x8001, then the TEST register value from the eight
    bit fields and register 0x47 or 0x48, Unconfirmed reading) and sends it with func_00104548. Defined void: the
@@ -3462,7 +3482,30 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001155C8);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115670);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115700);
+/* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
+void func_00115700(void *arg0, void *arg1, void *arg2) {
+    char *p = arg1;
+    char *q;
+    s32 i;
+    s32 j;
+    s32 n;
+
+    for (i = 0; i < *(u16 *)((char *)arg0 + 6); i++) {
+        p += 0x30;
+        n = *(u16 *)(*(char **)((char *)arg0 + 0xF0) + i * 0x10 + 0xA);
+        do {
+            j = ((*(s32 *)p & ~0x10000000) - 5) / 4;
+            j--;
+            q = p + 0x80;
+            while (j != -1) {
+                func_001C9B18(q + 0x30, arg2);
+                j--;
+                q += 0x40;
+            }
+            p = q + 0x10;
+        } while (--n != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115800);
 
