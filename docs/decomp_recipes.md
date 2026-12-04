@@ -3028,6 +3028,45 @@ Rulings used: none (plain C). Declarations added above it: `extern s32 func_0013
 is defined after it) and `extern void func_00134718(void *, void *);` as the definitions say. Readings (Unconfirmed):
 every name, type and offset of the placed C. Unofficial: none.
 
+### 2.89 ER-330's two parked drafts in `text_001CA0F0`: the packet cursor as a pointer slot; edge-based PRE for a `%hi` held in a saved register (ER-338, Thu 3 Dec 2026; Confirmed by `make regress`, 2 functions)
+
+Branch `er-338` (worktree `C:\rs\wt\er338`), commits `973ed69`, `3e43fc6`: **2 functions, 680 bytes** (func_001CA408, 228;
+func_001CA6E8, 452), and `text_001CA0F0` now built with `-fedge-lcm` (LuciDin's new ruling in the session, Thu 3 Dec
+2026, about 20:28 Eastern, "Accept"; **the dispatcher numbers the ruling**). Model: Opus 5.5, high; no helpers. Scratch
+(our C, scripts, dumps; outside git): `C:\rs\wt\er338_runs\` (`a408` and `a6e8` candidates, `a6e8\d_*` standalone `-da`
+dumps, `tools\stc.py` a standalone cpp + cc1 scorer (the function's normalised instructions against the split asm,
+per-compile timeout, unique stems; leaf functions only: no branch or delay-slot handling), `tools\climb2.py` a
+statement-order climb scored by it, `tools\sc6.py` a real-file cmpfunc scorer with `--cflags=` passed through,
+`elcm_test.diff` the test build). Read in `C:\rs\toolchain\src-lf\ee\gcc` (`gcse.c` `pre_insert` /
+`pre_insert_copies`, `global.c` allocno priorities, `loop.c` `move_movables`, `regmove.c`, `alias.c`, `expr.c`
+INDIRECT_REF, `haifa-sched.c` `rank_for_schedule`) and checked in the `-da` dumps (`.gcse`, `.loop`, `.flow`, `.lreg`,
+`.greg`, `.sched2`).
+
+| Lesson | Proved by |
+|---|---|
+| **The packet cursor is a pointer slot.** D_01B31D80[0] holds the packet write pointer: read and written as `*(s32 **)g`, its store is not ordered against the `s32` packet stores (2.85's store-type lesson), and the natural order matches: each vertex's RGBA, UV and XYZ words in qword order, the cursor written back last. ER-330's `int` cursor store chained with the packet stores (18 words at best over every climb). Found by a standalone statement-order climb (`climb2.py`, about 0.06 s a compile) on its first restart | func_001CA408 |
+| **The same slot type frees a load.** func_001CA6E8 loads `x` right after the cursor store in the game; as an `s32` store the `x` / `y` loads wait a cycle for it (sched2's ready list in the `-dR` dump: not ready until t+2), as a pointer store they do not. Its read for the DMA size is `(s32)*(s32 **)D_01B31D80` (the pointer-difference form `(*(s32 **)D_01B31D80 - (s32 *)D_01B325D0) >> 2` matches too) | func_001CA6E8 |
+| **A `%hi` held in a saved register for a whole function comes from edge-based PRE.** The game keeps `%hi(D_01B31D80)` in `$s7` from the prologue to the end and rebuilds `&D_01B31D80` from it after the loop. That needs the code after the loop to address the array directly (a fresh `lo_sum` on the shared `%hi`; through a pointer local the whole address stays in a saved register: ER-330's 35 words) and one pseudo carrying every `%hi` use. Classic (Morel-Renvoise) PRE, this build's `-fno-edge-lcm`, inserts a new `high` at the end of the prologue block (PRE_OPTIMAL and not PRE_REDUNDANT) that cse2 turns into a copy: that reaching register has 3 refs over a 164-insn life and loses the last call-saved register to the loop's hoisted constants -1 and 10 (3 refs over 60 / 62); reload then rebuilds the `lui` at each use (99 to 101 words, 8 bytes long). Edge-based PRE copies from the existing computation instead, copy propagation leaves the prologue's own pseudo carrying all 5 uses, and it outranks -1 and 10: `$s7` as in the game, -1 in `$fp` (allocated last), 10 rebuilt in the loop before the `bnel`. With `-fedge-lcm` the same draft went from 101 words to 7, then to a match with the pointer slot | func_001CA6E8 |
+| **Read the allocation before trying shapes.** The greg dump's `Register N, refs = R, live_length = L` lines give global-alloc's order (priority `floor_log2(R) * R / L`) and `;; Register dispositions` the result; with nine call-saved registers wanted by ten or eleven pseudos, the losers are what reload rematerialises. ER-330's sweep of 128 base-or-direct mixes could not reach the game under classic PRE, whatever the mix | func_001CA6E8 |
+
+Rulings used: **3.16** (func_001CA6E8: the DMA channel 2 busy-wait and registers, as in ER-330's drafts); **new**:
+`-fedge-lcm` for `text_001CA0F0`, as 3.21 / 3.23 for the two files after it (LuciDin, Thu 3 Dec 2026, about 20:28
+Eastern, "Accept"; number by the dispatcher). Evidence: func_001CA6E8 matches only with it (the same C is 99 words
+without); every function already placed in the file (func_001CA0F0, func_001CA170, func_001CA370, func_001CA408,
+func_001CA630, func_001CA8B0) matches either way (cmpfunc on the whole file, both settings); a whole-ELF test build
+with the line passed before the ruling (SHA-1 identical, 3,606 functions) and the commit gate passed at `3e43fc6`.
+Reading (Unconfirmed): `text_001CA0F0` was compiled with the compiler's default, like `text_001CA8D8` and
+`text_001CB528` (the file boundaries are the split's, not the original's). Makefile: one target line beside 3.21's /
+3.23's. Declaration added: `extern void func_001CA4F0(void);` above func_001CA6E8 (still asm; no argument registers
+are set before its call).
+
+Readings (Unconfirmed): every name, type and offset of the placed C; D_01B31D80 as a debug text state (word 0 the
+packet write pointer, 4 / 5 the text origin, 6 / 7 the box size, 8 the depth, 12-14 the colour, 19 the text length,
+the text itself from word 20 on, filled by func_001CA630); func_001CA408 as one character of a 16-per-row font sheet
+sent as a GS sprite (UV, RGBA, XYZ words per vertex; characters up to 0x20 drawn as 0x80); D_01B325D0 as the packet
+buffer with a GIF tag at its head (`0x8000 | count`, `0x30AB4000`, `0x413` read as NLOOP with EOP, a textured sprite
+PRIM with 3 registers in packed mode, and UV, RGBAQ, XYZ2); func_001CA6E8 as the debug text draw. Unofficial: none.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -3138,7 +3177,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted, narrowly** (first ruled "not accepted" at about 18:45, reversed after the explanation) | `volatile` only on reads and writes of memory-mapped hardware register addresses (EE timers, DMA, GIF / VIF, GS privileged registers and the like: e.g. func_00178C60's busy-wait on `0x1000A000` / `0x10003020`), where the game's code re-reads the register each time as the hardware changes it. It states a fact about the location, as Sony's own register access macros do (Unconfirmed until checked against an SDK header). Each use carries a comment naming this ruling. **Never on ordinary variables**: `volatile` keep-alives that only force a load or store stay forbidden. LuciDin: the goal stays a true 100% decomp as in Twinblade (3.1); every use of the narrow rulings (3.13-3.16) is listed here so it can be reviewed later. Used so far: func_001116D0, func_001116E0 (ER-125, 2.29: EE Timer 0 count `0x10000000`); func_00101DC8, func_00101CC0, func_00104478, func_001044D8, func_00104548, func_00111D28 (ER-301, 2.73: the GIF DMA channel and GIF registers); func_00166410, func_001666D8, func_00166788, func_001672D8, func_00167858, func_00168E28, func_0016C760, func_00177350, func_00177480, func_001775B0, func_001C7578, func_001C75C0, func_001C7BD8, func_001CA170 (ER-301 part 2, 2.76: the GIF DMA / STAT, DMAC enable and SIF channel registers); func_0016ACF0, func_0016AE58, func_001C7CD8, func_00167410, func_0016BC38 (ER-312, 2.79: GIF busy-waits; the IPU / DMA registers of func_001C7CD8); func_001CA0F0 (ER-321, 2.83: EE Timer 0 mode / compare, word-indexed); func_001665C0, func_001C7630 (ER-322, 2.82: GIF busy-waits; IPU registers); func_001671A0, func_00167998 (ER-333, 2.85: GIF busy-waits) |
+| **Accepted, narrowly** (first ruled "not accepted" at about 18:45, reversed after the explanation) | `volatile` only on reads and writes of memory-mapped hardware register addresses (EE timers, DMA, GIF / VIF, GS privileged registers and the like: e.g. func_00178C60's busy-wait on `0x1000A000` / `0x10003020`), where the game's code re-reads the register each time as the hardware changes it. It states a fact about the location, as Sony's own register access macros do (Unconfirmed until checked against an SDK header). Each use carries a comment naming this ruling. **Never on ordinary variables**: `volatile` keep-alives that only force a load or store stay forbidden. LuciDin: the goal stays a true 100% decomp as in Twinblade (3.1); every use of the narrow rulings (3.13-3.16) is listed here so it can be reviewed later. Used so far: func_001116D0, func_001116E0 (ER-125, 2.29: EE Timer 0 count `0x10000000`); func_00101DC8, func_00101CC0, func_00104478, func_001044D8, func_00104548, func_00111D28 (ER-301, 2.73: the GIF DMA channel and GIF registers); func_00166410, func_001666D8, func_00166788, func_001672D8, func_00167858, func_00168E28, func_0016C760, func_00177350, func_00177480, func_001775B0, func_001C7578, func_001C75C0, func_001C7BD8, func_001CA170 (ER-301 part 2, 2.76: the GIF DMA / STAT, DMAC enable and SIF channel registers); func_0016ACF0, func_0016AE58, func_001C7CD8, func_00167410, func_0016BC38 (ER-312, 2.79: GIF busy-waits; the IPU / DMA registers of func_001C7CD8); func_001CA0F0 (ER-321, 2.83: EE Timer 0 mode / compare, word-indexed); func_001665C0, func_001C7630 (ER-322, 2.82: GIF busy-waits; IPU registers); func_001671A0, func_00167998 (ER-333, 2.85: GIF busy-waits); func_001CA6E8 (ER-338, 2.89: the DMA channel 2 (GIF) busy-wait and registers) |
 
 ### 3.17 ER-150: `do { ... } while (0)` that only stops a sibling call (Mon 23 Nov 2026, about 12:05 Eastern, LuciDin in the DISP-03 session)
 
