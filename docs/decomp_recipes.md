@@ -3032,7 +3032,7 @@ every name, type and offset of the placed C. Unofficial: none.
 
 Branch `er-338` (worktree `C:\rs\wt\er338`), commits `973ed69`, `3e43fc6`: **2 functions, 680 bytes** (func_001CA408, 228;
 func_001CA6E8, 452), and `text_001CA0F0` now built with `-fedge-lcm` (LuciDin's new ruling in the session, Thu 3 Dec
-2026, about 20:28 Eastern, "Accept"; **the dispatcher numbers the ruling**). Model: Opus 5.5, high; no helpers. Scratch
+2026, about 20:28 Eastern, "Accept"; numbered **ruling 3.34** by DISP-09). Model: Opus 5.5, high; no helpers. Scratch
 (our C, scripts, dumps; outside git): `C:\rs\wt\er338_runs\` (`a408` and `a6e8` candidates, `a6e8\d_*` standalone `-da`
 dumps, `tools\stc.py` a standalone cpp + cc1 scorer (the function's normalised instructions against the split asm,
 per-compile timeout, unique stems; leaf functions only: no branch or delay-slot handling), `tools\climb2.py` a
@@ -3051,7 +3051,7 @@ INDIRECT_REF, `haifa-sched.c` `rank_for_schedule`) and checked in the `-da` dump
 
 Rulings used: **3.16** (func_001CA6E8: the DMA channel 2 busy-wait and registers, as in ER-330's drafts); **new**:
 `-fedge-lcm` for `text_001CA0F0`, as 3.21 / 3.23 for the two files after it (LuciDin, Thu 3 Dec 2026, about 20:28
-Eastern, "Accept"; number by the dispatcher). Evidence: func_001CA6E8 matches only with it (the same C is 99 words
+Eastern, "Accept"; ruling 3.34). Evidence: func_001CA6E8 matches only with it (the same C is 99 words
 without); every function already placed in the file (func_001CA0F0, func_001CA170, func_001CA370, func_001CA408,
 func_001CA630, func_001CA8B0) matches either way (cmpfunc on the whole file, both settings); a whole-ELF test build
 with the line passed before the ruling (SHA-1 identical, 3,606 functions) and the commit gate passed at `3e43fc6`.
@@ -3284,6 +3284,12 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** (LuciDin: "Accept, place it") | Ruling 3.4 / 3.27's fall-off-the-end shape where the function's last statement is an `if` / `else` and one path returns a value while the other ends with no `return`, when the function's code reads as returning that type (func_00163158: `f32`, its decay path returns the third channel's new value in `$f0`; as `void` it is 4 words off) and that is the only C shape found that matches. Same conditions and `PORT NOTE` as 3.4 / 3.27: on the path with no `return` the caller gets whatever `$f0` holds (the 0x8C load), and a PC build returns that as-shipped value explicitly. Each use carries a comment naming this ruling. Used so far: func_00163158 (ER-333, recipes 2.85) |
+
+### 3.34 ER-338: -fedge-lcm for `text_001CA0F0` too (Thu 3 Dec 2026, about 20:28 Eastern, LuciDin in the ER-338 session; numbered by DISP-09)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (a third per-file exception to 3.11, as 3.21 / 3.23; asked as a ruling question with its evidence; LuciDin: "Accept") | `text_001CA0F0` is built with `-fedge-lcm` (Makefile target-specific CFLAGS beside 3.21's / 3.23's lines; commit `3e43fc6`). Evidence (ER-338, recipes 2.89): func_001CA6E8 matches as plain C only with it: the game keeps `%hi(D_01B31D80)` in `$s7` for the whole function, which edge-based PRE gives (it copies from the prologue's computation, so one pseudo carries all five uses and wins a call-saved register), while classic PRE inserts a new computation whose register loses to the loop's hoisted constants (the same C is 99 words). Every function already placed in the file (func_001CA0F0, func_001CA170, func_001CA370, func_001CA408, func_001CA630, func_001CA8B0) matches either way; a whole-ELF test build passed before the ruling and the commit gate passed at `3e43fc6`. Reading (Unconfirmed): the file was compiled with the compiler's default, like `text_001CA8D8` and `text_001CB528` after it. Every other file keeps 3.11. (The Makefile comment still says "the ruling number assigned by the dispatcher": this is 3.34; ER-341 updates the comment when it next edits the file's build.) |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
