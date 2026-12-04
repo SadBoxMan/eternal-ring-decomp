@@ -130,7 +130,49 @@ void func_001CA408(s8 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(s32 **)g = p + 24;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA4F0);
+extern s32 D_01B31D20[];
+
+/* ER-341: by hand; the GIF packet written through a u32 pointer, its A+D qwords stored as `*(u64 *)p` with the pointer
+   stepped after each (a u64 pointer folds the steps into offsets), and the TEX0 value written field by field, the
+   zero fields left out (one combined constant comes out 32 words off); matches only with this file's -fedge-lcm
+   (ruling 3.34; 46 words without). Reads as a GS texture setup sent by DMA channel 2 (GIF): a tag with NLOOP 5 and
+   EOP, then TEX0_1 (base D_01B31D80[16], width D_01B31D80[18], PSMT4, 256 x 128, CLUT at D_01B31D80[17], CLUT load),
+   TEX1_1, PABE, ALPHA_1, TEXCLUT; ruling 3.16 for the DMA registers. Names, types, register readings and offsets are
+   Unconfirmed readings. */
+void func_001CA4F0(void) {
+    u32 *p;
+    s32 *g;
+
+    p = (u32 *)((u32)D_01B31D20 | 0x20000000);
+    *p++ = 0x8005;
+    *p++ = 0x10004000;
+    *p++ = 0xE;
+    *p++ = 0;
+    g = D_01B31D80;
+    *(u64 *)p = (u64)g[16] | ((u64)g[18] << 14) | ((u64)0x14 << 20) | ((u64)8 << 26) | ((u64)7 << 30) | ((u64)1 << 34) | ((u64)g[17] << 37) | ((u64)4 << 61);
+    p += 2;
+    *(u64 *)p = 6;
+    p += 2;
+    *(u64 *)p = 0x60;
+    p += 2;
+    *(u64 *)p = 0x14;
+    p += 2;
+    *(u64 *)p = 0;
+    p += 2;
+    *(u64 *)p = 0x49;
+    p += 2;
+    *(u64 *)p = 0x44;
+    p += 2;
+    *(u64 *)p = 0x42;
+    p += 2;
+    *(u64 *)p = 1;
+    p += 2;
+    *(u64 *)p = 0x1C;
+    while (*(volatile s32 *)0x1000A000 & 0x100) { } /* ruling 3.16: hardware register */
+    *(volatile s32 *)0x1000A020 = 6; /* ruling 3.16: hardware register */
+    *(volatile s32 *)0x1000A010 = (s32)D_01B31D20; /* ruling 3.16: hardware register */
+    *(volatile s32 *)0x1000A000 = 0x100; /* ruling 3.16: hardware register */
+}
 
 extern s32 D_01B31D80[];
 extern void func_001EBAA8(char *, void *, void *);
@@ -154,8 +196,6 @@ void func_001CA630(void *arg0, void *arg1) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA6B0);
-
-extern void func_001CA4F0(void);
 
 /* ER-338: ER-330's hand draft with the cursor slot D_01B31D80[0] stored and read as a pointer (as func_001CA408) and
    the code after the loop addressing D_01B31D80 directly, so gcse shares only its %hi (kept in $s7, as the game does);

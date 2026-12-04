@@ -100,8 +100,8 @@ $(BUILD)/src/text_001CA8D8.s: CFLAGS += -fedge-lcm
 # file before it matches either way. The later flag wins over CFLAGS' -fno-edge-lcm.
 $(BUILD)/src/text_001CB528.s: CFLAGS += -fedge-lcm
 
-# ER-338: text_001CA0F0 is built with the edge-based LCM on too (LuciDin, Thu 3 Dec 2026, "Accept"; recipes 2.89, the
-# ruling number assigned by the dispatcher): func_001CA6E8 matches as plain C only with it (edge-based PRE copies the
+# ER-338: text_001CA0F0 is built with the edge-based LCM on too (ruling docs/decomp_recipes.md 3.34, LuciDin, Thu 3 Dec
+# 2026, "Accept"; recipes 2.89): func_001CA6E8 matches as plain C only with it (edge-based PRE copies the
 # prologue's %hi(D_01B31D80) to the later uses, so one register holds it, as in the game); every function placed in
 # the file before it matches either way. The later flag wins over CFLAGS' -fno-edge-lcm.
 $(BUILD)/src/text_001CA0F0.s: CFLAGS += -fedge-lcm
