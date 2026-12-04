@@ -348,7 +348,27 @@ s32 func_00151658(void **arg0) {
     return *(u8 *)((char *)(*(void **)((char *)(*arg0) + 0xE0)) + 0xC58) == 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00151670);
+extern f32 D_0035BF34;
+/* ruling 3.19: func_0012CC68 (text_001000C0, still asm) leaves its last atan2 result in $f0; declared f32 here, where
+   the caller matches only with the call setting $f0 (4 words as void) and does not use the value. */
+extern f32 func_0012CC68(f32 *, void *, s32, void *);
+
+/* ER-162 / ER-263 / ER-268's draft; ER-285 (recipes 2.93): with the call setting $f0, local-alloc keeps the D_0035BF34
+   load (born in the next insn) out of $f0 and pi takes it, as in the game. Names, types and offsets are Unconfirmed
+   readings. */
+s32 func_00151670(void *arg0) {
+    f32 sp[4];
+    f32 t;
+    s32 r;
+
+    func_0012CC68(sp, ((void **)arg0)[0], 3, ((void **)arg0)[0x4C]);
+    t = (D_0035BF34 * 3.1415927f) / 180.0f;
+    r = 0;
+    if ((sp[0] <= t) && (sp[1] <= t)) {
+        r = 1;
+    }
+    return r;
+}
 
 extern s32 func_0012B540(void *, s32, s32, s32);
 extern void *func_0012C360(void *, s32, s32, s32, void *);
@@ -6636,7 +6656,20 @@ void func_00163FC8(void) {
     D_0035C1D0 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00164068);
+/* ER-262 / ER-268's draft; ER-285 (recipes 2.93): func_001649C0 called as returning int, so the call sets $v0 and
+   local-alloc keeps the D_00340960 address (born in the next insn) out of $v0: the -1 takes it, as in the game
+   (5 words with a void call). Names, types and offsets are Unconfirmed readings. */
+void func_00164068(void) {
+    func_001CB528();
+    func_001CB808(1, 0x100, 0xA, 0x800);
+    func_001649A0();
+    /* ruling 3.22 (extension: the void callee is defined later in this file) */
+    ((s32 (*)(void))func_001649C0)();
+    D_00340960[24] = -1;
+    D_0035C4A8 = D_00340960;
+    func_001CBB48();
+    D_0035C1D0 = 0;
+}
 
 extern s32 func_00163CA8();
 extern s32 D_01B7BA00[];
@@ -9340,7 +9373,52 @@ void func_00176818(s32 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001768F0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00176A98);
+typedef struct { s16 a; s16 b; s16 c; s16 pad[125]; } T176A98;
+
+
+/* ER-289 / ER-333's draft (the 0x100-byte table records at D_0035B8DC); ER-285 (recipes 2.93): the indexed byte read
+   through the global itself (cse then builds base + index from the pointer's register without its swap of a known
+   constant operand), and the table value in `v` before it is scaled (a variable set twice is not tied to the
+   product, so the load keeps the address's register). Names, types and offsets are Unconfirmed readings. */
+void func_00176A98(void) {
+    char *g = (char *)D_001FF890;
+    s32 m;
+    s32 v;
+    u8 k;
+
+    if (*(s16 *)(g + 0x276) > 0) {
+        *(s16 *)(g + 0x14) = -1;
+        return;
+    }
+    m = (*(s32 *)(g + 0x288) & 0x100) ? 8 : 10;
+    k = ((u8 *)D_001FF890)[*(u8 *)(g + 0x261) + 0x262];
+    if (k == 0 || k == 0x7F) {
+        *(s16 *)(g + 0x14) = 0;
+        *(u16 *)(g + 0x80) = 0;
+        return;
+    }
+    if (*(s16 *)(g + 0x14) <= 0) {
+        *(u16 *)(g + 0x80) = 1;
+        *(s16 *)(g + 0x14) = 1;
+        v = ((T176A98 *)D_0035B8DC)[k].c;
+        v = v * m / 8;
+        if (v <= 10) {
+            v = 10;
+        }
+        *(s16 *)(g + 0x16) = v;
+        return;
+    }
+    if (*(u8 *)(g + 0x21B) == 0) {
+        *(u16 *)(g + 0x80) += 1;
+    }
+    if (*(s16 *)(g + 0x80) >= *(s16 *)(g + 0x16)) {
+        *(u16 *)(g + 0x80) = *(u16 *)(g + 0x16);
+    }
+    *(s16 *)(g + 0x14) = *(s16 *)(g + 0x80) * 100 / *(s16 *)(g + 0x16);
+    if (*(s16 *)(g + 0x14) == 0) {
+        *(s16 *)(g + 0x14) = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00176BA0);
 
@@ -9650,7 +9728,382 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00178700);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001789C8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00178C60);
+extern char D_002488C0[];
+extern s32 D_0035B8F0;
+extern s32 D_0035C338;
+extern char D_0035C350[];
+extern char D_0035C358[];
+extern void func_00176A98(void);
+extern void func_0017B810(void);
+extern void func_0017A300(void);
+extern s32 func_001E6FA0(s64, s32);
+extern void func_001BCCF8(s32);
+extern void func_001BCD30(s32);
+
+/* ER-132: stack records passed to the sprite routines (Unofficial names: colour, two corners, four corners, UV). */
+typedef struct { s32 r, g, b, a; } ER132Rgba;
+typedef struct { s32 x, y, z, w; } ER132Vtx;
+typedef struct { f32 u0, v0, u1, v1; } ER132Uv;
+/* ER-284: the 32-frame triangle wave of the full gauge's colour, written out three times in the game's code
+   (Unofficial name; an Unconfirmed reading of the source as a macro). The externs follow it so that splat's
+   order check, which reads `NAME(args) ... {` as a definition, meets a `;` first. */
+#define ER284_TRI(x) (((x) < 0x10) ? (x) * 2 : (0x20 - (x)) * 2)
+extern void func_0017B000(ER132Rgba *, ER132Vtx *, u64, ER132Uv *, s32);
+extern void func_00179A78(f32 *, s32);
+
+/* ER-132: by hand from the asm (the m2c draft lost the record stores). ER-284 (recipes 2.93): each bar's length in a
+   local before its corners (a division's zero check is a barrier for the stores around it); the digit loops indexed
+   (buf[i], i * 0x100: the game's pointer and x steps are the loop pass's own); the quad's z / w written before its
+   x / y; the gauge colours as three full expressions per arm. Names, types and offsets are Unconfirmed readings. */
+void func_00178C60(void) {
+    s32 cs[4];
+    s32 sn[4];
+    ER132Rgba col;
+    ER132Vtx v[2];
+    ER132Vtx q[4];
+    ER132Uv uv;
+    u8 buf[16];
+    f32 d[4];
+    f32 base;
+    f32 a;
+    s32 alpha;
+    s32 hp;
+    s32 i;
+    s32 n;
+    s32 k;
+    s32 len;
+    s32 len2;
+    u32 t;
+    char *p;
+    char *e;
+    char *g0, *g1, *g2, *g3, *g4, *g5, *g6, *g7, *g8, *g9, *g10;
+    f32 *cam;
+
+    g0 = (char *)D_001FF890;
+    cam = (f32 *)D_001FF340;
+    alpha = 0x80 - (*(s8 *)(g0 + 0x75) << 7) / 100;
+    base = cam[5];
+    cs[0] = func_001E3EC8(5.497787f - base) * 22.627417f;
+    sn[0] = func_001E3DE0(5.497787f - base) * 11.313708f;
+    cs[1] = func_001E3EC8(3.9269905f - base) * 22.627417f;
+    sn[1] = func_001E3DE0(3.9269905f - base) * 11.313708f;
+    cs[2] = func_001E3EC8(0.7853981f - base) * 22.627417f;
+    sn[2] = func_001E3DE0(0.7853981f - base) * 11.313708f;
+    cs[3] = func_001E3EC8(2.3561945f - base) * 22.627417f;
+    sn[3] = func_001E3DE0(2.3561945f - base) * 11.313708f;
+    func_001D03E0(0);
+
+    if (*(s8 *)(g0 + 0x21A) == 0 && *(s8 *)(g0 + 0x26D) == 0) {
+        func_0017B810();
+        func_0017A300();
+        func_00110748(0, 1, 0, 1, 0, 1);
+        col.r = 0x70;
+        col.g = 0x70;
+        col.b = 0x70;
+        col.a = alpha;
+        uv.u0 = 0.0f;
+        uv.v0 = 0.0f;
+        uv.u1 = 0.999f;
+        uv.v1 = 0.999f;
+        v[0].x = 0x6BC0;
+        v[0].y = 0x7920;
+        v[0].z = 0x124F7F0;
+        v[0].w = 0;
+        v[1].x = 0x7BC0;
+        v[1].y = 0x7D20;
+        v[1].z = 0x124F7F0;
+        v[1].w = 0;
+        func_00178700(&col, v, 0x4007F885E1313980ULL, &uv, 0x302B4000, 1);
+
+        t = (u32)D_0035B810 & 0x3F;
+        if (t < 0x20) {
+            t += 0x10;
+        } else {
+            t = 0x50 - t;
+        }
+        col.r = t;
+        col.g = t + 0x50;
+        col.b = t;
+
+        n = 0;
+        for (i = 0; i < *(u16 *)((char *)D_0035B8F0 + 4); i++) {
+            p = D_002488C0 + i * 0x180;
+            if (*(u16 *)(p + 4) != 0) {
+                e = *(char **)p;
+                if (!(*(u16 *)(e + 2) & 4)) {
+                    if (!(*(u16 *)(e + 2) & 1)) {
+                        func_001CA018(d, e + 0x90, D_001FF340);
+                        a = sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+                        if (!(a > 1600.0f)) {
+                            n += (s32)(1600.0f - a) / 16;
+                        }
+                    }
+                }
+            }
+        }
+        if (n > 240) {
+            k = 80;
+        } else {
+            k = n / 3;
+        }
+        col.r += (k > 40) ? (k - 40) * 3 : 0;
+        col.g += (k > 40) ? 40 - k : 0;
+        col.b += (k < 40) ? (40 - k) * 2 : 0;
+
+        col.a = alpha;
+        uv.u0 = 0.75f;
+        uv.v0 = 0.5f;
+        uv.u1 = 0.999f;
+        uv.v1 = 0.999f;
+        q[0].z = 0x124F800;
+        q[0].w = 0;
+        q[1].z = 0x124F800;
+        q[1].w = 0;
+        q[2].z = 0x124F800;
+        q[2].w = 0;
+        q[3].z = 0x124F800;
+        q[3].w = 0;
+        q[0].x = (cs[0] + 0x6E8) * 16;
+        q[0].y = (sn[0] + 0x7A5) * 16;
+        q[1].x = (cs[1] + 0x6E8) * 16;
+        q[1].y = (sn[1] + 0x7A5) * 16;
+        q[2].x = (cs[2] + 0x6E8) * 16;
+        q[2].y = (sn[2] + 0x7A5) * 16;
+        q[3].x = (cs[3] + 0x6E8) * 16;
+        q[3].y = (sn[3] + 0x7A5) * 16;
+        func_0017B000(&col, q, 0x4007F9059D30BA00ULL, &uv, 0x200000);
+
+        /* ruling 3.16: volatile reads of hardware registers (DMA channel 2 CHCR, GIF_STAT: Unconfirmed names). */
+        while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+        }
+
+        g1 = (char *)D_001FF890;
+        if (*(s16 *)(g1 + 0xA) > 0) {
+            uv.u0 = 0.0f;
+            uv.v0 = 0.0f;
+            uv.u1 = 0.999f;
+            uv.v1 = 0.1875f;
+            col.r = 0x25;
+            col.g = 0x2B;
+            col.b = 0x17;
+            col.a = alpha;
+            v[0].x = 0x71C0;
+            v[0].y = 0x7BA0;
+            v[0].z = 0x124F800;
+            v[0].w = 0;
+            v[1].x = 0x79C0;
+            v[1].y = 0x7BF0;
+            v[1].z = 0x124F800;
+            v[1].w = 0;
+            func_00178700(&col, v, 0x4007FA0595307A30ULL, &uv, 0x302B4000, 1);
+            col.r = 0x6F;
+            col.g = 0x80;
+            col.b = 0x44;
+            col.a = alpha;
+            len = (*(s16 *)(g1 + 8) << 7) / *(s16 *)(g1 + 0xA);
+            v[0].x = 0x71C0;
+            v[0].y = 0x7BA0;
+            v[0].z = 0x124F810;
+            v[0].w = 0;
+            v[1].x = (len + 0x71C) * 16;
+            v[1].y = 0x7BF0;
+            v[1].z = 0x124F810;
+            v[1].w = 0;
+            func_00178700(&col, v, 0x4007FA0595307A30ULL, &uv, 0x302B4000, 1);
+        }
+
+        if (D_0035C33C == 9999) {
+            D_0035C33C = *(s16 *)(g1 + 4);
+        } else if (D_0035C33C != *(s16 *)(g1 + 4)) {
+            D_0035C544 = D_0035C33C;
+            D_0035C548 = 1;
+        }
+
+        uv.u0 = 0.0f;
+        uv.v0 = 0.0f;
+        uv.u1 = 0.999f;
+        uv.v1 = 0.1875f;
+        col.r = 0x2C;
+        col.g = 0x28;
+        col.b = 0x16;
+        col.a = alpha;
+        v[0].x = 0x71C0;
+        v[0].y = 0x7B20;
+        v[0].z = 0x124F800;
+        v[0].w = 0;
+        v[1].x = 0x79C0;
+        v[1].y = 0x7B70;
+        v[1].z = 0x124F800;
+        v[1].w = 0;
+        func_00178700(&col, v, 0x4007FA0595307A30ULL, &uv, 0x302B4000, 1);
+
+        if (D_0035C548 != 0) {
+            g2 = (char *)D_001FF890;
+            len = (*(s16 *)(g2 + 4) << 7) / *(s16 *)(g2 + 6);
+            len2 = (D_0035C544 << 7) / *(s16 *)(g2 + 6);
+            uv.u0 = 0.0f;
+            uv.v0 = 0.0f;
+            uv.u1 = 0.999f;
+            uv.v1 = 0.1875f;
+            col.r = 0x85 - D_0035C548 * 0x59 / 64;
+            col.g = 0x77 - D_0035C548 * 0x4F / 64;
+            col.b = 0x43 - D_0035C548 * 0x2D / 64;
+            col.a = alpha;
+            v[0].x = (len + 0x71C) * 16;
+            v[0].y = 0x7B20;
+            v[0].z = 0x124F810;
+            v[0].w = 0;
+            v[1].x = (len2 + 0x71C) * 16;
+            v[1].y = 0x7B70;
+            v[1].z = 0x124F810;
+            v[1].w = 0;
+            func_00178700(&col, v, 0x4007FA0595307A30ULL, &uv, 0x302B4000, 1);
+            D_0035C548++;
+            if (D_0035C548 >= 0x40) {
+                D_0035C548 = 0;
+            }
+        }
+
+        g3 = (char *)D_001FF890;
+        col.r = 0x85;
+        col.g = 0x77;
+        col.b = 0x43;
+        col.a = alpha;
+        len = (*(s16 *)(g3 + 4) << 7) / *(s16 *)(g3 + 6);
+        v[0].x = 0x71C0;
+        v[0].y = 0x7B20;
+        v[0].z = 0x124F810;
+        v[0].w = 0;
+        v[1].x = (len + 0x71C) * 16;
+        v[1].y = 0x7B70;
+        v[1].z = 0x124F810;
+        v[1].w = 0;
+        func_00178700(&col, v, 0x4007FA0595307A30ULL, &uv, 0x302B4000, 1);
+
+        col.r = 0x70;
+        col.g = 0x70;
+        col.b = 0x70;
+        col.a = alpha;
+        if (*(s16 *)(g3 + 0xA) != 0) {
+            i = *(s16 *)(g3 + 8) * 100 / *(s16 *)(g3 + 0xA);
+        } else {
+            i = 0;
+        }
+        if (i < 50) {
+            col.r = 0x70;
+            col.g = 0x70;
+            col.b = 0x20;
+            col.a = alpha;
+        }
+        if (i < 20) {
+            col.r = 0x70;
+            col.g = 0x20;
+            col.b = 0x18;
+            col.a = alpha;
+        }
+        g4 = (char *)D_001FF890;
+        func_001E9D08(buf, D_0035C350, *(s16 *)(g4 + 8));
+        for (i = 0; i < 3; i++) {
+            if (buf[i] != ' ') {
+                func_00179A78((f32 *)&uv, buf[i]);
+                v[0].x = i * 0x100 + 0x78A0;
+                v[0].y = 0x7B60;
+                v[0].z = 0x124F820;
+                v[0].w = 0;
+                v[1].x = i * 0x100 + 0x79A0;
+                v[1].y = 0x7C20;
+                v[1].z = 0x124F820;
+                v[1].w = 0;
+                func_00178700(&col, v, 0x4007F9059D30BA00ULL, &uv, 0x302B4000, 1);
+            }
+        }
+
+        g5 = (char *)D_001FF890;
+        col.r = 0x70;
+        col.g = 0x70;
+        col.b = 0x70;
+        col.a = alpha;
+        i = *(s16 *)(g5 + 4) * 100 / *(s16 *)(g5 + 6);
+        if (i < 50) {
+            col.b = 0x20;
+        }
+        if (i < 20) {
+            col.r = 0x70;
+            col.g = 0x20;
+            col.b = 0x18;
+        }
+        if (D_0035C338 != 0) {
+            D_0035C338--;
+            if (!(D_0035C338 & 3)) {
+                col.r = 0xF0;
+                col.g = col.b = 0x60;
+            }
+        }
+        g6 = (char *)D_001FF890;
+        func_001E9D08(buf, D_0035C350, *(s16 *)(g6 + 4));
+        for (i = 0; i < 3; i++) {
+            if (buf[i] != ' ') {
+                func_00179A78((f32 *)&uv, buf[i]);
+                v[0].x = i * 0x100 + 0x78A0;
+                v[0].y = 0x7AD0;
+                v[0].z = 0x124F820;
+                v[0].w = 0;
+                v[1].x = i * 0x100 + 0x79A0;
+                v[1].y = 0x7B90;
+                v[1].z = 0x124F820;
+                v[1].w = 0;
+                func_00178700(&col, v, 0x4007F9059D30BA00ULL, &uv, 0x302B4000, 1);
+            }
+        }
+
+        g7 = (char *)D_001FF890;
+        hp = *(s16 *)(g7 + 0x14);
+        if (hp > 0) {
+            col.a = alpha;
+            len = hp * 0x8A / 100;
+            if (hp == 100) {
+                col.r = ER284_TRI((u32)D_0035B810 & 0x1F) + 0x58;
+                col.g = ER284_TRI((u32)D_0035B810 & 0x1F) + 0x90;
+                col.b = ER284_TRI((u32)D_0035B810 & 0x1F) + 0x58;
+            } else {
+                col.r = (hp << 5) / 100 + 0x30;
+                col.g = hp * 0x30 / 100 + 0x40;
+                col.b = hp * 0x30 / 100 + 0x40;
+            }
+            uv.u0 = 0.0f;
+            uv.v0 = 0.5f;
+            uv.u1 = 0.999f;
+            uv.v1 = 0.6f;
+            v[0].x = 0x7100;
+            v[0].y = 0x7A90;
+            v[0].z = 0x124F820;
+            v[0].w = 0;
+            v[1].x = (len + 0x710) * 16;
+            v[1].y = 0x7AD0;
+            v[1].z = 0x124F820;
+            v[1].w = 0;
+            func_00178700(&col, v, 0x4007FA0595307A30ULL, &uv, 0x302B4000, 1);
+        } else if (hp < 0) {
+            func_00177730(0x90, 0x17, D_0035C358);
+        }
+    }
+
+    func_00176A98();
+    g8 = (char *)D_001FF890;
+    if ((*(s32 *)(g8 + 0x288) & 0x2000) && func_001E6FA0(*(s64 *)(g8 + 0x88), 0x1E0) == 0x1DF) {
+        func_001BCCF8(1);
+    }
+    g9 = (char *)D_001FF890;
+    if (*(s32 *)(g9 + 0x288) & 0x4000) {
+        if (func_001E6FA0(*(s64 *)(g9 + 0x88), 0x140) == 0x13F) {
+            func_001BCD30(1);
+        }
+    }
+    g10 = (char *)D_001FF890;
+    *(s64 *)(g10 + 0x88) += 1;
+    D_0035C33C = *(s16 *)(g10 + 4);
+}
+#undef ER284_TRI
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; arg0 a float pointer; the conversion in a
    local before the tests. Names, types and offsets are Unconfirmed readings. */
@@ -9676,7 +10129,6 @@ void func_00179A78(f32 *arg0, s32 arg1) {
     arg0[2] = t + 0.125f;
 }
 
-extern s32 D_0035C338;
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; D_001FF890 taken into a pointer again after the join (the
    game materialises it twice), the field read once (recipes 2.72). Names, types and offsets are Unconfirmed
@@ -14853,7 +15305,6 @@ s32 func_0019F898(void *arg0) {
     return 0;
 }
 
-extern void func_001BCD30(s32);
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; func_0017D968 with its five arguments; the
    angle wrap as three subtractions. Names, types and offsets are Unconfirmed readings. */
@@ -18524,7 +18975,6 @@ void func_001BADD0(char *arg0, char *arg1) {
     }
 }
 
-extern s32 D_0035B8F0;
 
 /* ER-322: helper C: a separate down counter copied from the count (do / while), so the count load and copy are the
    game's; ruling 3.13's frame-sizing buf[4] (8 words without). Names, types and offsets are Unconfirmed readings. */
