@@ -11,7 +11,7 @@
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 2121,
+          "done": 2169,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 361368,
+          "done": 380656,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -3341,11 +3341,11 @@
     {
       "code": "ER-339",
       "title": "108 never-compiling text_001000C0 functions + near flips (ER-321 add-on f-a)",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
-      "waits_on": "text_001000C0 after the Fable batch",
-      "notes": "Split out of ER-330 by DISP-09, Thu 3 Dec 2026. + ER-334's four text_001000C0 callers. Started Fri 4 Dec 11:10 (DISP-09), local_62d4f9a4, worktree C:/rs/wt/er339; recipes 2.91."
+      "waits_on": "",
+      "notes": "Done Fri 4 Dec 2026 (11:10-15:20 Eastern), branch er-339 (worktree C:/rs/wt/er339), commits 0e29110..afd11a1 (12) + docs; 48 placed, 19,288 bytes (46 of the 108, near flips func_0010F9C8 / func_00110418, ER-334's func_00118FF8 / func_00110CB0); helpers A-L (Opus medium); recipes 2.91; m-dec-funcs 2121 -> 2169, m-dec-bytes 361368 -> 380656; the rest in C:/rs/wt/er339_runs/listed.md."
     },
     {
       "code": "ER-340",
