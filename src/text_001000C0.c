@@ -956,7 +956,182 @@ void func_00104548(s32 arg0, s32 arg1) {
     *(volatile s32 *)0x1000A000 = 0x105;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001045E8);
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } Tag16;
+typedef struct { char pad[0x80]; char *tab[32]; u8 x100; u8 x101; } T1045E8; /* Unofficial */
+
+extern const Vec4 D_00354140;
+extern s32 D_001F5880[];
+extern s32 D_001F58C0[];
+extern s32 D_001FF200[];
+extern s32 D_0035B898;
+extern char *D_0035B920[2];
+extern void func_00104478(s32 arg0, s32 arg1);
+extern void func_00107A60(char *arg0);
+extern void func_00107BE0(void);
+extern void func_0010CAF0(void *arg0, char *arg1, float *arg2);
+extern void func_0010CBF8(void *);
+extern void func_001C9EE8(float *, float *, char *);
+extern void func_001C9B38(void *);
+extern void func_001C9B50(void *);
+extern void func_001C9B60(void *);
+extern void func_001C9B88(void *, void *);
+extern void func_001C9C58(void *, void *, void *, void *, void *, void *);
+extern void func_001C9DB0(void *, void *, void *);
+extern void func_001C9E28(void *, void *, void *, void *, void *, void *, void *, void *, void *);
+
+/* ER-131 / ER-314 / ER-319's draft (the packet builder of func_001145F8's family; the scratchpad through a pointer
+   local, func_0010CAF0 through ruling 3.22's int cast). ER-328 (recipes 2.93): the x101 table lookup written out
+   twice, integer order, with no local for the table pointer or the value read; the record pointer taken into `q`
+   between the two func_001C9EE8 calls (the second `%hi` then stays inside the loop: loop.c moves it at 305 against
+   304 insns otherwise). Names, types and offsets are Unconfirmed readings; T1045E8 and Tag16 are Unofficial names. */
+void func_001045E8(char *arg0, s32 arg1) {
+    Vec4 c;
+    s32 first;
+    s32 i;
+    s32 k;
+    s32 n;
+    s32 x;
+    s32 f;
+    char *q;
+    char *m;
+    s32 *o;
+    char *v;
+    char *s;
+    char *pk;
+    s32 b;
+    s32 w;
+    s32 j;
+    char *sp;
+
+    sp = (char *)0x70000000;
+    c = D_00354140;
+    first = 1;
+    if (arg1 != 0) {
+        func_0010CBF8(arg0);
+    }
+    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+        ((s32 (*)(void *, char *, float *))func_0010CAF0)(arg0, *(char **)(arg0 + 0xE0) + i * 0xA0, (float *)(*(char **)(arg0 + 0xE0) + i * 0xA0)); /* ruling 3.22 */
+    }
+    if (*(u16 *)(arg0 + 0xE8) & 1) {
+        for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+            func_00107A60(*(char **)(arg0 + 0xE0) + i * 0xA0);
+        }
+    }
+    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+        func_001C9EE8((float *)(*(char **)(arg0 + 0xE0) + i * 0xA0), (float *)(arg0 + 0x50),
+                      *(char **)(arg0 + 0xE0) + i * 0xA0);
+    }
+    func_00107BE0();
+    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+        if (*(u16 *)(arg0 + 0xE8) & 1) {
+            if (*(u16 *)((i << 6) + (s32)(*(T1045E8 **)(arg0 + 0xE4))->tab[(*(T1045E8 **)(arg0 + 0xE4))->x101]
+                         + 4) == 0xFFFF) {
+                continue;
+            }
+            k = *(u16 *)((i << 6) + (s32)(*(T1045E8 **)(arg0 + 0xE4))->tab[(*(T1045E8 **)(arg0 + 0xE4))->x101]
+                         + 4);
+        } else {
+            k = i;
+        }
+        *(s32 *)(sp + 0xD4) = *(s32 *)(arg0 + 8) + k * 0x50;
+        func_001C9EE8((float *)0x70000000, (float *)D_001FF200, *(char **)(arg0 + 0xE0) + i * 0xA0);
+        q = *(char **)(arg0 + 0xE0) + i * 0xA0;
+        func_001C9EE8((float *)(sp + 0x40), (float *)D_001F5880, q);
+        func_001C9B38((void *)0x70000000);
+        func_001C9B50((void *)(sp + 0x40));
+        func_001C9B60(D_001F58C0);
+        m = *(char **)(sp + 0xD4);
+        o = (s32 *)D_002CEAC0;
+        *(s32 *)(sp + 0x88) = *(u16 *)(m + 0x38);
+        *(s32 *)(sp + 0x8C) = *(u16 *)(m + 0x40);
+        v = *(char **)(m + 0x3C);
+        for (n = *(s32 *)(sp + 0x88) / 3 - 1; n != -1; n--) {
+            func_001C9C58(o, o + 4, o + 8, v, v + 0x10, v + 0x20);
+            x = o[3];
+            if ((u32)o[2] > 0xFFFFFF || ((o[0] | o[1]) & 0xFFFF0000)) {
+                x |= 0x8000;
+            }
+            o[3] = x;
+            x = o[7];
+            if ((u32)o[6] > 0xFFFFFF || ((o[4] | o[5]) & 0xFFFF0000)) {
+                x |= 0x8000;
+            }
+            o[7] = x;
+            x = o[11];
+            if ((u32)o[10] > 0xFFFFFF || ((o[8] | o[9]) & 0xFFFF0000)) {
+                x |= 0x8000;
+            }
+            o[11] = x;
+            v += 0x30;
+            o += 12;
+        }
+        for (n = *(s32 *)(sp + 0x88) % 3 - 1; n != -1; n--) {
+            func_001C9B88(o, v);
+            if ((u32)o[2] > 0xFFFFFF || ((o[0] | o[1]) & 0xFFFF0000)) {
+                o[3] |= 0x8000;
+            }
+            o += 4;
+            v += 0x10;
+        }
+        v = *(char **)(*(char **)(sp + 0xD4) + 0x44);
+        o = (s32 *)D_002EEAC0;
+        n = *(s32 *)(sp + 0x8C) / 3 - 1;
+        for (; n != -1; n--) {
+            func_001C9E28(o, o + 4, o + 8, v, v + 0x10, v + 0x20, &c, &c, &c);
+            o += 12;
+            v += 0x30;
+        }
+        for (n = *(s32 *)(sp + 0x8C) % 3 - 1; n != -1; n--) {
+            func_001C9DB0(o, v, &c);
+            o += 4;
+            v += 0x10;
+        }
+        j = *(u16 *)(*(char **)(sp + 0xD4) + 0x30);
+        *(char **)(sp + 0xD8) = *(char **)(*(char **)(sp + 0xD4) + 0x34);
+        while (--j != -1) {
+            s = *(char **)(sp + 0xD8);
+            w = *(u16 *)s;
+            pk = D_0035B920[D_0035B898];
+            *(s32 *)(sp + 0x90) = w | 0x8000;
+            *(char **)(sp + 0xD0) = pk;
+            *(char **)(sp + 0xDC) = s + 0x20;
+            *(s32 *)(sp + 0x94) = (((*(u16 *)(s + 6) & 0x7FF) << 15) | 0x20004000) & 0xFFE7FFFF;
+            *(Tag16 *)pk = *(Tag16 *)(sp + 0x90);
+            *(char **)(sp + 0xD0) = pk + 0x10;
+            f = 0;
+            for (w = w - 1; w != -1; w--) {
+                o = (s32 *)(D_002CEAC0 + (*(u16 *)*(char **)(sp + 0xDC) << 4));
+                f = ((f << 1) & 7) | ((o[3] & 0x8000) >> 15);
+                *(Tag16 *)(*(char **)(sp + 0xD0) + 0x10) = *(Tag16 *)o;
+                if (f != 0) {
+                    *(s32 *)(*(char **)(sp + 0xD0) + 0x1C) |= 0x8000;
+                }
+                *(Tag16 *)*(char **)(sp + 0xD0) = *(Tag16 *)(D_002EEAC0 + (*(u16 *)(*(char **)(sp + 0xDC) + 2) << 4));
+                *(s32 *)(*(char **)(sp + 0xD0) + 0xC) = 0x80;
+                *(char **)(sp + 0xD0) += 0x20;
+                *(char **)(sp + 0xDC) += 0x20;
+            }
+            *(char **)(sp + 0xD8) = *(char **)(sp + 0xDC);
+            if (first) {
+                first = 0;
+                func_001CEC80(0, 0);
+            }
+            b = (s32)D_0035B920[D_0035B898];
+            k = (*(s32 *)(sp + 0xD0) - b) >> 4;
+            if (k != 0) {
+                func_00104478(b, k);
+                D_0035B898 = D_0035B898 == 0;
+                *(char **)(sp + 0xD0) = D_0035B920[D_0035B898];
+            }
+        }
+        k = (*(char **)(sp + 0xD0) - D_0035B920[D_0035B898]) >> 4;
+        if (k != 0) {
+            func_00104478((s32)D_0035B920[D_0035B898], k);
+            D_0035B898 = D_0035B898 == 0;
+            *(char **)(sp + 0xD0) = D_0035B920[D_0035B898];
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00104D48);
 
@@ -1197,7 +1372,6 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00107F50);
 
 typedef struct { f32 x[4]; } T1082A0;
 extern T1082A0 D_001FF330;
-extern s32 D_001FF200[];
 extern u32 D_01ADCBB0[];
 extern void func_0010C790(char *);
 
@@ -1280,9 +1454,6 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00108B40);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00108E00);
 
-extern s32 D_0035B898;
-extern char *D_0035B920[2];
-extern void func_00104478(s32 arg0, s32 arg1);
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } T109090; /* Unofficial: a 16-byte packet header */
 /* ER-339: by hand, as func_001091B8: a packet header built at scratchpad 0x70000090 and copied to the packet
    cursor at 0x700000E0, then two 32-byte records (arg1 vector, then the arg0 vector), sent with func_00104478. The
@@ -1326,8 +1497,6 @@ void func_00109090(s32 *arg0, s32 *arg1, s32 arg2) {
     }
 }
 
-extern void func_001C9B38(void *);
-extern void func_001C9B88(void *, void *);
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } T1091B8; /* Unofficial: a 16-byte packet header */
 
 /* ER-339: by hand: a packet header built at scratchpad 0x70000090 and copied to the packet cursor at 0x700000E0, then
@@ -1442,19 +1611,15 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010A530);
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } T10AAA0; /* Unofficial: a 16-byte packet header */
 
 extern s32 D_0035B824;
-extern const Vec4 D_00354140;
 extern const Vec4 D_00354170;
 extern float D_001F58F0[];
 extern s32 D_001F5910[][8];
 extern void func_001119B8(void);
 extern void func_0010DC60(void *, void *, void *);
-extern void func_0010CAF0(void *arg0, char *arg1, float *arg2);
 extern void func_0010CD98(void *arg0, s32 arg1, s32 arg2);
 extern void func_001CA048(float *, float *, float);
 extern void func_001C9FB8(void *, void *);
 extern void func_001C9B78(void *, void *);
-extern void func_001C9EE8(float *, float *, char *);
-extern void func_001C9C58(void *, void *, void *, void *, void *, void *);
 
 /* ER-314: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): one 6-instruction block in the
    packet loop (vertex from scratchpad and the colour vector into the packet). func_0010CAF0 (defined void below)
@@ -1700,7 +1865,39 @@ void func_0010C8C0(char *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010C970);
+typedef struct { char pad[0x80]; char *tab[32]; u8 x100; u8 x101; } T10C970; /* Unofficial */
+extern s32 D_001F5840[];
+/* ER-314 / ER-319's draft; ER-328 (recipes 2.93): the x101 table lookup written out twice (the test, then the
+   assignment), with no local for the table pointer or the value read: the second read survives to register
+   allocation (five block quantities, sorted by priority) and reload's cse turns it into the game's move (9 words
+   with locals). Names, types and offsets are Unconfirmed readings; T10C970 is an Unofficial name. */
+void func_0010C970(char *arg0) {
+    s32 i;
+    s32 n;
+    s32 w;
+    char *r;
+
+    w = *(u16 *)(arg0 + 6) * 0x60 + 0x10;
+    w = *(s32 *)(arg0 + 0x154) - w;
+    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+        if (*(u16 *)(arg0 + 0xE8) & 1) {
+            if (*(u16 *)((i << 6) + (s32)(*(T10C970 **)(arg0 + 0xE4))->tab[(*(T10C970 **)(arg0 + 0xE4))->x101]
+                         + 4) == 0xFFFF) {
+                continue;
+            }
+            n = *(u16 *)((i << 6) + (s32)(*(T10C970 **)(arg0 + 0xE4))->tab[(*(T10C970 **)(arg0 + 0xE4))->x101]
+                         + 4);
+        } else {
+            n = i;
+        }
+        r = (char *)(i * 0xA0 + *(s32 *)(arg0 + 0xE0));
+        if (*(u8 *)(r + 0x78)) {
+            *(s32 **)(*(char **)(*(char **)(arg0 + 0x13C) + n * 16) + w) = D_001F5840;
+        } else {
+            *(char **)(*(char **)(*(char **)(arg0 + 0x13C) + n * 16) + w) = r;
+        }
+    }
+}
 
 /* ER-339: by hand. Stores each 0xA0-byte record address (base at 0xE0) through the table at 0xF0, the part index
    remapped through the selected animation table when bit 0 of 0xE8 is set. Names, types and offsets are Unconfirmed readings. */
@@ -1802,9 +1999,7 @@ void func_0010CBF8(void *arg0) {
 }
 
 extern void func_001D75C8(void *, void *);
-extern s32 D_001F5880[];
 extern s32 func_001D74E0(s32, s32, f32);
-extern s32 D_001F58C0[];
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_0010CD98(void *arg0, s32 arg1, s32 arg2) {
@@ -3716,7 +3911,197 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00114450);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001144B8);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001145F8);
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } T1145F8; /* Unofficial: a 16-byte GIF tag / packet word */
+
+typedef struct { char pad[0x80]; char *x80[0x20]; u8 x100; u8 x101; } T1145F8E; /* Unofficial: arg0->xE4's record (a table at +0x80, its index at +0x101) */
+extern const Vec4 D_003541E0;
+extern void func_00107A60(char *);
+void func_0010CAF0(void *arg0, char *arg1, float *arg2);
+extern s32 func_0010D468(void *); /* INCLUDE_ASM; s32 as the caller saw it (its asm ends after func_001C9EE8, $v0 left as is): Unconfirmed */
+extern void *func_001E9B0C(void *, s32, s32);
+
+/* ER-314: VU0 macro inline asm in a C function, ruling 3.3 (recipes 2.74, 2.77): two blocks in the vertex loop
+   (load + transform + divide + ftoi4, then the stores), operands destination first, address arithmetic in C;
+   the scratchpad through a pointer local. v: ruling 3.18 (filled from D_003541E0, never read). func_0010CAF0 and
+   func_00104478 called through an int-returning cast, ruling 3.22 (same-file void callees). n doubles as the
+   flush count (func_00104478's second argument) and b (s32, func_00104478's first argument) as the u16 looked up
+   in arg0->xE4's table: Unconfirmed readings, as are names, types and offsets.
+   ER-328 (recipes 2.93): the x101 table lookup written out twice (the test, then the assignment), integer order,
+   no local for the table pointer: the block's registers then come out as the game's (1 word otherwise). */
+void func_001145F8(char *arg0) {
+    Vec4 v; /* ruling 3.18: filled, never read */
+    T1145F8 tag;
+    s32 i;
+    s32 n;
+    s32 k;
+    s32 j;
+    s32 c;
+    s32 f;
+    s32 x;
+    s32 *o;
+    char *m;
+    char *s;
+    char *q;
+    char *pk;
+    s32 b;
+    char *e;
+    s32 *sp = (s32 *)0x70000000;
+
+    v = D_003541E0;
+    func_001E9B0C(&tag, 0, 0x10);
+    tag.xC = 0x80;
+    func_0010D468(arg0);
+    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+        ((s32 (*)(void *, char *, float *))func_0010CAF0)(arg0, *(char **)(arg0 + 0xE0) + i * 0xA0, (float *)(*(char **)(arg0 + 0xE0) + i * 0xA0));
+    }
+    if (*(u16 *)(arg0 + 0xE8) & 1) {
+        for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+            func_00107A60(*(char **)(arg0 + 0xE0) + i * 0xA0);
+        }
+    }
+    sp[0x98 / 4] = 0x41;
+    sp[0x9C / 4] = 0;
+    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+        if (*(u16 *)(arg0 + 0xE8) & 1) {
+            if (*(u16 *)((i << 6) + (s32)(*(T1145F8E **)(arg0 + 0xE4))->x80[(*(T1145F8E **)(arg0 + 0xE4))->x101]
+                         + 4) == 0xFFFF) {
+                continue;
+            }
+            n = *(u16 *)((i << 6) + (s32)(*(T1145F8E **)(arg0 + 0xE4))->x80[(*(T1145F8E **)(arg0 + 0xE4))->x101]
+                         + 4);
+        } else {
+            n = i;
+        }
+        e = *(char **)(arg0 + 0xE0) + i * 0xA0;
+        *(char **)&sp[0xD4 / 4] = *(char **)(arg0 + 8) + n * 0x50;
+        o = (s32 *)D_002CEAC0;
+        func_001C9EE8((float *)0x70000000, (float *)(arg0 + 0x10), e);
+        func_001C9B38((void *)0x70000000);
+        sp[0x88 / 4] = *(u16 *)(*(char **)&sp[0xD4 / 4] + 0x38);
+        q = *(char **)(*(char **)&sp[0xD4 / 4] + 0x3C);
+        for (k = sp[0x88 / 4] / 3 - 1; k != -1; k--) {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%0)\n"
+                "lqc2 $vf17, 0x0(%1)\n"
+                "lqc2 $vf18, 0x0(%2)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vdiv Q, $vf0w, $vf16w\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "vnop\n"
+                "vmulq.xyzw $vf26, $vf16, Q\n"
+                "vdiv Q, $vf0w, $vf17w\n"
+                "vnop\n"
+                "vnop\n"
+                "vftoi4.xyzw $vf16, $vf26\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulq.xyzw $vf27, $vf17, Q\n"
+                "vdiv Q, $vf0w, $vf18w\n"
+                "vnop\n"
+                "vnop\n"
+                "vftoi4.xyzw $vf17, $vf27\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulq.xyzw $vf28, $vf18, Q\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vftoi4.xyzw $vf18, $vf28\n"
+                : : "r"(q), "r"(q + 0x10), "r"(q + 0x20));
+            __asm__ __volatile__(
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(o), "r"(o + 4), "r"(o + 8));
+            x = o[3];
+            if ((u32)o[2] > 0xFFFFFF || ((o[0] | o[1]) & 0xFFFF0000)) {
+                x |= 0x8000;
+            }
+            o[3] = x;
+            x = o[7];
+            if ((u32)o[6] > 0xFFFFFF || ((o[4] | o[5]) & 0xFFFF0000)) {
+                x |= 0x8000;
+            }
+            o[7] = x;
+            x = o[11];
+            if ((u32)o[10] > 0xFFFFFF || ((o[8] | o[9]) & 0xFFFF0000)) {
+                x |= 0x8000;
+            }
+            o[11] = x;
+            q += 0x30;
+            o += 12;
+        }
+        for (k = sp[0x88 / 4] % 3 - 1; k != -1; k--) {
+            func_001C9B88(o, q);
+            x = o[3];
+            if ((u32)o[2] > 0xFFFFFF || ((o[0] | o[1]) & 0xFFFF0000)) {
+                x |= 0x8000;
+            }
+            o[3] = x;
+            q += 0x10;
+            o += 4;
+        }
+        c = *(u16 *)(*(char **)&sp[0xD4 / 4] + 0x30);
+        *(char **)&sp[0xD8 / 4] = *(char **)(*(char **)&sp[0xD4 / 4] + 0x34);
+        while (--c != -1) {
+            s = *(char **)&sp[0xD8 / 4];
+            j = *(u16 *)s;
+            pk = D_0035B920[D_0035B898];
+            sp[0x90 / 4] = j | 0x8000;
+            *(char **)&sp[0xDC / 4] = s + 0x20;
+            *(char **)&sp[0xE0 / 4] = pk;
+            sp[0x94 / 4] = ((*(u16 *)(s + 6) & 0x7FF) << 15 | 0x20004000) & 0xFFE7FFFF;
+            *(T1145F8 *)pk = *(T1145F8 *)&sp[0x90 / 4];
+            *(char **)&sp[0xE0 / 4] = pk + 0x10;
+            f = 0;
+            for (j = j - 1; j != -1; j--) {
+                o = (s32 *)&((T1145F8 *)D_002CEAC0)[**(u16 **)&sp[0xDC / 4]];
+                f = ((f << 1) & 7) | ((o[3] & 0x8000) >> 15);
+                *(T1145F8 *)(*(char **)&sp[0xE0 / 4] + 0x10) = *(T1145F8 *)o;
+                m = *(char **)&sp[0xE0 / 4];
+                *(s32 *)(m + 0x18) += 0x2000;
+                if (f != 0) {
+                    *(s32 *)(m + 0x1C) |= 0x8000;
+                }
+                *(T1145F8 *)*(char **)&sp[0xE0 / 4] = tag;
+                *(char **)&sp[0xDC / 4] += 0x20;
+                *(char **)&sp[0xE0 / 4] += 0x20;
+            }
+            b = (s32)D_0035B920[D_0035B898];
+            *(char **)&sp[0xD8 / 4] = *(char **)&sp[0xDC / 4];
+            n = (sp[0xE0 / 4] - b) >> 4;
+            if (n != 0) {
+                ((s32 (*)(s32, s32))func_00104478)(b, n);
+                D_0035B898 = D_0035B898 == 0;
+                *(char **)&sp[0xE0 / 4] = D_0035B920[D_0035B898];
+            }
+        }
+        n = (*(char **)&sp[0xE0 / 4] - D_0035B920[D_0035B898]) >> 4;
+        if (n != 0) {
+            ((s32 (*)(s32, s32))func_00104478)((s32)D_0035B920[D_0035B898], n);
+            D_0035B898 = D_0035B898 == 0;
+            *(char **)&sp[0xE0 / 4] = D_0035B920[D_0035B898];
+        }
+    }
+}
 
 void func_00114C90(void) {
 }
@@ -3831,7 +4216,6 @@ void func_00115700(void *arg0, void *arg1, void *arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115800);
 
-extern void *func_001E9B0C(void *, s32, s32);
 
 /* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
 void func_00115968(void *arg0, void *arg1, void *arg2) {
@@ -6253,11 +6637,8 @@ void func_001298F8(void) {
 
 extern s32 D_01ADE260[];
 extern f32 D_01ADE2E0[];
-extern void func_0010CBF8(void *);
-void func_0010CAF0(void *arg0, char *arg1, float *arg2);
 extern s32 func_001132B0(void *);
 extern void func_0010D8F8(void *, f32 *, f32 *, f32 *);
-extern void func_00107A60(char *);
 extern void func_001082A0(s32, f32 *, f32 *, void *);
 
 /* ER-240's draft (2 words without type-based aliasing), placed by ER-264 under ruling 3.25 (recipes 2.64); names,
@@ -6862,7 +7243,33 @@ s32 func_0012B930(char *arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, f32 fparg0
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012BA30);
+/* ER-328 (recipes 2.93), by hand from the asm: 1 unless the record's xE8 bit 0 is set; then 0 when byte arg1 of the
+   0x148 table is not arg2, or when a 0xA0-byte record with the arg1 bit, x88 == 0 and x89 == arg2 has its x8C count
+   below the arg2 table entry's xC. Names, types and offsets are Unconfirmed readings. */
+s32 func_0012BA30(void *arg0, s32 arg1, s32 arg2) {
+    s32 i;
+    s32 mask;
+    char *r;
+    char **t;
+
+    if (!(*(u16 *)((char *)arg0 + 0xE8) & 1)) {
+        return 1;
+    }
+    if (*(u8 *)((char *)arg0 + arg1 + 0x148) != arg2) {
+        return 0;
+    }
+    mask = (0x10000 << arg1) >> 16;
+    t = *(char ***)((char *)arg0 + 0xE4);
+    r = *(char **)((char *)arg0 + 0xE0);
+    for (i = 0; i < *(u16 *)((char *)arg0 + 4); i++, r += 0xA0) {
+        if ((*(u8 *)(r + 0x8A) & mask) && *(u8 *)(r + 0x88) == 0 && *(u8 *)(r + 0x89) == arg2) {
+            if (*(u16 *)(r + 0x8C) < *(u32 *)(t[arg2] + 0xC)) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
 
 /* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
 s32 func_0012BAE0(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
