@@ -3476,7 +3476,7 @@
     {
       "code": "ER-354",
       "title": "Dip survey: where the port falls below 60 FPS and why (ER-347 f1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
