@@ -3206,7 +3206,7 @@
     {
       "code": "ER-324",
       "title": "HF raster occupancy / list walk (ER-305 f2)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "the recomp build slot",
