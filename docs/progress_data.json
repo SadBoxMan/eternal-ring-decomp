@@ -3511,7 +3511,7 @@
     },
     {
       "code": "ER-358",
-      "title": "Hardware's default arithmetic should be HF (ER-354 fb)",
+      "title": "Hardware as the default renderer, HF default arithmetic (ER-354 fb, widened)",
       "status": "Queued",
       "track": "recomp",
       "model": "Opus, medium",
