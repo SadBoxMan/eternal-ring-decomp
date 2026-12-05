@@ -24121,4 +24121,109 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C8EE0);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C92D0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C9680);
+extern s8 D_0034D1B8[4][4];
+
+/* ER-367: from ER-284's hand draft (ER-334): the four 4 x 4 byte-matrix rotations, the two step blocks, then four
+   RGBAQ words written as func_00110CB0 / func_001BF418 write them, (s64) float casts (ruling 3.32, recipes 2.86).
+   Each flag test reads D_0035B830 itself (the first load then serves the next three tests from a register, as the
+   game); the 1 << 32 constant in a local set after the four rotation blocks (set at the top it moves the prologue's
+   %hi loads); the alpha as a u64 literal. Names, types and offsets are Unconfirmed readings. */
+void func_001C9680(void) {
+    s8 tmp[4];
+    s32 i;
+    s32 j;
+    s8 c;
+    char *p;
+    s64 c17;
+
+    p = (char *)D_0035B8F0 + 0x80;
+    if ((D_0035B830 & 0x10) && (D_0035B834 & 0x10)) {
+        for (i = 0; i < 4; i++) {
+            tmp[i] = D_0034D1B8[0][i];
+        }
+        for (i = 0; i < 3; i++) {
+            for (j = 0; j < 4; j++) {
+                D_0034D1B8[i][j] = D_0034D1B8[i + 1][j];
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            D_0034D1B8[3][i] = tmp[i];
+        }
+    }
+    if ((D_0035B830 & 0x40) && (D_0035B834 & 0x40)) {
+        for (i = 0; i < 4; i++) {
+            tmp[i] = D_0034D1B8[3][i];
+        }
+        for (i = 3; i > 0; i--) {
+            for (j = 0; j < 4; j++) {
+                D_0034D1B8[i][j] = D_0034D1B8[i - 1][j];
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            D_0034D1B8[0][i] = tmp[i];
+        }
+    }
+    if ((D_0035B830 & 0x20) && (D_0035B834 & 0x20)) {
+        for (i = 0; i < 4; i++) {
+            c = D_0034D1B8[i][3];
+            for (j = 3; j > 0; j--) {
+                D_0034D1B8[i][j] = D_0034D1B8[i][j - 1];
+            }
+            D_0034D1B8[i][0] = c;
+        }
+    }
+    if ((D_0035B830 & 0x80) && (D_0035B834 & 0x80)) {
+        for (i = 0; i < 4; i++) {
+            c = D_0034D1B8[i][0];
+            for (j = 0; j < 3; j++) {
+                D_0034D1B8[i][j] = D_0034D1B8[i][j + 1];
+            }
+            D_0034D1B8[i][3] = c;
+        }
+    }
+    c17 = (s64)0x8000 << 17;
+    if (D_0035B830 & 0x1000) {
+        if (D_0034D1B8[0][0]) {
+            *(f32 *)(p + 0x48) += 0.1f;
+        }
+        if (D_0034D1B8[0][1]) {
+            *(f32 *)(p + 0x4C) += 100.0f;
+        }
+        if (D_0034D1B8[1][0]) {
+            *(s32 *)(p + 0x50) += 1;
+        }
+        if (D_0034D1B8[1][1]) {
+            *(s32 *)(p + 0x54) += 1;
+        }
+        if (D_0034D1B8[1][2]) {
+            *(s32 *)(p + 0x58) += 1;
+        }
+        if ((D_0035B834 & 0x1000) && D_0034D1B8[2][0]) {
+            *(u8 *)(p + 0xA2) += 1;
+        }
+    }
+    if (D_0035B830 & 0x4000) {
+        if (D_0034D1B8[0][0]) {
+            *(f32 *)(p + 0x48) -= 0.1f;
+        }
+        if (D_0034D1B8[0][1]) {
+            *(f32 *)(p + 0x4C) -= 100.0f;
+        }
+        if (D_0034D1B8[1][0]) {
+            *(s32 *)(p + 0x50) -= 1;
+        }
+        if (D_0034D1B8[1][1]) {
+            *(s32 *)(p + 0x54) -= 1;
+        }
+        if (D_0034D1B8[1][2]) {
+            *(s32 *)(p + 0x58) -= 1;
+        }
+        if ((D_0035B834 & 0x4000) && D_0034D1B8[2][0]) {
+            *(u8 *)(p + 0xA2) -= 1;
+        }
+    }
+    D_00202C00[0] = ((s64)(f32)*(s32 *)(p + 0x50) | c17) | (((s64)(f32)*(s32 *)(p + 0x58) << 16) | ((s64)(f32)*(s32 *)(p + 0x54) << 8)) | ((u64)0x80 << 24);
+    D_00202C00[30] = ((s64)(f32)*(s32 *)(p + 0x50) | c17) | (((s64)(f32)*(s32 *)(p + 0x58) << 16) | ((s64)(f32)*(s32 *)(p + 0x54) << 8)) | ((u64)0x80 << 24);
+    D_00202E30[0] = ((s64)(f32)*(s32 *)(p + 0x50) | c17) | (((s64)(f32)*(s32 *)(p + 0x58) << 16) | ((s64)(f32)*(s32 *)(p + 0x54) << 8)) | ((u64)0x80 << 24);
+    D_00202E30[30] = ((s64)(f32)*(s32 *)(p + 0x50) | c17) | (((s64)(f32)*(s32 *)(p + 0x58) << 16) | ((s64)(f32)*(s32 *)(p + 0x54) << 8)) | ((u64)0x80 << 24);
+}
