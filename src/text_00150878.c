@@ -8560,7 +8560,128 @@ void func_0016AE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) { }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016AFB8);
+extern s32 D_0035C51C;
+
+/* ER-132: stack records passed to the sprite routines (Unofficial names: colour, two corners, four corners, UV).
+   Moved up from func_00178C60 by ER-336 for func_0016AFB8. */
+typedef struct { s32 r, g, b, a; } ER132Rgba;
+typedef struct { s32 x, y, z, w; } ER132Vtx;
+typedef struct { f32 u0, v0, u1, v1; } ER132Uv;
+extern void func_0017B000(ER132Rgba *, ER132Vtx *, u64, ER132Uv *, s32);
+
+/* ER-312 / ER-333 / ER-336 (recipes 2.95): func_00178C60's separate typed stack records per call (two corners, four
+   corners, colour, UV); x / y / r / l / tp / bt each the last use of arg0 / arg1 where the game schedules them (the
+   scheduler's register weight); the alpha's triangle wave in its own local, the 32-frame counter read twice
+   (D_0035C51C - D_0035C51C / 32 * 32) and D_01ADE810 through a pointer local. Names, types and offsets are
+   Unconfirmed readings. */
+void func_0016AFB8(s32 arg0, s32 arg1, s32 arg2) {
+    ER132Vtx v[2];
+    ER132Vtx q[4];
+    ER132Rgba col;
+    ER132Uv uv;
+    s32 cx[4];
+    s32 cy[4];
+    f32 t;
+    f32 a;
+    f32 a1;
+    f32 a2;
+    f32 a3;
+    s32 x;
+    s32 y;
+    s32 l;
+    s32 r;
+    s32 tp;
+    s32 bt;
+    s32 n;
+    s32 k;
+    char *g;
+
+    t = (f32)(D_0035C51C % 8) * 6.283185f * 0.125f;
+    a = 5.497787f - t;
+    cx[0] = func_001E3EC8(a) * 22.627417f;
+    cy[0] = func_001E3DE0(a) * 11.313708f;
+    a1 = 3.9269905f - t;
+    cx[1] = func_001E3EC8(a1) * 22.627417f;
+    cy[1] = func_001E3DE0(a1) * 11.313708f;
+    a2 = 0.7853981f - t;
+    cx[2] = func_001E3EC8(a2) * 22.627417f;
+    cy[2] = func_001E3DE0(a2) * 11.313708f;
+    a3 = 2.3561945f - t;
+    cx[3] = func_001E3EC8(a3) * 22.627417f;
+    cy[3] = func_001E3DE0(a3) * 11.313708f;
+    D_0035C51C += 1;
+    v[0].w = 0;
+    v[0].z = 0;
+    v[1].w = 0;
+    v[1].z = 0;
+    q[1].w = 0;
+    q[1].z = 0;
+    q[0].w = 0;
+    q[0].z = 0;
+    q[3].w = 0;
+    q[3].z = 0;
+    q[2].w = 0;
+    q[2].z = 0;
+    if (arg2 == 1) {
+        q[3].z = 0x124F800;
+        q[2].z = 0x124F800;
+        q[1].z = 0x124F800;
+        q[0].z = 0x124F800;
+        v[1].z = 0x124F800;
+        v[0].z = 0x124F800;
+    }
+    r = arg0 + 0x6FC;
+    bt = arg1 + 0x7BC;
+    l = arg0 + 0x6B0;
+    tp = arg1 + 0x7AC;
+    func_00110748(0, 1, 0, 1, 0, 1);
+    x = arg0 + 0x6D8;
+    col.b = 0x80;
+    col.g = 0x80;
+    col.r = 0x80;
+    y = arg1 + 0x7A4;
+    col.a = 0x80;
+    func_00166410(0x31, 0, 0);
+    uv.u0 = 0.001f;
+    uv.u1 = 0.999f;
+    q[0].x = (x + cx[0]) * 0x10;
+    q[0].y = (y + cy[0]) * 0x10;
+    uv.v0 = 0.001f;
+    uv.v1 = 0.999f;
+    q[1].x = (x + cx[1]) * 0x10;
+    q[1].y = (y + cy[1]) * 0x10;
+    q[2].x = (x + cx[2]) * 0x10;
+    q[2].y = (y + cy[2]) * 0x10;
+    q[3].x = (x + cx[3]) * 0x10;
+    q[3].y = (y + cy[3]) * 0x10;
+    func_0017B000(&col, q, 0x4007880555306640LL, &uv, 0x200000);
+    /* ruling 3.16: the DMA channel 2 (GIF) CHCR and GIF_STAT busy-wait, as func_00178C60 */
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+    n = D_0035C51C - D_0035C51C / 32 * 32;
+    if (n < 0x10) {
+        k = n;
+    } else {
+        k = 0x20 - n;
+    }
+    g = D_01ADE810;
+    k = k * 4 + 0x40;
+    col.a = k;
+    col.r = col.g = col.b = (*(s32 *)(g + 8) % 2) * 0x30 + 0x70;
+    func_00166410(0x33, 0, 0);
+    uv.u0 = 0.001f;
+    uv.v0 = 0.001f;
+    uv.u1 = 0.999f;
+    uv.v1 = 0.5f;
+    v[0].x = l * 0x10;
+    v[0].y = tp * 0x10;
+    v[1].x = r * 0x10;
+    v[1].y = bt * 0x10;
+    func_00178700(&col, v, 0x4007880599306640LL, &uv, 0x306B4000, 1);
+    /* ruling 3.16: the DMA channel 2 (GIF) CHCR and GIF_STAT busy-wait, as func_00178C60 */
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+}
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; q = arg0 / 4 and the offset in a local;
    the stack stores in the game's order. Names, types and offsets are Unconfirmed readings. */
@@ -9919,15 +10040,12 @@ extern s32 func_001E6FA0(s64, s32);
 extern void func_001BCCF8(s32);
 extern void func_001BCD30(s32);
 
-/* ER-132: stack records passed to the sprite routines (Unofficial names: colour, two corners, four corners, UV). */
-typedef struct { s32 r, g, b, a; } ER132Rgba;
-typedef struct { s32 x, y, z, w; } ER132Vtx;
-typedef struct { f32 u0, v0, u1, v1; } ER132Uv;
+/* ER-132: the stack record types ER132Rgba / ER132Vtx / ER132Uv and func_0017B000's prototype are above
+   func_0016AFB8 (moved by ER-336). */
 /* ER-284: the 32-frame triangle wave of the full gauge's colour, written out three times in the game's code
    (Unofficial name; an Unconfirmed reading of the source as a macro). The externs follow it so that splat's
    order check, which reads `NAME(args) ... {` as a definition, meets a `;` first. */
 #define ER284_TRI(x) (((x) < 0x10) ? (x) * 2 : (0x20 - (x)) * 2)
-extern void func_0017B000(ER132Rgba *, ER132Vtx *, u64, ER132Uv *, s32);
 extern void func_00179A78(f32 *, s32);
 
 /* ER-132: by hand from the asm (the m2c draft lost the record stores). ER-284 (recipes 2.93): each bar's length in a
