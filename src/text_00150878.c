@@ -6589,7 +6589,71 @@ void func_00163790(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00163840);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00163A58);
+extern void func_00164960(void);
+extern void func_001649C0(void);
+extern void func_00164C50(void);
+extern s32 func_001CB808();
+extern s32 func_001CD468(s32);
+extern s32 func_001CD570(u32);
+extern s32 func_001CDC08();
+
+/* ER-367: from ER-342's best draft (ER-355's rescore), rebuilt against today's file; func_001649C0 (void, defined
+   later in this file) called as returning int, ruling 3.22 (5 words without); the -1 of the second clear loop in its
+   own local, set before the loop (as a constant it is hoisted after the loop counter: 2 words). Names, types and
+   offsets are Unconfirmed readings. */
+void func_00163A58(void) {
+    s32 i;
+    s32 n;
+    s32 v;
+    s32 m;
+    s32 *p;
+    s32 *q;
+    u8 *a;
+
+    n = 0;
+    p = D_0035C4A8;
+    p += p[24];
+    func_001CD570(p[8]);
+    func_00164C50();
+    func_001CDC08();
+    func_001CB808(1, 0x1030, 0);
+    func_001CB808(1, 0x1030, 4);
+    func_001CB808(1, 0x1030, 5);
+    func_001CDC08();
+    for (i = 3; i >= 0; i--) {
+        q = D_0035C4A8;
+        q += i;
+        v = q[8];
+        if (v != -1) {
+            n += func_001CD468(v);
+        }
+    }
+    n += func_001CC9B0(((s32 *)D_0035C4A8)[4]);
+    n += func_001CC9B0(((s32 *)D_0035C4A8)[13]);
+    ((s32 (*)(void))func_001649C0)(); /* ruling 3.22 */
+    ((s32 *)D_0035C4A8)[24] = -1;
+    ((s32 *)D_0035C4A8)[26] = 0;
+    for (i = 3; i >= 0; i--) {
+        ((s32 *)D_0035C4A8)[i + 4] = 0;
+    }
+    m = -1;
+    for (i = 3; i >= 0; i--) {
+        ((s32 *)D_0035C4A8)[i + 8] = m;
+    }
+    for (i = 3; i >= 0; i--) {
+        ((s32 *)D_0035C4A8)[i] = 0;
+    }
+    ((s32 *)D_0035C4A8)[25] = 0;
+    ((s32 *)D_0035C4A8)[27] = 0;
+    if (n != 0) {
+        a = (u8 *)D_001FF890;
+        a[0x166] = 1;
+    }
+    func_001D03E0(0);
+    func_001CEBE8(0);
+    func_00164960();
+    func_001CEBE8(0);
+}
 
 extern s32 func_001CC9B0(u32);
 extern void func_001649C0(void);
