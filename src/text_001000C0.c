@@ -9966,7 +9966,81 @@ void func_001318D8(char *arg0, char *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00131930);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00131D40);
+extern s32 (*D_0032F550[])();
+
+/* ER-339: by hand; ER-351: D_0032F550 holds func_00132020 and func_00132060, both defined s32 above; declared so,
+   with no prototype, the call sets $v0 and local-alloc gives the table base the game's $v0 (as void: 3 words; recipes
+   2.94). The call passes two arguments as the game's code does (both entries read one). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00131D40(char *arg0) {
+    void *fn;
+    void (*cb)(char *, void *);
+    void (*cb2)(char *, void *);
+
+    if (*(u16 *)(arg0 + 0x7A) != 0) {
+        if (*(u16 *)(arg0 + 0x7A) != 0xFFFF) {
+            (*(u16 *)(arg0 + 0x7A))--;
+        }
+        if (*(u16 *)(arg0 + 0x7A) != 0) {
+            return;
+        }
+        *(u8 *)(arg0 + 0x61) = 1;
+    }
+    if (*(s16 *)(arg0 + 0x10E) > 0) {
+        return;
+    }
+    if (*(s16 *)(arg0 + 0x64) <= 0 && !(*(u8 *)(arg0 + 0x5A) & 0x40)) {
+        *(u8 *)(arg0 + 0x5A) |= 0x40;
+        *(u64 *)(arg0 + 0x70) |= 0x2000000000000;
+        fn = *(void **)(arg0 + 0xCC);
+        func_00131000(arg0, fn);
+    } else if ((*(u8 *)(arg0 + 0x60) | *(u8 *)(arg0 + 0x61)) != 0 &&
+               (*(u64 *)(arg0 + 0x70) & 0x6000000000000) == 0x4000000000000) {
+        if (*(s16 *)(arg0 + 0x7E) != 0 || func_00131688((void **)arg0, *(s16 *)(arg0 + 0x66)) != 0) {
+            if (*(u8 *)(arg0 + 0x60) != 0) {
+                fn = *(void **)(arg0 + 0xC4);
+            } else {
+                fn = *(void **)(arg0 + 0xC8);
+            }
+            if (fn != NULL) {
+                func_00131000(arg0, fn);
+            }
+        } else {
+            cb2 = *(void (**)(char *, void *))(arg0 + 0xF8);
+            if (cb2 != NULL) {
+                cb2(arg0, *(void **)arg0);
+            }
+        }
+    }
+    (*(u16 *)(arg0 + 0x6C))++;
+    if (*(s16 *)(arg0 + 0x108) != 0) {
+        *(char **)(arg0 + 0x130) = arg0 + 0x110;
+        *(char **)(arg0 + 0x134) = arg0 + 0x120;
+    }
+    D_0032F550[*(u8 *)(arg0 + 0x5B)](arg0, *(void **)arg0);
+    while (3.14159274f < *(f32 *)(*(char **)arg0 + 0xA0)) {
+        *(f32 *)(*(char **)arg0 + 0xA0) -= 6.28318548f;
+    }
+    cb = *(void (**)(char *, void *))(arg0 + 0xC0);
+    while (*(f32 *)(*(char **)arg0 + 0xA0) < -3.14159274f) {
+        *(f32 *)(*(char **)arg0 + 0xA0) += 6.28318548f;
+    }
+    while (3.14159274f < *(f32 *)(*(char **)arg0 + 0xA4)) {
+        *(f32 *)(*(char **)arg0 + 0xA4) -= 6.28318548f;
+    }
+    while (*(f32 *)(*(char **)arg0 + 0xA4) < -3.14159274f) {
+        *(f32 *)(*(char **)arg0 + 0xA4) += 6.28318548f;
+    }
+    while (3.14159274f < *(f32 *)(*(char **)arg0 + 0xA8)) {
+        *(f32 *)(*(char **)arg0 + 0xA8) -= 6.28318548f;
+    }
+    while (*(f32 *)(*(char **)arg0 + 0xA8) < -3.14159274f) {
+        *(f32 *)(*(char **)arg0 + 0xA8) += 6.28318548f;
+    }
+    if (cb != NULL) {
+        cb(arg0, *(void **)arg0);
+    }
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 s32 func_00132020(void *arg0) {
