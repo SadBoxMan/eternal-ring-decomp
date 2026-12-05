@@ -3593,7 +3593,7 @@
     {
       "code": "ER-367",
       "title": "func_001589C0 + func_00163A58 in text_00150878 (ER-336 f2, f4)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
