@@ -3580,6 +3580,24 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "Filed by DISP-10, Sat 5 Dec 2026; reads only."
+    },
+    {
+      "code": "ER-366",
+      "title": "Fable: ER-336's text_00150878 survivors (ER-336 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Fable, high",
+      "waits_on": "Thursday 10 Dec Fable batch",
+      "notes": "Filed by DISP-10, Sat 5 Dec 2026."
+    },
+    {
+      "code": "ER-367",
+      "title": "func_001589C0 + func_00163A58 in text_00150878 (ER-336 f2, f4)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Filed by DISP-10, Sat 5 Dec 2026."
     }
   ]
 }
