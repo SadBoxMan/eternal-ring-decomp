@@ -95,7 +95,7 @@ typedef struct {
     u16 x28C;
 } T100C30;
 #define F890 ((T100C30 *)D_001FF890)
-/* ER-339: by hand; ER-351: D_0035B8F0 read as a pointer to u16 counts (as a char * the load may not alias the
+/* ER-339: by hand; ER-351: D_0035B8F0 read as a pointer to u16 counts (as a char * the load is scheduled above the
    halfword stores and is scheduled above them), x20E cleared before x28C (recipes 2.94). G390 x194-x1A0 split out
    of its padding. Names, types and offsets are Unconfirmed readings. */
 void func_00100C30(void) {
@@ -6535,7 +6535,18 @@ void func_00127658(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001276B0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00127840);
+typedef struct { s32 a, b, c, d; } T127840;
+/* ER-339 / ER-351: by hand. The base is kept in a copy and p stepped to the 16-byte records at +0x10, which gives
+   the game's daddu copy (recipes 2.94). Names, types and offsets are Unconfirmed readings. */
+void func_00127840(s32 arg0) {
+    char *p;
+    char *q;
+
+    p = *(char **)((char *)D_0035B848 + 0x1C);
+    q = p;
+    p += 0x10;
+    func_00111780((s32 *)(q + ((T127840 *)p)[arg0 - 1].a));
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00127868);
 
