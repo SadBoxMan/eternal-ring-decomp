@@ -3503,11 +3503,11 @@
     {
       "code": "ER-357",
       "title": "Game-thread profile at the Hardware dip spots (ER-354 fa)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Filed by DISP-09, Fri 4 Dec 2026."
+      "notes": "Done Sat 5 Dec 2026 (Recomp 600e075, spike 50): Hardware dips = the game thread's own work (busy 17-26 ms/frame at the dips; StoreImage readback 0.3-2.2 ms, ring waits 0). Split: VU1 generated code ~40%, XGKICK path 16-23% (byte-by-byte copy, 64 KiB clear per MSCAL), VIF1 ~10%, EE+IOP 20-30% in the cave; beach also GS-host bound (25 ms). ER-273 re-scoped -1.5..-3.0 ms, ER-254 -0.8..-2.5, VIF1 card -0.7..-1.5 (Unconfirmed)."
     },
     {
       "code": "ER-358",
