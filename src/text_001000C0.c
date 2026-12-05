@@ -4346,7 +4346,77 @@ s32 func_001163F8(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00116450);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00117418);
+/* ER-339: by hand; ER-351: the record's first word read as a `u16 *` (the counts it points to), after the 0x48
+   word: as a `char *` it may alias the `char *` stores and outranks it in the scheduler (recipes 2.94).
+   Names, types and offsets are Unconfirmed readings. */
+extern s32 func_00118FF8(s32);
+extern void func_001BCDA0(s32);
+extern s32 D_00202950[];
+extern char *D_0035B8AC;
+extern char *D_0035B8B8;
+extern s32 D_0035B8C0;
+
+void func_00117418(void) {
+    char *p;
+    char *r;
+    s32 k, n, h, j, rv;
+    char *x;
+    char *a, *b, *c, *e, *g;
+
+    rv = func_00118FF8(*(s32 *)((char *)D_0035B848 + 8));
+    a = *(char **)((char *)D_0035B848 + 0x30);
+    b = *(char **)((char *)D_0035B848 + 0x34);
+    c = *(char **)((char *)D_0035B848 + 0x38);
+    e = *(char **)((char *)D_0035B848 + 0x3C);
+    g = *(char **)((char *)D_0035B848 + 0x40);
+    h = *(s32 *)((char *)D_0035B848 + 0x48);
+    x = (char *)*(u16 **)((char *)D_0035B848 + 0);
+    k = *(s32 *)((char *)D_0035B848 + 0x14);
+    *(s32 *)((char *)D_0035B848 + 8) = rv;
+    D_0035B8F0 = x;
+    D_0035B8A0 = a;
+    D_0035B8A4 = b;
+    D_0035B8A8 = c;
+    D_0035B8AC = e;
+    D_0035B8B8 = g;
+    D_0035B8C0 = h;
+    func_001BCDA0(k);
+    func_001C9B18(D_001FF340, D_00202950);
+    func_001C9B18(D_001FF340 + 4, D_00202950 + 4);
+    D_001FF390.xEC = D_001FF390.xE4 = D_001FF340[1] + D_001FF390.xE0;
+    p = D_0035B8A0;
+    n = *(u16 *)D_0035B8F0;
+    for (j = 0; j < n; j++, p += 0x180) {
+        *(s32 *)(p + 0x138) = (s32)(D_0035B8B8 + j * 0x180);
+    }
+    p = D_0035B8A4;
+    n = *(u16 *)(D_0035B8F0 + 2);
+    for (j = 0; j < n; j++, p += 0x180) {
+        if (*(u8 *)(*(char **)(p + 0xFC) + 0x6F) != 0) {
+            r = (char *)D_00206370 + *(u8 *)(*(char **)(p + 0xFC) + 0x6F) * 0x50;
+            if (*(u8 *)(r + 0x30) != 0) {
+                func_001C9B18(p + 0x90, r);
+                func_001C9B18(p + 0xA0, r + 0x10);
+            } else {
+                *(u8 *)(r + 0x30) = 1;
+            }
+        }
+    }
+    p = D_0035B8A8;
+    n = *(u16 *)(D_0035B8F0 + 4);
+    for (j = 0; j < n; j++, p += 0x180) {
+        *(s32 *)(p + 0x138) = D_0035B8C0 + j * 0x180;
+        if (*(u8 *)(*(char **)(p + 0xFC) + 0x6F) != 0) {
+            r = (char *)D_0020B370 + *(u8 *)(*(char **)(p + 0xFC) + 0x6F) * 0x50;
+            if (*(u8 *)(r + 0x30) != 0) {
+                func_001C9B18(p + 0x90, r);
+                func_001C9B18(p + 0xA0, r + 0x10);
+            } else {
+                *(u8 *)(r + 0x30) = 1;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00117630);
 
@@ -5620,7 +5690,6 @@ static inline float inline_001245A8(float d) {
     return d;
 }
 
-extern char *D_0035B8AC;
 extern const Vec4 D_00354380;
 extern int func_00123BA8(float *a0, float *a1, float r);
 extern void func_00123DF8(void *, void *, void *, float, float, float);
