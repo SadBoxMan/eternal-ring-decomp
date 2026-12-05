@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -3314,7 +3314,7 @@
     {
       "code": "ER-336",
       "title": "ER-333's close ones and reworks in text_00150878 (ER-333 f1, f2, f4)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "text_00150878 after the Fable batch",
@@ -3449,7 +3449,7 @@
     {
       "code": "ER-351",
       "title": "Near-miss round in text_001000C0 (ER-339 f1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
@@ -3485,7 +3485,7 @@
     {
       "code": "ER-355",
       "title": "Lever sweep over parked drafts with recipes 2.93's levers (ER-284 f1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
@@ -3503,7 +3503,7 @@
     {
       "code": "ER-357",
       "title": "Game-thread profile at the Hardware dip spots (ER-354 fa)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
