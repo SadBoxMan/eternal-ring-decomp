@@ -3254,6 +3254,56 @@ plain C. Readings (Unconfirmed): every name, type and offset; the lookup as a pe
 func_001045E8, not traced); the 2.81 twins func_00109738 / func_00109B88 and func_00120EF0
 were not touched.
 
+### 2.94 `text_001000C0`'s near misses: a table entry as an integer sum, a load's type as its scheduler rank, a function table's return type, a pointer stepped with a copy (ER-351, Sat 5 Dec 2026; Confirmed by `make regress`, 7 functions)
+
+Branch `er-351` (worktree `C:\rs\wt\er351`), commits `47e9bb4` (func_0012CC68, 156 bytes), `1603fe7` (func_0010C790 304,
+func_0012B5F8 180), `523fd41` (func_00117418, 536), `15bbea5` (func_00131D40, 732), `173d0e1` (func_00100C30, 464),
+`ea43102` (func_00127840, 36): **7 functions, 2,408 bytes**, all in `text_001000C0`, `make regress` PASS at each
+commit. Model: Opus 5.5, high; no helpers. Scratch (our C, scripts, dumps; outside git): `C:\rs\wt\er351_runs\`
+(`listed.md` the ledger with every best file and cause; `tools\` ER-284's stripped-home `sc.py`, `perm.py` a
+statement-order permuter over it, `place.py`, `dump.py`). Read in `C:\rs\toolchain\src-lf\ee\gcc` (`haifa-sched.c`
+`rank_for_schedule`, `local-alloc.c` `combine_regs`, `c-common.c` `c_get_alias_set`) and checked in `-da` /
+`-fsched-verbose-5` dumps (this cc1 spells the option with a hyphen, not `=`).
+
+| Lesson | Proved by |
+|---|---|
+| **A table entry read as an integer sum, base first, index shifted: `*(T *)((s32)base + (i << 2))`** gives the game's `addu $v0, base, shift`. `base[i]`, `base + i * 4`, `(s32)base + i * 4` and `(i << 2) + (s32)base` all give the shift first (1 word). The same in a sum of two terms: `(D_0035B824 << 4)` where `* 16` swapped an `addu` | func_0012B5F8, func_0010C790; func_0012A658 (5 to 4 words) |
+| **A load's type decides where the scheduler puts it among equal-priority loads.** `rank_for_schedule` breaks priority ties by the number of insns that depend on an insn, then by luid. In this gcc `c_get_alias_set` gives every pointer type its own alias set (char, unions, bitfields and whole-struct copies are set 0), so a `char *` load gains a dependence on every later `char *` store and is issued before loads of other types; the source order of the loads did not matter. Reading the record's first word as the `u16 *` it is (it points to the object counts) puts it after the 0x48 word as the game has it; D_0035B8F0 read as `(*(u16 **)&D_0035B8F0)[2]` does the same in func_00100C30 (then a 720-order permutation found x20E cleared before x28C) | func_00117418, func_00100C30 |
+| **A function table's return type is a call's return type** (2.93's call lever on an indirect call): D_0032F550 holds func_00132020 and func_00132060, both defined `s32`; declared `extern s32 (*D_0032F550[])();` the call sets `$v0` and local-alloc gives the table base the game's `$v0` (as `void`: 3 words). No prototype: the call passes two arguments as the game's code does, both entries read one | func_00131D40 |
+| **func_0012CC68 returns `f32`**: `arg0[1] = t = func_001E41B8(sp[0], sp[2]); arg0[2] = arg0[3] = 0.0f; return t;` (the game's `mov.s $f1, $f0` copy). As `void` 10 words, `return arg0[1];` 9, the assignments as separate statements 2. func_00151670's `extern f32 func_0012CC68(...)` in `text_00150878` now agrees with the definition (no longer a 3.19 use) | func_0012CC68 |
+| **A pointer stepped past a header, with the base kept in a copy: `q = p; p += 0x10; f(q + ((T *)p)[i - 1].a);`** loads into `$v0` and copies to `$a1` (the game's `daddu`); a separate `t = p + 0x10` or reading the pointer twice gives `addiu` from one register (7-8 words) | func_00127840 |
+| **local-alloc ties a result to its first operand only if that operand is a block-local quantity that dies there** (`combine_regs`: a pseudo with no quantity, i.e. live in another block or dying twice, is skipped and the second operand is tried). func_00122988's last sum ties to its second operand in the game; a variable shared with an earlier block gives that (last block MATCH) but moves the earlier block's registers (2 words): parked | func_00122988 (not placed) |
+| **sched1 moves register insns across calls**: in this gcc a call does not end a basic block, so a function with calls and no branches is one block, and a pseudo set from a call-saved register can be lifted to the top (func_0010DC60's `arg0 + 0x50` from insn 46 to 14 in the `.sched` dump), which changes global-alloc's live lengths and its s1 / s2 choice: parked | func_0010DC60 (not placed) |
+
+Rulings used: none of the narrow ones (no 3.13 / 3.16 / 3.18 / 3.22 in the placed code). No `asm`, no `volatile`, no
+dead code, no attribute. Declarations changed (each neutral for every placed function: regress PASS): G390's padding
+`pad180[0x28]` split into `pad180[0x14]`, `x194`, `x198`, `x19C`, `x1A0`, `pad1A4[4]` (layout unchanged); externs moved
+above the new functions instead of repeated: D_001F5840 (above func_0010C790), D_0035B8AC (func_00117418),
+D_001FF890, D_002488C0, D_0035B8F0 (func_00100C30); `extern s32 (*D_0032F550[])();` new (no earlier declaration).
+
+Readings (Unconfirmed): every name, type and offset of the placed C; func_0012CC68's `f32` return; D_0032F550 as a
+table of two-argument int functions (its entries are defined with one parameter); D_0035B8F0 / D_0035B848's word 0 as
+a pointer to u16 counts. Unofficial: `T100C30`, `F890`, `T127840`, the locals' names.
+
+**Parked** (best files and causes in `C:\rs\wt\er351_runs\listed.md`; for Thursday's Fable batch unless noted):
+
+| Function | Words | Cause |
+|---|---|---|
+| func_00111780 | 2 | sched2 luid tie: the game issues PSM's `dsrl` before TBW's but TBW's `andi` before PSM's; argument locals in all 120 orders, cast types and mask forms give one or the other |
+| func_00122988 | 4 (1 with `z*z + (x*x + y*y)`) | the last sum's tie (above) |
+| func_00126CA0 | 2 with func_00115800 as `s32` | needs the same-file asm func_00115800 (its code returns no value) seen as `s32`: ER-310's open question (ER-355 found the same flip); left: sched1 issues the 0.1f load after the first call's `$a1` load, so `$a2` precedes `$f12` at the first func_00115408 call (the second pair, same source, matches) |
+| func_0012A658 | 4 | sched1's preheader order: the hoisted `&D_00206370` is born before the D_0035B8A4 load, so global-alloc ranks it lower (`$t7` / `$t6` swapped); pointer locals 11-15 words |
+| func_00112E18 | 5 | the xE0 store (a `char *` field) is independent of the u16 load and fills its load delay; only an alias-set-0 access would keep it after the load |
+| func_00128EB8 (ER-334) | 7 | global-alloc: the constant 1 (`$s0`) and the loop counter (`$s2`) swapped in the last group (do / while / unsigned forms no change); also needs func_00104D48 (same-file asm, returns no value) as `s32` (ER-310) |
+| func_0010DC60 | 8 | sched1 across calls (above); also reads D_001FF350 through the file's `section(".data")` declaration (DISP-08's open question) |
+| func_00131930 | 8 | reload's stack-slot order for four spilled call arguments; pointer locals in 48 orders 14+ words; needs the file's extern third parameter as `s32` |
+| func_00132A08 | 9 | registers around the `sel` copy (the game keeps the shift in `$a1`, the copy in `$t0`); all 120 orders of the tail statements tried; needs the file's `extern void func_00132A08(void)` unprototyped (`()`), its one caller calls it with no arguments |
+| func_00129F78 (ER-334) | 26 | the tail: the row copies are whole-struct copies (alias set 0, barriers for the `s64` stores), and the game's order of stores around them gives 30 words; ER-339's best stays |
+
+Not verified: the dependents-count reading for func_00117418 / func_00100C30 was read in the `-fsched-verbose-5`
+dependence lists of func_00117418 (8 dependents for the `char *` loads against 3) and only confirmed by the result for
+func_00100C30; func_0010DC60's and func_0012A658's causes were read in the dumps and not turned into a MATCH.
+
 ### 2.96 Recipes 2.93's levers over the parked drafts: return-type flips where the first difference sits at a call, index loops, the division barrier (ER-355, Sat 5 Dec 2026; scratch only, nothing placed: every MATCH is in a file owned by another card)
 
 Branch `er-355` (worktree `C:\rs\wt\er355`, docs only). Model: Opus 5.5, medium; three helper batches (Opus, medium).
@@ -3419,7 +3469,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** | In a file that does not define the callee, an `extern` prototype with a return type other than the definition's, when the caller matches only with that type and does not use the value (func_001C4838 in `text_00150878`: `extern s32 func_00101238(...)`, whose definition in `text_001000C0` is a `void` word copy; the `int` return makes the call set `$v0`, which gives the game's `$v0` / `$v1` choice after it, 2.36 / 2.38). Read as the original source declaring the callee differently (or not at all: an implicit `int`). The definition keeps its own type. Precedent in placed code before the ruling: `text_00150878` declares the `void` func_00113238, func_0012E3B0, func_001321D8, func_001321E8 `s32` (neutral there). Each use carries a comment naming this ruling. **Not** covered: changing a definition's type, or a same-file declaration that contradicts the definition (func_00113238 for func_00119FE0 in `text_001000C0`, recipes 2.37: still open). Used so far: func_001C4838 (ER-164, 2.38); func_00101740 (ER-183, 2.42: `extern s32 func_001636A0(void)` in `text_001000C0`); func_00177098 (ER-312, 2.79: `extern s32 func_00104478(s32, s32)` in `text_00150878`); func_001C5188 (ER-322, 2.82: `extern s32 func_001014F8(void)` in `text_00150878`); func_00151670 (ER-285, 2.93: `extern f32 func_0012CC68(f32 *, void *, s32, void *)` in `text_00150878`; the callee, still asm in `text_001000C0`, leaves its last result in `$f0`; 4 words as void) |
+| **Accepted** | In a file that does not define the callee, an `extern` prototype with a return type other than the definition's, when the caller matches only with that type and does not use the value (func_001C4838 in `text_00150878`: `extern s32 func_00101238(...)`, whose definition in `text_001000C0` is a `void` word copy; the `int` return makes the call set `$v0`, which gives the game's `$v0` / `$v1` choice after it, 2.36 / 2.38). Read as the original source declaring the callee differently (or not at all: an implicit `int`). The definition keeps its own type. Precedent in placed code before the ruling: `text_00150878` declares the `void` func_00113238, func_0012E3B0, func_001321D8, func_001321E8 `s32` (neutral there). Each use carries a comment naming this ruling. **Not** covered: changing a definition's type, or a same-file declaration that contradicts the definition (func_00113238 for func_00119FE0 in `text_001000C0`, recipes 2.37: still open). Used so far: func_001C4838 (ER-164, 2.38); func_00101740 (ER-183, 2.42: `extern s32 func_001636A0(void)` in `text_001000C0`); func_00177098 (ER-312, 2.79: `extern s32 func_00104478(s32, s32)` in `text_00150878`); func_001C5188 (ER-322, 2.82: `extern s32 func_001014F8(void)` in `text_00150878`); func_00151670 (ER-285, 2.93: `extern f32 func_0012CC68(f32 *, void *, s32, void *)` in `text_00150878`; the callee, still asm in `text_001000C0`, leaves its last result in `$f0`; 4 words as void) (ER-351, 2.94: func_0012CC68 is now defined `f32`, so this extern agrees with the definition and is no longer a 3.19 use) |
 
 ### 3.20 ER-184: a bare `return;` in a non-void function (Mon 23 Nov 2026, about 19:15 Eastern, LuciDin in the ER-184 session)
 
