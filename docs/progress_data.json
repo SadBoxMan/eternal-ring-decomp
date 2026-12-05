@@ -3489,7 +3489,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Done Sat 5 Dec 2026 (14:54-15:35 ET), branch er-355, docs only, recipes 2.96. 17 scratch MATCHes from the three levers, none placeable here (all in text_001000C0 / text_00150878, owned by ER-351 / ER-336): follow-ups ER-355 f1 / f2. No metric change (nothing placed)."
+      "notes": "Done Sat 5 Dec 2026 (14:54-15:20 ET), branch er-355, docs only, recipes 2.96. 17 scratch MATCHes from the three levers, none placeable here (all in text_001000C0 / text_00150878, owned by ER-351 / ER-336): follow-ups ER-355 f1 / f2. No metric change (nothing placed)."
     },
     {
       "code": "ER-356",
