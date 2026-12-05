@@ -7720,7 +7720,18 @@ void func_0012CBF8(void *arg0, void *arg1, s32 arg2, void *arg3) {
     func_001C9F60(arg0, r, v);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012CC68);
+/* ER-351: by hand. Returns its last func_001E41B8 result (the value it stores at arg0[1]); func_00151670
+   (text_00150878) declares it f32 so (recipes 2.93). Names and types Unconfirmed. */
+f32 func_0012CC68(f32 *arg0, void *arg1, s32 arg2, void *arg3) {
+    f32 sp[4];
+    f32 t;
+
+    func_0012CBF8(sp, arg1, arg2, arg3);
+    arg0[0] = func_001E41B8(-sp[1], sqrtf(sp[0] * sp[0] + sp[2] * sp[2]));
+    arg0[1] = t = func_001E41B8(sp[0], sp[2]);
+    arg0[2] = arg0[3] = 0.0f;
+    return t;
+}
 
 
 /* ER-035. Builds two matrices for entry idx of a0 (func_0012CAD8, func_0012EAF8), takes the heading of a2 seen
