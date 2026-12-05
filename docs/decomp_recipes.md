@@ -3254,6 +3254,41 @@ plain C. Readings (Unconfirmed): every name, type and offset; the lookup as a pe
 func_001045E8, not traced); the 2.81 twins func_00109738 / func_00109B88 and func_00120EF0
 were not touched.
 
+### 2.96 Recipes 2.93's levers over the parked drafts: return-type flips where the first difference sits at a call, index loops, the division barrier (ER-355, Sat 5 Dec 2026; scratch only, nothing placed: every MATCH is in a file owned by another card)
+
+Branch `er-355` (worktree `C:\rs\wt\er355`, docs only). Model: Opus 5.5, medium; three helper batches (Opus, medium).
+Scratch (our C, scripts, tables; game code, outside git): `C:\rs\wt\er355_runs\` (`ER-355_RESULTS.md` the full
+tables; `tools\`: ER-342's `var5.py` / `strip.py` / `sc.py` repointed, `agg.py` best ER-342 score per asm function,
+`rescore.py` / `scorenew.py` 4-worker rescoring, `cls.py` the lever classifier, `flip.py` / `fliprun.py` the
+return-type flipper). Pool: the 650 functions still `INCLUDE_ASM`; their best old draft (ER-342's tables, 299 near
+misses rescored on today's tree, no change from the tree alone) plus 1,279 drafts from the runs folders ER-342 had not
+harvested (er284, er330, er333, er338, er339, er341).
+
+| Lesson | Proved by |
+|---|---|
+| **Flip a callee's return type only where the first difference sits at its call.** Every callee of 173 drafts as `void` / `s32` / `f32` (1,132 compiles): 2 MATCHes, both among the 13 drafts whose first differing word is within three words of a game `jal` with the same mnemonic on both sides (a register choice); the other 160 drafts gained nothing (at most 3 words). func_0010E550: 6 words to MATCH with the asm callee func_00108A18 seen as `s32` (the file's extern says `void`); func_001C6E30: 2 words to MATCH with func_001C6E00 as `void`. func_00126CA0 5 to 2 with func_00115800 as `s32`. A pair of flips on top of the best single one never helped | `a\flip\`, `a\flipn\` |
+| **Index loops (2.93's third lever) fit m2c's pointer walks broadly.** Of 23 near misses whose draft steps a pointer in a loop, 10 match once rewritten as a counted `for` with the element written `base[i]` / `base + i * size` (records as a struct of the stride's size where the stride is a shift), and the counters as the game counts (`while (--n != -1)` where the game tests `-1`): func_0016DFF8, func_001BB1D8, func_001BB250 (`text_00150878`); func_00126E40, func_00115C08, func_00115C78, func_00115B78, func_0012B0D0, func_00115670, func_001270E0 (`text_001000C0`), func_001155C8 with ruling 3.13's frame array. Where one index served several steps it merged the induction variables and made the function smaller (func_001570F8) | `h1\`, `h3\` |
+| **The division barrier applies only where the game has an integer division beside stores.** Of 8 drafts with a `div` and a differing store, one matches by moving the remainder into a local before the store the game puts after the check (func_001C7360, 11 words); func_001768F0 gains 20 words (the quotient before the branch). ER-352's four GS-packet helpers have **no integer division at all**: lever (b) does not apply to them | `h2\` |
+| **Side tries that matched** (2.93's other lessons): func_001C81C0, a shared goto tail written out twice (gcc's cross-jump merges the copies as the game has them); func_0011C3A8, fields of D_001FF390 / D_001FF890 through struct casts (one shared `%hi`, `%lo` again per block) | `h2\` |
+
+**Not placed (owners' files):** `text_00150878` (ER-336): func_0016DFF8, func_001BB1D8, func_001BB250, func_001C7360,
+func_001C81C0; func_001C6E30 waits on ER-310's 3.26-extension question (its draft needs `volatile` on D_0035C3F0 /
+D_0035C3F4, 51-64 words without). `text_001000C0` (ER-351): func_00126E40, func_00115C08, func_00115C78,
+func_00115B78, func_0012B0D0, func_00115670, func_001270E0, func_001155C8 (ruling 3.13), func_0011C3A8 (needs fields
+xC8 / x103 in the file's `G390`, or the draft's own type), func_0010E550 (func_00108A18's extern as `s32`: an asm
+callee's declaration; its placed callers must still match). Every MATCH re-scored by the card itself (`v\`). The
+helper drafts still carry m2c's scaffolding; placing means cleaning to the file's style and `make regress`.
+
+Readings (Unconfirmed): every name, type and offset in the drafts; func_00108A18 and func_00115800 returning a value;
+the record sizes and array offsets of func_001BB1D8 / func_001BB250. Unofficial: T1BB1D8, T1BB250, R1589C0, T162D80,
+G390_355, G890_355, their fields and the locals' names. No ruling asked; no `asm`, no new `volatile`, no dead code.
+
+Not verified / limits: only each function's best draft was flipped or rewritten; 329 functions have no draft that
+compiles (ER-350); `flip.py` sees calls written `func_X(` only (cast or pointer calls missed: func_0012A1A0's
+func_00111480 was not reached); func_0017AB90 not tried (helper budget); text_001CB528's three asm functions have no
+draft anywhere, func_001CA6B0's drafts do not compile in the stripped scorer; no scratch MATCH has been through
+`make regress`.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
