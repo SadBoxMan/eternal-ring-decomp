@@ -3254,6 +3254,49 @@ plain C. Readings (Unconfirmed): every name, type and offset; the lookup as a pe
 func_001045E8, not traced); the 2.81 twins func_00109738 / func_00109B88 and func_00120EF0
 were not touched.
 
+### 2.95 ER-333's close ones in `text_00150878`: a flag byte as an int bitfield (alias set); the scheduler's register weight reads the source order; typed stack records per call; ER-355's five matches placed (ER-336 + ER-360, Sat 5 Dec 2026; Confirmed by `make regress`, 7 functions)
+
+Branch `er-336` (worktree `C:\rs\wt\er336`), commits `a8498d8` (func_001A8C70, 344 bytes), `f9075c4` (ER-360: five
+functions, 1,140 bytes), `a23b5e1` (func_0016AFB8, 1,148 bytes): **7 functions, 2,632 bytes**, all `text_00150878`,
+`make regress` PASS at each commit. Model: Opus 5.5, high; no helpers. Scratch (our C, scripts, dumps; outside git):
+`C:\rs\wt\er336_runs\` (`w\<func>\` candidates and climb logs, `tools\`: ER-284's stripped scorer `sc.py` re-pointed,
+`par.py` scores many files with 4 workers, `climbsem.py` a statement-order climb that only tries orders passing a
+semantic check (`depsem.py`: a scalar assigned before it is read, calls in order; `w\a8f58\sem.py` simulates the stack
+vectors), `deps.py` forward dependents of each insn from a dump's LOG_LINKS). Read in `C:\rs\toolchain\src-lf\ee\gcc`
+(`haifa-sched.c` `rank_for_schedule`, `find_insn_reg_weight`, `priority`, `insn_cost`; `c-common.c`
+`c_get_alias_set`; `config/mips/mips.md` r5900 units: load 2, store 2, fdiv 6) and checked in `-da` /
+`-fsched-verbose=5` dumps.
+
+| Lesson | Proved by |
+|---|---|
+| **A byte that is part of an int word: store it as a bitfield of a `u32`, not through `char *`.** `c_get_alias_set` gives every char access alias set 0 (it conflicts with every load and store whose base is not provably different), but a COMPONENT_REF of a bitfield takes `DECL_BIT_FIELD_TYPE`'s set (int). func_001A8C70's `sb $zero, 0x1F` as `*((s8 *)g + 0x1F) = 0` was output-dependent on the h[2] f32 store (unknown bases after reload), which put a path h[2] store -> sb -> v[0].x store under the h[2] store and tied its priority with the div.s (6 + prio(v.x) each; the store then won on dependents, 7 against 4). As `((T248880F *)&g[7])->b3 = 0` (the word at D_00248880 + 0x1C read as four 8-bit fields, Unofficial) the path is gone and the div.s goes first. func_001A8F58's `lbu / ori 4 / sb` at 0x1E reads the same way (`f->b2 \|= 4` through a `T248880F *` keeps its 40 words, size right) | func_001A8C70 (`w\a8c70\v3\pu.c`) |
+| **sched1's register weight decides among equal-priority insns, and it reads the source order.** `find_insn_reg_weight`: +1 for every SET (a store too), -1 for every REG_DEAD / REG_UNUSED note; lower weight first, then the class against the last insn, dependents, LUID. So a store, a copy or an add that is the *last use* of a register in source order goes before the others: write last the statement the game schedules first. func_001A8C70: `g[6] = 0` before the flag byte makes the byte store the last use of the D_00248880 base (the game's order). func_0016AFB8: `r = arg0 + 0x6FC` and `y = arg1 + 0x7A4` as the last uses of arg0 / arg1 (l, tp, bt moved above the first call), and each UV constant stored twice written so that the store the game makes first is the second in the source (`uv.u0` before `uv.v0`) | func_001A8C70, func_0016AFB8 |
+| **A sprite routine's stack data is separate typed records per call.** func_0016AFB8 builds the same calls as func_00178C60 (func_0017B000 with four corners, func_00178700 with two): `ER132Vtx v[2]; ER132Vtx q[4]; ER132Rgba col; ER132Uv uv; s32 cx[4]; s32 cy[4];` in that order (declaration order = rising stack offsets), the ER132 typedefs and func_0017B000's prototype moved above it. One `s32 v[24]` array was 111 words | func_0016AFB8 |
+| **2.93's levers held twice more.** One variable, one pseudo: the triangle wave's result in its own local `k` (`if (n < 0x10) k = n; else k = 0x20 - n;`), then `k = k * 4 + 0x40; col.a = k;` (the game's copy in the delay slot and `$a1`). Read twice instead of a local: `n = D_0035C51C - D_0035C51C / 32 * 32;` gives the game's `subu $a0, $a0, $v0` (n tied to the loaded value); `% 32` ties it to the masked value (3 words). A pointer local per read of D_01ADE810 (ER-322's 2.79 reading) | func_0016AFB8 (`w\6afb8\v9\t4.c`, `v8\a6.c`) |
+| **A climb must check semantics.** `climb.py` (move one line) happily read `y` before assigning it, and func_001A8F58's ER-333 best file (40 words) stores v[1].w after the copy that reads it (C semantics changed; its 42-word `p1.c` is the valid one). `climbsem.py` with a block-specific check; func_0016AFB8 went 112 -> 95 (l / tp / bt above the first call) -> 52 (tail forms) -> 29 -> 6 (two climbs from different starts) -> 2 (one UV store moved) -> MATCH (all 720 orders of the second block with the UV pair first: natural order u0, v0, u1, v1, v[0].x, v[0].y, v[1].x, v[1].y) | func_0016AFB8 |
+| **ER-360 (ER-355 f1): five scratch matches placed.** m2c scaffolding removed (func_001C7360's typedefs / include); the twins func_001BB1D8 / func_001BB250 take the file's `u16 *` extern and its `s32` D_0035B8DC / D_0035B8EC (cast to the record type); func_0016DFF8's never-read table copy carries ruling 3.18; func_001C81C0's two messages are string literals ("pts is not used(a)\n", "(b)\n"): splat had migrated D_00356A70 / D_00356A88 into its asm file, so the externs failed to link (2.86) | func_0016DFF8, func_001BB1D8, func_001BB250, func_001C7360, func_001C81C0 |
+
+Parked (best files in `C:\rs\wt\er336_runs\w\`):
+
+| Function | Words | Cause / what was tried |
+|---|---|---|
+| func_001A8F58 | 41 (`a8f58\s1.c`, semantically valid) | head block only: sched1 issues the arg2[1] load third (priority 8 against the arg2[0] stores' 6: nothing orders it after them, the frame stores and the parameter's base never alias), where the game loads it after v[1]'s stores into the same `$f0`; every later difference (the D_0035B810 load, 128.0 in `$f1`, the copies' registers) follows. Read orders of arg2, locals for the two values, a semantic climb (20 lines, no gain), the bitfield flag (tail already matched). Fable |
+| func_0017B380 | 117 (`7b380\b_h1_best.c`, 121 before) | the head's nine scratchpad stores climbed (121 -> 117); the packet constants 0x60 / 0x14 / 6 / 8 are hoisted into saved registers in another assignment (global-alloc of constant pseudos), and the first packet's store order is not the lever (a climb over its eight stores: no change). Shares func_0017B000's cause (ER-312). Fable |
+| func_001589C0 (ER-360) | 4 (`er360\c589.c`) | the loop's first test re-reads hdr[0] where the game reuses the `n` load through a register copy of arg0; seven forms of the header reads, none moved it |
+| func_00163A58 (ER-360) | not rescored | ER-355's drafts carry a `#define` cast of func_001649C0 and externs that conflict with today's file; needs a rebuild against the file before it can be scored |
+| func_001C9680 (ER-334, optional) | 244 (0x48C / 0x498) | ER-284's first hand draft rescored only; not worked |
+
+Rulings used: **3.16** (func_0016AFB8: the GIF busy-waits, as func_00178C60), **3.18** (func_0016DFF8: the `.rodata`
+table copy never read), 3.25. No new ruling, no `asm`, no `volatile` beyond 3.16, no dead code. Declarations:
+`T248880F` added above func_001A8C70; the ER132 typedefs and `func_0017B000`'s prototype moved from above
+func_00178C60 to above func_0016AFB8 (place.py dropped the later copies); `extern s32 D_0035C51C;` added. Readings
+(Unconfirmed): every name, type and offset of the placed C; the word at D_00248880 + 0x1C as four 8-bit bitfields
+(func_001A8C70 / func_001A8F58 / text_001000C0's whole-word writes; D_002488A0 is D_00248880 + 0x20 and is probably
+the same struct); func_0016AFB8's records as func_00178C60's; func_001BB1D8 / func_001BB250's clear-then-fill of
+arg1 as written in the source (the game makes both loops). Unofficial: `T248880F` and its fields, `T16DFF8`,
+`T1BB1D8`, `T1BB250`, the locals' names. Not verified: why sched1 hoists func_001A8F58's arg2[1] load in the game's
+build too (the cause above is read from our dumps only).
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
