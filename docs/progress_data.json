@@ -3597,7 +3597,7 @@
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Done Sat 5 Dec 2026 (15:47-16:45 Eastern), branch er-367, commits fd3d5ae, 668d7e3 + docs: func_00163A58 and ER-334's func_001C9680 placed (1,604 bytes, make regress PASS); func_001589C0 parked for Fable (4 words, cause: sched1 priority); D_002488A0 = two 8-word objects, not one struct (Unconfirmed reading, no declaration changed); recipes 2.98"
+      "notes": "Done Sat 5 Dec 2026 (15:47-16:30 Eastern), branch er-367, commits fd3d5ae, 668d7e3 + docs: func_00163A58 and ER-334's func_001C9680 placed (1,604 bytes, make regress PASS); func_001589C0 parked for Fable (4 words, cause: sched1 priority); D_002488A0 = two 8-word objects, not one struct (Unconfirmed reading, no declaration changed); recipes 2.98"
     }
   ]
 }
