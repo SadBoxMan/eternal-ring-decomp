@@ -2747,7 +2747,7 @@
     {
       "code": "ER-273",
       "title": "XGKICK / ring write path, same bytes (port)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
@@ -3458,7 +3458,7 @@
     {
       "code": "ER-352",
       "title": "GS-packet helpers computing values before stores (ER-339 f3)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
@@ -3467,7 +3467,7 @@
     {
       "code": "ER-353",
       "title": "The five largest text_001000C0 functions (ER-339 f4)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
