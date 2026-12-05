@@ -1836,7 +1836,47 @@ void func_0010C630(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010C6C8);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010C790);
+extern s32 D_001F5840[];
+
+/* ER-339: by hand; ER-351: the table entry read as an integer sum, base first, index shifted (recipes 2.94).
+   Names, types and offsets are Unconfirmed readings. */
+void func_0010C790(char *arg0) {
+    s32 off;
+    s32 n;
+    s32 i;
+    s32 k;
+    char *q;
+    s32 *p;
+    s32 r;
+
+    off = *(u16 *)(arg0 + 6) * 0x60 + 0x10;
+    off = *(s32 *)(arg0 + 0xEC) - off;
+    n = *(u16 *)(arg0 + 4);
+    if (*(u16 *)(arg0 + 0xE8) & 1) {
+        for (i = 0; i < n; i++) {
+            q = *(char **)(arg0 + 0xE4);
+            p = (s32 *)(q + 0x80);
+            if (*(u16 *)((i << 6) + *(s32 *)((s32)p + (*(u8 *)(q + 0x101) << 2)) + 4) != 0xFFFF) {
+                k = *(u16 *)((i << 6) + *(s32 *)((s32)p + (*(u8 *)(q + 0x101) << 2)) + 4);
+                r = i * 0xA0 + *(s32 *)(arg0 + 0xE0);
+                if (*(u8 *)(r + 0x78) != 0) {
+                    *(s32 *)(*(s32 *)(*(s32 *)(arg0 + 0xF0) + k * 16) + off) = (s32)D_001F5840;
+                } else {
+                    *(s32 *)(*(s32 *)(*(s32 *)(arg0 + 0xF0) + k * 16) + off) = r;
+                }
+            }
+        }
+    } else {
+        for (i = 0; i < n; i++) {
+            r = i * 0xA0 + (s32)*(char **)(arg0 + 0xE0);
+            if (*(u8 *)(r + 0x78) != 0) {
+                *(s32 *)(*(s32 *)(*(s32 *)(arg0 + 0xF0) + i * 16) + off) = (s32)D_001F5840;
+            } else {
+                *(s32 *)(*(s32 *)(*(s32 *)(arg0 + 0xF0) + i * 16) + off) = r;
+            }
+        }
+    }
+}
 
 /* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
 void func_0010C8C0(char *arg0) {
@@ -1866,7 +1906,6 @@ void func_0010C8C0(char *arg0) {
 }
 
 typedef struct { char pad[0x80]; char *tab[32]; u8 x100; u8 x101; } T10C970; /* Unofficial */
-extern s32 D_001F5840[];
 /* ER-314 / ER-319's draft; ER-328 (recipes 2.93): the x101 table lookup written out twice (the test, then the
    assignment), with no local for the table pointer or the value read: the second read survives to register
    allocation (five block quantities, sorted by priority) and reload's cse turns it into the game's move (9 words
@@ -7139,7 +7178,39 @@ s32 func_0012B540(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012B5F8);
+/* ER-339: by hand; ER-351: the table entry read as an integer sum, base first, index shifted (recipes 2.94).
+   Names, types and offsets are Unconfirmed readings. */
+s32 func_0012B5F8(void *arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
+    u8 *p = arg0;
+    u8 *t;
+    u8 *e;
+    u32 n;
+    s32 m;
+    s32 i;
+
+    if (arg2 < 0 || arg2 >= (t = *(u8 **)(p + 0xE4))[0x100]) {
+        return 0;
+    }
+    n = *(u32 *)(*(u8 **)((s32)t + (arg2 << 2)) + 0xC);
+    if (n < arg3) {
+        if (arg4 != 0) {
+            arg3 %= n;
+        } else {
+            arg3 = n;
+        }
+    }
+    (p + arg1)[0x148] = arg2;
+    m = (0x10000 << arg1) >> 16;
+    e = *(u8 **)(p + 0xE0);
+    for (i = 0; i < *(u16 *)(p + 4); i++) {
+        if (e[0x8A] & m) {
+            e[0x89] = arg2;
+            *(s16 *)(e + 0x8C) = arg3;
+        }
+        e += 0xA0;
+    }
+    return 1;
+}
 
 extern s32 func_0012BAE0(void *, s32, s32, f32 fparg0);
 extern s32 func_0012B540(void *, s32, s32, s32);
