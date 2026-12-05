@@ -3207,7 +3207,7 @@ Parked again (ER-285's rest; none worked beyond reading today's dumps, the cause
 | func_001C8600 | 2 | ER-263's sched1 table read again (`x0`'s store carries REG_DEAD `$a1` and wins on register weight); the game's plain order needs arg1 and arg0 to stay live past their stores. Nothing new compiled |
 | func_0019D090 | 2 | not worked (the stripped scorer needs the draft's `Vec4A` typedef dropped) |
 | func_00159F58 | 3 | ER-333's sched2 tie (the `j + 0x400` add against the two index shifts); not worked beyond reading the game's head |
-| func_001C9680 (ER-334) | first draft | never drafted before: a hand draft from the asm (`C:\rs\wt\er284_runs\c9680\a.c`: the four 4 x 4 byte-matrix rotations, the two step blocks, the colour word with three `(s64)` float casts, recipes 2.86) is 0x48C against 0x498 bytes under the file's flags (0x4A4 with `-fedge-lcm`, further off). Open: the game keeps `%hi(D_00202E30)` / `%hi(D_00202C00)` in `$s4` / `$s3` from the prologue and `&D_00202C00` in `$s2` across the three calls (ours builds both addresses at the end); the first test reads the loaded D_0035B830 and the later ones a copy in `$t2`, with no `andi` moved up (ours moves two); the operand order of the colour word (the game ORs `1 << 32` to the first cast at once and `0x80 << 24` last). Closer under classic PRE than under `-fedge-lcm`, so not evidence for ER-349's split |
+| func_001C9680 (ER-334; **placed by ER-367, 2.98**) | first draft | never drafted before: a hand draft from the asm (`C:\rs\wt\er284_runs\c9680\a.c`: the four 4 x 4 byte-matrix rotations, the two step blocks, the colour word with three `(s64)` float casts, recipes 2.86) is 0x48C against 0x498 bytes under the file's flags (0x4A4 with `-fedge-lcm`, further off). Open: the game keeps `%hi(D_00202E30)` / `%hi(D_00202C00)` in `$s4` / `$s3` from the prologue and `&D_00202C00` in `$s2` across the three calls (ours builds both addresses at the end); the first test reads the loaded D_0035B830 and the later ones a copy in `$t2`, with no `andi` moved up (ours moves two); the operand order of the colour word (the game ORs `1 << 32` to the first cast at once and `0x80 << 24` last). Closer under classic PRE than under `-fedge-lcm`, so not evidence for ER-349's split |
 
 Rulings used: **3.16** (func_00178C60: the DMA channel 2 / GIF_STAT busy-wait, as ER-132's draft), **3.19**
 (func_00151670: `extern f32 func_0012CC68(f32 *, void *, s32, void *);` in `text_00150878`; the callee is still asm in
@@ -3351,9 +3351,9 @@ Parked (best files in `C:\rs\wt\er336_runs\w\`):
 |---|---|---|
 | func_001A8F58 | 41 (`a8f58\s1.c`, semantically valid) | head block only: sched1 issues the arg2[1] load third (priority 8 against the arg2[0] stores' 6: nothing orders it after them, the frame stores and the parameter's base never alias), where the game loads it after v[1]'s stores into the same `$f0`; every later difference (the D_0035B810 load, 128.0 in `$f1`, the copies' registers) follows. Read orders of arg2, locals for the two values, a semantic climb (20 lines, no gain), the bitfield flag (tail already matched). Fable |
 | func_0017B380 | 117 (`7b380\b_h1_best.c`, 121 before) | the head's nine scratchpad stores climbed (121 -> 117); the packet constants 0x60 / 0x14 / 6 / 8 are hoisted into saved registers in another assignment (global-alloc of constant pseudos), and the first packet's store order is not the lever (a climb over its eight stores: no change). Shares func_0017B000's cause (ER-312). Fable |
-| func_001589C0 (ER-360) | 4 (`er360\c589.c`) | the loop's first test re-reads hdr[0] where the game reuses the `n` load through a register copy of arg0; seven forms of the header reads, none moved it |
-| func_00163A58 (ER-360) | not rescored | ER-355's drafts carry a `#define` cast of func_001649C0 and externs that conflict with today's file; needs a rebuild against the file before it can be scored |
-| func_001C9680 (ER-334, optional) | 244 (0x48C / 0x498) | ER-284's first hand draft rescored only; not worked |
+| func_001589C0 (ER-360; ER-367 2.98: parked, cause found) | 4 (`er360\c589.c`) | the loop's first test re-reads hdr[0] where the game reuses the `n` load through a register copy of arg0; seven forms of the header reads, none moved it |
+| func_00163A58 (ER-360; **placed by ER-367, 2.98**) | not rescored | ER-355's drafts carry a `#define` cast of func_001649C0 and externs that conflict with today's file; needs a rebuild against the file before it can be scored |
+| func_001C9680 (ER-334, optional; **placed by ER-367, 2.98**) | 244 (0x48C / 0x498) | ER-284's first hand draft rescored only; not worked |
 
 Rulings used: **3.16** (func_0016AFB8: the GIF busy-waits, as func_00178C60), **3.18** (func_0016DFF8: the `.rodata`
 table copy never read), 3.25. No new ruling, no `asm`, no `volatile` beyond 3.16, no dead code. Declarations:
@@ -3400,6 +3400,47 @@ compiles (ER-350); `flip.py` sees calls written `func_X(` only (cast or pointer 
 func_00111480 was not reached); func_0017AB90 not tried (helper budget); text_001CB528's three asm functions have no
 draft anywhere, func_001CA6B0's drafts do not compile in the stripped scorer; no scratch MATCH has been through
 `make regress`.
+
+### 2.98 ER-367's near misses and ER-334's last caller in `text_00150878`: a loop constant held in a local, flag tests that read the global, a sibling's RGBAQ form, a header copy against cse's canonical register (ER-367, Sat 5 Dec 2026; Confirmed by `make regress`, 2 functions)
+
+Branch `er-367` (worktree `C:\rs\wt\er367`), commits `fd3d5ae` (func_00163A58, 428 bytes), `668d7e3` (func_001C9680,
+1,176 bytes): **2 functions, 1,604 bytes**, both `text_00150878`, `make regress` PASS at each commit. Model: Opus 5.5,
+high; no helpers. Scratch (our C, scripts, dumps; outside git): `C:\rs\wt\er367_runs\` (`NOTES.md`; `w\589\`, `w\a58\`,
+`w\c9680\` the candidates; `tools\`: ER-336's `sc.py` / `par.py` / `dump.py` / `rtl.py` / `adiff.py` repointed, and
+`perm.py`, every order of a statement list with `i<j` order constraints, scored with `sc.py`). Read in
+`C:\rs\toolchain\src-lf\ee\gcc` (`cse.c` `make_regs_eqv`, `gcse.c` `pre_delete` / `hash_expr_1`, `loop.c`
+`move_movables`, `haifa-sched.c` `rank_for_schedule` / `insn_cost`, `local-alloc.c` `block_alloc` / `QTY_CMP_PRI`) and
+checked in `-da` / `-fsched-verbose-5` dumps.
+
+| Lesson | Proved by |
+|---|---|
+| **A constant stored in a loop: the game's order (constant before the counter) comes from a local set before the loop.** loop.c's `move_movables` emits a hoisted invariant before the loop's `NOTE_INSN_LOOP_BEG`, so after the `i = 3` of a `for` loop; with equal priorities both schedulers keep that order (`li $s0, 3` then `li $v1, -1`; the game has the reverse). `m = -1; for (i = 3; i >= 0; i--) ((s32 *)D_0035C4A8)[i + 8] = m;` with a fresh local gives the game's order (2 words to MATCH); the draft's `v` reused for it moves other registers (8 words: one variable, one pseudo). No change from counter forms (pre-decrement, do / while, `i != -1`), struct or pointer forms of the store, `~0` / `0xFFFFFFFF` | func_00163A58 (`w\a58\h1.c`) |
+| **A flag test that reads the global itself rather than a local copy.** With `flags = D_0035B830;` and `flags & K` tests, classic PRE (ruling 3.11's `-fno-edge-lcm`) copies `flags & 0x20` and `flags & 0x80` up into earlier blocks (gcse dump `PRE/HOIST ... copying expression`), where the game tests each in its own block. Written `D_0035B830 & K` at each test, the compiler loads once, keeps the value in `$t2` for the next three tests (the game's `lw $v0` / `daddu $t2, $v0` / `andi $v0, $v0, 0x10`) and hoists nothing; the tests after the stores through `p` still reload, as the game. Which pass makes the copy was not traced | func_001C9680 (`w\c9680\m1.c`) |
+| **Write a shared idiom the way its placed siblings write it.** The RGBAQ word as func_00110CB0 / func_001BF418 write it, `((s64)(f32)a \| c17) \| (((s64)(f32)c << 16) \| ((s64)(f32)b << 8)) \| c16` once per store (C00[0], C00[30], E30[0], E30[30]), gives the game's call order (0x50, 0x58, 0x54), `&D_00202C00` built before the first call into `$s2` and both `%hi`s in `$s4` / `$s3` from the prologue; ER-284's single `v` with `<< 24` / `<< 32` literals was 3 words short (0x48C), a `b = D_00202C00` pointer local got the size (2-6 words, the `%hi` registers then tie in global-alloc). Then: `c17` / `c16` set at the top fall in the first block and move its `lui`s (12 words); set after the rotation blocks, 8 (the hoisted `&D_00202E30` takes the slot after the third call, where the game has the alpha constant); `c17` a local and the alpha the literal `((u64)0x80 << 24)`: MATCH. A signed alpha literal (`(s64)0x8000 << 16`, `(s64)0x80 << 24`, `0x80000000`): 26 words; both constants literal: 50. Why the unsigned literal changes the tail was not traced | func_001C9680 (`w\c9680\n\w5.c`) |
+| **A header read twice: cse's canonical register is the one that lives longest, or the next in the chain once the first is changed.** func_001589C0 (not placed): `n = hdr[0]` is canonicalised to `MEM(arg0)` (arg0 outlives hdr, `make_regs_eqv`), so `arg0 += 0x10` invalidates it and the loop's duplicated first test loads hdr[0] again (ER-360's 4 words). A block-local copy made before hdr, both after the call (`h = arg0; hdr = arg0;`), is next in the chain once arg0 changes, so `h[0]` read after the step stays through h and the first test reuses it: the game's `daddu $v1, $s0` / `lw $a0, 0($v1)` exactly, 7 words, `$v0` / `$v1` swapped. sched1 issues the hdr[1] load first (priority 7, its chain runs through the cursor's anti-dependences: sum, `arg0 += 0x10`, `rec = arg0`, `arg0 += n * 0x10`) and the copy second (6); local-alloc then gives the copy (one-slot life) `$v0`. `rec = (R1589C0 *)(h + 4)` breaks the chain (copy first, the game's registers) but makes rec an `addiu`; separate cursor variables make hdr the canonical register (56-70 words) | func_001589C0 (`w\589\s\y1.c`, `z1.c`) |
+| **Score a size-differing draft by aligned lines.** A 3-word size gap made every later word differ (244 words); `adiff.py`'s aligned-line count (51 -> 46 -> 27) tracked the real progress until the size was right | func_001C9680 |
+
+Parked (best files in `C:\rs\wt\er367_runs\w\589\`; for Thursday's Fable batch):
+
+| Function | Words | Cause / what was tried |
+|---|---|---|
+| func_001589C0 | 4 (ER-360's `c589.c`) / 7 (`s\y1.c`, the game's shape) | sched1's priority (above): the game issues the copy before the hdr[1] load. About 50 forms tried: header reads in every order (`perm.py`), separate cursor variables, the header as the parameter, rec forms; none lowers the load's priority without breaking `rec = arg0`'s copy |
+
+Also checked (card item 4): **D_002488A0 is not part of a struct with D_00248880 / `T248880F`** as far as the code
+shows: text_001000C0's init clears them with two calls (`func_00101200(D_00248880, 8); func_00101200(D_002488A0,
+8);`), splat's data split reads 0x00248880-0x0024889F as words and 0x002488A0-0x002488BF as floats, and `T248880F`
+types only the word at D_00248880 + 0x1C. Reading (Unconfirmed): two 8-word objects. No declaration changed.
+
+Rulings used: **3.22**'s extension (func_00163A58: `((s32 (*)(void))func_001649C0)();`, the `void` callee defined
+later in the file, as func_00164068; 5 words without), **3.32** (func_001C9680's three `(s64)` float casts through
+`__fixsfdi` = `__fixunssfdi`), 3.25. No new ruling, no `asm`, no `volatile`, no dead code, no attribute.
+Declarations: `extern s8 D_0034D1B8[4][4];` added above func_001C9680 (no earlier declaration; the still-asm
+func_001C92D0 reads it too); func_00163A58's seven callee externs above it, the same types as the file's later lines.
+Readings (Unconfirmed): every name, type and offset of the placed C; D_0034D1B8 as a 4 x 4 `s8` matrix (the game
+addresses its last row as `D_0034D1C4`, splat's label for D_0034D1B8 + 0xC); the ints at `p + 0x50` / `0x54` /
+`0x58` as an RGB colour; D_0035C4A8's word layout in func_00163A58. Unofficial: the locals' names (`tmp`, `c`, `c17`,
+`m`). Not verified: which pass makes func_001C9680's `$t2` copy; why the `u64` alpha literal changes the tail;
+func_001589C0's cause is read from our dumps only.
 
 ## 3. Rulings (LuciDin)
 
@@ -3550,7 +3591,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** (the same-file case 3.19 left open) | A call through a cast to an `int`-returning function type, `((s32 (*)(void))func_X)();`, when the callee is defined `void` earlier in the same `src/` file (so no `extern` with another return type can be written there) and the caller matches only with the call setting `$v0` (func_0017BC40: the int return moves its clear loop's registers to the game's, 2.53). Read as the original caller seeing the callee undeclared (implicit `int`) or declared so in another source file (Unconfirmed). The definition keeps its own type. Each use carries the comment `ruling 3.22`. Used so far: func_0017BC40 (ER-212, 2.53); func_001BE678 calling func_00164890 (ER-302, 2.75); func_0017BBB8 calling func_0017A2E0 (ER-301 part 2, 2.76, as func_0017BC40); func_001BE4D8 calling func_00164378 and func_00164240 (ER-322, 2.82); func_001145F8 calling func_0010CAF0 and func_00104478 (ER-314's draft placed by ER-328, 2.93) |
-| **Accepted** (extension, Thu 3 Dec 2026, 04:39 Eastern, LuciDin in the ER-314 session: "Extend 3.22") | The same cast where the `void` callee is defined **later** in the same file: an `s32` extern above would conflict with the definition, so no declaration with another return type can be written there either. Used: func_0010AAA0 calling func_0010CAF0 (ER-314, 2.78; 3 words without); with the callee defined earlier (the first row): func_00101A58 calling func_001014F8, func_00119458 calling func_00111F50, func_00128940 and func_00129900 calling func_001107F8 (ER-339, 2.91: the callers were written against `s32` externs that the `void` definitions replace); func_00164068 calling func_001649C0 (ER-285, 2.93; 5 words without); func_001045E8 calling func_0010CAF0 (ER-319's draft placed by ER-328, 2.93) |
+| **Accepted** (extension, Thu 3 Dec 2026, 04:39 Eastern, LuciDin in the ER-314 session: "Extend 3.22") | The same cast where the `void` callee is defined **later** in the same file: an `s32` extern above would conflict with the definition, so no declaration with another return type can be written there either. Used: func_0010AAA0 calling func_0010CAF0 (ER-314, 2.78; 3 words without); with the callee defined earlier (the first row): func_00101A58 calling func_001014F8, func_00119458 calling func_00111F50, func_00128940 and func_00129900 calling func_001107F8 (ER-339, 2.91: the callers were written against `s32` externs that the `void` definitions replace); func_00164068 calling func_001649C0 (ER-285, 2.93; 5 words without); func_001045E8 calling func_0010CAF0 (ER-319's draft placed by ER-328, 2.93); func_00163A58 calling func_001649C0 (ER-367, 2.98; 5 words without) |
 
 ### 3.23 ER-206: -fedge-lcm for `text_001CB528` too (Tue 24 Nov 2026, 19:08 Eastern, LuciDin in the DISP-05 session)
 
@@ -3611,7 +3652,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin: "both names"; and his yes to naming `fptoui`) | 0x001E6E10, whose code is libgcc2's `__fixunssfdi` line for line, is named `__fixunssfdi` in `symbol_addrs.txt`, and `aliases.ld` (appended to the linker script by `tools/gen_ld.py`) gives it the second name `__fixsfdi`, the libcall our ee-gcc emits for an `(s64)` float cast: the game's call sites match only as `(s64)` casts, and the ELF has no `__fixsfdi` of its own (why is Unconfirmed). A naming / link fact, not a matching trick: C writes the cast, never a call by address name. 0x001E9910 is named `fptoui` (fp-bit `float_to_usi`), which `(u32)` float casts call. Evidence and control (the link fails on `__fixsfdi` with the alias emptied): recipes 2.86. Users: func_001BF418, func_001BF290 (placed by ER-333 from ER-311's C); func_00118FF8, func_00110CB0 (ER-339, 2.91); the other callers of 0x001E6E10 (func_00128EB8, func_00129F78, func_001C9680) are still asm |
+| **Accepted** (LuciDin: "both names"; and his yes to naming `fptoui`) | 0x001E6E10, whose code is libgcc2's `__fixunssfdi` line for line, is named `__fixunssfdi` in `symbol_addrs.txt`, and `aliases.ld` (appended to the linker script by `tools/gen_ld.py`) gives it the second name `__fixsfdi`, the libcall our ee-gcc emits for an `(s64)` float cast: the game's call sites match only as `(s64)` casts, and the ELF has no `__fixsfdi` of its own (why is Unconfirmed). A naming / link fact, not a matching trick: C writes the cast, never a call by address name. 0x001E9910 is named `fptoui` (fp-bit `float_to_usi`), which `(u32)` float casts call. Evidence and control (the link fails on `__fixsfdi` with the alias emptied): recipes 2.86. Users: func_001BF418, func_001BF290 (placed by ER-333 from ER-311's C); func_00118FF8, func_00110CB0 (ER-339, 2.91); func_001C9680 (ER-367, 2.98); the other callers of 0x001E6E10 (func_00128EB8, func_00129F78) are still asm |
 
 ### 3.33 ER-333: a non-void function that falls off the end after an if / else (Thu 3 Dec 2026, about 16:03 Eastern, LuciDin in the ER-333 session; numbered by DISP-09)
 

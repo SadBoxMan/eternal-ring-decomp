@@ -6589,7 +6589,71 @@ void func_00163790(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00163840);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00163A58);
+extern void func_00164960(void);
+extern void func_001649C0(void);
+extern void func_00164C50(void);
+extern s32 func_001CB808();
+extern s32 func_001CD468(s32);
+extern s32 func_001CD570(u32);
+extern s32 func_001CDC08();
+
+/* ER-367: from ER-342's best draft (ER-355's rescore), rebuilt against today's file; func_001649C0 (void, defined
+   later in this file) called as returning int, ruling 3.22 (5 words without); the -1 of the second clear loop in its
+   own local, set before the loop (as a constant it is hoisted after the loop counter: 2 words). Names, types and
+   offsets are Unconfirmed readings. */
+void func_00163A58(void) {
+    s32 i;
+    s32 n;
+    s32 v;
+    s32 m;
+    s32 *p;
+    s32 *q;
+    u8 *a;
+
+    n = 0;
+    p = D_0035C4A8;
+    p += p[24];
+    func_001CD570(p[8]);
+    func_00164C50();
+    func_001CDC08();
+    func_001CB808(1, 0x1030, 0);
+    func_001CB808(1, 0x1030, 4);
+    func_001CB808(1, 0x1030, 5);
+    func_001CDC08();
+    for (i = 3; i >= 0; i--) {
+        q = D_0035C4A8;
+        q += i;
+        v = q[8];
+        if (v != -1) {
+            n += func_001CD468(v);
+        }
+    }
+    n += func_001CC9B0(((s32 *)D_0035C4A8)[4]);
+    n += func_001CC9B0(((s32 *)D_0035C4A8)[13]);
+    ((s32 (*)(void))func_001649C0)(); /* ruling 3.22 */
+    ((s32 *)D_0035C4A8)[24] = -1;
+    ((s32 *)D_0035C4A8)[26] = 0;
+    for (i = 3; i >= 0; i--) {
+        ((s32 *)D_0035C4A8)[i + 4] = 0;
+    }
+    m = -1;
+    for (i = 3; i >= 0; i--) {
+        ((s32 *)D_0035C4A8)[i + 8] = m;
+    }
+    for (i = 3; i >= 0; i--) {
+        ((s32 *)D_0035C4A8)[i] = 0;
+    }
+    ((s32 *)D_0035C4A8)[25] = 0;
+    ((s32 *)D_0035C4A8)[27] = 0;
+    if (n != 0) {
+        a = (u8 *)D_001FF890;
+        a[0x166] = 1;
+    }
+    func_001D03E0(0);
+    func_001CEBE8(0);
+    func_00164960();
+    func_001CEBE8(0);
+}
 
 extern s32 func_001CC9B0(u32);
 extern void func_001649C0(void);
@@ -24057,4 +24121,109 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C8EE0);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C92D0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C9680);
+extern s8 D_0034D1B8[4][4];
+
+/* ER-367: from ER-284's hand draft (ER-334): the four 4 x 4 byte-matrix rotations, the two step blocks, then four
+   RGBAQ words written as func_00110CB0 / func_001BF418 write them, (s64) float casts (ruling 3.32, recipes 2.86).
+   Each flag test reads D_0035B830 itself (the first load then serves the next three tests from a register, as the
+   game); the 1 << 32 constant in a local set after the four rotation blocks (set at the top it moves the prologue's
+   %hi loads); the alpha as a u64 literal. Names, types and offsets are Unconfirmed readings. */
+void func_001C9680(void) {
+    s8 tmp[4];
+    s32 i;
+    s32 j;
+    s8 c;
+    char *p;
+    s64 c17;
+
+    p = (char *)D_0035B8F0 + 0x80;
+    if ((D_0035B830 & 0x10) && (D_0035B834 & 0x10)) {
+        for (i = 0; i < 4; i++) {
+            tmp[i] = D_0034D1B8[0][i];
+        }
+        for (i = 0; i < 3; i++) {
+            for (j = 0; j < 4; j++) {
+                D_0034D1B8[i][j] = D_0034D1B8[i + 1][j];
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            D_0034D1B8[3][i] = tmp[i];
+        }
+    }
+    if ((D_0035B830 & 0x40) && (D_0035B834 & 0x40)) {
+        for (i = 0; i < 4; i++) {
+            tmp[i] = D_0034D1B8[3][i];
+        }
+        for (i = 3; i > 0; i--) {
+            for (j = 0; j < 4; j++) {
+                D_0034D1B8[i][j] = D_0034D1B8[i - 1][j];
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            D_0034D1B8[0][i] = tmp[i];
+        }
+    }
+    if ((D_0035B830 & 0x20) && (D_0035B834 & 0x20)) {
+        for (i = 0; i < 4; i++) {
+            c = D_0034D1B8[i][3];
+            for (j = 3; j > 0; j--) {
+                D_0034D1B8[i][j] = D_0034D1B8[i][j - 1];
+            }
+            D_0034D1B8[i][0] = c;
+        }
+    }
+    if ((D_0035B830 & 0x80) && (D_0035B834 & 0x80)) {
+        for (i = 0; i < 4; i++) {
+            c = D_0034D1B8[i][0];
+            for (j = 0; j < 3; j++) {
+                D_0034D1B8[i][j] = D_0034D1B8[i][j + 1];
+            }
+            D_0034D1B8[i][3] = c;
+        }
+    }
+    c17 = (s64)0x8000 << 17;
+    if (D_0035B830 & 0x1000) {
+        if (D_0034D1B8[0][0]) {
+            *(f32 *)(p + 0x48) += 0.1f;
+        }
+        if (D_0034D1B8[0][1]) {
+            *(f32 *)(p + 0x4C) += 100.0f;
+        }
+        if (D_0034D1B8[1][0]) {
+            *(s32 *)(p + 0x50) += 1;
+        }
+        if (D_0034D1B8[1][1]) {
+            *(s32 *)(p + 0x54) += 1;
+        }
+        if (D_0034D1B8[1][2]) {
+            *(s32 *)(p + 0x58) += 1;
+        }
+        if ((D_0035B834 & 0x1000) && D_0034D1B8[2][0]) {
+            *(u8 *)(p + 0xA2) += 1;
+        }
+    }
+    if (D_0035B830 & 0x4000) {
+        if (D_0034D1B8[0][0]) {
+            *(f32 *)(p + 0x48) -= 0.1f;
+        }
+        if (D_0034D1B8[0][1]) {
+            *(f32 *)(p + 0x4C) -= 100.0f;
+        }
+        if (D_0034D1B8[1][0]) {
+            *(s32 *)(p + 0x50) -= 1;
+        }
+        if (D_0034D1B8[1][1]) {
+            *(s32 *)(p + 0x54) -= 1;
+        }
+        if (D_0034D1B8[1][2]) {
+            *(s32 *)(p + 0x58) -= 1;
+        }
+        if ((D_0035B834 & 0x4000) && D_0034D1B8[2][0]) {
+            *(u8 *)(p + 0xA2) -= 1;
+        }
+    }
+    D_00202C00[0] = ((s64)(f32)*(s32 *)(p + 0x50) | c17) | (((s64)(f32)*(s32 *)(p + 0x58) << 16) | ((s64)(f32)*(s32 *)(p + 0x54) << 8)) | ((u64)0x80 << 24);
+    D_00202C00[30] = ((s64)(f32)*(s32 *)(p + 0x50) | c17) | (((s64)(f32)*(s32 *)(p + 0x58) << 16) | ((s64)(f32)*(s32 *)(p + 0x54) << 8)) | ((u64)0x80 << 24);
+    D_00202E30[0] = ((s64)(f32)*(s32 *)(p + 0x50) | c17) | (((s64)(f32)*(s32 *)(p + 0x58) << 16) | ((s64)(f32)*(s32 *)(p + 0x54) << 8)) | ((u64)0x80 << 24);
+    D_00202E30[30] = ((s64)(f32)*(s32 *)(p + 0x50) | c17) | (((s64)(f32)*(s32 *)(p + 0x58) << 16) | ((s64)(f32)*(s32 *)(p + 0x54) << 8)) | ((u64)0x80 << 24);
+}
