@@ -57,7 +57,12 @@ typedef struct {
     float x110[4];
     char pad120[0x20];
     u8 bits[64];
-    char pad180[0x28];
+    char pad180[0x14];
+    s32 x194; /* ER-351 (func_00100C30) */
+    s32 x198; /* ER-351 */
+    s32 x19C; /* ER-351 */
+    s32 x1A0; /* ER-351 */
+    char pad1A4[4];
     s32 x1A8; /* ER-339 (func_001014F8) */
     char pad1AC[0xC];
     s16 x1B8; /* ER-339 */
@@ -69,7 +74,92 @@ extern G390 D_001FF390;
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001000C0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00100C30);
+extern char D_001FF890[];
+extern s32 D_002488C0[];
+extern char *D_0035B8F0;
+extern void func_0011CEF8(void);
+/* Unofficial: the D_001FF890 fields func_00100C30 reads (x278 is x272[3]). */
+typedef struct {
+    char pad0[0x20];
+    s16 x20[8];
+    char pad30[0x60];
+    s16 x90[8];
+    char padA0[0x16E];
+    s16 x20E;
+    char pad210[4];
+    s8 x214;
+    char pad215[0x5D];
+    s16 x272[8];
+    u16 x282;
+    char pad284[8];
+    u16 x28C;
+} T100C30;
+#define F890 ((T100C30 *)D_001FF890)
+/* ER-339: by hand; ER-351: D_0035B8F0 read as a pointer to u16 counts (as a char * the load may not alias the
+   halfword stores and is scheduled above them), x20E cleared before x28C (recipes 2.94). G390 x194-x1A0 split out
+   of its padding. Names, types and offsets are Unconfirmed readings. */
+void func_00100C30(void) {
+    char *r;
+    s32 i;
+    s32 n;
+
+    D_001FF390.bits[0x20] = 0xFF;
+    D_001FF390.xF8 = 0;
+    D_001FF390.bits[0x21] = 0;
+    F890->x282 = F890->x28C;
+    F890->x20E = 0;
+    F890->x28C = 0;
+    n = (*(u16 **)&D_0035B8F0)[2];
+    r = (char *)D_002488C0;
+    for (i = 0; i < n; i++, r += 0x180) {
+        *(s8 *)(r + 0x63) = 0;
+        *(s8 *)(r + 0x62) = 0;
+        *(s8 *)(r + 0x61) = 0;
+        *(s8 *)(r + 0x60) = 0;
+        *(s16 *)(r + 0x66) = 0;
+        *(s16 *)(r + 0x68) = 0;
+    }
+    if (F890->x214 == 0) {
+        for (i = 0; i < 8; i++) {
+            if (F890->x272[i] != 0) {
+                F890->x272[i]--;
+            }
+        }
+        if (D_001FF390.x194 != 0) {
+            if (--D_001FF390.x194 < 0) {
+                D_001FF390.x194 = 0;
+            }
+        }
+        if (D_001FF390.x198 != 0) {
+            if (--D_001FF390.x198 < 0) {
+                D_001FF390.x198 = 0;
+            }
+            if (D_001FF390.x198 == 0) {
+                func_0011CEF8();
+            }
+        }
+        if (D_001FF390.x19C != 0) {
+            if (--D_001FF390.x19C < 0) {
+                D_001FF390.x19C = 0;
+            }
+        }
+        if (D_001FF390.x1A0 != 0) {
+            if (--D_001FF390.x1A0 < 0) {
+                D_001FF390.x1A0 = 0;
+            }
+        }
+    }
+    if (F890->x272[3] != 0) {
+        for (i = 0; i < 8; i++) {
+            F890->x20[i] = F890->x90[i] * 7 / 10;
+        }
+    } else {
+        for (i = 0; i < 8; i++) {
+            F890->x20[i] = F890->x90[i];
+        }
+    }
+}
+#undef F890
 
 extern void func_001635E0(s32, s32);
 extern void func_001635F8(s8 *, s32, s32);
@@ -168,7 +258,6 @@ extern s32 *D_0035B888;
 extern s32 *D_0035B88C;
 extern s32 D_018BC700[];
 extern s32 D_0021E880[];
-extern s32 D_002488C0[];
 
 /* ER-112: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00101160(void) {
@@ -271,7 +360,6 @@ extern s32 func_001CB478(s32, s32, s32);
 extern s32 func_001CB4C0(s32, s32);
 extern u8 func_001CB500(s32, s32);
 
-extern char D_001FF890[];
 
 /* ER-339: by hand (helper D): G390 fields x1A8 / x1B8 / x1BA (not char offsets) give the game's rebuilt base registers; the clamp written
    `c = t; if (t >= 0xFF) c = 0xFF;` before the branches (a ternary folds to slti 0x100). Names, types and offsets
@@ -881,7 +969,6 @@ void func_00104300(void) {
 extern s32 D_00202D90 __attribute__((section(".data")));
 extern s32 D_00202E80 __attribute__((section(".data")));
 extern s32 D_0035B894;
-extern char *D_0035B8F0;
 extern void func_00112160(s32);
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; the game's frame from an unused local (ruling 3.13), which
@@ -9968,7 +10055,7 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00131930);
 
 extern s32 (*D_0032F550[])();
 
-/* ER-339: by hand; ER-351: D_0032F550 holds func_00132020 and func_00132060, both defined s32 above; declared so,
+/* ER-339: by hand; ER-351: D_0032F550 holds func_00132020 and func_00132060, both defined s32 below; declared so,
    with no prototype, the call sets $v0 and local-alloc gives the table base the game's $v0 (as void: 3 words; recipes
    2.94). The call passes two arguments as the game's code does (both entries read one). Names, types and offsets are
    Unconfirmed readings. */
