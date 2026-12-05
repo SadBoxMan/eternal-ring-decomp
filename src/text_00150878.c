@@ -16690,7 +16690,52 @@ void func_001A8B38(s32 arg0, s32 arg1, void *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A8C70);
+/* ER-336: the word at D_00248880 + 0x1C read as four 8-bit bitfields (func_001A8C70 clears the top byte with sb,
+   func_001A8F58 sets bit 2 of byte 0x1E with lbu / ori / sb, text_001000C0 writes the word whole). A reading from the
+   code: names Unofficial, the bitfield layout Unconfirmed. Stored as a bitfield of a u32, the byte store takes the
+   integer alias set, not char's (recipes 2.95). */
+typedef struct {
+    u32 b0 : 8;
+    u32 b1 : 8;
+    u32 b2 : 8;
+    u32 b3 : 8;
+} T248880F;
+
+/* ER-333 / ER-336 (recipes 2.95): g[6] cleared before the flag byte, the flag byte as a bitfield store. Names,
+   types and offsets are Unconfirmed readings. */
+void func_001A8C70(char *arg0, char *arg1, f32 *arg2, f32 s) {
+    Vec4A v[2];
+    f32 d;
+    f32 t;
+    f32 *h;
+    s32 *g;
+
+    v[0] = D_00355BD0;
+    v[1] = D_00355BE0;
+    d = func_00111480((float *)arg1, (char *)arg2);
+    h = D_002488A0;
+    h[0] = d;
+    if (!(d < 50.0f)) {
+        g = D_00248880;
+        h[1] = arg2[0];
+        t = (s * 0.15f) / 5.0f;
+        h[2] = arg2[1];
+        g[7] = 0;
+        g[0] = 1;
+        h[3] = arg2[2];
+        g[1] = 0;
+        g[2] = 1;
+        g[4] = 1;
+        g[5] = 0x5F;
+        g[6] = 0;
+        ((T248880F *)&g[7])->b3 = 0;
+        v[0].v[1] = t;
+        v[0].v[0] = t;
+        v[0].v[2] = s * 0.0625f;
+        func_0017CC28(v[1].v, 5, 2.0f);
+        func_00158AD8(0xB, 0x2B, arg1, arg0 + 0x60, &v[0], &v[1]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A8DC8);
 
