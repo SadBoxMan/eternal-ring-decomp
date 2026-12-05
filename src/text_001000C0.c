@@ -3028,9 +3028,80 @@ s32 func_00110418(char *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110588);
+extern s32 D_01ADD530[];
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00110678);
+/* ER-352: by hand. A GIF A+D packet: the four tag words through the s32 cursor p, the register pairs through the
+   u64 cursor q, p set to q after each group of pairs and the end r taken from p (the game chains the group bases;
+   recipes 2.97). Names, types and offsets are Unconfirmed readings. */
+void func_00110588(void) {
+    s32 *p = D_01ADD530;
+    u64 *q;
+    s32 *r;
+
+    *p++ = 0x8007;
+    *p++ = 0x10004000;
+    *p++ = 0xE;
+    *p++ = 0;
+    q = (u64 *)p;
+    q[0] = 0;
+    q[1] = 0x49;
+    q[2] = 0xA;
+    q[3] = 0x42;
+    q += 4;
+    p = (s32 *)q;
+    q[0] = 0;
+    q[1] = 0x49;
+    q[2] = 0x44;
+    q[3] = 0x43;
+    q += 4;
+    p = (s32 *)q;
+    q[0] = 0x70FF5;
+    q[1] = 0x47;
+    q[2] = 0x70FF5;
+    q[3] = 0x48;
+    q[4] = (u64)*(s32 *)(D_0035B8F0 + 0xD0) | ((u64)*(s32 *)(D_0035B8F0 + 0xD4) << 8) |
+           ((u64)*(s32 *)(D_0035B8F0 + 0xD8) << 16);
+    q[5] = 0x3D;
+    r = p + 12;
+    func_00104548((s32)D_01ADD530, (r - D_01ADD530) / 4);
+}
+
+extern s32 D_01ADD6C0[];
+
+/* ER-352: by hand. A GIF A+D packet: the four tag words through the s32 cursor p, the register pairs through the
+   u64 cursor q, p set to q after each group of pairs and the end r taken from p (the game chains the group bases;
+   recipes 2.97). Names, types and offsets are Unconfirmed readings. */
+void func_00110678(void) {
+    s32 *p = D_01ADD6C0;
+    u64 *q;
+    s32 *r;
+
+    *p++ = 0x8007;
+    *p++ = 0x10004000;
+    *p++ = 0xE;
+    *p++ = 0;
+    q = (u64 *)p;
+    q[0] = 0;
+    q[1] = 0x49;
+    q[2] = 0x48;
+    q[3] = 0x42;
+    q += 4;
+    p = (s32 *)q;
+    q[0] = 0;
+    q[1] = 0x49;
+    q[2] = 0x48;
+    q[3] = 0x43;
+    q += 4;
+    p = (s32 *)q;
+    q[0] = 0x70FF5;
+    q[1] = 0x47;
+    q[2] = 0x71FF1;
+    q[3] = 0x48;
+    q[4] = 0;
+    q[5] = 0x3D;
+    r = p + 12;
+    func_00104548((s32)D_01ADD6C0, (r - D_01ADD6C0) / 4);
+}
 
 extern s32 D_01ADD850[];
 
@@ -4537,13 +4608,75 @@ void func_00115C78(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115CE8);
+extern s32 D_01ADDC60[];
+
+/* ER-352: by hand. A GIF A+D packet: the four tag words through the s32 cursor p, the register pairs through the
+   u64 cursor q, p set to q after each group of pairs and the end r taken from p (the game chains the group bases;
+   recipes 2.97). Names, types and offsets are Unconfirmed readings. */
+void func_00115CE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8,
+                   s32 arg9, s32 arg10, s32 arg11) {
+    s32 *p = D_01ADDC60;
+    u64 *q;
+    s32 *r;
+
+    *p++ = 0x8004;
+    *p++ = 0x10004000;
+    *p++ = 0xE;
+    *p++ = 0;
+    q = (u64 *)p;
+    q[0] = (u64)arg0 | ((u64)arg1 << 16) | ((u64)arg2 << 24) | ((u64)arg7 << 32) | ((u64)arg8 << 48) |
+           ((u64)arg9 << 56);
+    q[1] = 0x50;
+    q += 2;
+    p = (s32 *)q;
+    q[0] = (u64)arg3 | ((u64)arg4 << 16) | ((u64)arg10 << 32) | ((u64)arg11 << 48) | ((u64)3 << 59);
+    q[1] = 0x51;
+    q[2] = (u64)arg5 | ((u64)arg6 << 32);
+    q[3] = 0x52;
+    q[4] = 2;
+    q[5] = 0x53;
+    r = p + 12;
+    func_00104548((s32)D_01ADDC60, (r - D_01ADDC60) / 4);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) { /* ruling 3.16: hardware registers */
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115E48);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115FE0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00116140);
+extern s32 D_01ADDD60[];
+
+/* ER-352: by hand. A GIF A+D packet: the four tag words through the s32 cursor p, the register pairs through the
+   u64 cursor q, p set to q after each group of pairs and the end r taken from p (the game chains the group bases;
+   recipes 2.97). Names, types and offsets are Unconfirmed readings. */
+void func_00116140(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8,
+                   s32 arg9, s32 arg10, s32 arg11) {
+    s32 *p = D_01ADDD60;
+    u64 *q;
+    s32 *r;
+
+    *p++ = 0x8004;
+    *p++ = 0x10004000;
+    *p++ = 0xE;
+    *p++ = 0;
+    q = (u64 *)p;
+    q[0] = (u64)arg0 | ((u64)arg1 << 16) | ((u64)arg2 << 24) | ((u64)arg7 << 32) | ((u64)arg8 << 48) |
+           ((u64)arg9 << 56);
+    q[1] = 0x50;
+    q += 2;
+    p = (s32 *)q;
+    q[0] = (u64)arg3 | ((u64)arg4 << 16) | ((u64)arg10 << 32) | ((u64)arg11 << 48);
+    q[1] = 0x51;
+    q[2] = (u64)arg5 | ((u64)arg6 << 32);
+    q[3] = 0x52;
+    q[4] = 2;
+    q[5] = 0x53;
+    r = p + 12;
+    func_00104548((s32)D_01ADDD60, (r - D_01ADDD60) / 4);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) { /* ruling 3.16: hardware registers */
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00116298);
 
