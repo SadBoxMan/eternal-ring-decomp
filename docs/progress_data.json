@@ -3544,6 +3544,24 @@
       "model": "Opus, medium",
       "waits_on": "add-on to ER-351",
       "notes": "Filed by DISP-10, Sat 5 Dec 2026; offered to ER-351."
+    },
+    {
+      "code": "ER-362",
+      "title": "Fable: ER-351's text_001000C0 survivors (ER-351 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Fable",
+      "waits_on": "Thursday 10 Dec Fable batch",
+      "notes": "Filed by DISP-10, Sat 5 Dec 2026."
+    },
+    {
+      "code": "ER-363",
+      "title": "Asm callees as s32 + extern alignment (ER-351 f2)",
+      "status": "Waiting",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "ER-310 / LuciDin",
+      "notes": "Filed by DISP-10, Sat 5 Dec 2026."
     }
   ]
 }
