@@ -3674,7 +3674,7 @@
     {
       "code": "ER-376",
       "title": "Union lever over parked drafts (ER-356 f4, optional)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
