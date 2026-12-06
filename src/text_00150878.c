@@ -21397,7 +21397,34 @@ u32* func_001BDEE8(void *arg0, u32 *arg1) {
     return arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BDFA0);
+/* ER-376: from ER-322's draft by hand; the stream read as 32-bit words (halves by shift and mask), so its loads stay
+   after the D_0034B6E0 word stores (recipes 2.103). Names, types and offsets are Unconfirmed readings. */
+u32* func_001BDFA0(u32 *arg0, s32 arg1) {
+    u32 *p = arg0;
+    char *gb = (char *)D_0034B6E0;
+    s32 *d;
+    s32 n;
+    s32 i;
+
+    n = *p & 0xFFFF;
+    *(s32 *)(gb + 4) = n;
+    *(s32 *)gb = (*(s32 *)gb == 3) ? 3 : 1;
+    p++;
+    *(u16 *)(gb + 8) = *p >> 16;
+    *(u16 *)(gb + 0xA) = *p & 0xFFFF;
+    p++;
+    if (n != 0) {
+        d = (s32 *)(gb + 0x40);
+        i = n;
+        do {
+            *d = *p;
+            i--;
+            p++;
+            d++;
+        } while (i != 0);
+    }
+    return p;
+}
 
 extern s8 D_001FF993[];
 
