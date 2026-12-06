@@ -2747,11 +2747,11 @@
     {
       "code": "ER-273",
       "title": "XGKICK / ring write path, same bytes (port)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": ""
+      "notes": "Patch 39 (PS2X_XGKICK_PATH, default on): XGKICK qword copy with one wrap test, no 64 KiB clear per MSCAL, pooled GIF arbiter buffers; game-thread own work -1.0 to -1.8 ms per frame at the Hardware dip spots (live A/B), replays and Software matrix identical, check 0 violations; spike 51"
     },
     {
       "code": "ER-274",
