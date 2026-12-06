@@ -3575,11 +3575,11 @@
     {
       "code": "ER-365",
       "title": "VU1 generated code next step: design (ER-357 fd)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Filed by DISP-10, Sat 5 Dec 2026; reads only."
+      "notes": "Done Sun 6 Dec 2026 (design, Recomp da7b118): the vertex loop makes no runtime call; three build cards ER-377 / ER-378 / ER-379, est -1.7 to -5.7 ms per frame at the dips (Unconfirmed)."
     },
     {
       "code": "ER-366",
@@ -3678,6 +3678,33 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
+      "notes": "Filed by DISP-10, Sun 6 Dec 2026."
+    },
+    {
+      "code": "ER-377",
+      "title": "Bulk XGKICK cycles + bulk run end (ER-365 card 1)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, medium",
+      "waits_on": "build slot (after ER-364)",
+      "notes": "Filed by DISP-10, Sun 6 Dec 2026."
+    },
+    {
+      "code": "ER-378",
+      "title": "Tight VU1 path part 1 (ER-365 card 2)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "Q11; build slot",
+      "notes": "Filed by DISP-10, Sun 6 Dec 2026."
+    },
+    {
+      "code": "ER-379",
+      "title": "Tight VU1 path part 2 (ER-365 card 3)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "ER-378",
       "notes": "Filed by DISP-10, Sun 6 Dec 2026."
     }
   ]
