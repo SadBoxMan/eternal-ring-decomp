@@ -3455,7 +3455,7 @@ G117FC0, T1000C0, T1000C0F, T1000C0C, the labels retry / done / title / menu / s
 
 | Function | Best | Cause |
 |---|---|---|
-| func_00101F20 (the title loop, 1,194 instructions) | 0x1234 / 0x123c, 847 words (`C:\rs\wt\er352_runs\h\func_00101F20\func_00101F20_fin.c`, NOTES.md) | every block and the branch layout of its three sections match, the frame (0x280) and all spill slots too; left: the title entry (sched1 sinks `state = 5` / `prev = 0` / `fade = 0` past the calls and the game passes func_001109C8's zeros as register copies; the two `[0]` stores then reuse a rematerialised `%hi`: the 2 missing words), reload's register choices (cnt reloaded twice at `cnt % 32`, the title pad addresses, the state-4 caller-saved set shifted by one), the title background's store order. Its loop-exit gotos are now covered by 3.36. Its draft was scored before func_00108E00 became `s32` (3.35) and func_00117630 / func_00117FC0 were placed: rescore against today's file first |
+| func_00101F20 (the title loop, 1,194 instructions) | 0x1234 / 0x123c, 847 words (`C:\rs\wt\er352_runs\h\func_00101F20\func_00101F20_fin.c`, NOTES.md) | every block and the branch layout of its three sections match, the frame (0x280) and all spill slots too; left: the title entry (sched1 sinks `state = 5` / `prev = 0` / `fade = 0` past the calls and the game passes func_001109C8's zeros as register copies; the two `[0]` stores then reuse a rematerialised `%hi`: the 2 missing words), reload's register choices (cnt reloaded twice at `cnt % 32`, the title pad addresses, the state-4 caller-saved set shifted by one), the title background's store order. Its loop-exit gotos are now covered by 3.36. Its draft was scored before func_00108E00 became `s32` (3.35) and func_00117630 / func_00117FC0 were placed: rescore against today's file first (**ER-368, 2.100: rescored, then 118 words, size right; parked again**) |
 
 Not verified: the reading that the game's original had a never-run dev-host statement (only its literal is evidence);
 why sched1 keeps func_00101F20's title-entry stores at their source places in the game.
@@ -3500,6 +3500,45 @@ addresses its last row as `D_0034D1C4`, splat's label for D_0034D1B8 + 0xC); the
 `0x58` as an RGB colour; D_0035C4A8's word layout in func_00163A58. Unofficial: the locals' names (`tmp`, `c`, `c17`,
 `m`). Not verified: which pass makes func_001C9680's `$t2` copy; why the `u64` alpha literal changes the tail;
 func_001589C0's cause is read from our dumps only.
+
+### 2.100 func_00101F20, the title loop: zeros passed as copies of `$a0` are a once-set local; why sched1 moves the title entry's sets across calls; menu stores in index order (ER-368, Sun 6 Dec 2026; scratch only: parked again, 0x123c / 0x123c, 118 words)
+
+Branch `er-368` (worktree `C:\rs\wt\er368`), docs only. Model: Opus 5.5, high; no helpers. Scratch (our C, scripts,
+dumps, notes; outside git): `C:\rs\wt\er368_runs\` (`NOTES.md`; `func_00101F20_er368_best.c` the best draft;
+`w\r0\` the rescore, `w\t1\` every step, `w\mini\` the small test files and their `-da` dumps; `tools\`: ER-352's
+`sc.py` / `adiff.py` / `climbx.py` / `dump.py` / `rtl.py` repointed, `reorder.py` (rewrite a line block by key
+substrings)). Read in `C:\rs\toolchain\src-lf\ee\gcc` (`cse.c` `cse_insn` costs, `reload1.c`
+`reload_cse_simplify_set` / `reload_cse_simplify_operands` / `allocate_reload_reg`, `haifa-sched.c`
+`sched_analyze_1` / `_2`, the CALL_INSN case, `rank_for_schedule`, `adjust_priority` / `birthing_insn_p`, `flow.c`
+`find_basic_blocks_1`'s `(use (const_int 0))`) and checked in `-da` / `-fsched-verbose-5` dumps.
+
+Rescore first: ER-353's `func_00101F20_fin.c` no longer compiled against today's file (its own `D_001FEC00` /
+`func_001C1E38` / `func_001C47C0` / `func_00108E00` externs conflict); with the file's `T1000C0` union
+(`D_001FEC00.a.` / `.b.`) and the file's declarations it scores as before, 0x1234 / 0x123c, 847 words.
+
+| Lesson | Proved by |
+|---|---|
+| **`a0 = 0; a1 = a0; a2 = a0` before a call is a local set to 0 exactly once, on a path cse cannot follow into the call's block, and unset on another path** (ruling 3.38). `if (a) goto t; z = 0; h(); t: g(z, z, z);` gives exactly `move $4,$0; move $5,$4; move $6,$4`. Read in the dumps: cse1 stops at the join label, so the moves stay `(set a0 z)` `(set a1 z)` `(set a2 z)`; gcse's cprop cannot propagate (z = 0 is not available on every path); regmove rewrites the later two as copies of `a0`; `update_equiv_regs` gives z (one set, a constant) a REG_EQUIV, so reload writes the 0 into `a0`'s own set. Every other form tried gives three `move $n,$0`: `g(0,0,0)`, a zero local (63 local / parameter type pairs), z = 0 on both paths (cprop), K&R / varargs / pointer prototypes, an inline helper (this cc1 does not inline a helper that calls). reload's own cse never turns a constant 0 into a register (both reload functions skip cheap constants). The same three-copy call is in func_00103160 (at its entry: no join) and func_00116450: open | func_00101F20 (`w\t1\c1.c`: the copies right; `w\mini\y1.c`, `y4.c`) |
+| **Where the once-set zero goes matters to the block before the label.** `fog = 0;` right before `title:` (after func_00164760) gives the copies and the right size by luck, but a set of a pseudo that crosses no call depends on the previous call (`haifa-sched.c` about 3334), which raises that call's priority to 2 and moves demo's store after it (`jal; nop; lw; sw` where the game has `lw; jal; sw`). Set before `demo = demo == 0;` (it then crosses the call) the movie block stays the game's | `w\t1\b.c`, `c1.c` |
+| **Why sched1 moves `state = 5` / `prev = 0` / `fade = 0` across the title's calls.** In this gcc a set of a pseudo is held after the previous call only if the pseudo crosses no call (`REG_N_CALLS_CROSSED == 0`), and a *use* of such a pseudo before the next call (about 3501); the title's loop variables cross calls, so their sets have no dependence, priority 1, and only fill free issue slots (issue rate 2). Before the first call there is one free slot, and the hoisted 1.0f constant (priority 2: a load-type insn of cost 2) takes it; `adjust_priority`'s boost needs a register set once (`birthing_insn_p`), which these are not. Moving `fade = 0;` after the last call gives the right size (847 -> 167 words: the same instructions as the game, in another order) | `w\t1\k1.c`, `c1v_dump` |
+| **The menu-item stores are in index order.** Both menu blocks match with `col[3]` first and then `rect[0], rect[1], rect[4], rect[5], rect[6]` (each a store that kills its constant), then `col[0..2]`, `uv[0..3]`, `rect[2]`, `rect[3]`, `rect[7]` last (the jal's delay slot): every order of the first six was compiled (720 each), the index order is the only best. The killing-first rule of 2.93 / 2.95 holds; ER-353's climbed orders were local optima | `w\t1\m3.c` (153 -> 139 words) |
+| **reload picks spill registers round-robin through the whole function** (`allocate_reload_reg`, `last_spill_reg`, reload1.c about 5442), so a reload's register (the game's second `lw` of `cnt` at `cnt % 32`, where ours inherits one load) can follow from any earlier reload difference. Reading `cnt` twice in the source (`cnt - cnt / 32 * 32`) does not give it | `w\t1\r1.c` |
+
+Probes that did not work (title entry): `state = k5;` with k5 set to 5 once after func_00164760 gives the game's title
+entry exactly (the use of a pseudo that crosses no call holds `state`'s set before the call) but breaks the movie block
+as above (`q1.c`); `state` alone as memory (a one-field struct) still moves past the call, `cnt` and `state` as memory
+shrink the function (0x1214); a fourth argument `state` (probe only: no other caller sets `$a3`).
+
+**Parked:**
+
+| Function | Best | Left |
+|---|---|---|
+| func_00101F20 (the title loop) | 0x123c / 0x123c, 118 words (`C:\rs\wt\er368_runs\func_00101F20_er368_best.c`) | the title entry 0x444-0x4c8 (29 words): sched1 order of `state = 5` (game: before func_001109C8), `fade = 0` / `cnt = 0` (before func_00110748), `done = 0` (between func_00110748 and func_00101200); the title background 0x6e8-0x77c (15): the constant registers of `rect[4]` / `rect[0]` / `rect[2]` and the uv pair's `$f0` / `$f1` (every order of its first seven stores and a full climb: no gain); 0x7a4-0x8cc (74): the game reloads `cnt` twice at `cnt % 32` (one word more), and ours then needs an alignment `nop` before a later loop label: everything between is the one-word shift. The last may follow from the first two (round-robin reloads). For Fable: the title entry needs a source form that gives `state = 5` a dependence or keeps the 1.0f hoist out of the first slot without touching the movie block |
+
+Rulings used: 3.22, 3.36 (ER-353's), **3.38** (new, LuciDin in this session). No `asm`, no `volatile` beyond the draft's
+3.16 busy-waits. Readings (Unconfirmed): every name, type and offset in the draft. Unofficial: `fog`. Not verified:
+whether func_00103160 / func_00116450's copies come from the same form (their call is at or near the function entry);
+the round-robin reading for the `cnt` reload (read in the source, not traced in a dump).
 
 ## 3. Rulings (LuciDin)
 
@@ -3742,6 +3781,12 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** (LuciDin: "Accept as a ruling") | `if (0) { ... "literal" ... }` where the game's `.rodata` holds, among the function's own literals, a string no code reads (func_001000C0: `"host0:%s"`, the PS2 dev-host path prefix, after its VOICEALL path): gcc emits the literal when the statement is expanded and deletes the never-run code, so the C reproduces data the original had (as 3.18 does for stores). The statement inside is a guess and is marked Unofficial. Not for code the game has, nor for steering registers or scheduling. Each use carries a comment naming this ruling. Used so far: func_001000C0 (ER-353, recipes 2.97: `func_001D8700(D_00340940, (s32)"host0:%s")`, the call Unofficial) |
+
+### 3.38 ER-368: a local set to 0 once on one path, passed where the game passes copies of a zero register (Sun 6 Dec 2026, about 01:53 Eastern, LuciDin in the ER-368 session; numbered by ER-368, the dispatcher may renumber)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Accept") | A local assigned 0 exactly once, on one path into a call's block only, and passed as the call's arguments, where the game passes them as `a0 = 0; a1 = a0; a2 = a0` (cse cannot see the constant across the join, regmove makes the copies, reload writes the 0 from the local's REG_EQUIV; recipes 2.100). On the other path the C reads the local unset; the compiled code passes 0 either way. Each use carries a comment naming this ruling and a `PORT NOTE` (the port passes 0). The name is Unofficial. Used so far: none placed; func_00101F20's draft (`fog`, ER-368, parked) |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
