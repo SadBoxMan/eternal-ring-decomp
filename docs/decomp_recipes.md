@@ -3641,6 +3641,57 @@ bottom copy in the twins kept a second use or a label (the reading above is from
 | func_00109738 / func_00109B88 | 0x44c / 0x450, 138 words (`BEST_func_00109738_138w_0x44c_structure.c`; the twins differ by one constant) | the bottom copy of PRE's register (above). For Fable |
 | func_0017B380 / func_0017B000 (`text_00150878`, ER-366) | 105 / 108 words with the union cursor slot | the store order inside each packet group and the constants' registers. For Fable (ER-366) |
 
+### 2.103 The union lever over the parked drafts: the probe as a diagnosis, plain-C readings behind it (a 64-bit bitfield, a flag word set on a local copy, a struct field against a global float, 32-bit stream reads) (ER-376, Sun 6 Dec 2026; Confirmed by `make regress`, 4 functions; no union placed)
+
+Branch `er-376` (worktree `C:\rs\wt\er376`), commits `3728120` (func_00144218 236 bytes, func_001BDFA0 116) and `ef34da6`
+(func_00131930 1,036, func_0013D838 404): **4 functions, 1,792 bytes** in `text_0013DBC0`, `text_00150878`,
+`text_001000C0`, `text_0013C510`; `make regress` PASS at each. Model: Opus 5.5, medium; no helpers. Scratch (outside
+git): `C:\rs\wt\er376_runs\` (`listed.md` the ledger of all 301 functions; `a\*.tsv` every score; `w\` the hand steps;
+`tools\`: `lib376.py` an in-process stripped-home scorer with a tree-killed 40 s timeout, `gather.py` / `score1.py`,
+`mut.py` the union probe, `muts.py` the same with a struct).
+
+**Method.** 12,597 gathered drafts of 314 asm functions, rescored on today's tree; 301 functions have one that compiles.
+A draft whose code does not change under `-fno-strict-aliasing` cannot gain from a union's alias set, and one that does
+not change with every access wrapped either (that second test fails to compile on some drafts, which then rest on the
+first): 168 functions ended there (top five drafts each, more for the close ones). The other 133 were probed: one
+lvalue group at a time read through `((union { typeof(x) a; } *)&x)->a`, up to three rounds. The probe is a diagnosis and
+is never placed: a gain says "this access orders differently", then the reading is looked for in plain C.
+
+| Lesson | Proved by |
+|---|---|
+| **A flag in a 64-bit word is a bitfield, not `\|= mask`.** The actor's 0x70 word: placed code counts in an s16 at 0x74 and sets bits 48-50 with `ld` / `sd`, so the type is `s32 x70; s16 x74; u64 f48 : 1, f49 : 1, f50 : 1;`. `f49 = 1` gives the same `ld` / `or` / `sd`, ordered as an access that may alias everything (the union probe's result), where `*(u64 *)p \|= mask` is free against the callback-pointer stores (15 words). Only the 64-bit reading of this actor word was seen, so a union was not allowed here (2.102's condition) and turned out not to be needed | func_00144218 (`w\144218\`) |
+| **Several flags set together: on a local copy of the struct** (`flags = *(T *)p; flags.f48 = 1; ...; *(T *)p = flags;`, func_00103F68's form). Three bitfield stores in place left four spill slots in another order (8 words, ER-339 / ER-351's parked cause); the copy MATCHES. The zeros at 0x90-0x9C as floats (ER-339's) are needed too | func_00131930 (`w\131930\u.py`) |
+| **A field through a struct pointer against a scalar global of the same type.** `*(f32 *)((char *)p + 0x98) = v` and a load of the `f32` global D_0035BB00 stay in source order; `p->x98 = v` lets the load pass the store, as in the game (read as gcc's fixed-scalar / varying-struct rule, `fixed_scalar_and_varying_struct_p`; not checked in a dump). Also the clamp `x = (lim < x + d) ? x + d : lim` with the sum written twice (the game's two `mov.s`; a local for the sum is one instruction short), a byte read again as the argument, the state set after the call | func_0013D838 (`w\13d838\t2.py`) |
+| **A stream of words read as `u32` with shifts**: `*p & 0xFFFF`, `*p >> 16` compile to `lhu` but carry the int alias set, so they stay after the int stores; `*(u16 *)` loads move above them (25 words) | func_001BDFA0 (`w\bdfa0\t.py`) |
+| **The struct probe (`muts.py`, 845 drafts of 184 functions) found no further placeable match.** func_0016B5E8 51 words (size off) -> 16 at the game's size with the three head stores as `*(s32 *)&D_00342E80[arg0 * 0x2C8 + off]`; its probe form 6 | `w\16b5e8\` |
+
+Drafts whose named cause is a store order or a store against a load (words; "both" = int and pointer readings seen):
+
+| Draft | Cause in the ledgers | Before | After (probe) | Both |
+|---|---|---|---|---|
+| func_00144218 | the 64-bit OR's registers | 15 | **MATCH, placed** (bitfield) | no |
+| func_001BDFA0 | both stores before the u16 loads | 25 | **MATCH, placed** (`u32` reads) | no |
+| func_00131930 | spill-slot order | 8 | **MATCH, placed** (local copy) | no |
+| func_0013D838 | clamp one instruction short | 58 | **MATCH, placed** (struct field) | no |
+| func_0017B380 / func_0017B000 | stores against the 0xE4 slot | 105 / 108 (union in) | 103 / 106, `*(s32 *)(r3 + 0x10)` | slot yes (2.102); r3 + 0x10 no |
+| func_00108798 | `sd` order | 31 | 29, the scratchpad 0xE4 slot | slot yes (2.102) |
+| func_0017AA60 | slot stores | 48 | 41, scratchpad 0x94 | not checked |
+| func_0017ADC0 | slot stores | 44 | 44 (a 66-word draft reaches 48, slot 0xE0) | not checked |
+| func_00108E00 / func_00108518 / func_00120EF0 | header / block store order | 102 / 157 / 145 | 101 / 150 / 145 | no |
+| func_001A7000, func_001AEC70, func_001AEDB8 | D_002488A0 store order | 13, 14, 14 | no gain on the best draft | no |
+| func_0012A1A0, func_00193C10, func_0013F748, func_00159F58, func_001A8F58 | a store or load tie | 3, 9, 5, 3, 40 | no gain on the best draft | - |
+| func_001589C0, func_001A3DD8, func_0017AB90, func_00181838 | store orders | 4, 30, 38, 56 | no gain | - |
+| func_00129F78, func_001683B0, func_001A4A68 | store orders | 26, 31, 31 | not alias-sensitive | - |
+
+Rulings used: none new; no union, `asm`, `volatile`, `goto` or dead code in the placed C. Declarations: func_00131930's
+extern is now `(char *, char *, s32)` (its code never masks the third argument; both placed callers still match).
+Readings (Unconfirmed): every name, type and offset; the 0x70 word's layout. Unofficial: T144218, T131930, T131930F,
+T131930P, T131930Q, T13D838 and their fields. func_00140A20's W64 union (3.25) sits on the same actor word; a bitfield
+there was not tried.
+
+Not verified: drafts below the probed ones; 13 gathered functions with no compiling draft and the asm functions with no
+gathered draft at all; why the bitfield access orders like a union (result only, no dump read).
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
