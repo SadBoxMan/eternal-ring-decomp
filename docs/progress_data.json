@@ -3652,6 +3652,15 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "Done Sun 6 Dec 2026 (Opus high), branch er-373: func_00103160 placed (commit d843016, make regress PASS; ruling 3.39 new: z = 0; if (<cond>) z = 0; for the three-copy zero call, the condition Unofficial; 3.13 buf[40]); func_00116450 parked at 0xfac / 0xfc8, 990 words (gcse PRE hoists i + 1; follow-up f1 for Fable). Recipes 2.101. m-dec-funcs +1."
+    },
+    {
+      "code": "ER-374",
+      "title": "Fable: func_00116450 (ER-373 f1)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Fable, high",
+      "waits_on": "Thursday 10 Dec Fable batch",
+      "notes": "Filed by DISP-10, Sun 6 Dec 2026."
     }
   ]
 }
