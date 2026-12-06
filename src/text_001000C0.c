@@ -1481,7 +1481,88 @@ s32 func_00103EC8(void *arg0, void *arg1) {
     return (s32)(p + (t[3] << 4));
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103F68);
+/* ER-356: by hand from the asm. The x101 lookup read twice as recipes 2.93 (the test, then the assignment); the
+   record pointer stored to scratchpad 0x700000D4 through a scratchpad pointer local (the game's `lui $at` store; the
+   constant address written inline is hoisted into a register); then each 0x20-byte entry's 64-bit word gets two
+   14-bit fields stepped, read as GS TEX0's TBP0 and CBP (a double-buffered texture page: +/-0x100 and +/-0x20 when
+   D_0035B8E4 flips the 0x15B toggle). The next entry as `q = p + 1; p = q + p->n;` (the game's `p + 0x20` first).
+   Ruling 3.13: `buf` only sizes the game's 0x20 frame (52 words without). Names, types and offsets are Unconfirmed
+   readings (the TEX0 field reading too); T103F68, T103F68X, T103F68R and the locals' names are Unofficial. */
+typedef struct { char pad[0x80]; char *tab[32]; u8 x100; u8 x101; } T103F68; /* Unofficial */
+typedef struct {
+    u64 TBP0 : 14;
+    u64 TBW : 6;
+    u64 PSM : 6;
+    u64 TW : 4;
+    u64 TH : 4;
+    u64 TCC : 1;
+    u64 TFX : 2;
+    u64 CBP : 14;
+    u64 CPSM : 4;
+    u64 CSM : 1;
+    u64 CSA : 5;
+    u64 CLD : 3;
+} T103F68X; /* Unofficial: GS TEX0 as the GS manual lays it out (Unconfirmed) */
+typedef struct { u16 n; u16 pad2[3]; T103F68X tex0; char pad10[0x10]; } T103F68R; /* Unofficial */
+
+void func_00103F68(void *arg0) {
+    s32 dx;
+    s32 dy;
+    s32 i;
+    s32 n;
+    s32 cnt;
+    char *rec;
+    T103F68R *p;
+    T103F68X t;
+    s32 buf[8]; /* ruling 3.13 */
+    T103F68R *q;
+    char *sp;
+
+    sp = (char *)0x70000000;
+    if (D_0035B8E4 != 0) {
+        if (*(u8 *)((char *)arg0 + 0x15B) == 0) {
+            dx = 0x100;
+            dy = 0x20;
+            *(u8 *)((char *)arg0 + 0x15B) = 1;
+        } else {
+            dx = 0;
+            dy = 0;
+        }
+    } else {
+        if (*(u8 *)((char *)arg0 + 0x15B) != 0) {
+            dx = -0x100;
+            dy = -0x20;
+            *(u8 *)((char *)arg0 + 0x15B) = 0;
+        } else {
+            dx = 0;
+            dy = 0;
+        }
+    }
+    for (i = 0; i < *(u16 *)((char *)arg0 + 4); i++) {
+        if (*(u16 *)((char *)arg0 + 0xE8) & 1) {
+            if (*(u16 *)((i << 6) + (s32)(*(T103F68 **)((char *)arg0 + 0xE4))->tab[(*(T103F68 **)((char *)arg0 + 0xE4))->x101]
+                         + 4) == 0xFFFF) {
+                continue;
+            }
+            n = *(u16 *)((i << 6) + (s32)(*(T103F68 **)((char *)arg0 + 0xE4))->tab[(*(T103F68 **)((char *)arg0 + 0xE4))->x101]
+                         + 4);
+        } else {
+            n = i;
+        }
+        rec = (char *)(*(s32 *)((char *)arg0 + 8) + n * 0x50);
+        *(s32 *)(sp + 0xD4) = (s32)rec;
+        cnt = *(u16 *)(rec + 0x30);
+        p = *(T103F68R **)(rec + 0x34);
+        do {
+            t = p->tex0;
+            t.TBP0 += dx;
+            t.CBP += dy;
+            p->tex0 = t;
+            q = p + 1;
+            p = q + p->n;
+        } while (--cnt != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001040C8);
 
