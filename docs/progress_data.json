@@ -3512,11 +3512,11 @@
     {
       "code": "ER-358",
       "title": "Hardware as the default renderer, HF default arithmetic (ER-354 fb, widened)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Filed by DISP-09, Fri 4 Dec 2026."
+      "notes": "Hardware is the game's default renderer with hf as its default arithmetic (Recomp patch 40 er358_hw_default.patch, spike 52); software / sf selectable; ER-280 fallback logged, title Software (fallback); tools keep Software; matrix 43/43, fuzz 12,000 steps 0 differences; live L1 Hardware (HF) 60 FPS in the save room"
     },
     {
       "code": "ER-359",
