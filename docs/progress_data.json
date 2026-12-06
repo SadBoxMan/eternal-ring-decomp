@@ -3566,7 +3566,7 @@
     {
       "code": "ER-364",
       "title": "VIF1 unpack loops per format, same writes (ER-357 fc)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "ER-273",
@@ -3575,7 +3575,7 @@
     {
       "code": "ER-365",
       "title": "VU1 generated code next step: design (ER-357 fd)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "",
