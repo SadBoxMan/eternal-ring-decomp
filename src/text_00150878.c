@@ -3919,7 +3919,84 @@ void func_00159830(char *a0) {
     *(f32 *)(a0 + 0x8C) = (*(f32 *)(a0 + 0x8C) - *(f32 *)(a0 + 0x48)) / d;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001598A8);
+/* ER-320: the fade-clamp family with func_00161328's clamp section (recipes 2.99); the second count difference
+   written -c + n, which cse2 does not merge with the first n - c (the game computes it twice). Names, types and
+   offsets are Unconfirmed readings. */
+void func_001598A8(char *arg0) {
+    f32 t;
+    s32 n;
+    u32 c;
+    f32 a1, b1, c1, v1, r1, q, r2, w, x1, w2, x2, yy;
+    s32 nn, m;
+    f32 lim;
+
+    t = *(f32 *)(arg0 + 0x24) + *(f32 *)(arg0 + 0x78);
+    *(f32 *)(arg0 + 0x24) = t;
+    if (3.1415927f < t) t -= 6.2831855f; else if (t < -3.1415927f) t -= -6.2831855f; else t -= 0.0f;
+    *(f32 *)(arg0 + 0x24) = t;
+    n = *(s32 *)(arg0 + 0x50);
+    c = *(u32 *)(arg0 + 0xC);
+    if (*(u8 *)(arg0 + 0x6F) == 0) {
+        *(f32 *)(arg0 + 0x30) = *(f32 *)(arg0 + 0x70) * ((f32)(n - c) / (f32)n);
+        *(f32 *)(arg0 + 0x38) = *(f32 *)(arg0 + 0x70) * ((f32)(-c + n) / (f32)n);
+    }
+    *(f32 *)(arg0 + 0x34) = *(f32 *)(arg0 + 0x74) * func_001E3EC8(((f32)c * 3.1415927f) / (f32)n);
+    nn = *(s32 *)(arg0 + 0xC);
+    m = *(s32 *)(arg0 + 0x54);
+    if ((u32)m < (u32)nn) {
+        lim = 255.0f;
+        w = *(f32 *)(arg0 + 0x40) + *(f32 *)(arg0 + 0x84);
+        if (!(w < lim)) {
+            r1 = lim;
+        } else {
+            r1 = w;
+        }
+        *(f32 *)(arg0 + 0x40) = r1;
+        x1 = *(f32 *)(arg0 + 0x44) + *(f32 *)(arg0 + 0x88);
+        if (!(x1 < lim)) {
+            r1 = lim;
+        } else {
+            r1 = x1;
+        }
+        *(f32 *)(arg0 + 0x44) = r1;
+        yy = *(f32 *)(arg0 + 0x48) + *(f32 *)(arg0 + 0x8C);
+        if (!(yy < lim)) {
+            v1 = lim;
+        } else {
+            v1 = yy;
+        }
+    } else {
+        a1 = *(f32 *)(arg0 + 0x40);
+        b1 = *(f32 *)(arg0 + 0x44);
+        c1 = *(f32 *)(arg0 + 0x48);
+        if (nn == m) {
+            q = 1.0f / (f32)nn;
+            *(f32 *)(arg0 + 0x84) = a1 * q;
+            *(f32 *)(arg0 + 0x88) = b1 * q;
+            *(f32 *)(arg0 + 0x8C) = c1 * q;
+        }
+        lim = 0.0f;
+        w2 = a1 - *(f32 *)(arg0 + 0x84);
+        if (!(lim < w2)) {
+            r2 = lim;
+        } else {
+            r2 = w2;
+        }
+        *(f32 *)(arg0 + 0x40) = r2;
+        x2 = b1 - *(f32 *)(arg0 + 0x88);
+        if (!(lim < x2)) {
+            r2 = lim;
+        } else {
+            r2 = x2;
+        }
+        *(f32 *)(arg0 + 0x44) = r2;
+        v1 = c1 - *(f32 *)(arg0 + 0x8C);
+        if (!(lim < v1)) {
+            v1 = lim;
+        }
+    }
+    *(f32 *)(arg0 + 0x48) = v1;
+}
 
 extern void *func_001E9B0C(void *, s32, s32);
 extern float D_001FF180[];
@@ -3952,7 +4029,87 @@ void func_00159B20(void *arg0) {
     *(f32 *)((char *)arg0 + 0x8C) = (*(f32 *)((char *)arg0 + 0x8C) - *(f32 *)((char *)arg0 + 0x48)) / d;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00159C70);
+extern void func_00162960(char *arg0);
+
+/* ER-320: the fade-clamp family; the third 255 clamp's sum through its own temporary (recipes 2.99). Names, types
+   and offsets are Unconfirmed readings. */
+void func_00159C70(void *arg0) {
+    f32 c3;
+    f32 a, b, c, v, r, q, r2, w, x, w2, x2;
+    s32 n, m;
+    f32 lim;
+    f32 s;
+    f32 u;
+
+    if (*(s32 *)((char *)arg0 + 0x6C) & 0x10) {
+        u = *(f32 *)((char *)arg0 + 0x70) * (f32)(u32)(*(s32 *)((char *)arg0 + 0x50) - *(u32 *)((char *)arg0 + 0xC));
+        func_00162960(arg0);
+        *(f32 *)((char *)arg0 + 0x10) -= *(f32 *)((char *)arg0 + 0x78) * u;
+        *(f32 *)((char *)arg0 + 0x14) -= *(f32 *)((char *)arg0 + 0x7C) * u;
+        *(f32 *)((char *)arg0 + 0x18) -= *(f32 *)((char *)arg0 + 0x80) * u;
+    } else {
+        s = *(f32 *)((char *)arg0 + 0x70);
+        *(f32 *)((char *)arg0 + 0x10) -= s * *(f32 *)((char *)arg0 + 0x78);
+        *(f32 *)((char *)arg0 + 0x14) -= s * *(f32 *)((char *)arg0 + 0x7C);
+        *(f32 *)((char *)arg0 + 0x18) -= s * *(f32 *)((char *)arg0 + 0x80);
+    }
+    n = *(s32 *)((char *)arg0 + 0xC);
+    m = *(s32 *)((char *)arg0 + 0x54);
+    *(f32 *)((char *)arg0 + 0x70) += *(f32 *)((char *)arg0 + 0x74);
+    if ((u32)m < (u32)n) {
+        lim = 255.0f;
+        w = *(f32 *)((char *)arg0 + 0x40) + *(f32 *)((char *)arg0 + 0x84);
+        if (!(w < lim)) {
+            r = lim;
+        } else {
+            r = w;
+        }
+        *(f32 *)((char *)arg0 + 0x40) = r;
+        x = *(f32 *)((char *)arg0 + 0x44) + *(f32 *)((char *)arg0 + 0x88);
+        if (!(x < lim)) {
+            r = lim;
+        } else {
+            r = x;
+        }
+        *(f32 *)((char *)arg0 + 0x44) = r;
+        c3 = *(f32 *)((char *)arg0 + 0x48) + *(f32 *)((char *)arg0 + 0x8C);
+        if (!(c3 < lim)) {
+            v = lim;
+        } else {
+            v = c3;
+        }
+    } else {
+        a = *(f32 *)((char *)arg0 + 0x40);
+        b = *(f32 *)((char *)arg0 + 0x44);
+        c = *(f32 *)((char *)arg0 + 0x48);
+        if (n == m) {
+            q = 1.0f / (f32)n;
+            *(f32 *)((char *)arg0 + 0x84) = a * q;
+            *(f32 *)((char *)arg0 + 0x88) = b * q;
+            *(f32 *)((char *)arg0 + 0x8C) = c * q;
+        }
+        lim = 0.0f;
+        w2 = a - *(f32 *)((char *)arg0 + 0x84);
+        if (!(lim < w2)) {
+            r2 = lim;
+        } else {
+            r2 = w2;
+        }
+        *(f32 *)((char *)arg0 + 0x40) = r2;
+        x2 = b - *(f32 *)((char *)arg0 + 0x88);
+        if (!(lim < x2)) {
+            r2 = lim;
+        } else {
+            r2 = x2;
+        }
+        *(f32 *)((char *)arg0 + 0x44) = r2;
+        v = c - *(f32 *)((char *)arg0 + 0x8C);
+        if (!(lim < v)) {
+            v = lim;
+        }
+    }
+    *(f32 *)((char *)arg0 + 0x48) = v;
+}
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
    Names, types and offsets are Unconfirmed readings. */
@@ -4101,7 +4258,83 @@ void func_0015A440(char *arg0) {
     *(f32 *)(arg0 + 0x8C) = (*(f32 *)(arg0 + 0x8C) - *(f32 *)(arg0 + 0x48)) / d;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015A4F0);
+
+/* ER-320: the fade-clamp family; the third 255 clamp's sum through its own temporary (recipes 2.99). Names, types
+   and offsets are Unconfirmed readings. */
+void func_0015A4F0(s8 *arg0) {
+    f32 c3;
+    f32 a, b, c, v, r, q, r2, w, x;
+    s32 n, m;
+    f32 lim;
+    f32 t;
+    f32 u;
+
+    if (*(s32 *)((char *)arg0 + 0x6C) & 0x10) {
+        func_00162960(arg0);
+    }
+    *(f32 *)((char *)arg0 + 0x30) += (*(s32 *)((char *)arg0 + 0x6C) & 2) ? 0.0f : *(f32 *)((char *)arg0 + 0x70);
+    *(f32 *)((char *)arg0 + 0x34) += (*(s32 *)((char *)arg0 + 0x6C) & 4) ? 0.0f : *(f32 *)((char *)arg0 + 0x70);
+    *(f32 *)((char *)arg0 + 0x38) += (*(s32 *)((char *)arg0 + 0x6C) & 8) ? 0.0f : *(f32 *)((char *)arg0 + 0x70);
+    t = *(f32 *)((char *)arg0 + 0x28) + *(f32 *)((char *)arg0 + 0x80);
+    *(f32 *)((char *)arg0 + 0x28) = t;
+    if (3.1415927f < t) u = t - 6.2831855f; else if (t < -3.1415927f) u = t - -6.2831855f; else u = t - 0.0f;
+    *(f32 *)((char *)arg0 + 0x28) = u;
+    n = *(s32 *)((char *)arg0 + 0xC);
+    m = *(s32 *)((char *)arg0 + 0x54);
+    if ((u32)m < (u32)n) {
+        lim = 255.0f;
+        w = *(f32 *)((char *)arg0 + 0x40) + *(f32 *)((char *)arg0 + 0x84);
+        if (!(w < lim)) {
+            r = lim;
+        } else {
+            r = w;
+        }
+        *(f32 *)((char *)arg0 + 0x40) = r;
+        x = *(f32 *)((char *)arg0 + 0x44) + *(f32 *)((char *)arg0 + 0x88);
+        if (!(x < lim)) {
+            r = lim;
+        } else {
+            r = x;
+        }
+        *(f32 *)((char *)arg0 + 0x44) = r;
+        c3 = *(f32 *)((char *)arg0 + 0x48) + *(f32 *)((char *)arg0 + 0x8C);
+        if (!(c3 < lim)) {
+            v = lim;
+        } else {
+            v = c3;
+        }
+    } else {
+        a = *(f32 *)((char *)arg0 + 0x40);
+        b = *(f32 *)((char *)arg0 + 0x44);
+        c = *(f32 *)((char *)arg0 + 0x48);
+        if (n == m) {
+            q = 1.0f / (f32)n;
+            *(f32 *)((char *)arg0 + 0x84) = a * q;
+            *(f32 *)((char *)arg0 + 0x88) = b * q;
+            *(f32 *)((char *)arg0 + 0x8C) = c * q;
+        }
+        lim = 0.0f;
+        v = a - *(f32 *)((char *)arg0 + 0x84);
+        if (!(lim < v)) {
+            r2 = lim;
+        } else {
+            r2 = v;
+        }
+        *(f32 *)((char *)arg0 + 0x40) = r2;
+        v = b - *(f32 *)((char *)arg0 + 0x88);
+        if (!(lim < v)) {
+            r2 = lim;
+        } else {
+            r2 = v;
+        }
+        *(f32 *)((char *)arg0 + 0x44) = r2;
+        v = c - *(f32 *)((char *)arg0 + 0x8C);
+        if (!(lim < v)) {
+            v = lim;
+        }
+    }
+    *(f32 *)((char *)arg0 + 0x48) = v;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015A6E0);
 
@@ -4733,7 +4966,101 @@ void func_0015C740(void *arg0) {
     *(s8 *)((char *)arg0 + 2) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015C818);
+/* ER-320: the fade-clamp family; the third 255 clamp's sum through its own temporary (recipes 2.99). Names, types
+   and offsets are Unconfirmed readings. */
+void func_0015C818(char *arg0) {
+    f32 c3;
+    f32 d;
+    f32 t1;
+    f32 t2;
+    f32 t3;
+    f32 s;
+    f32 w;
+    f32 a1;
+    f32 v1;
+    f32 a2;
+    f32 v2;
+    f32 a4;
+    f32 v4;
+    f32 a5;
+    f32 v5;
+    f32 x;
+    f32 b;
+    f32 e;
+    f32 r;
+    f32 lim;
+    s32 n;
+    u32 k;
+    u32 m;
+    u8 c;
+
+    d = *(f32 *)(arg0 + 0x78);
+    t1 = *(f32 *)(arg0 + 0x30);
+    *(f32 *)(arg0 + 0x10) -= *(f32 *)(arg0 + 0x74);
+    *(f32 *)(arg0 + 0x14) -= d;
+    *(f32 *)(arg0 + 0x78) = d - 0.294f;
+    *(f32 *)(arg0 + 0x18) -= *(f32 *)(arg0 + 0x7C);
+    *(f32 *)(arg0 + 0x30) = t1 - ((t1 - *(f32 *)(arg0 + 0x80) > 0.0) ? *(f32 *)(arg0 + 0x80) : 0.0f);
+    t2 = *(f32 *)(arg0 + 0x34);
+    *(f32 *)(arg0 + 0x34) = t2 - ((t2 - *(f32 *)(arg0 + 0x80) > 0.0) ? *(f32 *)(arg0 + 0x80) : 0.0f);
+    t3 = *(f32 *)(arg0 + 0x38);
+    *(f32 *)(arg0 + 0x38) = t3 - ((t3 - *(f32 *)(arg0 + 0x80) > 0.0) ? *(f32 *)(arg0 + 0x80) : 0.0f);
+    s = (f32)*(s32 *)(arg0 + 0x5C);
+    if (s < *(f32 *)(arg0 + 0x14)) {
+        n = *(s32 *)(arg0 + 0x60);
+        *(f32 *)(arg0 + 0x74) *= 0.5f;
+        *(f32 *)(arg0 + 0x78) *= -0.25f;
+        *(f32 *)(arg0 + 0x7C) *= 0.5f;
+        *(f32 *)(arg0 + 0x14) = s;
+        if (n < *(s32 *)(arg0 + 0x58)) {
+            *(u32 *)(arg0 + 0xC) = *(u32 *)(arg0 + 0x54);
+            *(s32 *)(arg0 + 0x60) = n + 1;
+        }
+    } else if (*(s32 *)(arg0 + 0x60) < *(s32 *)(arg0 + 0x58)) {
+        *(u32 *)(arg0 + 0xC) = *(u32 *)(arg0 + 0x54) + 1;
+    }
+    k = *(u32 *)(arg0 + 0xC);
+    m = *(u32 *)(arg0 + 0x54);
+    if (m < k) {
+        lim = 255.0f;
+        a1 = *(f32 *)(arg0 + 0x40) + *(f32 *)(arg0 + 0x84);
+        if (!(a1 < lim)) v1 = lim; else v1 = a1;
+        *(f32 *)(arg0 + 0x40) = v1;
+        a2 = *(f32 *)(arg0 + 0x44) + *(f32 *)(arg0 + 0x88);
+        if (!(a2 < lim)) v2 = lim; else v2 = a2;
+        *(f32 *)(arg0 + 0x44) = v2;
+        c3 = *(f32 *)(arg0 + 0x48) + *(f32 *)(arg0 + 0x8C);
+        if (!(c3 < lim)) {
+            w = lim;
+        } else {
+            w = c3;
+        }
+    } else {
+        x = *(f32 *)(arg0 + 0x40);
+        b = *(f32 *)(arg0 + 0x44);
+        e = *(f32 *)(arg0 + 0x48);
+        if (k == m) {
+            c = *(u8 *)(arg0 + 3);
+            r = 1.0f / (f32)(s32)k;
+            *(f32 *)(arg0 + 0x84) = x * r;
+            *(f32 *)(arg0 + 0x88) = b * r;
+            *(f32 *)(arg0 + 0x8C) = e * r;
+            if ((c & 0x10) && !(*(u16 *)(*(char **)(arg0 + 4) + 0xE8) & 1)) {
+                *(u8 *)(arg0 + 3) = c & 0xEF;
+            }
+        }
+        lim = 0.0f;
+        a4 = x - *(f32 *)(arg0 + 0x84);
+        if (!(a4 > lim)) v4 = lim; else v4 = a4;
+        *(f32 *)(arg0 + 0x40) = v4;
+        a5 = b - *(f32 *)(arg0 + 0x88);
+        if (!(a5 > lim)) v5 = lim; else v5 = a5;
+        *(f32 *)(arg0 + 0x44) = v5;
+        w = e - *(f32 *)(arg0 + 0x8C);
+        if (!(w > lim)) w = lim;
+    }
+    *(f32 *)(arg0 + 0x48) = w;
+}
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; func_00161BC0's shape plus the 0x60 store.
    Names, types and offsets are Unconfirmed readings. */
@@ -4783,7 +5110,86 @@ void func_0015CDB8(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015CE60);
+/* ER-320: the fade-clamp family; the third 255 clamp's sum through its own temporary (recipes 2.99). Names, types
+   and offsets are Unconfirmed readings. */
+void func_0015CE60(char *arg0) {
+    u32 n;
+    u32 c;
+    f32 a;
+    f32 b;
+    f32 d;
+    f32 r;
+    u8 f;
+    f32 lim;
+    f32 v1;
+    f32 v2;
+    f32 v3;
+    f32 v4;
+    f32 t1;
+    f32 t3;
+    f32 v5;
+
+    n = *(u32 *)(arg0 + 0xC);
+    c = *(u32 *)(arg0 + 0x54);
+    if (c < n) {
+        lim = 255.0f;
+        v1 = *(f32 *)(arg0 + 0x40) + *(f32 *)(arg0 + 0x84);
+        if (!(v1 < lim)) {
+            t1 = lim;
+        } else {
+            t1 = v1;
+        }
+        *(f32 *)(arg0 + 0x40) = t1;
+        v2 = *(f32 *)(arg0 + 0x44) + *(f32 *)(arg0 + 0x88);
+        if (!(v2 < lim)) {
+            t1 = lim;
+        } else {
+            t1 = v2;
+        }
+        *(f32 *)(arg0 + 0x44) = t1;
+        v5 = *(f32 *)(arg0 + 0x48) + *(f32 *)(arg0 + 0x8C);
+        if (!(v5 < lim)) {
+            t3 = lim;
+        } else {
+            t3 = v5;
+        }
+        *(f32 *)(arg0 + 0x48) = t3;
+    } else {
+        a = *(f32 *)(arg0 + 0x40);
+        b = *(f32 *)(arg0 + 0x44);
+        d = *(f32 *)(arg0 + 0x48);
+        if (n == c) {
+            f = *(u8 *)(arg0 + 3);
+            r = 1.0f / (f32)(s32)n;
+            *(f32 *)(arg0 + 0x84) = a * r;
+            *(f32 *)(arg0 + 0x88) = b * r;
+            *(f32 *)(arg0 + 0x8C) = d * r;
+            if ((f & 0x10) && !(*(u16 *)(*(char **)(arg0 + 4) + 0xE8) & 1)) {
+                *(u8 *)(arg0 + 3) = f & 0xEF;
+            }
+        }
+        lim = 0.0f;
+        v3 = a - *(f32 *)(arg0 + 0x84);
+        if (!(lim < v3)) {
+            t1 = lim;
+        } else {
+            t1 = v3;
+        }
+        *(f32 *)(arg0 + 0x40) = t1;
+        v4 = b - *(f32 *)(arg0 + 0x88);
+        if (!(lim < v4)) {
+            t1 = lim;
+        } else {
+            t1 = v4;
+        }
+        *(f32 *)(arg0 + 0x44) = t1;
+        v3 = d - *(f32 *)(arg0 + 0x8C);
+        if (!(lim < v3)) {
+            v3 = lim;
+        }
+        *(f32 *)(arg0 + 0x48) = v3;
+    }
+}
 
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -4803,7 +5209,91 @@ void func_0015CFA8(void *arg0) {
     *(f32 *)((char *)arg0 + 0x7C) = temp_f20_3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015D038);
+/* ER-320: the fade-clamp family (recipes 2.99); c and s copy the two .rodata vectors and are never read, as
+   the game's stores (rulings 3.15 / 3.18). Names, types and offsets are Unconfirmed readings. */
+void func_0015D038(char *a0) {
+    float p[4];
+    float d[4];
+    Vec4A c;
+    Vec4A s;
+    float y;
+    float v1, v2, v3, v4, v5, t1, t3;
+    float lim;
+    float x;
+    float z;
+    float q;
+    float r;
+    u32 a;
+    u32 b;
+
+    func_001E9B0C(p, 0, 0x10);
+    p[3] = 1.0f;
+    func_001E9B0C(d, 0, 0x10);
+    d[3] = 1.0f;
+    y = *(float *)(a0 + 0x78) - 0.294f;
+    *(float *)(a0 + 0x78) = y;
+    a = *(u32 *)(a0 + 0xC);
+    b = *(u32 *)(a0 + 0x54);
+    c = D_00354D80;
+    s = D_00354D90;
+    *(float *)(a0 + 0x10) -= *(float *)(a0 + 0x74);
+    *(float *)(a0 + 0x14) -= y;
+    *(float *)(a0 + 0x18) -= *(float *)(a0 + 0x7C);
+    if (b < a) {
+        lim = 255.0f;
+        v1 = *(float *)(a0 + 0x40) + *(float *)(a0 + 0x84);
+        if (!(v1 < lim)) {
+            t1 = lim;
+        } else {
+            t1 = v1;
+        }
+        *(float *)(a0 + 0x40) = t1;
+        v2 = *(float *)(a0 + 0x44) + *(float *)(a0 + 0x88);
+        if (!(v2 < lim)) {
+            t1 = lim;
+        } else {
+            t1 = v2;
+        }
+        *(float *)(a0 + 0x44) = t1;
+        v5 = *(float *)(a0 + 0x48) + *(float *)(a0 + 0x8C);
+        if (!(v5 < lim)) {
+            t3 = lim;
+        } else {
+            t3 = v5;
+        }
+        *(float *)(a0 + 0x48) = t3;
+    } else {
+        x = *(float *)(a0 + 0x40);
+        q = *(float *)(a0 + 0x44);
+        z = *(float *)(a0 + 0x48);
+        if (a == b) {
+            r = 1.0f / (float)(s32)a;
+            *(float *)(a0 + 0x84) = x * r;
+            *(float *)(a0 + 0x88) = q * r;
+            *(float *)(a0 + 0x8C) = z * r;
+        }
+        lim = 0.0f;
+        v3 = x - *(float *)(a0 + 0x84);
+        if (!(lim < v3)) {
+            t1 = lim;
+        } else {
+            t1 = v3;
+        }
+        *(float *)(a0 + 0x40) = t1;
+        v4 = q - *(float *)(a0 + 0x88);
+        if (!(lim < v4)) {
+            t1 = lim;
+        } else {
+            t1 = v4;
+        }
+        *(float *)(a0 + 0x44) = t1;
+        v3 = z - *(float *)(a0 + 0x8C);
+        if (!(lim < v3)) {
+            v3 = lim;
+        }
+        *(float *)(a0 + 0x48) = v3;
+    }
+}
 
 
 /* ER-098: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -5218,7 +5708,94 @@ void func_0015E628(char *a0) {
     *(s8 *)(a0 + 2) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015E728);
+/* ER-320: the fade-clamp family; the third 255 clamp's sum through its own temporary (recipes 2.99). Names, types
+   and offsets are Unconfirmed readings. */
+void func_0015E728(void *arg0) {
+    f32 c3;
+    f32 a, b, c, v, r, q, r2, w, x, w2, x2;
+    s32 n, m;
+    f32 lim;
+    s32 k;
+    f32 s;
+    f32 t;
+    f32 u;
+    f32 c0;
+    f32 s0;
+
+    k = *(s32 *)((char *)arg0 + 0x68);
+    s = *(f32 *)((char *)arg0 + 0x70);
+    c0 = D_001F0380[k];
+    s0 = D_001F0380[k + 0x400];
+    *(f32 *)((char *)arg0 + 0x10) -= s * c0;
+    *(f32 *)((char *)arg0 + 0x18) -= s * s0;
+    func_0015E968(arg0);
+    t = *(f32 *)((char *)arg0 + 0x28) + *(f32 *)((char *)arg0 + 0x78);
+    *(f32 *)((char *)arg0 + 0x28) = t;
+    *(f32 *)((char *)arg0 + 0x70) += *(f32 *)((char *)arg0 + 0x74);
+    if (3.1415927f < t) u = t - 6.2831855f; else if (t < -3.1415927f) u = t - -6.2831855f; else u = t - 0.0f;
+    *(f32 *)((char *)arg0 + 0x28) = u;
+    *(f32 *)((char *)arg0 + 0x30) += (*(s32 *)((char *)arg0 + 0x6C) & 2) ? 0.0f : *(f32 *)((char *)arg0 + 0x7C);
+    *(f32 *)((char *)arg0 + 0x34) += (*(s32 *)((char *)arg0 + 0x6C) & 4) ? 0.0f : *(f32 *)((char *)arg0 + 0x7C);
+    *(f32 *)((char *)arg0 + 0x38) += (*(s32 *)((char *)arg0 + 0x6C) & 8) ? 0.0f : *(f32 *)((char *)arg0 + 0x7C);
+    if (*(s32 *)((char *)arg0 + 0x6C) & 1) {
+        return;
+    }
+    n = *(s32 *)((char *)arg0 + 0xC);
+    m = *(s32 *)((char *)arg0 + 0x54);
+    if ((u32)m < (u32)n) {
+        lim = 255.0f;
+        w = *(f32 *)((char *)arg0 + 0x40) + *(f32 *)((char *)arg0 + 0x84);
+        if (!(w < lim)) {
+            r = lim;
+        } else {
+            r = w;
+        }
+        *(f32 *)((char *)arg0 + 0x40) = r;
+        x = *(f32 *)((char *)arg0 + 0x44) + *(f32 *)((char *)arg0 + 0x88);
+        if (!(x < lim)) {
+            r = lim;
+        } else {
+            r = x;
+        }
+        *(f32 *)((char *)arg0 + 0x44) = r;
+        c3 = *(f32 *)((char *)arg0 + 0x48) + *(f32 *)((char *)arg0 + 0x8C);
+        if (!(c3 < lim)) {
+            v = lim;
+        } else {
+            v = c3;
+        }
+    } else {
+        a = *(f32 *)((char *)arg0 + 0x40);
+        b = *(f32 *)((char *)arg0 + 0x44);
+        c = *(f32 *)((char *)arg0 + 0x48);
+        if (n == m) {
+            q = 1.0f / (f32)n;
+            *(f32 *)((char *)arg0 + 0x84) = a * q;
+            *(f32 *)((char *)arg0 + 0x88) = b * q;
+            *(f32 *)((char *)arg0 + 0x8C) = c * q;
+        }
+        lim = 0.0f;
+        w2 = a - *(f32 *)((char *)arg0 + 0x84);
+        if (!(lim < w2)) {
+            r2 = lim;
+        } else {
+            r2 = w2;
+        }
+        *(f32 *)((char *)arg0 + 0x40) = r2;
+        x2 = b - *(f32 *)((char *)arg0 + 0x88);
+        if (!(lim < x2)) {
+            r2 = lim;
+        } else {
+            r2 = x2;
+        }
+        *(f32 *)((char *)arg0 + 0x44) = r2;
+        v = c - *(f32 *)((char *)arg0 + 0x8C);
+        if (!(lim < v)) {
+            v = lim;
+        }
+    }
+    *(f32 *)((char *)arg0 + 0x48) = v;
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_0015E968(void *arg0) {
@@ -5273,7 +5850,86 @@ void func_0015EA90(void *arg0) {
     *(s32 *)((char *)arg0 + 0x68) = a;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015EB70);
+/* ER-320: the fade-clamp family with func_00161328's clamp section (recipes 2.99); the two table values read
+   into locals first, the flag word read at each test. Names, types and offsets are Unconfirmed readings. */
+void func_0015EB70(void *arg0) {
+    char *p = arg0;
+    s32 i;
+    f32 s;
+    f32 d0, d2;
+    f32 a1, b1, c1, v1, r1, q, r2, w, x1, w2, x2, yy;
+    s32 nn, m;
+    f32 lim;
+
+    i = *(s32 *)(p + 0x68);
+    s = *(f32 *)(p + 0x70);
+    d0 = D_001F0380[i];
+    d2 = D_001F0380[i + 0x400];
+    *(f32 *)(p + 0x10) -= s * d0;
+    *(f32 *)(p + 0x18) -= s * d2;
+    *(f32 *)(p + 0x70) = s + *(f32 *)(p + 0x74);
+    *(f32 *)(p + 0x30) += (*(s32 *)(p + 0x6C) & 2) ? 0.0f : *(f32 *)(p + 0x7C);
+    *(f32 *)(p + 0x34) += (*(s32 *)(p + 0x6C) & 4) ? 0.0f : *(f32 *)(p + 0x7C);
+    *(f32 *)(p + 0x38) += (*(s32 *)(p + 0x6C) & 8) ? 0.0f : *(f32 *)(p + 0x7C);
+    if (*(s32 *)(p + 0x6C) & 1) {
+        return;
+    }
+    nn = *(s32 *)(p + 0xC);
+    m = *(s32 *)(p + 0x54);
+    if ((u32)m < (u32)nn) {
+        lim = 255.0f;
+        w = *(f32 *)(p + 0x40) + *(f32 *)(p + 0x84);
+        if (!(w < lim)) {
+            r1 = lim;
+        } else {
+            r1 = w;
+        }
+        *(f32 *)(p + 0x40) = r1;
+        x1 = *(f32 *)(p + 0x44) + *(f32 *)(p + 0x88);
+        if (!(x1 < lim)) {
+            r1 = lim;
+        } else {
+            r1 = x1;
+        }
+        *(f32 *)(p + 0x44) = r1;
+        yy = *(f32 *)(p + 0x48) + *(f32 *)(p + 0x8C);
+        if (!(yy < lim)) {
+            v1 = lim;
+        } else {
+            v1 = yy;
+        }
+    } else {
+        a1 = *(f32 *)(p + 0x40);
+        b1 = *(f32 *)(p + 0x44);
+        c1 = *(f32 *)(p + 0x48);
+        if (nn == m) {
+            q = 1.0f / (f32)nn;
+            *(f32 *)(p + 0x84) = a1 * q;
+            *(f32 *)(p + 0x88) = b1 * q;
+            *(f32 *)(p + 0x8C) = c1 * q;
+        }
+        lim = 0.0f;
+        w2 = a1 - *(f32 *)(p + 0x84);
+        if (!(lim < w2)) {
+            r2 = lim;
+        } else {
+            r2 = w2;
+        }
+        *(f32 *)(p + 0x40) = r2;
+        x2 = b1 - *(f32 *)(p + 0x88);
+        if (!(lim < x2)) {
+            r2 = lim;
+        } else {
+            r2 = x2;
+        }
+        *(f32 *)(p + 0x44) = r2;
+        v1 = c1 - *(f32 *)(p + 0x8C);
+        if (!(lim < v1)) {
+            v1 = lim;
+        }
+    }
+    *(f32 *)(p + 0x48) = v1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015ED58);
 
@@ -5775,7 +6431,97 @@ void func_001611B0(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00161328);
+/* ER-320: the fade-clamp family; the third 255 clamp's sum through its own temporary, the store shared by both
+   arms (recipes 2.99). Names, types and offsets are Unconfirmed readings. */
+void func_00161328(void *arg0) {
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f2_2;
+    f32 temp_f3;
+    f32 temp_f5;
+    s32 temp_4;
+    s32 temp_f2;
+    f32 a, b, c, v, r, q, r2, w, x, w2, x2;
+    s32 n, m;
+    f32 lim;
+    f32 y;
+
+    if ((*(s32 *)((char *)arg0 + 0x68)) != 0) {
+        (*(f32 *)((char *)arg0 + 0x38)) = (f32) ((f32) (*(s32 *)((char *)arg0 + 0x68)) + ((32.0f - ((f32) (func_001E9C70() & 0xFFFF) * 0.000015258789f * 64.0f)) * 16.0f * (*(f32 *)((char *)arg0 + 0x30))));
+    }
+    temp_f5 = (*(f32 *)((char *)arg0 + 0x30));
+    temp_4 = (*(s32 *)((char *)arg0 + 0x60)) + (*(s32 *)((char *)arg0 + 0x64));
+    temp_f2 = (s32) (temp_f5 * 128.0f);
+    temp_f2_2 = (f32) (temp_f2 * 8);
+    (*(s32 *)((char *)arg0 + 0x60)) = temp_4;
+    temp_f1 = (*(f32 *)((char *)arg0 + 0x3C)) - (f32) (temp_4 * 0x10);
+    (*(f32 *)((char *)arg0 + 0x3C)) = temp_f1;
+    temp_f3 = (*(f32 *)((char *)arg0 + 0x38)) - temp_f2_2;
+    temp_f1_2 = temp_f1 - (f32) (temp_f2 * 4);
+    (*(f32 *)((char *)arg0 + 0x10)) = temp_f3;
+    (*(f32 *)((char *)arg0 + 0x14)) = temp_f1_2;
+    (*(f32 *)((char *)arg0 + 0x30)) = (f32) (temp_f5 + (*(f32 *)((char *)arg0 + 0x34)));
+    (*(f32 *)((char *)arg0 + 0x20)) = (f32) (temp_f3 + (f32) (temp_f2 * 0x10));
+    (*(f32 *)((char *)arg0 + 0x24)) = (f32) (temp_f1_2 + temp_f2_2);
+    if (*(s32 *)((char *)arg0 + 0x6C) & 1) {
+        return;
+    }
+    n = *(s32 *)((char *)arg0 + 0xC);
+    m = *(s32 *)((char *)arg0 + 0x5C);
+    if ((u32)m < (u32)n) {
+        lim = 255.0f;
+        w = *(f32 *)((char *)arg0 + 0x40) + *(f32 *)((char *)arg0 + 0x84);
+        if (!(w < lim)) {
+            r = lim;
+        } else {
+            r = w;
+        }
+        *(f32 *)((char *)arg0 + 0x40) = r;
+        x = *(f32 *)((char *)arg0 + 0x44) + *(f32 *)((char *)arg0 + 0x88);
+        if (!(x < lim)) {
+            r = lim;
+        } else {
+            r = x;
+        }
+        *(f32 *)((char *)arg0 + 0x44) = r;
+        y = *(f32 *)((char *)arg0 + 0x48) + *(f32 *)((char *)arg0 + 0x8C);
+        if (!(y < lim)) {
+            v = lim;
+        } else {
+            v = y;
+        }
+    } else {
+        a = *(f32 *)((char *)arg0 + 0x40);
+        b = *(f32 *)((char *)arg0 + 0x44);
+        c = *(f32 *)((char *)arg0 + 0x48);
+        if (n == m) {
+            q = 1.0f / (f32)n;
+            *(f32 *)((char *)arg0 + 0x84) = a * q;
+            *(f32 *)((char *)arg0 + 0x88) = b * q;
+            *(f32 *)((char *)arg0 + 0x8C) = c * q;
+        }
+        lim = 0.0f;
+        w2 = a - *(f32 *)((char *)arg0 + 0x84);
+        if (!(lim < w2)) {
+            r2 = lim;
+        } else {
+            r2 = w2;
+        }
+        *(f32 *)((char *)arg0 + 0x40) = r2;
+        x2 = b - *(f32 *)((char *)arg0 + 0x88);
+        if (!(lim < x2)) {
+            r2 = lim;
+        } else {
+            r2 = x2;
+        }
+        *(f32 *)((char *)arg0 + 0x44) = r2;
+        v = c - *(f32 *)((char *)arg0 + 0x8C);
+        if (!(lim < v)) {
+            v = lim;
+        }
+    }
+    *(f32 *)((char *)arg0 + 0x48) = v;
+}
 
 /* ER-080: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00161568(void *arg0) {
@@ -5803,7 +6549,94 @@ void func_00161568(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00161680);
+/* ER-320: the fade-clamp family with func_00161328's clamp section (recipes 2.99); the 0x10 field read into a
+   local before the 0x30 store, the 0x20 store written before the 0x24 one. Names, types and offsets are Unconfirmed
+   readings. */
+void func_00161680(void *arg0) {
+    char *p = arg0;
+    f32 s;
+    s32 k;
+    f32 u;
+    f32 o;
+    f32 t;
+    s32 n;
+    f32 a1, b1, c1, v1, r1, q, r2, w, x1, w2, x2, yy;
+    s32 nn, m;
+    f32 lim;
+
+    if (*(s32 *)(p + 0x68) != 0) {
+        *(f32 *)(p + 0x10) = (f32)*(s32 *)(p + 0x68) + (32.0f - (f32)(func_001E9C70() & 0xFFFF) * 1.5258789e-05f * 64.0f) * 16.0f * *(f32 *)(p + 0x30);
+    }
+    s = *(f32 *)(p + 0x30);
+    n = *(s32 *)(p + 0x60) + *(s32 *)(p + 0x64);
+    k = (s32)(s * 128.0f);
+    o = (f32)(k * 0x10);
+    *(s32 *)(p + 0x60) = n;
+    t = *(f32 *)(p + 0x14) - (f32)(n * 0x10);
+    *(f32 *)(p + 0x14) = t;
+    u = *(f32 *)(p + 0x10);
+    *(f32 *)(p + 0x30) = s + *(f32 *)(p + 0x34);
+    *(f32 *)(p + 0x20) = u + o;
+    *(f32 *)(p + 0x24) = t + o;
+    if (*(s32 *)(p + 0x6C) & 1) {
+        return;
+    }
+    nn = *(s32 *)(p + 0xC);
+    m = *(s32 *)(p + 0x5C);
+    if ((u32)m < (u32)nn) {
+        lim = 255.0f;
+        w = *(f32 *)(p + 0x40) + *(f32 *)(p + 0x84);
+        if (!(w < lim)) {
+            r1 = lim;
+        } else {
+            r1 = w;
+        }
+        *(f32 *)(p + 0x40) = r1;
+        x1 = *(f32 *)(p + 0x44) + *(f32 *)(p + 0x88);
+        if (!(x1 < lim)) {
+            r1 = lim;
+        } else {
+            r1 = x1;
+        }
+        *(f32 *)(p + 0x44) = r1;
+        yy = *(f32 *)(p + 0x48) + *(f32 *)(p + 0x8C);
+        if (!(yy < lim)) {
+            v1 = lim;
+        } else {
+            v1 = yy;
+        }
+    } else {
+        a1 = *(f32 *)(p + 0x40);
+        b1 = *(f32 *)(p + 0x44);
+        c1 = *(f32 *)(p + 0x48);
+        if (nn == m) {
+            q = 1.0f / (f32)nn;
+            *(f32 *)(p + 0x84) = a1 * q;
+            *(f32 *)(p + 0x88) = b1 * q;
+            *(f32 *)(p + 0x8C) = c1 * q;
+        }
+        lim = 0.0f;
+        w2 = a1 - *(f32 *)(p + 0x84);
+        if (!(lim < w2)) {
+            r2 = lim;
+        } else {
+            r2 = w2;
+        }
+        *(f32 *)(p + 0x40) = r2;
+        x2 = b1 - *(f32 *)(p + 0x88);
+        if (!(lim < x2)) {
+            r2 = lim;
+        } else {
+            r2 = x2;
+        }
+        *(f32 *)(p + 0x44) = r2;
+        v1 = c1 - *(f32 *)(p + 0x8C);
+        if (!(lim < v1)) {
+            v1 = lim;
+        }
+    }
+    *(f32 *)(p + 0x48) = v1;
+}
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; a table pointer local and index locals;
    the s8 store after the 0x7C store. Names, types and offsets are Unconfirmed readings. */
