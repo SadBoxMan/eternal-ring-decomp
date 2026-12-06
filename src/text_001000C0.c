@@ -1188,7 +1188,54 @@ void func_00101ED0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00101F20);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103160);
+extern s64 D_00202C00[];
+extern s64 D_00202E30[];
+extern void func_001109C8(s32, s32, s32);
+extern void func_0016AFB8(s32, s32, s32);
+
+/* ER-373: by hand. buf: ruling 3.13 (an unused local that only sizes the 0xE0 frame; s32 buf[37] to buf[40] give it,
+   size and type Unconfirmed). z: ruling 3.39 (set to 0, then set to 0 again under a condition that leaves no trace in
+   the game; the copies `a0 = 0; a1 = a0; a2 = a0` come only so). The condition and the name z are Unofficial.
+   PORT NOTE: the port passes 0, 0, 0 to func_001109C8. Names, types and offsets are Unconfirmed readings. */
+s32 func_00103160(void) {
+    s32 buf[40]; /* ruling 3.13: sizes the frame only */
+    s32 z;
+
+    z = 0;
+    if (D_0035B828 != 0) { /* ruling 3.39: Unofficial condition, no trace in the game */
+        z = 0;
+    }
+    func_001109C8(z, z, z);
+    D_00202C00[0] = 0x180000000LL;
+    D_00202C00[30] = 0x180000000LL;
+    D_00202E30[0] = 0x180000000LL;
+    D_00202E30[30] = 0x180000000LL;
+    func_001CEC80(0, 0);
+    func_0010E3C0(0, 0, 0, 0x80);
+    func_001CEC80(0, 0);
+    for (;;) {
+        func_00104378();
+        func_001CAB10();
+        func_001014F8();
+        D_0035B82C = ~D_0035B828;
+        D_0035B834 = ~D_0035B830;
+        *(u16 *)&D_0035B828 = D_001F6592[0];
+        *(u16 *)&D_0035B830 = D_001F65C2[0];
+        func_001D03E0(0);
+        func_0010E3C0(0, 0, 0, 0x80);
+        func_001CEC80(0, 0);
+        func_0016AFB8(0x214, 0xAA, 1);
+        func_001C17F0();
+        if (D_001F6B90[0x2C / 4] != 0) {
+            return 1;
+        }
+        func_001640C8();
+        func_001D03E0(0);
+        while (*(volatile s32 *)0x1000A000 & 0x100) { /* ruling 3.16: hardware register */
+        }
+        func_001CEC80(0, 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001032D8);
 
