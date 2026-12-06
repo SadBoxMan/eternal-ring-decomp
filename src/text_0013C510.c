@@ -732,6 +732,71 @@ void func_0013D828(void *arg0) {
     *(s32 *)((char *)arg0 + 0x2C) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013C510", func_0013D838);
+extern f32 D_0035BAF0;
+extern f32 D_0035BAF4;
+extern f32 D_0035BAF8;
+extern f32 D_0035BAFC;
+extern f32 D_0035BB00;
+extern void func_0013D9D0(void *, void *);
+extern void func_00165340(s32, s32, f32);
+
+typedef struct {
+    char pad0[0x28];
+    s32 x28;
+    s32 x2C;
+    char pad30[0x14];
+    f32 x44;
+    char pad48[0x31];
+    u8 x79;
+    char pad7A[0x1E];
+    f32 x98;
+} T13D838;
+
+/* ER-376: from an ER-321 m2c draft by hand; the actor fields through a struct, so the 0x98 store and the gp float
+   loads do not order each other; the clamp reads the sum again in its arm (recipes 2.103). Names, types and offsets
+   are Unconfirmed readings; T13D838 and its names are Unofficial. */
+s32 func_0013D838(void *arg0, void *arg1) {
+    T13D838 *p = arg0;
+    s32 st;
+    s32 n;
+    s32 r;
+
+    r = 0;
+    st = p->x28;
+    n = p->x2C + 1;
+    switch (st) {
+    case 0:
+        p->x98 = D_0035BAF0;
+        func_0013D4D0(arg0);
+        st = 1;
+        /* fallthrough */
+    case 1:
+        p->x98 = (D_0035BAF8 < p->x98 + D_0035BAF4) ? p->x98 + D_0035BAF4 : D_0035BAF8;
+        if (n >= (s32)D_0035BB00) {
+            st++;
+        }
+        break;
+    case 2:
+        if (func_0013D4A8(arg0) != 0) {
+            st = 0;
+            n = 0;
+            r = 1;
+        } else {
+            if (*(u16 *)(*(char **)((char *)arg1 + 0xE0) + 0x1CC) == 0x2E) {
+                func_0012F9C0(arg0, 2);
+            }
+            p->x98 = p->x98 * D_0035BAFC;
+        }
+        break;
+    }
+    p->x44 = p->x44 + p->x98;
+    func_0013D9D0(arg0, arg1);
+    if (p->x79 != 0x50) {
+        func_00165340(p->x79, (s32)(p->x98 * 127.0f / D_0035BAF8), -1.0f);
+    }
+    p->x28 = st;
+    p->x2C = n;
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_0013C510", func_0013D9D0);
