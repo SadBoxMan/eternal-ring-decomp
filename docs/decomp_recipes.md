@@ -3501,6 +3501,42 @@ addresses its last row as `D_0034D1C4`, splat's label for D_0034D1B8 + 0xC); the
 `m`). Not verified: which pass makes func_001C9680's `$t2` copy; why the `u64` alpha literal changes the tail;
 func_001589C0's cause is read from our dumps only.
 
+### 2.99 The fade-clamp family: the third clamp's sum through its own temporary (a tied local quantity); a placed sibling's clamp section for three old drafts; a difference written `-c + n` against cse2 (ER-320, Sun 6 Dec 2026; Confirmed by `make regress`, 11 functions)
+
+Branch `er-320` (worktree `C:\rs\wt\er320`), commit `37b4ff1`: **11 functions, 5,564 bytes** (10 in `text_00150878`,
+5,368 bytes; func_001378D8 in `text_001343E8`, 196), `make regress` PASS (and the hook's run at the commit). Commit
+`37b4ff1`'s message says 6,188 bytes; the true count is 5,564. Model: Opus 5.5, high; no helpers. Scratch (our C,
+scripts, dumps; outside git): `C:\rs\wt\er320_runs\` (`w\<func>\` the candidates, `place\` the placed files, `tools\`:
+ER-367's `sc.py` / `par.py` / `perm.py` / `dump.py` / `rtl.py` / `adiff.py` re-pointed, `ownt.py` the own-temporary
+rewrite of every `v = e; if (!(c)) v = lim;` site, `tidy.py`). Read in `C:\rs\toolchain\src-lf\ee\gcc` (`local-alloc.c`
+`block_alloc`, `QTY_CMP_PRI`, `qty_compare_1`) and checked in `-da` dumps (`.lreg`, `.cse2`, `.combine`).
+
+| Lesson | Proved by |
+|---|---|
+| **The family's cause: the third clamp's sum was a global pseudo, so its loads were untied.** Read in func_0015CE60's `.lreg` dump: in the 255 arm, channels 1 and 2 add into a block-local sum that is then copied into the shared clamp result (`v1 = a + b; if (!(v1 < lim)) t1 = lim; else t1 = v1;`), so local-alloc ties the first load to the sum (it dies in the add) and both take `$f0`, the game's form. Channel 3 added straight into the variable that the clamp and the shared tail store use (`v3`), which lives through several blocks: a global pseudo, so local-alloc cannot tie either load to it, sorts the two untied loads by `QTY_CMP_PRI` and gives `$f0` to the shorter-lived one, the later load (ER-312's 2 words; 3 in natural order). Written like channels 1 and 2, `s = *(f32 *)(p + 0x48) + *(f32 *)(p + 0x8C); if (!(s < lim)) v = lim; else v = s;`, the sum is local again: the 0x48 load is tied to it in `$f0`, `v` gets `$f0` (the copy is then deleted) and jump2 still cross-jumps the `bc1fl` / `mov.s` / `swc1` tail with the other arm. Only the 255 arm needs it; both arms written so also match. ER-312's reading (register choice against load order) described the symptom: 'the later-born load wins `$f0`' holds only for loads that are not tied | func_0015CE60, func_00161328, func_0015E728, func_00159C70, func_0015C818 (`ownt.py`), func_0015A4F0 (plus the k products stored in natural order 0x84, 0x88, 0x8C) |
+| **A placed sibling's clamp section finishes an old draft.** ER-301's never-reworked drafts were 59-113 words off (sizes wrong). func_0015D038 took func_0015CE60's form (the 0 arm's third clamp plain, a store in each arm) and `d[3] = 1.0f` right after its memset, as `p[3]` (2 words without: the store order before the branch); func_00161680 and func_0015EB70 took func_00161328's (the 0 arm with its own sums and its own result `r2`, which gets the game's `$f1`; one store after the if / else). Then the heads: func_00161680 reads the 0x10 field into a local before the 0x30 store and writes the 0x20 store before the 0x24 one (the store sched1 issues first is the second in the source, 2.95); func_0015EB70 reads both table values into locals first and the flag word at each test (2.98). func_0015EB70 with one result for both arms, as func_0015CE60: 6 words (`$f2` where the game has `$f1`) | func_0015D038, func_00161680, func_0015EB70 |
+| **A difference written `-c + n` is not merged by cse2.** func_001598A8 converts the unsigned `n - c` to float twice (libgcc-free expansion: `bltz` / `srl` / `or`); the game computes the `subu` again in the first conversion's join block. Ours kept two `(minus n c)` through cse1, gcse and loop, and cse2 merged them (one word short). With one of them written `-c + n` the RTL is `(neg c)` and a `plus`, which cse2 does not hash with the `minus`; combine then folds it into the game's second `subu`. Either occurrence matches. Plain C, no ruling | func_001598A8 |
+| **The same tail in another file.** func_001378D8 reads 0x48 into its own temporary in each arm (`w` and a separate `w2`) and clamps into the shared `v`, a store in each arm; one temporary for both arms, or 0x48 read once before the if, stay at ER-337's 9 words | func_001378D8 |
+
+**Parked: func_0015AE00 (13 words, best `C:\rs\wt\er320_runs\w\0015AE00\o_0.c`; for Thursday's Fable batch).** The
+own temporary fixed its clamp tail (21 to 13 words); what is left is in the head: the `j + 0x400` table value and the
+0x28 / 0x74 loads swap `$f5` / `$f6`. Read in the `.lreg` dump: the table value is tied to its product (4 references,
+life 16 insns) and the 0x74 load is untied (2 references, life 4), so `QTY_CMP_PRI` is 2 x 4 / 32 = 2 x 1 x 1 / 8, a
+tie (2500 each); `qty_compare_1` breaks it by quantity number, the earlier-born table value goes first and takes `$f5`.
+The game's registers need the 0x74 load allocated first (then the table value cannot have `$f5` and the 0x28 load takes
+it): one insn more of life for the table value, or one less for the load. Tried, all 13 words: 120 orders of the table
+reads, 96 read / product forms, 360 orders of the head's statements, 40 declaration orders, the reads written inline,
+operand orders, the 0x70 and 0x18 statements written four ways (sched1 issues the same order for all). Priorities
+computed by hand from the dump's insn order (the compiler does not print them).
+
+Rulings used: **3.15** / **3.18** (func_0015D038: two `Vec4A` copies of `.rodata` vectors never read, as the game's
+stores), 3.25. No new ruling, no `asm`, no `volatile`, no `goto`, no dead code, no attribute. Declarations:
+`text_001343E8` gains `extern f32 D_0035BA04;` and `extern void func_0012D388(s32, f32);` (its definition in
+`text_001000C0`; `s32` also matches: a tail call); `text_00150878` gains `extern void func_00162960(char *arg0);` above
+func_00159C70 (the file's own type). Readings (Unconfirmed): every name, type and offset of the placed C; the fields as
+an RGB colour fading in steps toward 255 or 0. Unofficial: the locals' names. Not verified: the global-alloc
+preference that puts the clamp result in `$f0` through the copy (seen in the output, not traced in `.greg`).
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.

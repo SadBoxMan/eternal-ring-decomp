@@ -1390,7 +1390,43 @@ void func_001378D0(void) {
     func_0012B238();
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_001378D8);
+extern f32 D_0035BA04;
+extern void func_0012D388(s32, f32);
+
+/* ER-320: each arm reads 0x48 into its own temporary and clamps into the shared v (recipes 2.99). Names, types
+   and offsets are Unconfirmed readings. */
+void func_001378D8(s8 *arg0, f32 x) {
+    f32 t;
+    f32 g;
+    f32 v;
+    f32 w;
+    f32 w2;
+
+    func_00130CE0((char *)arg0, 30.0f);
+    t = func_00130758(arg0);
+    g = *(f32 *)(arg0 + 0x48);
+    if ((t - x) * g < 0.0f) {
+        *(f32 *)(arg0 + 0x48) = g * D_0035BA04;
+    }
+    if (t < x) {
+        w = *(f32 *)(arg0 + 0x48) - 0.02f;
+        if (!(-3.0f < w)) {
+            v = -3.0f;
+        } else {
+            v = w;
+        }
+        *(f32 *)(arg0 + 0x48) = v;
+    } else {
+        w2 = *(f32 *)(arg0 + 0x48) + 0.03f;
+        if (!(w2 < 4.0f)) {
+            v = 4.0f;
+        } else {
+            v = w2;
+        }
+        *(f32 *)(arg0 + 0x48) = v;
+    }
+    func_0012D388(*(s32 *)arg0, *(f32 *)(arg0 + 0x48));
+}
 
 void func_00138540(void *, void *);
 void func_001385E8(void *);
