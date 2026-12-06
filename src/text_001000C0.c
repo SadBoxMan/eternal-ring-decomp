@@ -1481,7 +1481,88 @@ s32 func_00103EC8(void *arg0, void *arg1) {
     return (s32)(p + (t[3] << 4));
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103F68);
+/* ER-356: by hand from the asm. The x101 lookup read twice as recipes 2.93 (the test, then the assignment); the
+   record pointer stored to scratchpad 0x700000D4 through a scratchpad pointer local (the game's `lui $at` store; the
+   constant address written inline is hoisted into a register); then each 0x20-byte entry's 64-bit word gets two
+   14-bit fields stepped, read as GS TEX0's TBP0 and CBP (a double-buffered texture page: +/-0x100 and +/-0x20 when
+   D_0035B8E4 flips the 0x15B toggle). The next entry as `q = p + 1; p = q + p->n;` (the game's `p + 0x20` first).
+   Ruling 3.13: `buf` only sizes the game's 0x20 frame (52 words without). Names, types and offsets are Unconfirmed
+   readings (the TEX0 field reading too); T103F68, T103F68X, T103F68R and the locals' names are Unofficial. */
+typedef struct { char pad[0x80]; char *tab[32]; u8 x100; u8 x101; } T103F68; /* Unofficial */
+typedef struct {
+    u64 TBP0 : 14;
+    u64 TBW : 6;
+    u64 PSM : 6;
+    u64 TW : 4;
+    u64 TH : 4;
+    u64 TCC : 1;
+    u64 TFX : 2;
+    u64 CBP : 14;
+    u64 CPSM : 4;
+    u64 CSM : 1;
+    u64 CSA : 5;
+    u64 CLD : 3;
+} T103F68X; /* Unofficial: GS TEX0 as the GS manual lays it out (Unconfirmed) */
+typedef struct { u16 n; u16 pad2[3]; T103F68X tex0; char pad10[0x10]; } T103F68R; /* Unofficial */
+
+void func_00103F68(void *arg0) {
+    s32 dx;
+    s32 dy;
+    s32 i;
+    s32 n;
+    s32 cnt;
+    char *rec;
+    T103F68R *p;
+    T103F68X t;
+    s32 buf[8]; /* ruling 3.13 */
+    T103F68R *q;
+    char *sp;
+
+    sp = (char *)0x70000000;
+    if (D_0035B8E4 != 0) {
+        if (*(u8 *)((char *)arg0 + 0x15B) == 0) {
+            dx = 0x100;
+            dy = 0x20;
+            *(u8 *)((char *)arg0 + 0x15B) = 1;
+        } else {
+            dx = 0;
+            dy = 0;
+        }
+    } else {
+        if (*(u8 *)((char *)arg0 + 0x15B) != 0) {
+            dx = -0x100;
+            dy = -0x20;
+            *(u8 *)((char *)arg0 + 0x15B) = 0;
+        } else {
+            dx = 0;
+            dy = 0;
+        }
+    }
+    for (i = 0; i < *(u16 *)((char *)arg0 + 4); i++) {
+        if (*(u16 *)((char *)arg0 + 0xE8) & 1) {
+            if (*(u16 *)((i << 6) + (s32)(*(T103F68 **)((char *)arg0 + 0xE4))->tab[(*(T103F68 **)((char *)arg0 + 0xE4))->x101]
+                         + 4) == 0xFFFF) {
+                continue;
+            }
+            n = *(u16 *)((i << 6) + (s32)(*(T103F68 **)((char *)arg0 + 0xE4))->tab[(*(T103F68 **)((char *)arg0 + 0xE4))->x101]
+                         + 4);
+        } else {
+            n = i;
+        }
+        rec = (char *)(*(s32 *)((char *)arg0 + 8) + n * 0x50);
+        *(s32 *)(sp + 0xD4) = (s32)rec;
+        cnt = *(u16 *)(rec + 0x30);
+        p = *(T103F68R **)(rec + 0x34);
+        do {
+            t = p->tex0;
+            t.TBP0 += dx;
+            t.CBP += dy;
+            p->tex0 = t;
+            q = p + 1;
+            p = q + p->n;
+        } while (--cnt != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001040C8);
 
@@ -4386,7 +4467,115 @@ s32 func_00112D30(s32 arg0, s32 arg1, s32 arg2) {
     return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00112E18);
+extern char D_002045F0[];
+typedef struct T112E18E_ {
+    u16 x0;
+    u16 x2;
+    u16 x4;
+    u16 x6;
+    char pad8[0x30 - 8];
+    s32 x30;
+    s32 x34;
+    s32 x38;
+    s32 x3C;
+} T112E18E; /* Unofficial: a 64-byte entry */
+typedef struct {
+    char *tab0[32];
+    struct T112E18E_ *tab[32];
+    u8 x100;
+    u8 sel;
+    s16 x102;
+} T112E18;
+typedef struct {
+    char pad0[0x40];
+    T10F1A0Q x40;
+    T10F1A0Q x50;
+    T10F1A0Q x60;
+    char *x70;
+    char *x74;
+    char pad78[2];
+    u16 x7A;
+    s32 x7C;
+    char pad80[0x20];
+} T112E18R;
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } T112E18F;
+
+typedef struct {
+    char pad0[4];
+    u16 x4;
+    char pad6[0xE0 - 6];
+    union { char *p; s32 i; } xE0; /* ruling 3.25: a union type for a slot read as a pointer and as an int */
+    T112E18 *xE4;
+    u16 xE8;
+    char padEA[0xF4 - 0xEA];
+    T112E18F *xF4;
+} T112E18A; /* Unofficial: only the fields read here */
+/* ER-339: by hand. Re-reads arg1->xE4 and its table at every use (gcse removes the reloads, which gives the
+   game's copies); the 0xA0-byte records indexed by the counter (strength-reduced to a pointer); one counter for
+   both loops. ER-356: the xE0 field as a union of a pointer and an int (placed code reads it both ways), ruling
+   3.25's union reading (LuciDin, Sun 6 Dec 2026): its store is then in alias set 0 and stays after the x8 load, as
+   in the game (5 words as a plain `char *`). Names, types and offsets are Unconfirmed readings; the type names are
+   Unofficial. */
+s32 func_00112E18(s32 arg0, T112E18A *arg1) {
+    T112E18E *e;
+    T112E18E *g;
+    s32 p;
+    s32 i;
+    s32 k;
+    u32 n0;
+    u16 h;
+
+    p = arg0;
+    arg1->xE4->sel = arg1->xE4->x100;
+    arg1->xE4->x100++;
+    arg1->xE4->x102 = 0;
+    n0 = arg1->x4;
+    arg1->xE8 |= 1;
+    arg1->xE4->tab0[arg1->xE4->sel] = (char *)p;
+    p += 0x10;
+    arg1->x4 = *(u16 *)(arg1->xE4->tab0[arg1->xE4->sel] + 8);
+    arg1->xE0.p = D_002045F0;
+    arg1->xE4->tab[arg1->xE4->sel] = (T112E18E *)p;
+    p += arg1->x4 << 6;
+    for (i = 0; i < arg1->x4; i++) {
+        ((T112E18R *)D_002045F0)[i].x7C = 0;
+        e = ((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]));
+        if (e->x30 != 0) {
+            e->x30 = arg0 + e->x30;
+            ((T112E18R *)D_002045F0)[i].x40 = *(T10F1A0Q *)(((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]))->x30 + 0x10);
+            ((T112E18R *)D_002045F0)[i].x50 = *(T10F1A0Q *)(((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]))->x30 + 0x40);
+            ((T112E18R *)D_002045F0)[i].x60 = *(T10F1A0Q *)(((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]))->x30 + 0x70);
+        }
+        if (((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]))->x38 != 0) {
+            ((T112E18R *)D_002045F0)[i].x70 = D_002045F0 + ((u32)(((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]))->x38 - 0x10) >> 6) * 0xA0;
+            e = ((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]));
+            e->x38 = arg0 + e->x38;
+        }
+        if (((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]))->x3C != 0) {
+            ((T112E18R *)D_002045F0)[i].x74 = D_002045F0 + ((u32)(((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]))->x3C - 0x10) >> 6) * 0xA0;
+            e = ((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]));
+            e->x3C = arg0 + e->x3C;
+        }
+        p += ((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]))->x0 << 7;
+        ((T112E18R *)D_002045F0)[i].x7A = ((T112E18E *)(i * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]))->x6;
+    }
+    if (arg1->xE8 & 0x4000) {
+        for (i = 0; i < n0; i++) {
+            if (((T112E18F *)(i * 16 + (s32)arg1->xF4))->xC == 0) {
+                for (k = 0; k < arg1->x4; k++) {
+                    g = ((T112E18E *)(k * 64 + (s32)arg1->xE4->tab[arg1->xE4->sel]));
+                    h = g->x4;
+                    if (h != 0xFFFF && h == ((T112E18F *)(i * 16 + (s32)arg1->xF4))->x8) {
+                        ((T112E18F *)(i * 16 + (s32)arg1->xF4))->xC = 1;
+                        ((T112E18F *)(i * 16 + (s32)arg1->xF4))->x8 = g->x6;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00113110);
 
