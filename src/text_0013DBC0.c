@@ -2889,7 +2889,49 @@ void func_001441F8(void **arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00144218);
+extern void func_00144308(s8 *, void *);
+extern void func_00144930(void *arg0, void *arg1);
+extern void func_001449D0(void *arg0);
+extern void func_001449D8(void **arg0, s32 arg1);
+extern void func_00144AE0(void *arg0, s32 arg1);
+
+/* The actor's 0x74 halfword (a counter in the placed code) and the flag bits above it, read with one 64-bit load
+   at 0x70 (bit 49 = the (u64)0x8000 << 34 of func_001343E8). Reading Unconfirmed; T144218 and its names are
+   Unofficial. */
+typedef struct {
+    s32 x70;
+    s16 x74;
+    u64 f48 : 1;
+    u64 f49 : 1;
+    u64 f50 : 1;
+} T144218;
+
+/* ER-376: from ER-312's m2c draft by hand; the 0x70 flag as a 64-bit bitfield (recipes 2.103). Names, types and
+   offsets are Unconfirmed readings. */
+void func_00144218(char *arg0) {
+    char *o;
+
+    o = *(char **)(arg0 + 0);
+    if (func_00131470(arg0, 0x1A) == 0) {
+        return;
+    }
+    *(s32 *)(arg0 + 0x40) = 0;
+    *(s32 *)(arg0 + 0x44) = 0;
+    *(s32 *)(arg0 + 0x48) = 0;
+    *(s32 *)(arg0 + 0x4C) = 0;
+    func_001C9B18(arg0 + 0x80, (void *)(*(s32 *)(arg0 + 0xE8) + 0x80));
+    func_001C9B18(o + 0x90, (void *)(*(s32 *)(arg0 + 0xE8) + 0x80));
+    *(void **)(arg0 + 0xC4) = func_001449D8;
+    *(f32 *)(o + 0x12C) = 1000.0f;
+    *(s8 *)(arg0 + 7) = 0;
+    *(void **)(arg0 + 0xC8) = func_001449D8;
+    *(void **)(arg0 + 0xCC) = func_00144AE0;
+    *(void **)(arg0 + 0xE0) = func_001449D0;
+    *(void **)(arg0 + 0xC0) = func_00144930;
+    *(u8 *)(arg0 + 0x5A) |= 0xC;
+    ((T144218 *)(arg0 + 0x70))->f49 = 1;
+    func_00131000(arg0, func_00144308);
+}
 
 extern s32 D_0035B828;
 extern s32 D_0035B82C;

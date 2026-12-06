@@ -12493,7 +12493,7 @@ s32 func_00131688(void **arg0, s16 arg1) {
 
 extern s32 D_0035BF1C;
 extern void *D_00330080[];
-extern void func_00131930(void *, s32, u16);
+extern void func_00131930(char *, char *, s32);
 extern void *func_001318A0(char *, char *, s32);
 extern void func_001318D8(char *, char *);
 extern s32 func_00130FE0(char *arg0, void *arg1);
@@ -12516,7 +12516,7 @@ void func_001316A8(s32 arg0, char *arg1, char *arg2) {
             *(u8 *)(t + 0xA) = 0;
         }
         p[6] = i;
-        func_00131930(p, (s32)q, *(u8 *)(*(char **)(q + 0x11C) + 0xA));
+        func_00131930(p, q, *(u8 *)(*(char **)(q + 0x11C) + 0xA));
         *(u16 *)(p + 0x6A) = *(u16 *)(f + 0x70);
         if (*(u8 *)(f + 0x36) == 2 && (((u8 *)D_00201CD0)[i / 8 + (D_0035B824 << 5)] >> (i % 8)) & 1) {
             *(u16 *)(p + 0x6A) = 0;
@@ -12588,7 +12588,135 @@ void func_001318D8(char *arg0, char *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00131930);
+typedef struct { s32 w[6]; } T131930; /* Unofficial: a 24-byte table record */
+extern T131930 D_0032F558[];
+extern void func_0014FE08();
+/* Unofficial: the word at 0x70: the 0x74 halfword and three flag bits above it */
+typedef struct {
+    s32 x70;
+    s16 x74;
+    u64 f48 : 1;
+    u64 f49 : 1;
+    u64 f50 : 1;
+} T131930F;
+typedef struct { char pad[0x148]; u8 x148[8]; } T131930Q; /* Unofficial: arg1's eight 0xFF bytes at 0x148 */
+typedef struct { char pad[0x79]; u8 x79[1]; char pad7A[0x150 - 0x7A]; u8 x150[10][2]; } T131930P; /* Unofficial: arg0's byte arrays */
+
+/* ER-376: ER-339's hand draft with the 0x70 flag word set on a local copy (recipes 2.103). Initialises the object arg0
+   for the owner arg1: clears arg1's 0xA0-byte records, byte tables at 0x148 / 0x79 / 0x150, three func_00101200 clears,
+   flags at 0x70, callbacks at 0xC0 / 0xCC, four vector copies (func_001C9B18), the 24-byte record D_0032F558[arg2],
+   then func_00131000. The third parameter is a full int (no andi in the game). Names, types and offsets are Unconfirmed
+   readings. */
+void func_00131930(char *arg0, char *arg1, s32 arg2) {
+    char *t;
+    char *f;
+    s32 i;
+    u32 j;
+    f32 z;
+    T131930F flags;
+
+    t = *(char **)(arg1 + 0x11C);
+    f = *(char **)(arg1 + 0xFC);
+    *(char **)(arg1 + 0xC) = arg0;
+    for (i = 0; i < *(u16 *)(arg1 + 4); i++) {
+        (*(char **)(arg1 + 0xE0) + i * 0xA0)[0x88] = 0;
+        *(s32 *)(*(char **)(arg1 + 0xE0) + i * 0xA0 + 0x7C) = 0;
+        (*(char **)(arg1 + 0xE0) + i * 0xA0)[0x89] = 0;
+        *(s16 *)(*(char **)(arg1 + 0xE0) + i * 0xA0 + 0x8C) = 0;
+        (*(char **)(arg1 + 0xE0) + i * 0xA0)[0x8A] = 1;
+    }
+    for (j = 0; j < 8; j++) {
+        ((T131930Q *)arg1)->x148[j] = 0xFF;
+    }
+    arg1[0x147] = 1;
+    arg1[0x146] = 1;
+    if (*(f32 *)(t + 0xC) != 0.0f) {
+        *(f32 *)(arg1 + 0x15C) = *(f32 *)(t + 0xC);
+    }
+    arg0[7] = 1;
+    *(u16 *)(arg0 + 4) = arg2;
+    *(char **)arg0 = arg1;
+    arg0[0x5A] = 0;
+    for (j = 0; j < 1; j++) {
+        ((T131930P *)arg0)->x79[j] = 0x50;
+    }
+    for (j = 0; j < 10; j++) {
+        ((T131930P *)arg0)->x150[j][0] = 0x7F;
+        ((T131930P *)arg0)->x150[j][1] = 0x3C;
+    }
+    func_00101200((int *)(arg0 + 8), 2);
+    func_00101200((int *)(arg0 + 0x10), 8);
+    func_00101200((int *)(arg0 + 0x30), 8);
+    ((T131930F *)(arg0 + 0x70))->x74 = 0;
+    *(f32 *)(arg0 + 0xB0) = 0.9f;
+    *(f32 *)(arg0 + 0xE4) = 0.0f;
+    *(f32 *)(arg0 + 0xB4) = 1.0f;
+    flags = *(T131930F *)(arg0 + 0x70);
+    flags.f48 = 1;
+    flags.f49 = 0;
+    flags.f50 = 1;
+    *(T131930F *)(arg0 + 0x70) = flags;
+    arg0[0x5B] = 0;
+    *(void **)(arg0 + 0xC0) = func_0012B238;
+    *(void **)(arg0 + 0xCC) = func_0014FE08;
+    *(s16 *)(arg0 + 0x6C) = 0;
+    *(s16 *)(arg0 + 0x6E) = 0;
+    *(s16 *)(arg0 + 0x7A) = 0;
+    *(s32 *)(arg0 + 0xB8) = 0;
+    *(s32 *)(arg0 + 0xBC) = 0;
+    *(s32 *)(arg0 + 0xC4) = 0;
+    *(s32 *)(arg0 + 0xC8) = 0;
+    *(s32 *)(arg0 + 0xD0) = 0;
+    *(s32 *)(arg0 + 0xD4) = 0;
+    *(s32 *)(arg0 + 0xDC) = 0;
+    *(s32 *)(arg0 + 0xE0) = 0;
+    *(s32 *)(arg0 + 0xF8) = 0;
+    *(s32 *)(arg0 + 0x164) = 0;
+    *(s32 *)(arg0 + 0xD8) = 0;
+    z = *(f32 *)(arg0 + 0xE4);
+    if (*(f32 *)(arg1 + 0x114) == z) {
+        *(f32 *)(arg1 + 0x114) = *(f32 *)(t + 0);
+    }
+    if (*(f32 *)(arg1 + 0x118) == z) {
+        *(f32 *)(arg1 + 0x118) = *(f32 *)(t + 4);
+    }
+    if (t[8] & 2) {
+        arg0[0x5A] &= ~2;
+    } else {
+        arg0[0x5A] |= 2;
+    }
+    if (t[8] & 1) {
+        arg0[0x5A] &= ~1;
+    } else {
+        arg0[0x5A] |= 1;
+    }
+    *(f32 *)(arg0 + 0x50) = *(f32 *)(f + 4);
+    func_001C9B18(arg1 + 0x90, f);
+    func_001C9B18(arg1 + 0xA0, f + 0x10);
+    func_001C9B18(arg1 + 0xB0, f + 0x20);
+    *(s32 *)(arg1 + 0xBC) = 0;
+    func_001C9B18(arg0 + 0x80, *(char **)arg0 + 0x90);
+    *(u16 *)(arg0 + 0x64) = *(u16 *)(t + 0x1A2);
+    *(f32 *)(arg0 + 0x90) = 0.0f;
+    *(f32 *)(arg0 + 0x94) = 0.0f;
+    *(f32 *)(arg0 + 0x98) = 0.0f;
+    *(f32 *)(arg0 + 0x9C) = 0.0f;
+    *(T131930 *)(arg0 + 0x138) = D_0032F558[arg2];
+    if (0.001f <= *(f32 *)(f + 0x4C)) {
+        *(f32 *)(arg0 + 0x14C) = *(f32 *)(f + 0x4C);
+    }
+    *(s32 *)(arg0 + 0x110) = 0;
+    *(s32 *)(arg0 + 0x114) = 0;
+    *(s32 *)(arg0 + 0x118) = 0;
+    *(s32 *)(arg0 + 0x11C) = 0;
+    *(s32 *)(arg0 + 0x120) = 0;
+    *(s32 *)(arg0 + 0x124) = 0;
+    *(s32 *)(arg0 + 0x128) = 0;
+    *(s32 *)(arg0 + 0x12C) = 0;
+    *(f32 **)(arg0 + 0x130) = D_001FF340;
+    *(f32 **)(arg0 + 0x134) = D_001FF340 + 4;
+    func_00131000(arg0, D_00330080[*(u16 *)(arg0 + 4)]);
+}
 
 extern s32 (*D_0032F550[])();
 
@@ -12729,7 +12857,7 @@ void func_00132108(void *arg0) {
 
 /* ER-081: by hand from the m2c draft; names, types and offsets are Unconfirmed readings. */
 void func_001321D8(void *arg0) {
-    func_00131930(arg0, *(s32 *)arg0, *(u16 *)((char *)arg0 + 4));
+    func_00131930(arg0, *(char **)arg0, *(u16 *)((char *)arg0 + 4));
 }
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
