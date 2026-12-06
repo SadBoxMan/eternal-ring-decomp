@@ -3494,7 +3494,7 @@
     {
       "code": "ER-356",
       "title": "ER-328's rest and the packet builders after the lookup form (ER-328 f5, f6)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
