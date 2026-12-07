@@ -1124,7 +1124,33 @@ s32 func_00101A58(s32 arg0) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00101C00);
+extern void func_00108518(s32 *, s32 *, s64, f32 *, s32);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00101C00(void) {
+    s32 a[4];
+    s32 b[8];
+    f32 c[4];
+
+    func_001CEC80(0, 0);
+    a[2] = 0x40;
+    a[1] = 0x40;
+    a[0] = 0x40;
+    a[3] = 0x80;
+    c[0] = 0.001f;
+    c[1] = 0.001f;
+    c[2] = 0.6248f;
+    c[3] = 0.8748f;
+    b[0] = 0x6C00;
+    b[1] = 0x7900;
+    b[2] = 0x10;
+    b[3] = 0;
+    b[4] = 0x9400;
+    b[5] = 0x8700;
+    b[6] = 0xFFFFFF;
+    b[7] = 0;
+    func_00108518(a, b, 0x8007F40628029180LL, c, 0x304B4000);
+}
 
 extern char D_002CEAC0[];
 extern char D_002EEAC0[];
@@ -1289,9 +1315,117 @@ s32 func_00103518(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     return func_00103598((void *)arg1, arg2, arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103598);
+typedef unsigned int T103598Q __attribute__((mode(TI))); /* ruling 3.28; Unofficial */
+typedef struct {
+    T103598Q q[3];
+    u16 x30;
+    u16 pad32;
+    char *x34;
+    u16 x38;
+    u16 pad3A;
+    char *x3C;
+    u16 x40;
+    u16 pad42;
+    char *x44;
+    u8 pad48[8];
+} T103598; /* Unofficial: 0x50-byte records, as T103CD8 */
+extern s32 func_001037F8(s32 arg0, void *arg1);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001036D0);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_00103598(void *arg0, void *arg1, s32 arg2) {
+    char *p;
+    char *q;
+    s32 i;
+    s32 j;
+    s32 n;
+    s32 m;
+    char *d;
+    T103598 *e;
+
+    p = (char *)arg0;
+    p += 8;
+    *(u16 *)((char *)arg1 + 4) = *(u16 *)p;
+    *(u16 *)((char *)arg1 + 6) = *(u16 *)((char *)arg1 + 4);
+    p += 8;
+    if (arg2 == 0) {
+        *(s32 *)((char *)D_0035B848 + 8) = func_001037F8(*(s32 *)((char *)D_0035B848 + 8), arg1);
+    }
+    *(char **)((char *)arg1 + 8) = p;
+    p += *(u16 *)((char *)arg1 + 4) * 0x50;
+    for (i = 0; i < *(u16 *)((char *)arg1 + 6); i++) {
+        e = &(*(T103598 **)((char *)arg1 + 8))[i];
+        if (arg2 == 0) {
+            d = (char *)(i * 0xA0 + *(s32 *)((char *)arg1 + 0xE0));
+            *(T103598Q *)(d + 0x40) = e->q[0];
+            *(T103598Q *)(d + 0x50) = e->q[1];
+            *(T103598Q *)(d + 0x60) = e->q[2];
+        }
+        e->x34 = p;
+        n = e->x38;
+        m = e->x40;
+        for (j = 0; j < (*(T103598 **)((char *)arg1 + 8))[i].x30; j++) {
+            q = p;
+            p += 0x20;
+            p += *(u16 *)q << 5;
+        }
+        e->x3C = p;
+        p += n * 16;
+        e->x44 = p;
+        p += m * 16;
+    }
+    return (s32)p;
+}
+
+typedef struct {
+    T103598Q q[3];
+    u16 x30;
+    u16 pad32;
+    char *x34;
+    u16 x38;
+    u16 pad3A;
+    char *x3C;
+    u16 x40;
+    u16 pad42;
+    char *x44;
+    u8 pad48[8];
+} T1036D0; /* Unofficial: 0x50-byte records, as T103CD8 */
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_001036D0(void *arg0, void *arg1, s32 *arg2) {
+    char *p;
+    char *q;
+    s32 i;
+    s32 j;
+    char *d;
+    T1036D0 *e;
+
+    p = (char *)arg0;
+    p += 8;
+    *(u16 *)((char *)arg1 + 4) = *(u16 *)p;
+    *(u16 *)((char *)arg1 + 6) = *(u16 *)((char *)arg1 + 4);
+    p += 8;
+    *arg2 = func_001037F8(*arg2, arg1);
+    *(char **)((char *)arg1 + 8) = p;
+    p += *(u16 *)((char *)arg1 + 4) * 0x50;
+    for (i = 0; i < *(u16 *)((char *)arg1 + 6); i++) {
+        e = &(*(T1036D0 **)((char *)arg1 + 8))[i];
+        d = (char *)(i * 0xA0 + *(s32 *)((char *)arg1 + 0xE0));
+        *(T103598Q *)(d + 0x40) = e->q[0];
+        *(T103598Q *)(d + 0x50) = e->q[1];
+        *(T103598Q *)(d + 0x60) = e->q[2];
+        e->x34 = p;
+        for (j = 0; j < (*(T1036D0 **)((char *)arg1 + 8))[i].x30; j++) {
+            q = p;
+            p += 0x20;
+            p += *(u16 *)q << 5;
+        }
+        e->x3C = p;
+        p += e->x38 * 16;
+        e->x44 = p;
+        p += e->x40 * 16;
+    }
+    return (s32)p;
+}
 
 extern const Vec4 D_003540D0;
 
@@ -1339,15 +1473,122 @@ s32 func_00103878(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     return func_001038F8((void *)arg1, arg2, arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001038F8);
+extern void func_0010CAF0(void *arg0, char *arg1, float *arg2);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103A28);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_001038F8(void *arg0, void *arg1, s32 arg2) {
+    char *p;
+    char *h;
+    char *q;
+    s32 i;
+    char *r;
+    char *s;
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103B50);
+    p = (char *)arg0;
+    h = p;
+    q = (char *)arg1;
+    *(u16 *)(q + 4) = *(u16 *)p;
+    *(u16 *)(q + 6) = *(u16 *)(q + 4);
+    if (arg2 == 0) {
+        *(s32 *)((char *)D_0035B848 + 8) = func_001037F8(*(s32 *)((char *)D_0035B848 + 8), q);
+    }
+    p += 0x10;
+    *(char **)(q + 0xF0) = p;
+    p += *(u16 *)(q + 4) * 0x10;
+    *(char **)(q + 8) = p;
+    p += *(u16 *)(q + 4) * 0x50;
+    *(u16 *)(q + 0xE8) |= 0x8000;
+    *(char **)(q + 0xEC) = p;
+    if (arg2 == 0) {
+        for (i = 0; i < *(u16 *)(q + 4); i++) {
+            r = (char *)(i * 0xA0 + *(s32 *)(q + 0xE0));
+            s = (char *)(i * 0x50 + *(s32 *)(q + 8));
+            *(T103598Q *)(r + 0x40) = *(T103598Q *)(s + 0);
+            *(T103598Q *)(r + 0x50) = *(T103598Q *)(s + 0x10);
+            *(T103598Q *)(r + 0x60) = *(T103598Q *)(s + 0x20);
+            ((s32 (*)(void *, char *, float *))func_0010CAF0)(q, r, (float *)r); /* ruling 3.22 */
+        }
+    }
+    p = (char *)arg0 + *(s32 *)(h + 4);
+    return (s32)p;
+}
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_00103A28(void *arg0, void *arg1, s32 arg2) {
+    char *p;
+    char *h;
+    char *q;
+    s32 i;
+    char *r;
+    char *s;
+
+    p = (char *)arg0;
+    h = p;
+    q = (char *)arg1;
+    *(u16 *)(q + 4) = *(u16 *)p;
+    *(u16 *)(q + 6) = *(u16 *)(q + 4);
+    if (arg2 == 0) {
+        *(s32 *)((char *)D_0035B848 + 8) = func_001037F8(*(s32 *)((char *)D_0035B848 + 8), q);
+    }
+    p += 0x10;
+    *(char **)(q + 0xF0) = p;
+    p += *(u16 *)(q + 4) * 0x10;
+    p += *(u16 *)(q + 4) * 0x50;
+    *(u16 *)(q + 0xE8) |= 0x8000;
+    *(char **)(q + 0xEC) = p;
+    if (arg2 == 0) {
+        for (i = 0; i < *(u16 *)(q + 4); i++) {
+            r = (char *)(i * 0xA0 + *(s32 *)(q + 0xE0));
+            s = (char *)(i * 0x50 + *(s32 *)(q + 8));
+            *(T103598Q *)(r + 0x40) = *(T103598Q *)(s + 0);
+            *(T103598Q *)(r + 0x50) = *(T103598Q *)(s + 0x10);
+            *(T103598Q *)(r + 0x60) = *(T103598Q *)(s + 0x20);
+            ((s32 (*)(void *, char *, float *))func_0010CAF0)(q, r, (float *)r); /* ruling 3.22 */
+        }
+    }
+    p = (char *)arg0 + *(s32 *)(h + 4);
+    return (s32)p;
+}
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_00103B50(void *arg0, void *arg1) {
+    char *p;
+    char *q;
+
+    p = (char *)arg0;
+    q = (char *)arg1;
+    *(u16 *)(q + 4) = *(u16 *)p;
+    *(u16 *)(q + 6) = *(u16 *)(q + 4);
+    p += 0x10;
+    *(char **)(q + 0x13C) = p;
+    p += *(u16 *)(q + 4) * 0x10;
+    *(char **)(q + 8) = p;
+    p += *(u16 *)(q + 4) * 0x50;
+    *(u16 *)(q + 0xE8) |= 0x8000;
+    *(char **)(q + 0x154) = p;
+    return (s32)arg0 + *(s32 *)((char *)arg0 + 4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103BA0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103C20);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_00103C20(void *arg0, void *arg1) {
+    char *p;
+    char *q;
+
+    p = (char *)arg0;
+    q = (char *)arg1;
+    *(u16 *)(q + 4) = *(u16 *)p;
+    *(u16 *)(q + 6) = *(u16 *)(q + 4);
+    p += 0x10;
+    *(char **)(q + 0xF0) = p;
+    p += *(u16 *)(q + 4) * 0x10;
+    *(char **)(q + 8) = p;
+    p += *(u16 *)(q + 4) * 0x50;
+    *(u16 *)(q + 0xE8) |= 0x8000;
+    *(char **)(q + 0xEC) = p;
+    return (s32)arg0 + *(s32 *)((char *)arg0 + 4);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/text_001000C0", D_003540D0);
 INCLUDE_RODATA("asm/nonmatchings/text_001000C0", D_003540E0);
@@ -1680,7 +1921,6 @@ extern char *D_0035B920[2];
 extern void func_00104478(s32 arg0, s32 arg1);
 extern void func_00107A60(char *arg0);
 extern void func_00107BE0(void);
-extern void func_0010CAF0(void *arg0, char *arg1, float *arg2);
 extern void func_0010CBF8(void *);
 extern void func_001C9EE8(float *, float *, char *);
 extern void func_001C9B38(void *);
@@ -5195,7 +5435,40 @@ void func_00115700(void *arg0, void *arg1, void *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115800);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00115800(void *arg0, void *arg1, s32 arg2, void *arg3) {
+    s32 i;
+    s32 n;
+    s32 k;
+    char *p;
+    char *q;
+
+    p = arg1;
+    for (i = 0; i < *(u16 *)((char *)arg0 + 6); i++) {
+        p += 0x30;
+        if (i == arg2) {
+            n = *(u16 *)(*(char **)((char *)arg0 + 0xF0) + i * 16 + 0xA);
+            do {
+                k = ((s32)(*(s32 *)p & 0xEFFFFFFF) - 5) / 4;
+                k--;
+                q = p + 0x80;
+                for (; k != -1; k--) {
+                    func_001C9B18(q + 0x30, arg3);
+                    q += 0x40;
+                }
+                p = q + 0x10;
+            } while (--n != 0);
+        } else {
+            n = *(u16 *)(*(char **)((char *)arg0 + 0xF0) + i * 16 + 0xA);
+            do {
+                k = ((s32)(*(s32 *)p & 0xEFFFFFFF) - 5) / 4;
+                p += 0x80;
+                p += k * 0x40;
+                p += 0x10;
+            } while (--n != 0);
+        }
+    }
+}
 
 
 /* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
@@ -5370,9 +5643,42 @@ void func_00115CE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115E48);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00115E48(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 b[24];
+    s32 a[28];
+    s32 w;
+    s32 h;
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115FE0);
+    w = arg1 / 64;
+    h = arg2 - arg4;
+    func_001CF180(a, (s16)arg0, (s16)w, (s16)arg3, 0, (s16)h, (s16)arg1, (s16)arg4);
+    func_001D03E0(0);
+    func_001CF440(a, (s32 *)0x70000000);
+    func_00115CE8(arg0, w, arg3, 0, 0, arg1, h, arg0, w, arg3, 0, arg4);
+    func_001CEF98(b, (s16)arg0, (s16)w, (s16)arg3, 0, 0, (s16)arg1, (s16)arg4);
+    func_001D03E0(0);
+    func_001CF2C0(b, (void *)0x70000000);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) { /* ruling 3.16: hardware registers */
+    }
+}
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00115FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 b[24];
+    s32 a[28];
+    s32 w;
+
+    w = arg1 / 64;
+    func_001CF180(a, (s16)arg0, (s16)w, (s16)arg3, 0, 0, (s16)arg4, (s16)arg2);
+    arg1 -= arg4;
+    func_001D03E0(0);
+    func_001CF440(a, (s32 *)0x70000000);
+    func_00115CE8(arg0, w, arg3, arg4, 0, arg1, arg2, arg0, w, arg3, 0, 0);
+    func_001CEF98(b, (s16)arg0, (s16)w, (s16)arg3, (s16)arg1, 0, (s16)arg4, (s16)arg2);
+    func_001D03E0(0);
+    func_001CF2C0(b, (void *)0x70000000);
+}
 
 extern s32 D_01ADDD60[];
 
@@ -5407,7 +5713,22 @@ void func_00116140(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00116298);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00116298(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 b[24];
+    s32 a[28];
+    s32 w;
+
+    w = arg1 / 64;
+    func_001CF180(a, (s16)arg0, (s16)w, (s16)arg3, 0, 0, (s16)arg1, (s16)arg4);
+    arg2 -= arg4;
+    func_001D03E0(0);
+    func_001CF440(a, (s32 *)0x70000000);
+    func_00116140(arg0, w, arg3, 0, arg4, arg1, arg2, arg0, w, arg3, 0, 0);
+    func_001CEF98(b, (s16)arg0, (s16)w, (s16)arg3, 0, (s16)arg2, (s16)arg1, (s16)arg4);
+    func_001D03E0(0);
+    func_001CF2C0(b, (void *)0x70000000);
+}
 
 INCLUDE_RODATA("asm/nonmatchings/text_001000C0", D_003541E0);
 extern s32 D_0035B950[];
@@ -6214,7 +6535,37 @@ s32 func_00118FF8(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00119318);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void* func_00119318(char *arg0) {
+    char *p;
+    char *q;
+    s32 i;
+    s32 n;
+
+    p = arg0;
+    *(char **)((char *)D_0035B848 + 0x30) = p;
+    p += **(u16 **)D_0035B848 * 0x180;
+    *(char **)((char *)D_0035B848 + 0x34) = p;
+    p += (*(u16 **)D_0035B848)[1] * 0x180;
+    *(char **)((char *)D_0035B848 + 0x38) = p;
+    p += (*(u16 **)D_0035B848)[2] * 0x180;
+    *(char **)((char *)D_0035B848 + 0x3C) = p;
+    p += (*(u16 **)D_0035B848)[3] * 0x180;
+    *(char **)((char *)D_0035B848 + 0x40) = p;
+    p += (*(u16 **)D_0035B848)[0] * 0x180;
+    *(char **)((char *)D_0035B848 + 0x48) = p;
+    p += (*(u16 **)D_0035B848)[2] * 0x180;
+    ((s32 (*)(int *, u32))func_00101200)(*(int **)((char *)D_0035B848 + 0x30), (*(u16 **)D_0035B848)[0] * 0x180U / 4); /* ruling 3.22 */
+    ((s32 (*)(int *, u32))func_00101200)(*(int **)((char *)D_0035B848 + 0x34), (*(u16 **)D_0035B848)[1] * 0x180U / 4); /* ruling 3.22 */
+    ((s32 (*)(int *, u32))func_00101200)(*(int **)((char *)D_0035B848 + 0x38), (*(u16 **)D_0035B848)[2] * 0x180U / 4); /* ruling 3.22 */
+    ((s32 (*)(int *, u32))func_00101200)(*(int **)((char *)D_0035B848 + 0x3C), (*(u16 **)D_0035B848)[2] * 0x180U / 4); /* ruling 3.22 */
+    n = **(u16 **)D_0035B848;
+    q = *(char **)((char *)D_0035B848 + 0x30);
+    for (i = 0; i < n; i++, q += 0x180) {
+        *(s32 *)(q + 0x138) = (s32)(*(char **)((char *)D_0035B848 + 0x40) + i * 0x180);
+    }
+    return p;
+}
 
 extern s32 func_00111CB0(s32);
 
@@ -6253,11 +6604,122 @@ void func_00119510(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00119568);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00119568(void) {
+    char *p;
+    char *e;
+    s32 i;
+    s32 n;
+    s32 m;
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00119670);
+    n = *(u16 *)(D_0035B8F0 + 2);
+    m = *(u16 *)(D_0035B8F0 + 4);
+    p = D_0035B8A4;
+    for (i = 0; i < n; i++, p += 0x180) {
+        if ((*(u8 **)(p + 0xFC))[0x6F] != 0) {
+            e = (char *)D_00206370 + (*(u8 **)(p + 0xFC))[0x6F] * 0x50;
+            if (*(u8 *)(e + 0x30) != 0) {
+                func_001C9B18(e, p + 0x90);
+                func_001C9B18(e + 0x10, p + 0xA0);
+            }
+        }
+    }
+    p = D_0035B8A8;
+    for (i = 0; i < m; i++) { /* as shipped: p is not advanced here */
+        if ((*(u8 **)(p + 0xFC))[0x6F] != 0) {
+            e = (char *)D_0020B370 + (*(u8 **)(p + 0xFC))[0x6F] * 0x50;
+            if (*(u8 *)(e + 0x30) != 0) {
+                func_001C9B18(e, p + 0x90);
+                func_001C9B18(e + 0x10, p + 0xA0);
+            }
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001197B8);
+extern void func_001D75B8(void *, void *);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00119670(char *arg0, char *arg1) {
+    f32 *a = (f32 *)(arg0 + 0x90);
+    f32 *b = (f32 *)(arg0 + 0xA0);
+    f32 *c = (f32 *)(arg0 + 0xB0);
+
+    *(char **)(arg0 + 0xFC) = arg1;
+    *(u16 *)(arg0 + 0xEA) = *(s32 *)(arg1 + 0x38);
+    func_001D75B8(a, arg1);
+    func_001D75B8(b, arg1 + 0x10);
+    func_001C9B18(c, arg1 + 0x20);
+    *(f32 *)(arg0 + 0x110) = *(f32 *)(arg0 + 0xBC);
+    *(f32 *)(arg0 + 0xBC) = 1.0f;
+    if (*(u16 *)(arg0 + 0xEA) & 8) {
+        *(f32 *)(arg0 + 0xC0) = *(s16 *)(arg1 + 0x60);
+        *(f32 *)(arg0 + 0xC4) = *(s16 *)(arg1 + 0x62);
+        *(f32 *)(arg0 + 0xC8) = *(s16 *)(arg1 + 0x64);
+        *(f32 *)(arg0 + 0xCC) = *(s16 *)(arg1 + 0x66);
+        *(f32 *)(arg0 + 0xD0) = *(u8 *)(arg1 + 0x68);
+        *(f32 *)(arg0 + 0xD4) = *(u8 *)(arg1 + 0x69);
+        *(f32 *)(arg0 + 0xD8) = *(u8 *)(arg1 + 0x6A);
+        *(f32 *)(arg0 + 0xDC) = *(u8 *)(arg1 + 0x6B);
+    }
+    ((s32 (*)(void *, f32 *, f32 *, f32 *))func_0010D8F8)(arg0, a, b, c); /* ruling 3.22 */
+    *(s16 *)(arg0 + 0x150) = 0;
+    if (*(u16 *)(arg0 + 0xE8) & 1) {
+        *(s8 *)(*(char **)(arg0 + 0xE4) + 0x101) = 0;
+    }
+}
+
+/* Unofficial: the D_001FF890 fields func_001197B8 reads. */
+typedef struct {
+    char pad0[0x210];
+    s16 x210;
+    char pad212[0x5E];
+    s16 x270;
+} T1197B8;
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_001197B8(s32 arg0) {
+    char *p;
+    u8 *t;
+    s32 i;
+    s32 j;
+    s32 n;
+    s32 cnt;
+    u8 id;
+    s32 k;
+
+    if (((T1197B8 *)D_001FF890)->x210 == ((T1197B8 *)D_001FF890)->x270) {
+        return;
+    }
+    id = ((T1197B8 *)D_001FF890)->x210;
+    p = D_0035B8A0;
+    t = (u8 *)(D_0035B8F0 + (id * 32 + 0x74280));
+    cnt = *(u16 *)D_0035B8F0;
+    for (i = 0; i < 0x20; i++) {
+        if (t[i] == 0xFF) {
+            break;
+        }
+    }
+    n = i;
+    if (n != 0) {
+        for (j = 0; j < cnt; j++, p += 0x180) {
+            k = (*(u8 **)(p + 0xFC))[0x3C];
+            if (k == id) {
+                *(u16 *)(p + 2) &= ~0x20;
+            } else {
+                for (i = 0; i < n; i++) {
+                    if (t[i] == k) {
+                        break;
+                    }
+                }
+                if (i == n) {
+                    *(u16 *)(p + 2) |= 0x20;
+                } else {
+                    *(u16 *)(p + 2) &= ~0x20;
+                }
+            }
+        }
+    }
+}
 
 void func_001198B0(void) {
 }
@@ -6283,7 +6745,51 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001198E8);
 void func_00119C00(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00119C08);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00119C08(void) {
+    switch (((u8 *)D_001FF890)[0x1F]) {
+    case 0:
+        D_001FF390.x174 = 0x10;
+        D_001FF390.x178 = 0x40;
+        D_001FF390.x17C = 0x80;
+        D_001FF390.x180 = 0x20;
+        D_001FF390.x184 = 0x400;
+        D_001FF390.x188 = 0x100;
+        D_001FF390.x18C = 0x800;
+        D_001FF390.x190 = 0x200;
+        break;
+    case 1:
+        D_001FF390.x174 = 0x10;
+        D_001FF390.x178 = 0x40;
+        D_001FF390.x17C = 0x80;
+        D_001FF390.x180 = 0x20;
+        D_001FF390.x184 = 0x200;
+        D_001FF390.x188 = 0x400;
+        D_001FF390.x18C = 0x800;
+        D_001FF390.x190 = 0x100;
+        break;
+    case 2:
+        D_001FF390.x174 = 0x10;
+        D_001FF390.x178 = 0x40;
+        D_001FF390.x17C = 0x400;
+        D_001FF390.x180 = 0x800;
+        D_001FF390.x184 = 0x80;
+        D_001FF390.x188 = 0x100;
+        D_001FF390.x18C = 0x20;
+        D_001FF390.x190 = 0x200;
+        break;
+    case 3:
+        D_001FF390.x174 = 0x10;
+        D_001FF390.x178 = 0x40;
+        D_001FF390.x17C = 0x200;
+        D_001FF390.x180 = 0x800;
+        D_001FF390.x184 = 0x80;
+        D_001FF390.x188 = 0x400;
+        D_001FF390.x18C = 0x20;
+        D_001FF390.x190 = 0x100;
+        break;
+    }
+}
 
 extern char D_001FF7A0[];
 extern char *D_001FF590[];
@@ -6319,7 +6825,65 @@ void func_00119D10(void) {
     func_00119C08();
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00119DF0);
+/* Unofficial: the D_001FF890 fields func_00119DF0 reads. */
+typedef struct {
+    char pad0[0x262];
+    u8 x262[0x26];
+    s32 x288;
+} T119DF0;
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00119DF0(void) {
+    s32 i;
+
+    ((T119DF0 *)D_001FF890)->x288 = 0;
+    for (i = 5; i < 10; i++) {
+        switch (((T119DF0 *)D_001FF890)->x262[i]) {
+        case 0x12:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x1;
+            break;
+        case 0x13:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x2;
+            break;
+        case 0x14:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x4;
+            break;
+        case 0x26:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x8;
+            break;
+        case 0x27:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x10;
+            break;
+        case 0x28:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x20;
+            break;
+        case 0x3A:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x40;
+            break;
+        case 0x3B:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x100;
+            break;
+        case 0x3C:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x200;
+            break;
+        case 0x4E:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x400;
+            break;
+        case 0x4F:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x800;
+            break;
+        case 0x50:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x1000;
+            break;
+        case 0x5A:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x2000;
+            break;
+        case 0x64:
+            ((T119DF0 *)D_001FF890)->x288 |= 0x4000;
+            break;
+        }
+    }
+}
 
 extern char D_001FF410[];
 
@@ -9293,7 +9857,7 @@ void func_00128478(char *arg0, s32 arg1) {
     }
 }
 
-extern void func_00115E48(s32, s16, s32, s32, s16);
+extern void func_00115E48(s32, s32, s32, s32, s32);
 
 /* ER-112: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00128928(void) {
@@ -10091,7 +10655,40 @@ s32 func_0012BAE0(void *arg0, s32 arg1, s32 arg2, f32 fparg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012BCE0);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_0012BCE0(void *arg0, s32 *arg1, f32 *arg2) {
+    f32 v[4];
+    f32 *a;
+    f32 *b;
+    f32 d;
+    f32 m;
+    s32 i;
+    s32 r;
+
+    r = 0;
+    v[1] = arg2[1];
+    a = (f32 *)((char *)arg1 + 0x80);
+    b = (f32 *)(*(char **)arg1 + 0x120);
+    for (i = 0; i < 3; i += 2) {
+        m = b[i];
+        d = arg2[i] - a[i];
+        if (m != 0.0f) {
+            if (m < d) {
+                d = m;
+                r = 1;
+            }
+            if (d < -m) {
+                d = -m;
+                r = 1;
+            }
+        }
+        v[i] = a[i] + d;
+    }
+    if (arg0 != NULL) {
+        func_001C9B18(arg0, v);
+    }
+    return r;
+}
 
 extern float func_0012BEC8(char *, float);
 
@@ -10191,7 +10788,30 @@ f32 func_0012C020(void **arg0) {
     return var_f4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012C098);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_0012C098(char *arg0, s32 arg1, s32 arg2) {
+    s32 v[4];
+
+    func_00111620((s32)arg0, (s32)v);
+    if (v[2] < 0) {
+        return 0;
+    }
+    v[0] = (v[0] >> 4) - 0x800;
+    if (v[0] < -arg1) {
+        return 0;
+    }
+    if (arg1 < v[0]) {
+        return 0;
+    }
+    v[1] = (v[1] >> 4) - 0x800;
+    if (v[1] < -arg2) {
+        return 0;
+    }
+    if (arg2 < v[1]) {
+        return 0;
+    }
+    return 1;
+}
 
 extern s32 func_0012C128(void *, void *);
 
@@ -10945,7 +11565,37 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012DF90);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012E198);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012E320);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+f32 func_0012E320(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 d;
+    s32 v;
+
+    v = *arg0;
+    d = (*arg1 >= 0) ? 1 : -1;
+    while (arg2 > 0) {
+        if (d < 0) {
+            v -= arg2;
+            if (v < arg3) {
+                arg2 = arg3 - v;
+                d = 1;
+                v = arg3;
+                continue;
+            }
+        } else {
+            v += arg2;
+            if (arg4 < v) {
+                arg2 = v - arg4;
+                d = -1;
+                v = arg4;
+                continue;
+            }
+        }
+        break;
+    }
+    *arg0 = v;
+    *arg1 = d;
+    return ((f32)v * 3.1415927f) / 180.0f;
+}
 
 void func_00131678(void *arg0, s8 arg1);
 
@@ -10975,9 +11625,54 @@ s32 func_0012E3C8(char *arg0, void *arg1, s32 arg2) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012E428);
+extern char *func_0012E488(char *, char *, f32 *);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012E488);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+char* func_0012E428(char *arg0, f32 fparg0) {
+    char *p;
+    char *q;
+
+    if (arg0 == NULL) {
+        p = NULL;
+    } else {
+        q = arg0;
+        while (*(char **)(q + 0xE8) != NULL) {
+            q = *(char **)(q + 0xE8);
+        }
+        p = q;
+    }
+    if (p == NULL) {
+        return NULL;
+    }
+    return func_0012E488(arg0, p, &fparg0);
+}
+
+extern f32 func_00111480(f32 *, f32 *);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+char* func_0012E488(char *arg0, char *arg1, f32 *arg2) {
+    char *r;
+    f32 d;
+
+    if (arg1 == NULL) {
+        return NULL;
+    }
+    r = NULL;
+    if (*(char **)(arg1 + 0xEC) != NULL) {
+        r = func_0012E488(arg0, *(char **)(arg1 + 0xEC), arg2);
+    }
+    if (*(char **)(arg1 + 0xF0) != NULL) {
+        r = func_0012E488(arg0, *(char **)(arg1 + 0xF0), arg2);
+    }
+    if (*(s16 *)(arg1 + 0x64) > 0 && arg0 != arg1 && *(u16 *)(arg1 + 4) == *(u16 *)(arg0 + 4)) {
+        d = func_00111480((f32 *)(*(char **)arg0 + 0x90), (f32 *)(*(char **)arg1 + 0x90));
+        if (d < *arg2) {
+            *arg2 = d;
+            r = arg1;
+        }
+    }
+    return r;
+}
 
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -11055,7 +11750,24 @@ float func_0012E7B0(float a, float b) {
     return f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012E820);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+float func_0012E820(char *arg0, float a, float div) {
+    float d;
+
+    if (div <= 1.0f) {
+        *(f32 *)arg0 = a;
+        return 0.0f;
+    }
+    d = func_0012E7B0(a, *(f32 *)arg0);
+    *(f32 *)arg0 += d / div;
+    while (3.14159274f < *(f32 *)arg0) {
+        *(f32 *)arg0 -= 6.28318548f;
+    }
+    while (*(f32 *)arg0 < -3.14159274f) {
+        *(f32 *)arg0 += 6.28318548f;
+    }
+    return d;
+}
 
 /* ER-035. Turns the angle *a0 toward a by step (func_0012E7B0 gives the wrapped difference); stops on a when the
    step would pass it, wraps the result into [-pi, pi] and returns the difference left (0 when already there).
@@ -11269,12 +11981,40 @@ void func_0012F160(s8 *arg0, f32 *arg1, f32 fparg0) {
     } while (var_18 >= 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012F1D8);
+extern s32 D_0035B97C;
+extern s32 D_0035B980;
+extern s32 D_0035B984;
+extern s32 func_0012F5F8(u16, u16, u16, s32 *, s32, s32, s32, s32);
+extern s32 func_0012F688(u16, u16, u16, s16 *, s16, s16, s16, s32);
+typedef struct { s32 x0; s16 *x4; s16 x8; s16 xA; s16 xC; } T12F1D8;
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_0012F1D8(T12F1D8 *arg0, s32 arg1, void *arg2, s32 arg3) {
+    s32 i;
+    T12F1D8 *p;
+
+    if (D_0035B984 != D_0035B810) {
+        D_0035B984 = D_0035B810;
+        if (D_0035B828 & D_0035B82C & 1) {
+            D_0035B980 = D_0035B980 == 0;
+        }
+        if (D_0035B980 != 0) {
+            do {
+                if (func_0012F5F8(D_0035B830 & D_0035B834, 0x40, 0x10, &D_0035B97C, 1, 0, arg1 - 1, 1) == 0) {
+                    break;
+                }
+            } while (arg0[D_0035B97C].x4 == 0);
+            p = &arg0[D_0035B97C];
+            func_0012F688(D_0035B830, 0x20, 0x80, p->x4, p->x8, p->xA, p->xC, arg3);
+            for (i = 0; i < arg1; i++) {
+            }
+        }
+    }
+}
 
 extern s32 D_0035B988;
 extern s32 D_0035B98C;
 extern s32 D_0035B990;
-extern s32 func_0012F5F8(u16, u16, u16, s32 *, s32, s32, s32, s32);
 
 typedef struct { s32 x0; s32 *x4; s32 x8; s32 xC; s32 x10; } R14; /* Unofficial: a 0x14-byte menu record (Unconfirmed) */
 
@@ -11540,9 +12280,35 @@ s32 func_0012F990(char **arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     return func_00165170(arg1, (arg3 << 0x10) | arg2, *arg0 + 0x90, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012F9C0);
+typedef struct {
+    char pad0[0x1A4];
+    s16 x1A4[1];
+} T12F9C0;
+typedef struct {
+    u8 x0;
+    u8 x1;
+} T12F9C0_2;
+typedef struct {
+    char *x0;
+    char pad4[0x14C];
+    T12F9C0_2 x150[1];
+} T12F9C0_3;
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012FA18);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_0012F9C0(void **arg0, s32 arg1) {
+    s32 a;
+
+    a = (((T12F9C0_3 *)arg0)->x150[arg1].x1 << 0x10) | ((T12F9C0_3 *)arg0)->x150[arg1].x0;
+    return func_00165170((*(T12F9C0 **)(((T12F9C0_3 *)arg0)->x0 + 0x11C))->x1A4[arg1 + 0x10], a, ((T12F9C0_3 *)arg0)->x0 + 0x90, 2500.0f);
+}
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_0012FA18(T12F9C0_3 *arg0, s32 arg1, f32 arg2) {
+    s32 a;
+
+    a = (arg0->x150[arg1].x1 << 0x10) | arg0->x150[arg1].x0;
+    return func_00165170((*(T12F9C0 **)(arg0->x0 + 0x11C))->x1A4[arg1 + 0x10], a, arg0->x0 + 0x90, arg2);
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 s32 func_0012FA68(void *arg0) {
@@ -11608,7 +12374,15 @@ s32 func_0012FBE8(void **arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012FC38);
+extern s32 func_0012C2E8(char *, s32, s32, s32);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_0012FC38(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (func_0012C2E8(*arg0, arg1, arg2, arg3) != 0) {
+        return func_00120DA0(arg0, arg1) != 0 ? (func_0012C208(arg0, arg1), 1) : 0;
+    }
+    return 0;
+}
 
 extern void func_0012CB08(void *arg0, void *arg1, void *arg2, s32 arg3);
 
@@ -11932,11 +12706,10 @@ void func_00130628(char *arg0, float *arg1, void *arg2) {
     *(s32 *)&arg1[3] = 0;
 }
 
-extern s32 func_00111480(s32, s32);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
-s32 func_001306C0(void *arg0) {
-    return func_00111480(*(s32 *)arg0 + 0x90, *(s32 *)((char *)arg0 + 0x130));
+f32 func_001306C0(void *arg0) {
+    return func_00111480((f32 *)(*(char **)arg0 + 0x90), *(f32 **)((char *)arg0 + 0x130));
 }
 
 /* ER-301: by hand from the m2c draft, as func_001302C8: the absolute value in double, returned as float (the 0xE4
@@ -12351,9 +13124,51 @@ s32 func_00131208(char *arg0, void (*arg1)(char *, s32), void (*arg2)(char *, s3
     return (s32)r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001312D0);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void* func_001312D0(char *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5) {
+    void *r;
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001313A8);
+    r = arg5;
+    switch (func_0012D138(arg0, arg0 + 0x138)) {
+    case 0:
+        r = arg1;
+        break;
+    case 1:
+        r = arg2;
+        break;
+    case 2:
+        r = arg3;
+        break;
+    case 3:
+        r = arg4;
+        break;
+    case 4:
+        break;
+    default:
+        r = NULL;
+        break;
+    }
+    if (r != *(void **)(arg0 + 0xB8)) {
+        func_0012E3C8(arg0, r, 0);
+    } else {
+        r = NULL;
+    }
+    return r;
+}
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void* func_001313A8(char *arg0) {
+    char *q;
+
+    if (arg0 == NULL) {
+        return NULL;
+    }
+    q = arg0;
+    while (*(char **)(q + 0xE8) != NULL) {
+        q = *(char **)(q + 0xE8);
+    }
+    return q;
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 s32 func_001313F0(void *arg0) {
@@ -13251,7 +14066,30 @@ void func_00132E80(char *arg0, char *arg1) {
     return;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00132F80);
+extern s32 func_0012F9C0(void **, s32);
+extern s32 func_00133868(char *, char *, char *);
+extern char D_0032FCF0[];
+extern f32 D_0032FD08[];
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00132F80(void **arg0, s8 *arg1) {
+    if (*(s16 *)((char *)arg0 + 0x6E) == 0) {
+        *(s32 *)((char *)arg0 + 0x10) = *(void **)((char *)arg0 + 0xBC) == (void *)func_00133290;
+        func_0012F9C0(arg0, 4);
+    }
+    if (func_00133868((char *)arg0, (char *)arg1, D_0032FCF0) == 0) {
+        return;
+    }
+    if (*(s32 *)((char *)arg0 + 0x10) != 0 && func_001E9C70() % 100 < 0x33) {
+        func_00131000((char *)arg0, func_00133458);
+        return;
+    }
+    if (D_0032FD08[0] < 100.0f) {
+        func_00131000((char *)arg0, func_00133290);
+        return;
+    }
+    func_00131000((char *)arg0, func_00132CF8);
+}
 
 extern float func_0012CE18(char *, char *);
 extern float func_00130D00(char *, float);
@@ -13309,7 +14147,6 @@ void func_00133098(char *a0, char *a1) {
 }
 
 extern s32 func_0012F938(void *arg0, s32 arg1);
-extern s32 func_0012F9C0(void **, s32);
 extern s32 func_0012FC38(void **, s32, s32, s32);
 void* func_00131020(char *arg0, s32 arg1, void *arg2, void *arg3);
 extern u8 D_001FF451[];

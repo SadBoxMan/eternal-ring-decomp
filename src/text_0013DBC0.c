@@ -316,7 +316,39 @@ void func_0013DF90(char *a0, char *a1)
     func_00130A88(a0, w, 8.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_0013E2F0);
+extern float func_0012CE18(char *, char *);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+float func_0013E2F0(char *arg0, char *arg1, float r) {
+    f32 v[4];
+    f32 w[4];
+    f32 s;
+    f32 t;
+    double d;
+    char *e;
+
+    t = func_0012CE18(arg0, arg1 + 0x90);
+    s = (t >= 0.0f) ? r : -r;
+    d = t;
+    if (d < 0.0) {
+        d = 0.0 - d;
+    }
+    if (d <= 0.2617994f) {
+        e = func_0012E428(arg0, D_0035BB10);
+        if (e != NULL) {
+            func_00130180(v, arg1, (float *)(e + 0x90));
+            if (v[0] * r >= 0.0f) {
+                s = -s;
+            }
+        } else {
+            func_00130180(w, arg1, (float *)(arg0 + 0x90));
+            if (w[0] * r <= 0.0f) {
+                s = -s;
+            }
+        }
+    }
+    return s;
+}
 
 extern void func_001C9B18(void *, void *);
 extern f32 func_00130B60(void *, float);
@@ -601,7 +633,6 @@ void func_0013EB28(s8 *arg0) {
 }
 
 extern void func_0013F2D8(void *, s32);
-extern float func_0012CE18(char *, char *);
 void func_0013EE58(char *arg0, char *arg1);
 
 /* ER-330: by hand from the asm. switch on func_00130780's result with case 0 falling into case 1 (s stays unset
@@ -980,7 +1011,6 @@ extern float func_0012CD08(void *a0, int idx, void *a2);
 extern void func_00140098(void *, void *, void *);
 void func_0013F748();
 
-INCLUDE_RODATA("asm/nonmatchings/text_0013DBC0", D_00354938);
 
 /* ER-198: by hand from the m2c draft; the count test after the angle wrap, abs in double (recipes 2.46) with an early return when it exceeds the limit; func_0012B890 with the float before the last int; func_00130D68 declared (char *, s32, s32, f32, void *): the float before the pointer puts mov.s in the jal slot (its definition in text_001000C0 has the float after arg0; ER-183 found before arg3 also matches there); the double literal 0.05235988f takes the place of D_00354940 (ruling 3.10; masked compare only); names, types and offsets are Unconfirmed readings. */
 void func_0013F580(void **arg0, s8 *arg1) {
@@ -1020,7 +1050,99 @@ void func_0013F580(void **arg0, s8 *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_0013F748);
+extern void func_0012DC10(s32, s32, s32, s32, void *);
+extern s32 func_0012B540(void *, s32, s8, s32);
+extern void *func_0012C360(void *, s32, s32, s32, void *);
+extern f32 D_0035BB40;
+extern f32 D_0035BB50;
+extern const f32 D_0035BB70;
+extern const f32 D_0035BB74;
+extern const f32 D_0035BB78;
+extern f32 D_0035BB7C;
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_0013F748(s8 *arg0, s8 *arg1) {
+    f32 m[4];
+    f32 d[4];
+    f32 v[4];
+    f32 q[4];
+    f32 r[4];
+    f32 t;
+    f32 *p;
+    s32 flag;
+    s16 n;
+    char *e;
+
+    flag = 1;
+    switch (*(s16 *)(arg0 + 0x6E)) {
+    case 0:
+        *(f32 *)(arg0 + 0x40) = 0.0f;
+        *(f32 *)(arg0 + 0x3C) = -D_0035BB70;
+        func_0012B540(arg1, 1, 2, 0);
+        *(s16 *)(arg0 + 0x6E) += 1;
+    case 1:
+        e = *(char **)(arg1 + 0xE0);
+        *(f32 *)(arg0 + 0x3C) *= D_0035BB74;
+        if (func_001114E8(*(char **)(arg0 + 0x130), (float *)(e + 0xAD0)) < D_0035BB50) {
+            *(f32 *)(arg0 + 0x3C) = -D_0035BB40;
+        }
+        func_0012B890((void **)arg0, 0, 0, *(s16 *)(arg0 + 0x6C), 0x14, 0.1f, 0);
+        if (func_0012B890((void **)arg0, 1, 0, *(s16 *)(arg0 + 0x6C), 0x1E, 0.05f, 0) != 0) {
+            flag = 0;
+        }
+        if (*(s16 *)(arg0 + 0x6C) >= 0x3D) {
+            *(f32 *)(arg0 + 0x40) = D_0035BB78;
+            q[0] = *(f32 *)(arg0 + 0x30);
+            q[1] = *(f32 *)(arg0 + 0x34) + 50.0f;
+            q[3] = 0.0f;
+            q[2] = *(f32 *)(arg0 + 0x38);
+            e = *(char **)(arg1 + 0xE0);
+            *(f32 *)(arg0 + 0x3C) = 0.0f;
+            func_00130590(r, (s32)(e + 0xF30), q);
+            t = r[1] + 6.2831855f;
+            r[1] = (t - (f32)(s32)(t / 6.2831855f) * 6.2831855f) - 3.1415927f;
+            func_0012C360(arg0, 0x88, 0, *(s32 *)(arg1 + 0xE0) + 0xF30, r);
+            *(s16 *)(arg0 + 0x6C) = 0;
+            *(s16 *)(arg0 + 0x6E) += 1;
+        }
+        break;
+    case 2:
+        *(f32 *)(arg0 + 0x40) *= D_0035BB7C;
+        if (func_0012B890((void **)arg0, 1, 8, *(s16 *)(arg0 + 0x6C), 0xA, 0.4f, 0) != 0) {
+            *(s16 *)(arg0 + 0x6C) = 0;
+            *(s16 *)(arg0 + 0x6E) += 1;
+        } else {
+            flag = 0;
+        }
+        break;
+    case 3:
+        *(f32 *)(arg0 + 0x40) *= D_0035BB7C;
+        n = ++*(s16 *)(arg0 + 0x6C);
+        if (n >= 0x3D) {
+            func_00131000((char *)arg0, func_0013F580);
+        }
+        break;
+    }
+    if (flag != 0) {
+        p = *(f32 **)(arg0 + 0x130);
+        *(f32 *)(arg0 + 0x30) = p[0];
+        *(f32 *)(arg0 + 0x34) = p[1];
+        *(f32 *)(arg0 + 0x38) = p[2];
+    }
+    v[0] = *(f32 *)(arg0 + 0x30);
+    v[1] = *(f32 *)(arg0 + 0x34);
+    v[2] = *(f32 *)(arg0 + 0x38);
+    v[3] = 0.0f;
+    func_0012DC10((s32)arg1, 0x17, 0x16, (s32)v, D_0032FEA0);
+    d[0] = 0.0f;
+    d[1] = *(f32 *)(arg0 + 0x3C);
+    d[2] = -*(f32 *)(arg0 + 0x40);
+    d[3] = 0.0f;
+    func_001C9F60(m, (void *)(*(s32 *)(arg1 + 0xE0) + 0xE60), d);
+    func_001C9FE8(m, m, (void *)(*(s32 *)(arg1 + 0xE0) + 0xE90));
+    func_00140250(arg1, m);
+    func_0012DC10((s32)arg1, 0x18, 0x17, (s32)v, D_0032FEB0);
+}
 
 extern void func_001407F0(void *, void *);
 
@@ -1081,7 +1203,6 @@ void func_0013FBB8(void *arg0, void *arg1, s32 arg2) {
 }
 
 extern s32 func_0014FF58(void **arg0, s32 arg1);
-extern void func_0012DC10(s32, s32, s32, s32, void *);
 extern f32 D_0035BB60;
 extern f32 D_0035BB64;
 
@@ -1113,7 +1234,6 @@ void func_0013FBF8(void **arg0, void *arg1) {
 }
 
 extern void func_001C9F60(void *, void *, void *);
-extern s32 func_0012B540(void *, s32, s8, s32);
 extern s32 func_0013FF70(void *, void *, f32);
 extern f32 D_0035BB68;
 extern f32 D_0035BB6C;
@@ -1192,9 +1312,7 @@ void func_0013FCF8(char *arg0, char *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_0013FF70);
 
-extern f32 D_0035BB40;
 extern f32 D_0035BB44;
-extern f32 D_0035BB50;
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; func_001114E8 called with its two
    arguments; the stores in each branch; a second float local for the clamp. Names, types and offsets are
@@ -1600,7 +1718,6 @@ void func_00140F10(s8 *arg0, s32 arg1) {
     func_00131140(arg0, func_00140FB8, NULL, NULL, NULL, NULL);
 }
 
-extern void *func_0012C360(void *, s32, s32, s32, void *);
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; a switch with breaks and the common tail
    call after it; the counters as --x < 0. Names, types and offsets are Unconfirmed readings. */
@@ -1948,7 +2065,7 @@ extern void func_001C9FE8(void *, void *, void *);
 extern s32 func_00131000(char *, void *);
 extern void func_00142118();
 extern f32 func_00142788(f32 *, f32, f32);
-extern void func_001427F0(f32 *, f32, f32);
+extern f32 func_001427F0(f32 *, f32, f32);
 void func_001423E0();
 extern const f32 D_0035BBC0;
 extern const f32 D_0035BBC4;
@@ -2163,7 +2280,21 @@ f32 func_00142788(f32 *arg0, f32 arg1, f32 arg2) {
     return x;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_001427F0);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+f32 func_001427F0(f32 *arg0, f32 arg1, f32 arg2) {
+    f32 x;
+    f32 v;
+    f32 r;
+    f32 m;
+
+    x = *arg0;
+    v = x * arg1;
+    m = arg2 * 3.1415927f / 180.0f;
+    r = (m <= v) ? v : ((v <= -m) ? v : ((v < 0.0f) ? -m : m));
+    x = r;
+    *arg0 = x;
+    return x;
+}
 
 extern s32 D_00248884[];
 extern s32 D_0032FEC0[];
@@ -2984,17 +3115,55 @@ void func_00144488(s8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00144520);
-
 extern f32 D_0035BC5C;
 extern f32 D_0035BC68;
+extern void func_00144BF0(void *arg0, s32 arg1, f32 fparg0, f32 fparg1);
+extern void func_00144D78(char **, f32 fparg0, f32 fparg1);
+extern s32 func_00144BB8(void *);
+extern f32 func_00144B28(s32 *, void *);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00144520(s8 *arg0, void *arg1) {
+    char *p;
+    char *q;
+    char *r;
+
+    r = (char *)arg0 + 0x80;
+    if (func_001114E8(r, *(float **)(arg0 + 0x130)) <= *(f32 *)((char *)arg1 + 0x130)) {
+        p = *(char **)(arg0 + 0x130);
+    } else {
+        if (func_00144BB8(arg0) == 0) {
+            func_0012BF08(NULL, (char *)arg0, (float *)((char *)arg1 + 0x90));
+            p = r;
+        } else {
+            p = r;
+        }
+    }
+    if (p != NULL) {
+        func_00144BF0(arg0, (s32)p, D_0035BC5C * 3.1415927f / 180.0f, D_0035BC68 * 3.1415927f / 180.0f);
+    }
+    q = (char *)arg0 + 0x44;
+    *(f32 *)((char *)arg1 + 0xA4) += *(f32 *)(arg0 + 0x48);
+    while (3.1415927f < *(f32 *)((char *)arg1 + 0xA4)) {
+        *(f32 *)((char *)arg1 + 0xA4) -= 6.2831855f;
+    }
+    while (*(f32 *)((char *)arg1 + 0xA4) < -3.1415927f) {
+        *(f32 *)((char *)arg1 + 0xA4) += 6.2831855f;
+    }
+    func_0012E820(q, *(f32 *)(arg0 + 0x48) * -0.7853982f / (D_0035BC68 * 3.1415927f / 180.0f), 2.0f);
+    func_00144D78((char **)arg0, *(f32 *)(arg0 + 0x84) - 200.0f, 30.0f);
+    func_00144B28((s32 *)arg0, arg1);
+    if (func_00130780((char *)arg0) == 1) {
+        func_00131000((char *)arg0, func_00144718);
+        return;
+    }
+}
+
 extern f32 D_0035BC6C;
 extern f32 D_0035BC70;
 extern f32 D_0035BC74;
 extern s32 func_0012FBE8(void *, s32);
-extern void func_00144BF0(void *arg0, s32 arg1, f32 fparg0, f32 fparg1);
 extern f32 func_00144D18(void *arg0, s32 arg1);
-extern void func_00144D78(char **, f32 fparg0, f32 fparg1);
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; a two-case switch; the wrap loops (a
    literal pi in one, a local -pi in the other); a plain last call. Names, types and offsets are Unconfirmed
