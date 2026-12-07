@@ -9622,9 +9622,52 @@ void func_0016B5D8(void) {
     s32 buf[16]; /* unused: only sizes the stack frame (ruling 3.13) */
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016B5E8);
+/* A row of the 0x2C8-byte table at D_00342E80. Reading Unconfirmed; T16B5E8 and its names are Unofficial. */
+typedef struct {
+    s8 x0;
+    s8 x1;
+    s16 x2;
+    u16 x4;
+    u16 x6;
+    s16 x8;
+    s16 xA;
+    u8 pad0C[0x290 - 0xC];
+    s32 x290;
+    u16 x294[8];
+    u16 x2A4[8];
+    s32 x2B4;
+    s32 x2B8;
+    s32 x2BC;
+    u8 x2C0[8];
+} T16B5E8;
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016B6C8);
+/* ER-380: from ER-322's draft by hand; the three words and the x2B8 read through the char array, beside the unused
+   row pointer, put the table's base first in their sums (recipes 2.104). Names, types and offsets are Unconfirmed
+   readings. */
+void func_0016B5E8(s32 arg0, s32 arg1) {
+    T16B5E8 *row = &((T16B5E8 *)D_00342E80)[arg0]; /* never used: ruling 3.40 */
+    s32 i;
+
+    *(s32 *)&D_00342E80[arg0 * 0x2C8 + 0x2B4] = 0;
+    *(s32 *)&D_00342E80[arg0 * 0x2C8 + 0x290] = 1;
+    *(s32 *)&D_00342E80[arg0 * 0x2C8 + 0x2B8] = arg1;
+    for (i = 0; i < 8; i++) {
+        ((T16B5E8 *)D_00342E80)[arg0].x2C0[i] = 1;
+    }
+    for (i = 0; i < 8; i++) {
+        ((T16B5E8 *)D_00342E80)[arg0].x294[i] = ((T16B5E8 *)D_00342E80)[arg0].x4;
+        ((T16B5E8 *)D_00342E80)[arg0].x2A4[i] = ((T16B5E8 *)D_00342E80)[arg0].x6;
+    }
+    func_00168328(((T16B5E8 *)D_00342E80)[arg0].x8 - 0x10, ((T16B5E8 *)D_00342E80)[arg0].xA + *(s32 *)&D_00342E80[arg0 * 0x2C8 + 0x2B8] * 0x10, ((T16B5E8 *)D_00342E80)[arg0].x1);
+}
+
+/* ER-380 (ER-309): as func_0016B5E8 above. Names, types and offsets are Unconfirmed readings. */
+void func_0016B6C8(s32 arg0) {
+    T16B5E8 *row = &((T16B5E8 *)D_00342E80)[arg0]; /* never used: ruling 3.40 */
+
+    *(s32 *)&D_00342E80[arg0 * 0x2C8 + 0x2B4] = 0;
+    *(s32 *)&D_00342E80[arg0 * 0x2C8 + 0x290] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0016B6F0);
 
