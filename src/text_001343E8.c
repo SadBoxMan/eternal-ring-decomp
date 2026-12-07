@@ -1259,7 +1259,7 @@ s32 func_001372E8(char *arg0, float x, float y) {
 
 extern s32 func_00137428(s8 **arg0);
 extern void func_00137878(s8 *arg0);
-extern void func_001378D0(void);
+extern void func_001378D0(void *, void *);
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; statement order by ordersearch climb (recipes 2.72).
    Names, types and offsets are Unconfirmed readings. */
@@ -1383,11 +1383,11 @@ void func_00137878(s8 *arg0) {
     }
 }
 
-extern void func_0012B238(void);
+extern void func_0012B238(void *, void *);
 
 /* ER-049: clone of func_0014A940, placed by tools/clones.py (callee name is the only change). Tail call (`j`); reading Unconfirmed. */
-void func_001378D0(void) {
-    func_0012B238();
+void func_001378D0(void *arg0, void *arg1) {
+    func_0012B238(arg0, arg1);
 }
 
 extern f32 D_0035BA04;
@@ -1579,7 +1579,25 @@ void func_00138370(void **arg0, s8 *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001343E8", func_00138540);
+extern f32 D_0032FE58[];
+extern void func_0012C788(void *);
+extern void func_0012DF30(void *, s32, s32, void *, f32 *, f32);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00138540(void *arg0, void *arg1) {
+    if (*(u16 *)((char *)arg0 + 4) == 0x3C) {
+        *(s8 *)((char *)arg0 + 0xF) = 1;
+    }
+    if (*(s8 *)((char *)arg0 + 0xF) != 0) {
+        *(u8 *)(*(char **)((char *)arg1 + 0xE0) + 0x308) = 1;
+        func_0012B238(arg0, arg1);
+        func_0012C788(arg1);
+        func_0012DF30(arg1, 4, 3, *(void **)((char *)arg0 + 0x130), D_0032FE58, 10.0f);
+        return;
+    }
+    *(u8 *)(*(char **)((char *)arg1 + 0xE0) + 0x308) = 0;
+    func_0012B238(arg0, arg1);
+}
 
 extern s32 func_001387C0(void *, f32 fparg0);
 

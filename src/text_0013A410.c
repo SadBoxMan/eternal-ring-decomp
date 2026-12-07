@@ -437,7 +437,20 @@ void func_0013AFC8(s8 *arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013A410", func_0013B170);
+extern f32 D_0035BA8C;
+extern void func_0012B238(void *, void *);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_0013B170(void *arg0, void *arg1) {
+    s32 t;
+
+    t = *(s32 *)((char *)arg0 + 0x24);
+    if (t != 0) {
+        *(s32 *)((char *)arg0 + 0x24) = t - 1;
+    }
+    func_0012B238(arg0, arg1);
+    func_0012E820(*(char **)((char *)arg1 + 0xE0) + 0x58, (-((D_0035BA8C * 3.1415927f) / 180.0f) * *(f32 *)((char *)arg0 + 0x48)) / ((D_0035BA7C * 3.1415927f) / 180.0f), 2.0f);
+}
 
 extern s32 func_0014FF38(void *arg0, s32 arg1);
 

@@ -26,3 +26,7 @@ fptoui = 0x001E9910; // type:func
 // ER-311: two u16 variables, not one 4-byte one: func_00157E40 stores each with sh, and D_003305F8 points at each.
 D_0035C4A0 = 0x0035C4A0; // type:u16 size:0x2
 D_0035C4A2 = 0x0035C4A2; // type:u16 size:0x2
+// ER-383: single floats next to D_0035C480: func_0010E248 reads and writes each through $gp (its asm named them; in C they need an address).
+D_0035C480 = 0x0035C480; // size:0x4
+D_0035C484 = 0x0035C484; // size:0x4
+D_0035C488 = 0x0035C488; // size:0x4
