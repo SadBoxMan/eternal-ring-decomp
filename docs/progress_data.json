@@ -3710,7 +3710,7 @@
     {
       "code": "ER-380",
       "title": "func_0016B5E8 (ER-376 f1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
@@ -3719,7 +3719,7 @@
     {
       "code": "ER-381",
       "title": "Bitfield instead of func_00140A20's union (ER-376 f2, optional)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
