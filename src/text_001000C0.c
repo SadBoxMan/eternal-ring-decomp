@@ -9866,7 +9866,71 @@ void func_0011C7A0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011C858);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011CB58);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_0011CB58(void) {
+    f32 a[4];
+    f32 v[4];
+    f32 t;
+    f32 rx;
+    f32 ang;
+
+    func_001E9B0C(v, 0, 0x10);
+    v[3] = 1.0f;
+    *(s16 *)(D_001FF890 + 4) = 0;
+    if (!(D_001FF390.xC7 & 1)) {
+        D_001FF340[1] = D_001FF390.xE4 - D_001FF390.xE0 - D_001FF390.xE8;
+        if (((s8 *)D_001F5910)[D_0035B824 * 32] != 0) {
+            func_0011D9E0();
+        } else {
+            func_0011CF80();
+        }
+    }
+    t = (1.5707964f - D_001FF340[4]) * 0.5f;
+    if (0.0f < t) {
+        if (0.04f < D_001FF390.x70) {
+            D_001FF390.x70 = 0.04f;
+        }
+        D_001FF390.x70 += 0.002f;
+        t = D_001FF390.x70;
+    } else {
+        if (D_001FF390.x70 < -0.04f) {
+            D_001FF390.x70 = -0.04f;
+        }
+        D_001FF390.x70 -= 0.002f;
+        t = D_001FF390.x70;
+    }
+    D_001FF340[4] += t;
+    D_001FF390.xE0 -= 0.1f;
+    if (3.1415927f < D_001FF340[4]) {
+        D_001FF340[4] -= 6.2831855f;
+    }
+    if (D_001FF340[4] < -3.1415927f) {
+        D_001FF340[4] += 6.2831855f;
+    }
+    if (3.1415927f < D_001FF340[5]) {
+        D_001FF340[5] -= 6.2831855f;
+    }
+    if (D_001FF340[5] < -3.1415927f) {
+        D_001FF340[5] += 6.2831855f;
+    }
+    ang = 3.1415927f - D_001FF340[5];
+    rx = -D_001FF340[4];
+    func_001D7820(D_001FF180, D_001F5780, ang);
+    func_001D7778(D_001FF180, D_001FF180, rx);
+    func_001D76D0(D_001FF180, D_001FF180, D_001FF340[6]);
+    func_001D7450(&D_001FF390, D_001FF180);
+    a[0] = -D_001FF340[0];
+    a[1] = -D_001FF340[1];
+    a[2] = -D_001FF340[2];
+    func_001C9B18(v, a);
+    v[1] = -D_001FF390.xE4;
+    func_001C9F60(a, D_001FF180, a);
+    func_001C9F60(v, D_001FF180, v);
+    func_001D7588(D_001FF240, D_001FF180, v);
+    func_001D7588(D_001FF180, D_001FF180, a);
+    func_001D7340(D_001FF200, D_001FF100, D_001FF180);
+    func_001D7340(D_001FF240, D_001FF100, D_001FF240);
+}
 
 extern s32 D_001F5900 __attribute__((section(".data")));
 extern s32 D_001FF350 __attribute__((section(".data")));
@@ -11757,13 +11821,141 @@ void func_00127840(s32 arg0) {
     func_00111780((s32 *)(q + ((T127840 *)p)[arg0 - 1].a));
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00127868);
+/* Unofficial: the 0x80-byte records of D_00210BB0 (read by func_00127868, func_00128478). */
+typedef struct {
+    char pad0[0x34];
+    u8 x34;
+    char pad35[0x4B];
+} T128478;
+
+extern T128478 D_00210BB0[];
+extern s32 D_01ADE480[];
+extern s32 D_01ADE260[];
+extern void func_00128478(char *arg0, s32 arg1);
+extern s32 func_00165128(s32, s32);
+extern s32 D_002103B0[];
+extern s32 D_01ADE4A8[];
+extern void func_00127840(s32);
+extern void func_00127E28(char *, s32);
+typedef struct { Vec4 v[6]; } T127868; /* Unofficial: six 16-byte vectors */
+extern const Vec4 D_003543F0;
+extern const Vec4 D_00354400;
+extern const T127868 D_00354410;
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00127868(void) {
+    f32 m1[16];
+    f32 m2[16];
+    Vec4 a;
+    Vec4 b;
+    T127868 c;
+    char *p;
+    char *r;
+    s32 i;
+    s32 k;
+    s32 x;
+    s32 n;
+    s32 t;
+    s64 c16;
+    s64 c17;
+
+    p = D_0035B8F0;
+    a = D_003543F0;
+    b = D_00354400;
+    c = D_00354410;
+    r = (char *)D_00210BB0;
+    n = *(u16 *)(p + 6);
+    *(u16 *)(D_0035B8A8 + 0x182) &= 0xFFFE;
+    *(u16 *)(D_0035B8A8 + 0x1082) &= 0xFFFE;
+    *(u16 *)(D_0035B8A8 + 0x1202) &= 0xFFFE;
+    *(u16 *)(D_0035B8A8 + 0x1382) &= 0xFFFE;
+    if (D_001FF340[2] > -3000.0f) {
+        *(u16 *)(D_0035B8A8 + 0x1082) |= 1;
+        *(u16 *)(D_0035B8A8 + 0x1202) |= 1;
+        *(u16 *)(D_0035B8A8 + 0x1382) |= 1;
+    } else if (D_001FF340[2] > -8000.0f) {
+        *(u16 *)(D_0035B8A8 + 0x1082) |= 1;
+    } else if (D_001FF340[2] > -13000.0f) {
+        *(u16 *)(D_0035B8A8 + 0x182) |= 1;
+    }
+    for (i = 0; i < 6; i++, r += 0x80) {
+        if (*(u8 *)(r + 0x34) == 0) {
+            D_01ADE480[i] = 0;
+            continue;
+        }
+        x = *(u8 *)(r + 0x34) + 500;
+        for (k = 0, p = D_0035B8AC; k < n; k++, p += 0x180) {
+            if (*(u16 *)p == x) {
+                break;
+            }
+        }
+        if (k == n) {
+            continue;
+        }
+        if (D_002103B0[0] == 10 || D_002103B0[0] == 11) {
+            if (D_002103B0[0] == 11) {
+                func_00127E28(r, i);
+            } else {
+                func_00128478(r, i);
+            }
+            D_01ADE260[0] = 1;
+        } else {
+            D_01ADE260[1] = 0;
+            D_01ADE480[i] = 0;
+            D_01ADE260[0] = 0;
+            if (*(s32 *)(r + 0x30) == 0) {
+                func_001C9B18(p + 0xB0, &a);
+                func_001C9B18(r + 0x10, &b);
+                func_001C9B18(r + 0x20, &a);
+                func_001C9B18(r, &c.v[i]);
+            } else if (*(s32 *)(r + 0x30) < 0x3D) {
+                *(f32 *)(r + 4) += 0.11f;
+            }
+        }
+        func_001CEC80(0, 0);
+        func_00127840(*(u8 *)(r + 0x34));
+        func_001CEC80(0, 0);
+        func_0010D8F8(p, (f32 *)r, (f32 *)(r + 0x10), (f32 *)(r + 0x20));
+        for (k = 0; k < *(u16 *)(p + 4); k++) {
+            func_0010CAF0(p, *(char **)(p + 0xE0) + k * 0xA0, (float *)(*(char **)(p + 0xE0) + k * 0xA0));
+            func_001C9EE8((float *)(*(char **)(p + 0xE0) + k * 0xA0), (float *)(p + 0x50), *(char **)(p + 0xE0) + k * 0xA0);
+        }
+        func_0010CD98(p, (s32)m1, (s32)m2);
+        func_001119B8();
+        func_001CEC80(0, 0);
+        func_0010C790(p);
+        /* ruling 3.22: func_00107BF8 (void C above) called as s32 */
+        ((s32 (*)(s32, s32, s32, s32))func_00107BF8)(*(s32 *)(p + 0xEC), (s32)D_001FF200, (s32)m1, (s32)m2);
+        (*(s32 *)(r + 0x30))++;
+        func_001CEC80(0, 0);
+    }
+    if ((D_002103B0[0] == 10 || D_002103B0[0] == 11) && D_01ADE260[2] != D_002103B0[0]) {
+        if (D_002103B0[0] != 11) {
+            func_001650E8(0xBEE, 0x3C007F);
+        }
+        D_01ADE4A8[0] = func_00165128(0xBEF, 0x3C0050);
+    }
+    D_01ADE260[2] = D_002103B0[0];
+    p = D_0035B8F0;
+    if (D_01ADE260[0] == 1 && D_01ADE260[1] < 0x78) {
+        *(f32 *)(p + 0xC8) -= 2.2f;
+        *(f32 *)(p + 0xCC) += 600.0f;
+    }
+    t = D_0035B810;
+    *(s32 *)(p + 0xD0) = (u32)(D_001F0380[(t & 0x1FF) * 8] * 6.0f + 6.0f);
+    *(s32 *)(p + 0xD4) = (u32)(D_001F0380[(t & 0xFF) * 16] * 6.0f + 6.0f);
+    *(s32 *)(p + 0xD8) = (u32)(D_001F0380[(t & 0x7F) * 32] * 6.0f + 6.0f);
+    c16 = (s64)0x8000 << 16;
+    c17 = (s64)0x8000 << 17;
+    D_00202C00[0] = ((s64)*(s32 *)(p + 0xD0) | c17) | (((s64)*(s32 *)(p + 0xD8) << 16) | ((s64)*(s32 *)(p + 0xD4) << 8)) | c16;
+    D_00202C00[30] = ((s64)*(s32 *)(p + 0xD0) | c17) | (((s64)*(s32 *)(p + 0xD8) << 16) | ((s64)*(s32 *)(p + 0xD4) << 8)) | c16;
+    D_00202E30[0] = ((s64)*(s32 *)(p + 0xD0) | c17) | (((s64)*(s32 *)(p + 0xD8) << 16) | ((s64)*(s32 *)(p + 0xD4) << 8)) | c16;
+    D_00202E30[30] = ((s64)*(s32 *)(p + 0xD0) | c17) | (((s64)*(s32 *)(p + 0xD8) << 16) | ((s64)*(s32 *)(p + 0xD4) << 8)) | c16;
+}
 
 typedef struct { f32 x0[4]; f32 x10[4]; } T127E28; /* Unofficial: D_002488A0's two vectors */
-extern s32 D_01ADE480[];
 extern s16 D_002103C0[];
 extern void func_0017CC28(f32 *, s32, f32);
-extern s32 func_00165128(s32, s32);
 extern void func_00165080(s32, s32);
 
 INCLUDE_RODATA("asm/nonmatchings/text_001000C0", D_00354360);
@@ -11892,14 +12084,6 @@ void func_00127E28(char *arg0, s32 arg1) {
     }
 }
 
-/* Unofficial: the 0x80-byte records of D_00210BB0 (read by func_00128478). */
-typedef struct {
-    char pad0[0x34];
-    u8 x34;
-    char pad35[0x4B];
-} T128478;
-
-extern T128478 D_00210BB0[];
 extern void func_0012A1A0(s32, void *, void *);
 
 /* ER-339: by hand. Names, types and offsets are Unconfirmed readings. */
@@ -12039,7 +12223,97 @@ void func_00128A08(void) {
 void func_00128A10(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00128A18);
+extern void func_00108B40(s32 *, s32 *, s64, f32 *, s32);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00128A18(void) {
+    f32 a[16];
+    f32 b[16];
+    s32 col[4][4];
+    s32 pos[4][4];
+    f32 uv[2][2];
+    T10E468 tex;
+    char *p;
+    u8 *g;
+    u8 *q;
+    s32 i;
+    s32 j;
+    s32 t;
+
+    func_001CEC80(0, 0);
+    g = (u8 *)D_001FFD90;
+    if (g[0x46] != 0) {
+        func_00110748(0, 2, 0, 1, 0, 1);
+        func_001107F8(1, 0, 0xFF, 1, 0, 0, 1, 3, 1);
+        for (i = 0x16; i < 0x1A; i++) {
+            p = D_0035B8A0 + i * 0x180;
+            /* ruling 3.22: func_0010D8F8 and func_00107BF8 (void C above) called as s32 */
+            ((s32 (*)(void *, f32 *, f32 *, f32 *))func_0010D8F8)(p, (f32 *)(p + 0x90), (f32 *)(p + 0xA0), (f32 *)(p + 0xB0));
+            for (j = 0; j < *(u16 *)(p + 4); j++) {
+                func_0010CAF0(p, *(char **)(p + 0xE0) + j * 0xA0, (float *)(*(char **)(p + 0xE0) + j * 0xA0));
+                func_001C9EE8((float *)(*(char **)(p + 0xE0) + j * 0xA0), (float *)(p + 0x50), *(char **)(p + 0xE0) + j * 0xA0);
+            }
+            func_0010CD98(p, (s32)a, (s32)b);
+            func_001CEC80(0, 0);
+            func_0010C790(p);
+            ((s32 (*)(s32, s32, s32, s32))func_00107BF8)(*(s32 *)(p + 0xEC), (s32)D_001FF200, (s32)a, (s32)b);
+        }
+        func_001CEC80(0, 0);
+    }
+    q = (u8 *)D_001FFD90;
+    if (q[0x49] == 1) {
+        t = D_001F0380[(D_0035B810 & 0x7F) << 5] * 8.0f;
+        func_00110748(1, 0, 2, 0, 0x40, 1);
+        func_001107F8(1, 0, 0xFF, 1, 0, 0, 1, 3, 1);
+        func_001CEC80(0, 0);
+        col[0][0] = col[0][1] = col[0][2] = 0x80;
+        col[0][3] = 0x80;
+        col[1][0] = col[1][1] = col[1][2] = 0x80;
+        col[1][3] = 0x80;
+        col[2][0] = col[2][1] = col[2][2] = 0x80;
+        col[2][3] = 0x80;
+        col[3][0] = col[3][1] = col[3][2] = 0x80;
+        col[3][3] = 0x80;
+        uv[0][0] = 0.0f;
+        uv[0][1] = uv[0][0];
+        uv[1][0] = 0.625f;
+        uv[1][1] = 0.875f;
+        if (D_0035B890 != 0) {
+            *(s64 *)&tex = 0x8007F406280288C0LL;
+        } else {
+            *(s64 *)&tex = 0x8007F40628028000LL;
+        }
+        pos[0][0] = (t + 0x6B8) << 4;
+        pos[0][1] = 0x7900;
+        pos[0][2] = 0xFFFFFF;
+        pos[1][0] = (t + 0x948) << 4;
+        pos[1][1] = 0x7900;
+        pos[1][2] = 0xFFFFFF;
+        pos[2][0] = (0x6B8 - t) << 4;
+        pos[2][1] = 0x8700;
+        pos[2][2] = 0xFFFFFF;
+        pos[3][0] = (0x948 - t) << 4;
+        pos[3][1] = 0x8700;
+        pos[3][2] = 0xFFFFFF;
+        pos[0][3] = pos[1][3] = pos[2][3] = pos[3][3] = 0;
+        func_00108B40(col[0], pos[0], *(s64 *)&tex, uv[0], 0x302A4000);
+        func_001CEC80(0, 0);
+        t = D_001F0380[(D_0035B810 & 0x3F) << 6] * 4.0f;
+        pos[0][0] = (t + 0x6BC) << 4;
+        pos[1][0] = (t + 0x944) << 4;
+        pos[2][0] = (0x6BC - t) << 4;
+        pos[3][0] = (0x944 - t) << 4;
+        func_00108B40(col[0], pos[0], *(s64 *)&tex, uv[0], 0x302A4000);
+        func_001CEC80(0, 0);
+        t = D_001F0380[(D_0035B810 & 0x3F) << 6] * -6.0f;
+        pos[0][0] = (t + 0x6BA) << 4;
+        pos[1][0] = (t + 0x946) << 4;
+        pos[2][0] = (0x6BA - t) << 4;
+        pos[3][0] = (0x946 - t) << 4;
+        func_00108B40(col[0], pos[0], *(s64 *)&tex, uv[0], 0x302A4000);
+        func_001CEC80(0, 0);
+    }
+}
 
 void func_00128EB0(void) {
 }
@@ -12049,7 +12323,6 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00128EB8);
 void func_001298F8(void) {
 }
 
-extern s32 D_01ADE260[];
 extern f32 D_01ADE2E0[];
 extern void func_001082A0(s32, f32 *, f32 *, void *);
 
