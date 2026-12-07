@@ -3167,7 +3167,7 @@ Read-only scan, branch `er-342` (worktree `C:\rs\wt\er342`, docs only). Scratch 
 
 Reading (Unconfirmed): func_001C6FE0 (`text_00150878`) keeps `%hi(D_0034D068)` in `$s6` and rebuilds the address from
 it after a call, 2.89's edge-PRE pattern, and its old draft goes from 65 words (size off) to 21 with the flag; yet
-its neighbours func_001C5B38, func_001C73A8 and func_001C7CD8 are placed and lose with the flag. So either the split's
+its neighbours func_001C5B38, func_001C73A8 and func_001C7CD8 are placed and lose with the flag. **Dropped by ER-350 (2.105): func_001C6FE0 matches without the flag.** So either the split's
 `text_00150878` holds more than one original file, or the pattern has another cause; not checked.
 
 Limits: 350 of the 705 functions have no draft that compiles against today's files (mostly calls with other argument
@@ -3717,6 +3717,67 @@ D_00342E80 as a table of 0x2C8-byte rows. Unofficial: `T16B5E8` and its fields, 
 reading above in a dump; the other functions that read D_00342E80 (func_0016B6F0, func_0016E910, func_0016EBF8,
 func_0016FD70, func_00170D18, all asm) were not tried.
 
+### 2.105 `text_00150878`'s functions that never had a compiling draft were mostly ordinary: written from the asm in the placed neighbours' style, 375 placed (ER-350 + ER-382, Mon 7 Dec 2026; Confirmed by `make regress`)
+
+Branch `er-350` (worktree `C:\rs\wt\er350`; scoring worktree `C:\rs\wt\er350s`): **375 functions, 246,752 bytes**, all
+`text_00150878` (429 `INCLUDE_ASM` -> 54), `make regress` PASS at each commit. Model: Opus 5.5, medium; 31 helper
+batches (Opus, medium, 170-400k tokens each; method `C:\rs\wt\er350_runs\AGENT350.md`). Scratch (our C, scripts; game
+code, outside git): `C:\rs\wt\er350_runs\` (`listed.md` the ledger of what is left, `h\<tag>\` every candidate, `tools\`:
+`sc.py` the scorer, `placer.py` vets and places every `F_MATCH.c`, `lit310.py` moves the INCLUDE_RODATA lines for ruling
+3.10, `c318.py` adds ruling 3.18's comment, `elfdiff.py` the differing words of the built ELF).
+
+**Method.** Recount first: 290 of the 429 had no draft that compiled. The cause was not the functions: m2c garbles calls
+through a function table (`jalr`) and stack vectors, so its drafts never compiled and every later sweep skipped them.
+Repairing those drafts was not worth it: a fresh C function from the asm, imitating the placed neighbours, matched in one to
+ten compiles. 268 of the 290 are placed. The old near misses then fell to the same lessons (helper Z 17 of 20,
+X 12 of 12, BB 22 of 22, AA 20 of 22, CC 17 of 19, DD 17 of 17), most of them parked several times before. **A raw m2c draft is
+not a near miss; its word count says nothing.**
+
+| Lesson | Proved by |
+|---|---|
+| **Score at the function's own place, with every other body cut to its prototype** (`sc.py`, 1 s): declaration conflicts with lines above and below show up, so a scratch MATCH places. Not seen by it: `.rodata` (literal values, order, alignment) and a symbol another body has already addressed (func_001694A0). Check the whole-ELF SHA: a wrong double literal (0.01 for 0.005, func_001B86C0) passed every function check | the regresses |
+| **Flag bytes of the word at D_00248880 + 0x1C: the `T248880F` bitfield where floats move across the store, `u8 *p` where they stop there** (2.95's alias sets) | func_001B4570, func_00189200, func_001AEC70, func_001B6738, func_0018B1E8 |
+| **Vec4A chains.** `a = b = c = x` emits a, c, b when x dies; three equal stores emitted 0, 2, 1 are `v[0] = v[1] = v[2] = x`; 2, 0, 1 the reverse. A chain of `0.0f` gives `mtc1 $0` + `swc1`, plain statements `sw $0`; `D[2] = 0.0f;` before a plain 0.0f gives the game's `sw $0` / `lwc1` reload (cse reads the stored zero) | func_0018C1F8, func_0018BEC0, func_0018E7B0 |
+| **A vector built one stack slot up and copied down: a run-time initialiser of a vector with named fields** (`Vec4F a = { 0.0f, p[25], 0.0f, 1.0f };`). An initialised struct that wraps an array emits two CLOBBER insns (scheduling barriers), a flat one emits one, so `Vec4A` does not match (ruling 3.15, extended) | func_001A3608 and 8 more |
+| **Declare a local inside the block that uses it.** A local reused in two sections is a multi-block pseudo: global-alloc takes it and the in-place register chains are lost. The reverse (one variable for several lives) is right where the game keeps one saved register | func_001ACA68, func_00198F08, func_001BC810, func_00171AA8 |
+| **A remainder: `r = f(); r %= 32;` or `n % 32` at each use keeps it in `$v0`; `r = f() % 32;` moves it. A product across calls: `s = f(); m = mem; m *= s; m *= g();`.** `x - x / 64 * 64` frees a register where `% 64` does not; `x % 2` in place of `x & 1` on a short field makes the game's reread | func_00188AA8, func_001AA548, func_0016EBF8, func_001BA848 |
+| **The angle wrap has three forms** (in place, into a second local, a nested ternary on the field); the registers of the input and the result say which | func_001A4EA0, func_001A47B0, func_0018AAE0 |
+| **Write the same call or store in both arms** (gcc cross-jumps them) for argument order, FP registers and branches that if-conversion would take; a default in the last `else`, not on top | func_001969F8, func_00163840, func_00193C10 |
+| **The function's own type**: `void` instead of `s32` moves `bgezl` / `bgez` and the epilogue's delay slots; a value kept in `$v0` while temporaries avoid it is returned | func_00193828, func_0016EBF8, func_001C73F0 |
+| **Fix the callee's definition instead of casting the call.** Where the game passes more arguments than a placed definition takes, the definition is wrong: give it the parameter, unused or passed on (the code does not change). ER-310 had filed several of these as ruling questions | func_0016B5D8, func_001668A8, func_001C8900, func_001A07F8, func_001524D8, func_001C1610; func_001C6BD8's family (`u32`, not `s64`, arguments); ER-310's six calls with a float (func_00193AA0, func_001956A0, func_00195EB0, func_00196498, func_00196D08, func_00199D48) and func_00156420, func_00156178, func_0017A898, func_001C0368 |
+| **A table's rows read base-first: `((T_A *)D)->r[i].f`**, a struct holding the whole table | func_0016E910, func_0016B6F0 |
+| **gcse numbers its registers in hash order, bucket = (14029 + regno + const) mod ((insns / 2) \| 1)** for `reg + const` in SImode: two spill slots or saved registers swapped in otherwise equal code mean the draft's insn count before gcse is off, and no statement order helps. A helper's reading of `gcse.c`, supported by two probes that hit the needed table size and matched; the probes' extra code is not placeable | func_00167B20 (8 words) and func_00169FC8 (4), both parked; `h\Y\var.py` prints the count |
+| **A division with no zero check of its own points to an inlined helper** (a `static inline` one: 30 words to 4) | func_001C8120, func_001C8460 |
+| **A function that matches in scratch but is 16 bytes off in `.rodata`** may mark an original file boundary: func_001BBF40's string starts on a 16-byte boundary. func_001694A0 reads D_0035C230 through `$gp` and func_00169020, just above it, through `%hi`: one file cannot do both once the first is compiled. func_001C6FE0 matches with the normal flags, so ER-342's reading (a `-fedge-lcm` file) is dropped. func_001BE0B0 is defined `f32` where five placed callers in this file need it as `double`. All four for ER-349 | parked / placed |
+| **Audit for locals that are set and never read with a modern compiler** (`gcc -fsyntax-only -Wunused-but-set-variable`): ee-gcc's `-Wall` does not see them, and func_00175DD8 was committed before its ruling that way | `tools\audit.py` |
+
+**LuciDin's rulings in the session** (Mon 7 Dec 2026): **3.41** (func_00177858 as `s32`), **3.42** (the dead re-read of
+func_0016EBF8 / func_0016FD70), **3.43** (the unused random draw), **3.44** (func_001C8678's volatile fields), **3.45**
+(func_0017ADC0's end), **3.46** (volatile on D_0035C3EC / F0 / F4 and func_001C87C0's field), **3.15** extended to `Vec4F`.
+Refused: a no-op `b3 |= 0` that leaves no instruction (func_0018CAD0; func_00163368 is the same); func_0019DD48's two
+are placed because the game makes that load and store.
+
+Rulings used, by function (from the comments in the C; 3.10's literals were worked out from the `.rodata` words and are
+proven by the whole-ELF SHA):
+
+| Ruling | Functions |
+|---|---|
+| 3.9 | func_001C1928 |
+| 3.10 | func_0015ED58, func_0015F958, func_00180228, func_001808E8, func_00184338, func_00187640, func_0018C780, func_00191640, func_00197B28, func_00198F08, func_0019ACD8, func_0019D380, func_0019D808, func_001A3A40, func_001AA0F8, func_001B0C80, func_001B2910, func_001B3E80, func_001B6CD8, func_001B86C0 |
+| 3.13 | func_00156420, func_00165580, func_0016E910, func_00171880, func_00171AA8, func_00172390, func_001748E0, func_001BE5A0, func_001C2B10 |
+| 3.15 | func_0019B808, func_0019D380, func_001A3490, func_001A3608, func_001A3DD8, func_001A3FC8, func_001A4A68, func_001A7BD0, func_001A9DF8 |
+| 3.16 | func_00166CD0, func_001680F0, func_001683B0, func_001686A8, func_0016BFB0, func_0016C2D8, func_0016DA60, func_00175DD8, func_001789C8, func_0017A898, func_0017AB90, func_0017ADC0, func_001C53D8, func_001C5F40, func_001C6530, func_001C6E00, func_001C6E30, func_001C77A8, func_001C79D8, func_001C7FF0, func_001C8460 |
+| 3.18 | func_00163840, func_00164398, func_0017DCC0, func_0017F3C0, func_0017F580, func_0017FAF0, func_00181460, func_00181578, func_00181AF0, func_00181CA8, func_00182F00, func_00183170, func_001845B8, func_00184830, func_00186258, func_00187BD8, func_00189A00, func_0018AAE0, func_0018B3E8, func_0018C780, func_0018D500, func_0018F298, func_0018F6D0, func_0018FC78, func_001914A8, func_00192438, func_001956A0, func_00195EB0, func_00196D08, func_001973F8, func_00197850, func_00198F08, func_00199760, func_00199D48, func_0019B270, func_0019BB08, func_001A0330, func_001A12C0, func_001A3490, func_001A37C0, func_001A3A40, func_001A3DD8, func_001A47B0, func_001A5F00, func_001A6D30, func_001ACA68, func_001B0398, func_001B0728, func_001B1248, func_001B19F0, func_001B2358, func_001B30D8, func_001B3B08, func_001B3E80, func_001B4730, func_001B62E8, func_001B6738, func_001B8030, func_001B8958, func_001B9AF8 |
+| 3.22 | func_0016B6F0, func_0016C2D8, func_0016CAC0, func_0016EBF8, func_0016FD70, func_00170D18, func_00171D38, func_001731F0, func_00173738, func_001741C8, func_00195318, func_001BE5A0, func_001C4240, func_001C4390 |
+| 3.29 | func_0015A6E0, func_0019E590, func_001C8120, func_001C8460 |
+| 3.30 | func_00151330, func_00157018, func_0016BFB0, func_0016C2D8, func_00171AA8, func_00171D38, func_0017CFF8, func_00193658, func_001A1B90, func_001BA038, func_001BC318, func_001BD790, func_001BEB18 |
+
+Readings (Unconfirmed): every name, type, offset and parameter of the placed C; the statement orders found by a search
+(`tools\perm.py`). Unofficial: every `T<address>` / `G<address>` / `Vec4F` / `inline_<address>` name and field.
+
+Not verified: the causes marked as readings above beyond the matches themselves (no dump read except for the gcse lesson);
+where a helper reported a compiler reason, only the match was checked. Left: `C:\rs\wt\er350_runs\listed.md`.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -3822,6 +3883,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted, narrowly** | `__attribute__((aligned(16)))` on a 4-float vector type (func_00158DC0: `typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec4A;` for `D_00354D70`), as a data layout: Sony's libvu0.h declares `sceVu0FVECTOR` as `float[4]` with `aligned (16)`, so the original source plausibly used such a type. Not for steering code generation; any other attribute needs its own ruling. Each use carries a comment naming this ruling. (A plain two-`s64` struct also matched; the float vector is the kept reading, Unconfirmed.) Used so far: func_00158DC0 (ER-095, 2.25); func_00189360, func_00191E10, func_001A5DE0 (ER-239, 2.57: `Vec4A v[4]` frames, the file's typedef); func_001989A8 (ER-286, 2.70: `Vec4A v[2]`); func_00182358, func_001B99B0, func_00158CF0 (`Vec4A`), func_00125D00 (`text_001000C0`'s `Vec4`) (ER-289, 2.72); func_001A04D8, func_001AE078, func_0015DE00, func_001960A8, func_00199FC8, func_001ADA10, func_00194520, func_0015BAE0, func_00160518, func_001B1BC0, func_0019EBC0, func_001A75D0 (ER-312, 2.79: Vec4A frames); func_001621E0 (ER-322, 2.82) |
+| **Accepted** (extension, Mon 7 Dec 2026, about 14:00 Eastern, LuciDin in the ER-350 session: "Yes, covered") | The same vector with named fields, `typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4F;` (the name Unofficial): its run-time initialisers compile otherwise than `Vec4A`'s (recipes 2.105). Used: func_0019B808, func_0019D380, func_001A3490, func_001A3608, func_001A3DD8, func_001A3FC8, func_001A4A68, func_001A7BD0, func_001A9DF8 (ER-350) |
 
 ### 3.16 ER-132: volatile reads and writes of hardware registers (Sun 22 Nov 2026, about 18:50 Eastern, LuciDin in the DISP-03 session)
 
@@ -3976,6 +4038,42 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted, narrowly** (LuciDin: "Accept, narrowly") | `T *row = &table[arg0];` at the top of the function, never used, where it leaves no instruction of its own and gives the game's base-first address sums (recipes 2.104); read as a leftover local. Only func_0016B5E8 and func_0016B6C8; any other function needs its own question. Each use carries a comment naming this ruling. Used: func_0016B5E8, func_0016B6C8 (ER-380) |
+
+### 3.41 ER-350: func_00177858 declared as returning int (Mon 7 Dec 2026, before 09:00 Eastern, LuciDin in the ER-350 session; numbered by ER-350, the dispatcher may renumber)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Accept") | `extern s32 func_00177858(s32, s32, u8 *);` in `text_00150878`, where the callee (the menu text draw) is still asm and its code leaves no real return value (so 3.35 does not cover it). All ten callers placed before still match; read as called undeclared, so implicit int (Unconfirmed). This callee only. Used: func_0016B6F0, func_001731F0, func_001734F8, func_00173738, func_00174AD0, func_00174DC0 (ER-350) need it; every other caller in the file sees it too |
+
+### 3.42 ER-350: a dead re-read that leaves no instruction, in two named functions (Mon 7 Dec 2026, about 09:42 Eastern, LuciDin in the ER-350 session; numbered by ER-350)
+
+| Ruling | Item |
+|---|---|
+| **Accepted, narrowly** (LuciDin: "Accept") | `sel = G16EBF8->x4;`, never used, at the end of the `if (x10 == 2)` block of func_0016EBF8 and func_0016FD70: it leaves no instruction, but the game's register copies need a block with an instruction of its own there (155 / 154 words without). What stood there is Unofficial. These two functions only. Each use carries a comment naming this ruling |
+
+### 3.43 ER-350: a result never used, where the game makes the call or the division's zero check (Mon 7 Dec 2026, about 09:42 to 15:00 Eastern, LuciDin in the ER-350 session; numbered by ER-350)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (three answers: for func_001AA0F8 and func_001B3E80; extended to func_00175DD8, func_00187640, func_00189A00, func_0019ACD8; then "Yes, and any like it") | `n = func_001E9C70() % 10;` with n never used (or set again before its use), where the game's code has the call and the division's zero check with the quotient gone; func_00175DD8's `k = arg5 % 0x3E8 * 3;` likewise. As 3.18 does for stores. Covers any later function where the game has this call and zero check with the result unused; not func_001B4C38 (a float result, ER-310). Each use carries a comment naming this ruling. Used: func_00175DD8, func_00187640, func_00189A00, func_0019ACD8, func_0019D808, func_001AA0F8, func_001B3E80 (ER-350) |
+
+### 3.44 ER-350: volatile on two fields of func_001C8678's buffer record (Mon 7 Dec 2026, about 09:42 Eastern, LuciDin in the ER-350 session; numbered by ER-350)
+
+| Ruling | Item |
+|---|---|
+| **Accepted, narrowly** (LuciDin: "Accept") | `volatile s32` on fields x8 and xC of `T1C8678` (a write index and a count; Unofficial) for func_001C8678: 16 words without. Read as shared with an interrupt handler (Unconfirmed). See 3.46 for func_001C87C0 |
+
+### 3.45 ER-350: func_0017ADC0 ends with a bare return after a loop (Mon 7 Dec 2026, about 15:00 Eastern, LuciDin in the ER-350 session; numbered by ER-350)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Accept") | 3.4 / 3.20 / 3.27 / 3.33's shape after a busy-wait loop: func_0017ADC0 is `s32` (its callers match only so) and ends with no value. Same conditions and `PORT NOTE` as those rulings |
+
+### 3.46 ER-350: volatile on three more flag globals and one more use of 3.44's field (Mon 7 Dec 2026, about 15:00 Eastern, LuciDin in the ER-350 session; numbered by ER-350)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Accept both") | `extern volatile s32` D_0035C3EC, D_0035C3F0 and D_0035C3F4 in `text_00150878` (beside 3.26's two flags; func_001C5F40 10 words without), every placed user still matching; and 3.44's xC for func_001C87C0, which the game loads twice. Used: func_001C5F40, func_001C6E30 (an ER-310 question), func_001C87C0 (ER-350) |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
