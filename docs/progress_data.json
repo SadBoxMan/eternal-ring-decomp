@@ -3134,11 +3134,11 @@
     {
       "code": "ER-316",
       "title": "Hardware GS-thread host cost (ER-280 f3)",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "the recomp build slot",
-      "notes": "GS thread 56-92% busy live in Hardware; measure per scene, then cut. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "Done Mon 7 Dec 2026 (Recomp patch 42 er316_gs_host.patch, spike 54): the Hardware GS thread about 18 -> about 6 ms per frame, byte-identical commands to the GPU; beach sea view 44 -> 60 FPS, the insect cave 40 -> 53-60. Full matrix 860 of 860 equal, live check 13,460 frames 0 mismatches. Next limit: the game thread (ER-377, ER-254)."
     },
     {
       "code": "ER-317",
