@@ -3634,7 +3634,13 @@ s32 func_00158AD8(s32 arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void *
     return (s32)p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00158C38);
+extern void (*D_00330738[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00158C38(void *arg0) {
+    D_00330738[*(s32 *)((char *)arg0 + 8)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00158C70);
 
@@ -12289,7 +12295,13 @@ void* func_0017D968(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017DA38);
+extern void (*D_0034BB30[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0017DA38(void *arg0) {
+    D_0034BB30[*(u16 *)((char *)arg0 + 2)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017DA70);
 
@@ -12845,7 +12857,13 @@ void func_00186D70(char *arg0) {
     *(s8 *)(arg0 + 0x78) = n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00186DD8);
+extern void (*D_0034C150[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00186DD8(void *arg0) {
+    D_0034C150[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00186E10(void *arg0) {
@@ -12951,7 +12969,13 @@ void func_00189198(char *a0) {
     *(s8 *)(a0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001891C8);
+extern void (*D_0034C180[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_001891C8(void *arg0) {
+    D_0034C180[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00189200);
 
@@ -13138,7 +13162,13 @@ void func_0018B198(void *arg0) {
     *(s32 *)((char *)arg0 + 4) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018B1B0);
+extern void (*D_0034C1A0[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0018B1B0(void *arg0) {
+    D_0034C1A0[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018B1E8);
 
@@ -13175,7 +13205,13 @@ void func_0018BE70(void *arg0) {
     *(s32 *)((char *)arg0 + 4) = 0xF0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018BE88);
+extern void (*D_0034C1A8[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0018BE88(void *arg0) {
+    D_0034C1A8[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018BEC0);
 
@@ -13314,7 +13350,13 @@ void func_0018D2B0(void *arg0) {
     *(s32 *)((char *)arg0 + 4) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018D2C8);
+extern void (*D_0034C1B8[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0018D2C8(void *arg0) {
+    D_0034C1B8[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018D300);
 
@@ -13343,7 +13385,13 @@ void func_0018E180(void *arg0) {
     *(s32 *)((char *)arg0 + 4) = 0xA;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018E1C8);
+extern void (*D_0034C1C0[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0018E1C8(void *arg0) {
+    D_0034C1C0[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -13375,7 +13423,13 @@ void func_0018EDF0(void *arg0) {
     *(s32 *)((char *)arg0 + 4) = 0xA;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018EE38);
+extern void (*D_0034C1D0[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0018EE38(void *arg0) {
+    D_0034C1D0[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -13406,7 +13460,13 @@ void func_0018F170(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018F1C8);
+extern void (*D_0034C1D8[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0018F1C8(void *arg0) {
+    D_0034C1D8[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -14142,7 +14202,13 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00193828);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00193AA0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00193B30);
+extern void (*D_0034C218[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00193B30(void *arg0) {
+    D_0034C218[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern void func_001A0208(s32, s32);
 extern void func_001A0330(s32, s32, f32 fparg0);
@@ -14328,7 +14394,13 @@ ok:
     func_0017D710(temp_2, 0x186);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001944E8);
+extern void (*D_0034C228[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_001944E8(void *arg0) {
+    D_0034C228[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern void func_001A0C60(char *arg0, f32 w);
 extern s32 func_001A0DF8(void *arg0);
@@ -14417,7 +14489,13 @@ void func_00194928(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00194978);
+extern void (*D_0034C230[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00194978(void *arg0) {
+    D_0034C230[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern const Vec4A D_00355DE0;
 extern void func_001A10E0(s32);
@@ -14653,7 +14731,13 @@ void func_001955D0(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001956A0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00195760);
+extern void (*D_0034C250[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00195760(void *arg0) {
+    D_0034C250[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern void func_00195E78(void *);
 extern void func_00195E88(void *);
@@ -14825,7 +14909,13 @@ void func_00195E88(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00195EB0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00195F70);
+extern void (*D_0034C268[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00195F70(void *arg0) {
+    D_0034C268[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern void func_00196458(void *arg0);
 extern void func_00196468(void *arg0, f32 fparg0);
@@ -14946,7 +15036,13 @@ void func_00196468(void *arg0, f32 fparg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00196498);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00196538);
+extern void (*D_0034C278[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00196538(void *arg0) {
+    D_0034C278[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern const Vec4A D_00355E90;
 extern void func_00196CD0(void *arg0);
@@ -15049,7 +15145,13 @@ void func_00196CE0(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00196D08);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00196E08);
+extern void (*D_0034C290[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00196E08(void *arg0) {
+    D_0034C290[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern void func_001A5360(void *arg0, void *arg1);
 extern s32 func_001A5BA0(void *);
@@ -15389,7 +15491,13 @@ void func_001989A8(char *arg0) {
     func_0017D900(arg0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00198A70);
+extern void (*D_0034C2B0[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00198A70(void *arg0) {
+    D_0034C2B0[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; func_001989A8's Vec4A v[2] form (ruling
    3.15's type); func_00165128 with its two arguments. Names, types and offsets are Unconfirmed readings. */
@@ -15498,7 +15606,13 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00199AE0);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00199D48);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00199E08);
+extern void (*D_0034C2C8[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_00199E08(void *arg0) {
+    D_0034C2C8[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern void func_001A7130(s32, f32 fparg0);
 extern void func_001A75D0(s32, f32 fparg0, f32 fparg1);
@@ -15661,7 +15775,13 @@ void func_0019A408(char *arg0) {
     *(s8 *)(arg0 + 0x78) = n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019A470);
+extern void (*D_0034C2D8[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0019A470(void *arg0) {
+    D_0034C2D8[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_0019A4A8(void *arg0) {
@@ -15741,7 +15861,13 @@ fail:
     func_0017D710(p, 0x120);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019BA58);
+extern void (*D_0034C2F0[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0019BA58(void *arg0) {
+    D_0034C2F0[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern void func_001A9948(void *);
 extern void func_001A9DF8(void *);
@@ -15828,7 +15954,13 @@ ok:
     func_0017D710(temp_2, 0x131);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019BE90);
+extern void (*D_0034C300[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_0019BE90(void *arg0) {
+    D_0034C300[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019BEC8);
 
@@ -18209,7 +18341,13 @@ void func_001AD8F0(char *arg0) {
     *(s8 *)(arg0 + 0x78) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AD948);
+extern void (*D_0034C760[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_001AD948(void *arg0) {
+    D_0034C760[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 /* ER-286: from ER-225's m2c draft by hand: the 0x4 field read again after the first if, the 0x70 field read as a
    pointer (its load then goes ahead of the D_00248880 store, as the game), the store order found by ordersearch
@@ -18527,7 +18665,13 @@ void func_001AF658(void *arg0) {
     *(s32 *)((char *)arg0 + 4) = 0xD7;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AF668);
+extern void (*D_0034C788[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_001AF668(void *arg0) {
+    D_0034C788[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 extern char *D_0035B8A8;
 extern void func_001B9268(void *, void *);
@@ -19057,7 +19201,13 @@ void func_001B4520(void *arg0) {
     *(s32 *)((char *)arg0 + 4) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B4538);
+extern void (*D_0034C830[])(void *);
+
+/* ER-350: by hand; the state handler called through its table (recipes 2.105). Names, types and offsets are
+   Unconfirmed readings. */
+void func_001B4538(void *arg0) {
+    D_0034C830[*(s32 *)((char *)arg0 + 0x18)](arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B4570);
 
