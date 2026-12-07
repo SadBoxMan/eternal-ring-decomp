@@ -3796,6 +3796,15 @@
       "model": "Opus, medium",
       "waits_on": "after ER-388",
       "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-390",
+      "title": "Near misses left in text_00150878 + func_001C3118 (ER-350 f5, f6)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
     }
   ]
 }
