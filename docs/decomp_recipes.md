@@ -3778,6 +3778,82 @@ Readings (Unconfirmed): every name, type, offset and parameter of the placed C; 
 Not verified: the causes marked as readings above beyond the matches themselves (no dump read except for the gcse lesson);
 where a helper reported a compiler reason, only the match was checked. Left: `C:\rs\wt\er350_runs\listed.md`.
 
+### 2.106 `text_001000C0` and the small files by ER-350's method: the m2c-only drafts were ordinary functions here too, 111 placed (ER-383, Mon 7 Dec 2026; Confirmed by `make regress`)
+
+Branch `er-383` (worktree `C:\rs\wt\er383`; scoring worktree `C:\rs\wt\er383s`): **111 functions, 45,080 bytes** (101 `text_001000C0`, 1 `text_001343E8`, 1 `text_0013A410`, 1 `text_0013C510`, 7 `text_0013DBC0`), `make regress` PASS at each commit that landed. Model: Opus 5.5, medium; ten helper
+batches A to J (Opus, medium, 170-340k tokens each; method `C:\rs\wt\er383_runs\AGENT383.md`, 2.105's method repointed).
+Scratch (our C, scripts; outside git): `C:\rs\wt\er383_runs\` (`placed_sizes.txt`; `listed.md` what is left; `RULING\` the
+MATCHes that wait on a ruling; `h\<tag>\` every candidate; `tools\sc.py`, `placer.py`, `perm.py`).
+
+2.105's finding holds: of 120 functions given to helpers, most known only by an m2c draft 20-200 words off, 108 were
+matched and placed (the rest are below), usually in under ten compiles. Three more followed from definitions fixed here.
+
+| Lesson | Proved by |
+|---|---|
+| **Give a callee the parameter its callers pass** (2.105): func_0012B238 and func_00103C20 take one more, unread. Closes ER-307 (a) and (b), and func_001430E0 of ER-310 | func_0013B170, func_00138540, func_001430E0, func_00103BA0 |
+| **Read the callee's own parameter type before asking for a cast**: func_00113238 takes `u8`, not `s8` (its code is the same); ER-339's "prototype-dropping cast" question was that | func_00113460, func_00113688 |
+| **func_00111480 is `f32`** once its one wrapper func_001306C0 returns `f32` too (ER-164 had tried the callee alone) | func_00111480, func_0012E488, func_0012A1A0 |
+| **A halfword load that stays after a pointer store: read the word** (`*(s32 *)` into a u16 field; 2.103's lever). A union also matched and was not needed | func_00119670 |
+| **The scratchpad packet family**: the 0x700000E4 cursor as 2.102's int / pointer union, the tag parameter 64-bit, register pairs written [0] [1], [4] [5], [2] [3], [6] [7]; uv, then position, then colour in the vertex loop | func_00108518, func_00108798, func_00108E00, func_00109398 |
+| **An inlined body of another function of the file** (3.29): a local vector at a non-zero stack offset, its address rebuilt at each use | func_0012CB70 (func_00130180), func_0012CE88 (func_0012FB90), func_0012D138 (func_001306E8) |
+| **A struct's fields typed apart** (`char *`, `s16 *`, `s32`) let their stores pass each other; 972 statement orders had found nothing | func_0012C208 |
+| **An 8-bit bitfield store** in place of a `u8` store moved the scheduling around it (27 words to MATCH) | func_0012C360 |
+| **`-0.0f` is read from `.sdata` through `lui`**: where the symbol is still in the shared asm, `extern const f32 D[]` matches as well; the literal itself moves every later `.sdata` symbol | func_00123DF8 (D_0035B970) |
+| **A 64-bit constant chosen by if / else** through a GS register struct written whole (`*(s64 *)&tex`) stays a branch; a plain `s64` becomes `movz` | func_0010E468, func_00128A18 |
+| **Two constants in swapped `$v0` / `$v1` just after a call**: the callee returns `s32` (3.22 on a `void` one of this file); `lui` far ahead of its `ori`: that argument is 32-bit | func_0010C4C0 |
+| **Globals read late, after a float store, are `extern const f32`** | func_00142A68, func_001418B8 |
+| **A wrong bit in a literal passes every function check**: func_001418B8's two floats were one step low; only the whole-ELF SHA saw it | the gate |
+
+Declarations changed (regress PASS): G390's padding split for `xC5`, `xCC`, `xDC` (layout unchanged); `func_00113238(char *,
+u8)`; func_00111480 / func_001306C0 `f32`; func_0012B238 and func_001336D8 / func_001378D0 two parameters; func_00103C20 three;
+`func_00115E48` all `s32`; func_001032D8's `extern s32 func_001CA6E8` (3.19); func_001427F0 `f32`; func_0010D468 and func_001132B0
+`void`; func_00108E00 `void`, so 3.35's extern is gone (func_00117FC0 through 3.22); `symbol_addrs.txt`: D_0035C480 / 84 / 88
+as single floats.
+
+Rulings used, by function. For LuciDin to look over: 3.4 on func_0010F768 (`s32` by its extern, ends in a plain call); 3.20 on
+func_001141D0; 3.25's union on four more packet builders; func_0010E468's whole-written struct (no ruling claimed).
+
+| Ruling | Functions |
+|---|---|
+| 3.4 | func_0010F768 |
+| 3.10 | func_0013E2F0, func_001418B8 |
+| 3.13 | func_001032D8, func_001040C8, func_001141D0, func_001144B8, func_00123C28, func_00124BE8, func_001276B0, func_0012A8C8, func_0012E198 |
+| 3.16 | func_001032D8, func_00107F50, func_00112160, func_00115E48 |
+| 3.18 | func_001150C8, func_001276B0 |
+| 3.19 | func_001032D8 |
+| 3.20 | func_001141D0 |
+| 3.22 | func_001038F8, func_00103A28, func_001040C8, func_0010C4C0, func_0010F768, func_0010F898, func_00113110, func_00119318, func_00119670, func_0011C858, func_00127868, func_00128A18 |
+| 3.25 | func_00108518, func_00108798, func_00108E00, func_00109398 |
+| 3.28 | func_00103598, func_001036D0, func_001038F8, func_00103A28, func_001126A0, func_00113920 |
+| 3.29 | func_0012CB70, func_0012CE88, func_0012D138 |
+| 3.30 | func_001040C8 |
+
+**Questions that wait on LuciDin** (nothing of these is placed; the C is in `C:\rs\wt\er383_runs\RULING\`):
+
+| # | Question for LuciDin | Functions | State |
+|---|---|---|---|
+| 1 | `pref` as one-line inline asm (ER-307 (c); parked by LuciDin on 6 Dec) | 18 functions, 36,960 bytes: func_00106230 2,052, func_00106A38 4,136, func_00109FD8 1,368, func_0010A530 1,392, func_0010B188 3,848, func_0010C090 1,072, func_0010C6C8 200, func_0010E690 1,420, func_001152D8 304, func_00115408 448, func_0011CF80 2,652, func_0011D9E0 2,728, func_0011E488 5,008, func_0011F818 4,884, func_00121438 744, func_00121720 2,428, func_001220A0 1,248, func_00122580 1,028; also func_00104D48 | not drafted (func_00104D48 matches in scratch, func_0010E690 starts as its drafted twin func_0010EC20) |
+| 2 | func_00109FD8 (same file, still asm, its code returns nothing) declared `s32`: 3.41's kind | func_0010EC20 (1,404) | MATCH; 4 words as `void` |
+| 3 | A callee of this file called with no prototype, so a float goes as a double (the game does it: `fptodp`, then the value in an integer register). Asked on 4 Dec: "Not now" | func_00127198 (1,044, callee func_0012DDA0); func_001198E8 (792, func_00123BA8 and func_0010B188); func_0012B240 (764, func_001131C0) | func_00127198 and func_001198E8 MATCH in scratch; func_0012B240 4 words |
+| 4 | `goto` in a function with no loop (3.36 covers loops): three ways to a shared tail, laid out in an order no if / else gives | func_00124370 (568) | MATCH with it; 50 words without |
+| 5 | A base variable set again, inside the loop, to the constant it already holds (`s = (char *)0x70000000;`) | func_00108B40 (700) | MATCH with it; 35 words without (at that stage) |
+
+func_00108B40 was placed by mistake in `9406f9d` and taken out again in `fcd9dd7`. Now that func_00108A18 and func_00115800
+are C (`void`), 3.22 as it stands may cover func_0010E550 and func_00126CA0 (left alone: the card reserves both).
+
+**Left in asm in these files:**
+
+| Waits on | Functions |
+|---|---|
+| Thursday's Fable list (not touched) | func_00111780, func_00122988, func_0012A658, func_00128EB8, func_0010DC60, func_00132A08, func_00129F78, func_00114450, func_00101F20, func_00116450, func_00109738, func_00109B88 |
+| The card's ruling list (not touched) | func_0010E550, func_00125330, func_00126CA0, func_00104D48, func_001CA6B0, func_001CB808, func_00140698 |
+| Other answers of LuciDin | func_001012C8 ("Park it", 4 Dec); func_00111CB0 (ER-307 (d)); func_001C9B18, func_001C9B28 (ER-243); func_00134F70, func_00135DC0, func_00137028, func_00137A10, func_00137CE0 (ER-238's S3 cut, all MATCH in earlier scratch) |
+| ER-215 (the assembler's hazard nops) | func_0013FF70, func_0012DF90 |
+| Parked by this card | func_00120EF0 (54 words, from 145; `h\F\func_00120EF0_best54.c`: the store block's order, and a `%hi` the game rebuilds); func_001CB918 (7 words) and func_001CBA08 (35, one instruction short; not scored again): ER-282's loop base |
+
+Readings (Unconfirmed): every name, type, offset and parameter of the placed C; the compiler reasons above, which come from the
+helpers' reports (only the matches were checked). Unofficial: every `T<address>` and `inline_<address>` name and field.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.

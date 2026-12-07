@@ -13118,6 +13118,7 @@ typedef struct {
 } T12A8C8;
 
 /* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+/* As shipped, two of the clamps below store 99 at [arg0] instead of [k] (D_0021E730, D_0021E7C0). PORT NOTE: keep it. */
 void func_0012A8C8(s32 arg0, s32 arg1) {
     s32 pad[4]; /* ruling 3.13 */
     s32 k;
