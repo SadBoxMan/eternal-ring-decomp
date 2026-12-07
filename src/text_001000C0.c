@@ -739,7 +739,97 @@ void func_00100EE0(void) {
     func_001D3278();
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00100F70);
+extern float D_001FF100[];
+extern float D_001FF140[];
+extern float D_001FF180[];
+extern float D_001FF1C0[];
+extern float D_001F5780[];
+extern s32 D_00202D30 __attribute__((section(".data")));
+extern s32 D_0035B890;
+extern s32 D_0035B894;
+extern s32 D_0035B898;
+extern void func_001D7B18(float *, float, float, float, float, float, float, float, float, float);
+extern void func_001D75C8(void *, void *);
+extern void func_0010F9C8(void);
+typedef struct {
+    char pad0[0x68];
+    s64 x68;
+    s64 x70;
+    s64 x78;
+    s64 x80;
+    s64 x88;
+    s64 x90;
+    s64 x98;
+    char padA0[0x38];
+    s64 xD8;
+    s64 xE0;
+    s64 xE8;
+    s32 xF0;
+    s32 xF4;
+    s64 xF8;
+    s64 x100;
+    char pad108[0x30];
+    s64 x138;
+    char pad140[0x18];
+    s64 x158;
+    s64 x160;
+    s64 x168;
+    s64 x170;
+    s64 x178;
+    s64 x180;
+    s64 x188;
+    char pad190[0x38];
+    s64 x1C8;
+    s64 x1D0;
+    s64 x1D8;
+    s32 x1E0;
+    s32 x1E4;
+    s64 x1E8;
+    s64 x1F0;
+    char pad1F8[0x30];
+    s64 x228;
+} T100F70; /* Unofficial */
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00100F70(void) {
+    T100F70 *a;
+    T100F70 *b;
+    s64 k;
+
+    k = (s64)0x8000 << 17;
+    a = (T100F70 *)D_00202B00;
+    func_001CE8D8(D_00202B00, 0, 0x280, 0xE0, 3, 0x30, 1);
+    func_001D7B18(D_001FF100, 512.0f, 1.0f, 0.5f, 2048.0f, 2048.0f, 0.0f, 16777215.0f, 1.0f, 65536.0f);
+    func_001D7B18(D_001FF140, 512.0f, 0.04f, 0.02f, 2048.0f, 2048.0f, 0.0f, 16777215.0f, 1.0f, 65536.0f);
+    func_001D75C8(D_001FF180, D_001F5780);
+    func_001D75C8(D_001FF1C0, D_001F5780);
+    D_0035B890 = 0;
+    D_0035B898 = 0;
+    func_0010F9C8();
+    a->x100 = k;
+    a->x1F0 = k;
+    b = (T100F70 *)&D_00202D30;
+    func_001CE8D8(&D_00202D30, 0, 0x280, 0xE0, 3, 0x30, 1);
+    b->x68 = 0x4D;
+    b->x78 = 0x4F;
+    b->x88 = 0x19;
+    b->x98 = 0x41;
+    b->xD8 = 0x48;
+    b->xE8 = 0x48;
+    b->x138 = 0x48;
+    b->xF0 |= 0x200;
+    b->x100 = k;
+    b->x158 = 0x4D;
+    b->x168 = 0x4F;
+    b->x178 = 0x19;
+    b->x188 = 0x41;
+    b->x1C8 = 0x48;
+    b->x1D8 = 0x48;
+    b->x228 = 0x48;
+    b->x1E0 |= 0x200;
+    b->x1F0 = k;
+    D_0035B894 = 0;
+}
 
 void func_00101200(int *p, u32 n);
 extern char D_0035C700[];
@@ -1045,7 +1135,6 @@ void func_00101898(void) {
 void func_00101A50(void) {
 }
 
-extern s32 D_00202D30 __attribute__((section(".data"))); /* moved up by ER-339 */
 /* Unofficial: two u64 words at 0x10 / 0x38 of D_00202B00 / D_00202D30 (read by func_00101A58). */
 typedef struct {
     char pad0[0x10];
@@ -1841,7 +1930,6 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001040C8);
 
 extern s32 D_0035B938;
 extern s32 func_001CEBE8(s32);
-extern s32 D_0035B890;
 extern s32 D_00202C50[];
 extern s32 D_00202B60[];
 extern s32 func_001CFAD8(s32 *, s32, s32, s16);
@@ -1866,7 +1954,6 @@ void func_00104300(void) {
 
 extern s32 D_00202D90 __attribute__((section(".data")));
 extern s32 D_00202E80 __attribute__((section(".data")));
-extern s32 D_0035B894;
 extern void func_00112160(s32);
 
 /* ER-289: from an m2c draft rescored by ER-265 / ER-286; the game's frame from an unused local (ruling 3.13), which
@@ -1948,7 +2035,6 @@ extern const Vec4 D_00354140;
 extern s32 D_001F5880[];
 extern s32 D_001F58C0[];
 extern s32 D_001FF200[];
-extern s32 D_0035B898;
 extern char *D_0035B920[2];
 extern void func_00104478(s32 arg0, s32 arg1);
 extern void func_00107A60(char *arg0);
@@ -2352,12 +2438,101 @@ void func_00107E48(s32 arg0, s32 arg1) {
     *(volatile s32 *)0x10009000 = 0x105; /* ruling 3.16: hardware register */
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00107F50);
+extern s32 D_01ADCA20[];
+extern void func_0010C790(char *);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00107F50(s32 arg0, void *arg1, f32 *arg2, f32 *arg3, void *arg4, void *arg5, void *arg6) {
+    s32 *p = D_01ADCA20;
+
+    *p++ = 0x10000001;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x6C040000;
+    *p++ = 0x30000004;
+    *p++ = (s32)arg1;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x10000001;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x6C04000C;
+    *p++ = 0x30000004;
+    *p++ = (s32)arg2;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x10000001;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x6C040010;
+    *p++ = 0x30000004;
+    *p++ = (s32)arg3;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x10000001;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x6C010040;
+    *p++ = 0x30000001;
+    *p++ = (s32)arg4;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x10000001;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x6C010041;
+    *p++ = 0x30000001;
+    *p++ = (s32)arg5;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x10000001;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x6C010014;
+    *p++ = 0x30000001;
+    *p++ = (s32)(D_0035B8F0 + 0xC0);
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0x20000000;
+    *p++ = arg0;
+    p[0] = 0;
+    p[1] = 0;
+    while (*(volatile s32 *)0x10009000 & 0x100) { /* ruling 3.16: hardware register */
+    }
+    func_0010C790(arg6);
+    func_001D03E0(0);
+    *(volatile s32 *)0x10009010 = 0; /* ruling 3.16: hardware register */
+    *(volatile s32 *)0x10009030 = (s32)D_01ADCA20; /* ruling 3.16: hardware register */
+    *(volatile s32 *)0x10009000 = 0x105; /* ruling 3.16: hardware register */
+}
 
 typedef struct { f32 x[4]; } T1082A0;
 extern T1082A0 D_001FF330;
 extern u32 D_01ADCBB0[];
-extern void func_0010C790(char *);
 
 /* ER-339: by hand. The VIF1 DMA channel registers as volatile (ruling 3.16: hardware register). Names, types and
    offsets are Unconfirmed readings. */
@@ -2951,7 +3126,6 @@ extern void func_001D7778(float *, float *, float);
 extern void func_001D76D0(float *, float *, float);
 extern void func_001D7820(float *, float *, float);
 extern void func_001D7588(float *, float *, void *);
-extern float D_001F5780[];
 
 /* ER-081: by hand from the m2c draft (the first argument is not used); names, types and offsets are Unconfirmed readings. */
 void func_0010CAF0(void *arg0, char *arg1, float *arg2) {
@@ -3021,7 +3195,6 @@ void func_0010CBF8(void *arg0) {
     }
 }
 
-extern void func_001D75C8(void *, void *);
 extern s32 func_001D74E0(s32, s32, f32);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -4271,7 +4444,39 @@ void func_00110CB0(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111348);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void* func_00111348(void *arg0, void *arg1, f32 arg2) {
+    f32 v[4];
+    char *p;
+    char *best;
+    char *o;
+    s32 i;
+    s32 n;
+    f32 min;
+    f32 d;
+
+    best = NULL;
+    p = (char *)D_002488C0;
+    min = 16777216.0f;
+    arg2 = arg2 * arg2;
+    n = *(u16 *)((char *)D_0035B8F0 + 4);
+    for (i = 0; i < n; i++, p += 0x180) {
+        o = *(char **)p;
+        if (*(s16 *)(p + 0x64) > 0 && !(*(u16 *)(o + 2) & 4)) {
+            func_001CA018(v, arg0, o + 0x90);
+            d = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+            if (d < arg2 && d < min) {
+                min = d;
+                best = p;
+            }
+        }
+    }
+    if (best != NULL) {
+        *(f32 *)arg1 = sqrtf(min);
+        return best;
+    }
+    return NULL;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111480);
 
@@ -7000,8 +7205,6 @@ typedef struct {
 } T119FE0V;
 #define V890 (*(T119FE0 *)D_001FF890)
 #define V4360 (*(T119FE0V *)D_00204360)
-extern float D_001FF180[];
-extern float D_001FF100[];
 extern void *D_0035B8CC;
 extern float D_0032EE40[];
 extern void func_0011CB58(void);
