@@ -4300,7 +4300,27 @@ void func_0010E468(void) {
     func_001CEC80(0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010E550);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_0010E550(s32 arg0, s32 arg1) {
+    s32 sp[12];
+    s32 *q;
+
+    q = &sp[4];
+    sp[4] = 0x6C00;
+    sp[8] = 0x9400;
+    sp[5] = 0x7900;
+    sp[9] = (arg0 + 0x790) * 0x10;
+    sp[3] = 0;
+    sp[2] = 0;
+    sp[1] = 0;
+    sp[0] = 0;
+    sp[10] = 0xFFFFFF;
+    sp[6] = 0xFFFFFF;
+    ((s32 (*)(void *, void *, void *))func_00108A18)(sp, q, (void *)0x20034000); /* ruling 3.22 */
+    sp[5] = (0x870 - arg1) * 0x10;
+    sp[9] = 0x8700;
+    func_00108A18(sp, q, (void *)0x20034000); /* ruling 3.22 */
+}
 
 /* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
 void func_0010E600(void) {
