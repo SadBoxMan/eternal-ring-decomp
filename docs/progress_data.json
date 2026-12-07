@@ -3134,7 +3134,7 @@
     {
       "code": "ER-316",
       "title": "Hardware GS-thread host cost (ER-280 f3)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "the recomp build slot",
