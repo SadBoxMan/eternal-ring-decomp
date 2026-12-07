@@ -3854,6 +3854,21 @@ are C (`void`), 3.22 as it stands may cover func_0010E550 and func_00126CA0 (lef
 Readings (Unconfirmed): every name, type, offset and parameter of the placed C; the compiler reasons above, which come from the
 helpers' reports (only the matches were checked). Unofficial: every `T<address>` and `inline_<address>` name and field.
 
+**ER-393 (same session and branch, Mon 7 Dec 2026, 15:46 Eastern on): 3 more placed, 1,940 bytes.** Commits `b7f8843`, `ac492dc`,
+`make regress` PASS. This replaces the func_0010E550 / func_00126CA0 note and func_00120EF0's row above.
+
+- func_0010E550 (176): 3.22 as it stands, on the first of its two calls of func_00108A18, now `void` C earlier in the file.
+- func_00126CA0 (416): 3.22 on its second call of func_00115800, and **func_00115408's parameters in the other order, the float
+  before the int**. In this EABI ints and floats take separate registers, so the order shows only in the order the
+  arguments are set up; about 45 other forms left the same 2 words. Its extern and four placed calls are changed (all still
+  match); func_00115408 itself is still asm, so the order is Unconfirmed.
+- func_00120EF0 (1,348): func_0012C208's record fields typed apart, `D_00202A50.xC` stored first (54 words to 2); then the
+  object pointer loaded as `void *`: as `char *` it depends on the later store of a `char *` field (the helper's reading).
+- func_001CB918 stays at 7 words (about 33 fresh compiles): the loop's pad `nop`, ER-282's cause. func_001CBA08, the same loop,
+  was not tried again.
+
+Rulings used: 3.22 (func_0010E550, func_00126CA0). Unofficial: T120EF0, T120EF0R, T120EF0B, T120EF0C and their fields.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
