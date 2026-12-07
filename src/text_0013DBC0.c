@@ -1415,16 +1415,25 @@ void func_00140978(s8 *arg0) {
     }
 }
 
-/* Ruling 3.25 (ER-256 / ER-264, recipes 2.64): a 64-bit slot used both as a flag word and as a pointer. The union
-   keeps the access in alias set 0 under -fstrict-aliasing. Reading Unconfirmed; W64, d, p are Unofficial names. */
-typedef union { s64 d; void *p; } W64;
-/* ER-165: by hand from the asm; names, types and offsets are Unconfirmed readings. */
+/* The actor's 0x74 halfword (a counter in the placed code) and the flag bits above it, read with one 64-bit load
+   at 0x70 (bit 49 = the (u64)0x8000 << 34 of func_001343E8). Reading Unconfirmed; T144218 and its names are
+   Unofficial. */
+typedef struct {
+    s32 x70;
+    s16 x74;
+    u64 f48 : 1;
+    u64 f49 : 1;
+    u64 f50 : 1;
+} T144218;
+
+/* ER-165: by hand from the asm; ER-381: the 0x70 flag as a 64-bit bitfield, as func_00144218 (recipes 2.104; a
+   ruling-3.25 union before). Names, types and offsets are Unconfirmed readings. */
 void func_00140A20(char *arg0) {
     char *t = *(char **)(arg0 + 0xE8);
 
     if (!(*(u8 *)(t + 0x5A) & 0x40)) {
         *(u8 *)(t + 0x5A) |= 0x40;
-        ((W64 *)(t + 0x70))->d |= 0x2000000000000LL;
+        ((T144218 *)(t + 0x70))->f49 = 1;
         func_00131000(t, *(void **)(t + 0xCC));
         func_001321E8(arg0);
     }
@@ -2894,17 +2903,6 @@ extern void func_00144930(void *arg0, void *arg1);
 extern void func_001449D0(void *arg0);
 extern void func_001449D8(void **arg0, s32 arg1);
 extern void func_00144AE0(void *arg0, s32 arg1);
-
-/* The actor's 0x74 halfword (a counter in the placed code) and the flag bits above it, read with one 64-bit load
-   at 0x70 (bit 49 = the (u64)0x8000 << 34 of func_001343E8). Reading Unconfirmed; T144218 and its names are
-   Unofficial. */
-typedef struct {
-    s32 x70;
-    s16 x74;
-    u64 f48 : 1;
-    u64 f49 : 1;
-    u64 f50 : 1;
-} T144218;
 
 /* ER-376: from ER-312's m2c draft by hand; the 0x70 flag as a 64-bit bitfield (recipes 2.103). Names, types and
    offsets are Unconfirmed readings. */
