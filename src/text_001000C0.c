@@ -7054,7 +7054,7 @@ void func_001150C8(char *arg0, char *arg1, f32 *arg2, f32 *arg3) {
     f32 a[4];
     f32 d[4];
     f32 e[4];
-    f32 v[4]; /* zeroed, never read */
+    f32 v[4]; /* ruling 3.18: cleared, never read (the game makes the call) */
     f32 m[4][4];
     char *p;
     char *q;
@@ -12175,7 +12175,7 @@ extern const Vec4 D_003543E0;
 void func_001276B0(void) {
     Vec4 a = D_003543D0;
     Vec4 b;
-    Vec4 c;
+    Vec4 c; /* ruling 3.18: c and d filled, never read */
     Vec4 d;
     Vec4 pad; /* ruling 3.13: unused, only sizes the frame */
 
@@ -13980,7 +13980,56 @@ s32 func_0012C2E8(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012C360);
+typedef struct {
+    u32 x0 : 8;
+    u32 x1 : 24;
+} T35B978;
+
+typedef struct {
+    char pad0[0x10];
+    char x10[8][0x30];
+} T12C360C;
+
+typedef struct {
+    char pad0[0x11C];
+    T12C360C *x11C;
+} T12C360B;
+
+typedef struct {
+    T12C360B *x0;
+    s16 x4;
+    u8 x6;
+    char pad7[0xFD];
+    s16 x104;
+} T12C360A;
+
+typedef struct {
+    s16 x0;
+    char pad2[0x3E];
+} T12C360P;
+
+extern T35B978 D_0035B978;
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void* func_0012C360(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    T12C360P *p;
+    char *r;
+    u16 k;
+    char *q;
+
+    k = arg1;
+    if (((T12C360A *)arg0)->x104 != 0) {
+        return NULL;
+    }
+    q = ((T12C360A *)arg0)->x0->x11C->x10[arg2];
+    p = &((T12C360P *)D_0035B8E0)[k];
+    D_0035B978.x0 = ((T12C360A *)arg0)->x6;
+    r = func_0017D968(p->x0, arg3, (s32)arg4, (s32)q, *(s32 *)&D_0035B978);
+    if (r != NULL) {
+        *(T12C360P **)(r + 0x74) = p;
+    }
+    return r;
+}
 
 extern void func_001309C0(void *, void *);
 extern void *func_0012C360(void *, s32, s32, s32, void *);
