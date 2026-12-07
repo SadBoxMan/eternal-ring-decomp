@@ -11,7 +11,7 @@
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 2233,
+          "done": 2235,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 423928,
+          "done": 424184,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -3071,11 +3071,11 @@
     {
       "code": "ER-309",
       "title": "func_0016B6C8 (ER-302 f1)",
-      "status": "Queued",
+      "status": "Done",
       "track": "decomp",
       "model": "Fable (or Opus, xhigh)",
       "waits_on": "Thursday / Friday",
-      "notes": "4 words off in text_00150878 (table base order in the addu; cse puts the D_00342E80 address second). Notes in ER-302's runs folder (NOTES.md), recipes 2.75's parked table. Filed by DISP-08, Tue 1 Dec 2026."
+      "notes": "Done by ER-380, Sun 6 Dec 2026: func_0016B6C8 placed (36 bytes), c29db85, ruling 3.40, recipes 2.104."
     },
     {
       "code": "ER-310",
@@ -3710,20 +3710,20 @@
     {
       "code": "ER-380",
       "title": "func_0016B5E8 (ER-376 f1)",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Filed by DISP-10, Sun 6 Dec 2026."
+      "notes": "Done Sun 6 Dec 2026 (Opus medium), branch er-380, c29db85: func_0016B5E8 (220 bytes) placed, with its sibling func_0016B6C8 (36, ER-309); make regress PASS; ruling 3.40; recipes 2.104."
     },
     {
       "code": "ER-381",
       "title": "Bitfield instead of func_00140A20's union (ER-376 f2, optional)",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Filed by DISP-10, Sun 6 Dec 2026."
+      "notes": "Done Sun 6 Dec 2026 (Opus medium), branch er-380, c29db85: func_00140A20's union swapped for func_00144218's 64-bit bitfield; make regress PASS; recipes 2.104."
     }
   ]
 }

@@ -2499,7 +2499,7 @@ func_00153238's `s32` return (ruling 3.4); func_001414A0's `s32` local; func_001
 
 | Function | Cause |
 |---|---|
-| func_0016B6C8 | 4 words (`b6c8\a1.c`, 10 / 9 instructions; ER-289's drafts 4 words, 9 / 9). The game's `addu $v1, $v0, $a0` puts the table base first; cse puts a pseudo with a constant equivalent (the `D_00342E80` address) second in every `plus` (`cse.c` fold_rtx), so a pointer sum (`D + i * 0x2C8`, a base local, `&D[i]`) always comes out `prod + base`. Only combine's reassociation of an ARRAY_REF address (`extern s32 D_00342E80[][0xB2]`, `D[i][0xAD] = 0`) gives base-first, and then the returned pointer (a pointer sum, `prod + base`) is not rtx-equal to the store address, so postreload cse cannot turn it into the game's copy `daddu $v0, $v1` (the second store through `$v0`). About 30 spellings tried (`b6c8\`): struct / 2-D array element stores, return through `- C`, pointer-to-array locals |
+| func_0016B6C8 (**placed by ER-380, 2.104**, ruling 3.40) | 4 words (`b6c8\a1.c`, 10 / 9 instructions; ER-289's drafts 4 words, 9 / 9). The game's `addu $v1, $v0, $a0` puts the table base first; cse puts a pseudo with a constant equivalent (the `D_00342E80` address) second in every `plus` (`cse.c` fold_rtx), so a pointer sum (`D + i * 0x2C8`, a base local, `&D[i]`) always comes out `prod + base`. Only combine's reassociation of an ARRAY_REF address (`extern s32 D_00342E80[][0xB2]`, `D[i][0xAD] = 0`) gives base-first, and then the returned pointer (a pointer sum, `prod + base`) is not rtx-equal to the store address, so postreload cse cannot turn it into the game's copy `daddu $v0, $v1` (the second store through `$v0`). About 30 spellings tried (`b6c8\`): struct / 2-D array element stores, return through `- C`, pointer-to-array locals |
 
 ### 2.76 ER-289's automatic-only drafts, the rest: helper batches, the angle wrap, struct copies, extern alignment (ER-301 part 2, Tue 1 - Wed 2 Dec 2026; Confirmed by `make regress`, 297 functions)
 
@@ -3687,10 +3687,35 @@ Rulings used: none new; no union, `asm`, `volatile`, `goto` or dead code in the 
 extern is now `(char *, char *, s32)` (its code never masks the third argument; both placed callers still match).
 Readings (Unconfirmed): every name, type and offset; the 0x70 word's layout. Unofficial: T144218, T131930, T131930F,
 T131930P, T131930Q, T13D838 and their fields. func_00140A20's W64 union (3.25) sits on the same actor word; a bitfield
-there was not tried.
+there was not tried (ER-381, 2.104: it matches, the union is gone).
 
 Not verified: drafts below the probed ones; 13 gathered functions with no compiling draft and the asm functions with no
 gathered draft at all; why the bitfield access orders like a union (result only, no dump read).
+
+### 2.104 A table row's address formed and never used sets the base-first sums; func_00140A20's union as a bitfield (ER-380 + ER-381, Sun 6 Dec 2026; Confirmed by `make regress`, 2 functions placed, 1 rewritten)
+
+Branch `er-380` (worktree `C:\rs\wt\er380`), commit `c29db85`: func_0016B5E8 (220 bytes) and func_0016B6C8 (36; ER-309,
+parked in 2.75) in `text_00150878`, func_00140A20 rewritten in `text_0013DBC0`: **2 functions, 256 bytes**; `make regress`
+PASS. Model: Opus 5.5, medium; no helpers. Scratch (outside git): `C:\rs\wt\er380_runs\` (`w\e1.py` to `e7.py` the form
+batches, `tools\lib380.py` ER-376's scorer re-pointed, `tools\sc.py` a side-by-side listing).
+
+| Lesson | Proved by |
+|---|---|
+| **Base-first sums with the offset outside (`addu $4, base, idx`; `sw 0x2B4($4)`) and register copies of the sum: every store is `*(s32 *)&D[arg0 * 0x2C8 + off]`, and the bare symbol was in a register before the first.** Alone, the first such store builds `D + 0x2B4` as its own constant and the next are offsets from that (`-0x24`); a struct access gives the sum index-first. Read (Unconfirmed, no dump): with the bare symbol's load before them, cse writes each `D + off` as that register plus `off`, combine moves `off` out of the sum, and reload's cse turns the equal sums into the game's copies. Taking the row's address first (`T *row = &((T *)D)[arg0];`, never used) does that, and is deleted: **ruling 3.40** | func_0016B5E8 (6 words to 2), func_0016B6C8 (2 words to MATCH; 2.75's cause: "no spelling gives base-first and the copy") |
+| **A sibling of nine instructions is the test bed.** func_0016B6C8 has the same three instructions in question; each form compiles alone there, and the answer carried over unchanged | func_0016B6C8 |
+| **A byte loop that runs down in the game is written up.** `for (i = 0; i < 8; i++) row.x2C0[i] = 1;` (gcc reverses it) puts the hoisted `li 1` before the counter's `li 7`; written down, the two are swapped (2 words) | func_0016B5E8 |
+| **func_00140A20's 0x70 flag is the same bitfield as func_00144218's** (`f49 = 1` on T144218, 2.103): MATCH, so 3.25's W64 union is gone | func_00140A20 |
+
+Forms that do not match without the unused local (func_0016B6C8, `e2.py` to `e7.py`): row pointers really used (one, two,
+reassigned), base pointers, 2-D and struct-of-array casts, volatile, bitfield, union and float fields, `static inline`
+setters and getters, the row returned. An empty `static inline` function taking the row's address also matches (a
+debug call compiled out?), and in func_0016B5E8 a never-used read of a row field gives the same words as the pointer.
+Which of these the original had is not known.
+
+Rulings used: **3.40** (new). No union, `asm`, `volatile` or `goto`. Readings (Unconfirmed): every name, type and offset;
+D_00342E80 as a table of 0x2C8-byte rows. Unofficial: `T16B5E8` and its fields, `row`. Not verified: the cse / combine
+reading above in a dump; the other functions that read D_00342E80 (func_0016B6F0, func_0016E910, func_0016EBF8,
+func_0016FD70, func_00170D18, all asm) were not tried.
 
 ## 3. Rulings (LuciDin)
 
@@ -3860,7 +3885,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** (option A of 2.64; LuciDin: "Yes, rule A") | The whole build uses type-based alias analysis: `CFLAGS` changes `-fno-strict-aliasing` to `-fstrict-aliasing` (this gcc's `-O2` default), which **withdraws 3.6** and makes 3.24's per-file line for `text_00150878` redundant (ER-264 removes it). Evidence (ER-256, 2.64): with the flag everywhere only func_0012DB88 and func_00140A20 differ (65 bytes); with their two spellings the whole ELF is byte-identical under both settings; 3.6's own evidence, func_0013DBC0, is identical under the flag; a test build placing 10 parked functions (3,664 bytes) stays byte-identical under it. Order of landing (ER-264): the two spellings first (neutral under 3.6), then the flag, then the 10 file by file, `make regress` at each step. **Landed by ER-264** (Thu 26 Nov 2026): commits `b3639b9` (spellings), `52443c5` (flag), `c4c9408`, `e166b89`, `1174d0c` (the 10), regress PASS at each |
-| **Accepted** (sub-question) | A **union type** for a memory slot the code uses both as a 64-bit value and as a pointer (`typedef union { s64 d; void *p; } W64;` for func_00140A20; the name and fields are Unofficial): a type reading, like 3.15's vector type, not a matching trick. Used so far: func_00140A20 (ER-264, commit `b3639b9`); func_00112E18 (ER-356, 2.102: `union { char *p; s32 i; } xE0`, a field read as a pointer and as an int; LuciDin: covered by this reading, Sun 6 Dec 2026, about 06:20 Eastern) |
+| **Accepted** (sub-question) | A **union type** for a memory slot the code uses both as a 64-bit value and as a pointer (`typedef union { s64 d; void *p; } W64;` for func_00140A20; the name and fields are Unofficial): a type reading, like 3.15's vector type, not a matching trick. func_00140A20 no longer uses it (ER-381, 2.104: a bitfield). Used so far: func_00140A20 (ER-264, commit `b3639b9`); func_00112E18 (ER-356, 2.102: `union { char *p; s32 i; } xE0`, a field read as a pointer and as an int; LuciDin: covered by this reading, Sun 6 Dec 2026, about 06:20 Eastern) |
 
 ### 3.26 ER-263: volatile on two named flag globals (Sat 28 Nov 2026, 16:37 Eastern, LuciDin in the ER-248 batch session)
 
@@ -3945,6 +3970,12 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** (LuciDin: "Accept (new 3.39)") | Where the game passes `a0 = 0; a1 = a0; a2 = a0` and nothing branches before the call (ruling 3.38's once-set form then gives `movn`): `z = 0; if (<cond>) z = 0; g(z, z, z);`. jump1 makes the second set a conditional move, cse cannot fold it, combine folds it to `z = 0` after cse2 (the condition's load is then dead and deleted), and regmove makes the copies (recipes 2.101). The condition leaves nothing in the game, so it is a guess and marked Unofficial; so is the name. Each use carries a comment naming this ruling and a `PORT NOTE` (the port passes 0). Used so far: func_00103160 (ER-373, recipes 2.101: `if (D_0035B828 != 0)`); func_00116450's draft (parked) |
+
+### 3.40 ER-380: an unused local holding a table row's address, in two named functions (Sun 6 Dec 2026, before 20:04 Eastern, LuciDin in the ER-380 session; numbered by ER-380, the dispatcher may renumber)
+
+| Ruling | Item |
+|---|---|
+| **Accepted, narrowly** (LuciDin: "Accept, narrowly") | `T *row = &table[arg0];` at the top of the function, never used, where it leaves no instruction of its own and gives the game's base-first address sums (recipes 2.104); read as a leftover local. Only func_0016B5E8 and func_0016B6C8; any other function needs its own question. Each use carries a comment naming this ruling. Used: func_0016B5E8, func_0016B6C8 (ER-380) |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
