@@ -3805,6 +3805,33 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-391",
+      "title": "The pref functions, 18 + func_00104D48 (ER-383 f2)",
+      "status": "Waiting",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "LuciDin: pref as inline asm (ER-307 (c))",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-392",
+      "title": "ER-383's ruling questions 2-5 (ER-383 f3)",
+      "status": "Waiting",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "LuciDin's rulings",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-393",
+      "title": "func_0010E550 + func_00126CA0 under 3.22 (ER-383 f1)",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
     }
   ]
 }
