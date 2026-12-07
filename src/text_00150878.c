@@ -5714,7 +5714,32 @@ loop:
     *(u8 *)(arg0 + 0x6F) &= 0xF0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015E118);
+extern const Vec4A D_00354DB0;
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_0015E118(char *arg0) {
+    Vec4A v[2];
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    v[1] = D_00354DB0;
+    if (*(s32 *)(arg0 + 0x54) & 7) {
+        return;
+    }
+    D_00248880[0] = 0xC;
+    D_00248880[1] = 8;
+    D_00248880[7] = 0;
+    D_002488A0[4] = 1.0471976f;
+    D_002488A0[6] = 192.0f;
+    D_002488A0[5] = 192.0f;
+    D_002488A0[7] = 64.0f;
+    v[1].v[1] = (f32)(func_001E9C70() & 0xFFFF) / 65536.0f * 2.75f + 0.75f;
+    func_001C9B18((s32)&v[0], arg0 + 0x10);
+    v[0].v[0] += 32.0f - (f32)(func_001E9C70() & 0xFFFF) / 65536.0f * 64.0f;
+    v[0].v[1] += 32.0f - (f32)(func_001E9C70() & 0xFFFF) / 65536.0f * 64.0f;
+    v[0].v[2] += 32.0f - (f32)(func_001E9C70() & 0xFFFF) / 65536.0f * 64.0f;
+    func_00158AD8(0x22, 0x10, &v[0], arg0 + 0x20, &v[1], arg0 + 0x40);
+}
 
 extern s32 func_00162A40(void *, void *, void *, f32);
 
@@ -7620,7 +7645,44 @@ void func_00163C68(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00163CA8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00163E50);
+typedef struct { s32 a[8]; s32 b[16]; s32 x60; s32 x64; s32 x68; s32 x6C; s32 x70; } T164198;
+#define G164198 ((T164198 *)D_0035C4A8)
+
+extern u8 D_001F65EB[];
+extern s32 func_001CD4C8(s32, s32);
+extern s32 func_001CD530(s32);
+extern s32 func_001CD570(u32 arg0);
+extern void func_00164120(void);
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_00163E50(s32 arg0) {
+    if (func_001CD530(G164198->b[G164198->x60]) != 0) {
+        func_001CD570(G164198->b[G164198->x60]);
+        if (G164198->x70 == 1) {
+            G164198->a[G164198->x60] = 0;
+            G164198->x60 += arg0;
+            if (G164198->x60 == 4) {
+                G164198->x60 = 0;
+            }
+            if (G164198->x60 < 0) {
+                G164198->x60 = 3;
+            }
+            G164198->a[G164198->x60] = 1;
+            G164198->x64 = 0;
+            func_001CD4C8(G164198->b[G164198->x60], 1);
+        } else if (G164198->x70 == 2) {
+            G164198->a[G164198->x60] = 0;
+            G164198->x60 = G164198->x60 == 0;
+            G164198->a[G164198->x60] = 1;
+            G164198->x64 = 0;
+            func_001CD4C8(G164198->b[G164198->x60], 1);
+        } else if (G164198->x70 == 0) {
+            G164198->a[G164198->x60] = 1;
+            G164198->x64 = 0;
+            func_001CD4C8(G164198->b[G164198->x60], 1);
+        }
+    }
+}
 
 extern s32 D_00340960[];
 extern s32 D_0035C1D0;
@@ -7707,11 +7769,7 @@ void func_00164120(void) {
     }
 }
 
-typedef struct { s32 a[8]; s32 b[16]; s32 x60; s32 x64; s32 x68; s32 x6C; s32 x70; } T164198;
-extern u8 D_001F65EB[];
-extern s32 func_001CD4C8(s32, s32);
 
-#define G164198 ((T164198 *)D_0035C4A8)
 
 /* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
 void func_00164198(void) {
@@ -7734,7 +7792,6 @@ void func_00164198(void) {
     func_00164120();
 }
 
-extern void func_00164120(void);
 
 /* ER-080: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00164220(void) {
@@ -7745,7 +7802,6 @@ void func_00164220(void) {
 }
 
 extern s32 func_001CD468(s32);
-extern s32 func_001CD570(u32 arg0);
 
 /* ER-322: helper J: the index products in their own locals so the sums take the base register, every access through
    D_0035C4A8, the second loop's -1 in a local set just before the loop. Names, types and offsets are Unconfirmed
@@ -8692,7 +8748,35 @@ void func_00165F68(s32 arg0) {
     D_0035C4F0 = var_18;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166130);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_00166130(void) {
+    s32 i;
+    s32 n;
+    s8 *q;
+
+    for (i = 0; i < 0x80; i++) {
+        q = (s8 *)(i * 4 + D_0035C4EC);
+        q[1] = 0;
+        q[2] = 0;
+        q[0] = 0;
+    }
+    for (i = 0; i < 0x40; i++) {
+        *(s8 *)(D_0035C4E4 + i + 0x1840) = 0;
+    }
+    n = 0;
+    for (i = 0; i < 0x40; i++) {
+        if (((s8 *)D_0021E840)[i] != 0) {
+            func_001E9D78(D_0035C4E4 + 0x240 + n * 0x14, D_0035B8E8 + i * 0x80 + 4);
+            *(s8 *)(D_0035C4E4 + n + 0x1640) = ((s8 *)D_0021E840)[i];
+            *(u8 *)(D_0035C4E4 + n + 0x18C0) = *(u8 *)(D_0035B8E8 + i * 0x80 + 1);
+            *(u8 *)(D_0035C4E4 + n + 0x1740) = *(u8 *)(D_0035B8E8 + i * 0x80);
+            *(u8 *)(D_0035C4E4 + n + 0x1840) = 0;
+            *(u8 *)(D_0035C4E4 + n + 0x1880) = i;
+            n++;
+        }
+    }
+    D_0035C4F0 = n;
+}
 
 extern char D_00343420[];
 extern char D_003436E8[];
@@ -12505,7 +12589,43 @@ void func_0017DA38(void *arg0) {
     D_0034BB30[*(u16 *)((char *)arg0 + 2)](arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017DA70);
+extern void (*D_0034BD68[])(void *);
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_0017DA70(void) {
+    s32 i;
+    s32 n;
+    char *p;
+    char *q;
+    u16 f;
+
+    func_0017D290();
+    D_0035C370 = 0;
+    p = D_002488C0;
+    n = *(u16 *)(D_0035B8F0 + 4);
+    for (i = 0; i < n; i++, p += 0x180) {
+        if (*(u8 *)(p + 7) != 0 && *(u16 *)(p + 4) != 0 && *(s16 *)(p + 0x64) > 0 && !(*(u8 *)(p + 0x5A) & 0x80)) {
+            f = *(u16 *)(*(char **)p + 2);
+            if (f & 2) {
+                continue;
+            }
+            if (f & 1) {
+                continue;
+            }
+            D_0034C320[D_0035C370] = p;
+            D_0035C370++;
+        }
+    }
+    q = D_002608C0;
+    for (i = 0; i < 0x200; i++, q += 0xA0) {
+        if (*(u16 *)q != 0) {
+            D_0034BD68[*(u16 *)(q + 2)](q);
+            if (--*(s32 *)(q + 4) == 0) {
+                *(u16 *)q = 0;
+            }
+        }
+    }
+}
 
 extern void func_0017CF10(void *, f32 fparg0);
 extern void func_0017D328(void *);
@@ -12590,7 +12710,43 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017E6A8);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017ED40);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017F3C0);
+extern const Vec4A D_00355BD0;
+extern const Vec4A D_00355BE0;
+extern void func_0017D900(void *arg0, s32 arg1);
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_0017F3C0(char *arg0) {
+    Vec4A v[4];
+    f32 z;
+
+    z = 0.0f;
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355BD0;
+    v[3] = D_00355BE0;
+    func_0017D900(arg0, 0);
+    D_00248880[0] = 8;
+    D_00248880[1] = 4;
+    D_00248880[7] = 0;
+    D_002488A0[4] = z;
+    func_0017CC28(&D_002488A0[5], 3, 0.75f);
+    func_0017CC28((f32 *)&v[3], 3, 0.25f);
+    v[1].v[2] = z;
+    v[1].v[1] = z;
+    v[1].v[0] = z;
+    v[1].v[3] = 1.0f;
+    v[2].v[0] = z;
+    v[2].v[1] = 2.5f;
+    func_00158AD8(0x17, 0x10, arg0 + 0x50, &v[1], &v[2], &v[3]);
+    v[2].v[0] = z;
+    v[2].v[1] = 4.0f;
+    func_00158AD8(0x22, 0x10, arg0 + 0x50, &v[1], &v[2], &v[3]);
+    v[2].v[0] = z;
+    v[2].v[1] = 3.5f;
+    func_00158AD8(0x17, 0x10, arg0 + 0x50, &v[1], &v[2], &v[3]);
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_0017F570(void *arg0) {
@@ -12665,7 +12821,6 @@ void func_0017FE28(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017FE48);
 
-extern void func_0017D900(void *arg0, s32 arg1);
 
 /* ER-137: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00180200(void *arg0) {
@@ -12719,8 +12874,6 @@ void func_001812C8(void *arg0) {
 extern s32 (*D_0034BFA0[])(s8 *);
 extern s32 D_0034C0B0[];
 extern s32 func_0017C738(s8 *, s32, f32);
-extern const Vec4A D_00355BE0;
-extern const Vec4A D_00355BD0;
 
 /* ER-322: helper B: the D_00248880 / D_002488A0 tail as direct indexed stores, f32 zeros; D_0034BFA0's handler
    returns s32 (func_0017C0C8). Names, types and offsets are Unconfirmed readings. */
@@ -12880,7 +13033,48 @@ void func_00182ED8(void *arg0) {
     *(s8 *)((char *)arg0 + 0x78) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00182F00);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_00182F00(char *arg0) {
+    Vec4A v[4];
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355BD0;
+    v[3] = D_00355BE0;
+    if (*(s32 *)(arg0 + 4) == 5) {
+        D_00248880[1] = 0xF;
+        D_00248880[0] = 0x28;
+        D_00248880[7] = 0;
+        D_002488A0[4] = 0.02617994f;
+        func_0017CC28(&D_002488A0[5], *(s32 *)(arg0 + 0x10), 1.0f);
+        v[2].v[0] = 0.15f;
+        v[3].v[0] = v[3].v[1] = v[3].v[2] = 0.0f;
+        v[2].v[1] = 0.6f;
+        func_00158AD8(0x19, 0x10, arg0 + 0x50, arg0 + 0x60, &v[2], &v[3]);
+        D_00248880[0] = 0x19;
+        D_00248880[1] = 0xF;
+        D_00248880[7] = 0;
+        D_002488A0[4] = 0.0f;
+        D_002488A0[5] = D_002488A0[6] = D_002488A0[7] = 64.0f;
+        v[3].v[0] = v[3].v[1] = v[3].v[2] = 128.0f;
+        v[2].v[0] = 2.0f;
+        v[2].v[1] = 0.0f;
+        func_00158AD8(0x17, 0x10, arg0 + 0x50, arg0 + 0x60, &v[2], &v[3]);
+    }
+    if (*(s32 *)(arg0 + 4) == 1) {
+        D_00248880[0] = 0x14;
+        D_00248880[1] = 0xA;
+        D_00248880[7] = 0;
+        D_002488A0[4] = 0.0f;
+        D_002488A0[5] = D_002488A0[6] = D_002488A0[7] = 48.0f;
+        v[3].v[0] = v[3].v[1] = v[3].v[2] = 128.0f;
+        v[2].v[1] = 0.0f;
+        v[2].v[0] = 2.0f;
+        func_00158AD8(0x17, 0x10, arg0 + 0x50, arg0 + 0x60, &v[2], &v[3]);
+    }
+}
 
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -13000,7 +13194,29 @@ void func_00184820(void *arg0) {
     *(s32 *)((char *)arg0 + 4) = 0x14;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00184830);
+extern const Vec4A D_00355C70;
+extern void (*D_0034C130[])(void *, void *);
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_00184830(char *arg0) {
+    Vec4A v[4];
+    s32 r;
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355C70;
+    v[3] = D_00355BE0;
+    if (*(u32 *)(arg0 + 4) < 6U) {
+        func_001C9B18((s32)D_0034C0B0, arg0 + 0x50);
+        func_0017C738((s8 *)arg0, 4, 1.0f);
+    }
+    if (*(s32 *)(arg0 + 4) == 0xB) {
+        r = func_001E9C70() % 2;
+        D_0034C130[r](arg0, arg0 + 0x50);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00184930);
 
@@ -13141,7 +13357,39 @@ void func_00188020(char *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001880B8);
+extern void func_0019D620(char *);
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_001880B8(char *arg0) {
+    Vec4A v[3];
+    s32 r;
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    v[1] = D_00355BD0;
+    v[2] = D_00355BE0;
+    func_001C9B18((s32)D_0034C0B0, arg0 + 0x50);
+    D_0034BFA0[0]((s8 *)arg0);
+    if (func_0017C738((s8 *)arg0, 2, 0.8f) != 0) {
+        func_0019D620(arg0);
+    }
+    if ((*(u32 *)(arg0 + 4) & 0x1F) == 0) {
+        func_0017CD10((s32)arg0);
+    }
+    D_00248880[0] = 1;
+    D_00248880[1] = 0;
+    D_00248880[7] = 0;
+    D_002488A0[1] = 0.0f;
+    D_002488A0[2] = (f32)((u32)D_0035B810 % 6U) / 6.0f * 6.2831855f + -3.1415927f;
+    D_002488A0[3] = 0.0f;
+    v[1].v[0] = v[1].v[1] = v[1].v[2] = 1.0f;
+    func_0017CC28(v[2].v, 2, 1.0f);
+    r = func_00158AD8(0x37, 0xA, arg0 + 0x50, arg0 + 0x60, &v[1], &v[2]);
+    *(s32 *)(arg0 + 0x24) = r;
+    if (r != 0) {
+        *(f32 *)(*(char **)(*(char **)(r + 4) + 0xE0) + 0x54) = (f32)(*(u32 *)(arg0 + 4) & 7) * 6.2831855f * 0.125f;
+    }
+}
 
 /* ER-098: by hand from the m2c draft (tools/m2c_bulk.py, recipes 2.20); names, types and offsets are Unconfirmed readings. */
 void func_001882B8(char *arg0) {
@@ -13499,7 +13747,32 @@ void func_0018C030(char *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0018C1F8);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_0018C1F8(char *arg0) {
+    Vec4A v[3];
+    u32 t;
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    v[1] = D_00355BD0;
+    v[2] = D_00355BE0;
+    D_00248880[0] = 1;
+    D_00248880[1] = 0;
+    D_00248880[7] = 0;
+    D_002488A0[1] = 0.0f;
+    D_002488A0[2] = 0.0f;
+    D_002488A0[3] = 0.0f;
+    v[0].v[1] = 1.5707964f;
+    t = *(u32 *)(arg0 + 4);
+    if (t > 0x3C) {
+        v[2].v[0] = v[2].v[1] = v[2].v[2] = (f32)(0x4B - t) / 15.0f * 190.0f + 64.0f;
+        v[1].v[1] = 1.5f;
+    } else {
+        v[2].v[0] = v[2].v[1] = v[2].v[2] = (f32)t / 60.0f * 255.0f;
+        v[1].v[1] = 1.5f;
+    }
+    func_00158AD8(0x2B, 0xA, arg0 + 0x50, &v[0], &v[1], &v[2]);
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_0018C390(void *arg0) {
@@ -14045,7 +14318,39 @@ void func_00191440(void *arg0) {
     func_00191640();
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001914A8);
+extern const Vec4A D_00355D10;
+extern s32 func_001BBC00(s16 *, s16 *);
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_001914A8(void *arg0) {
+    Vec4A v[4];
+    u32 t;
+    u32 u;
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355BD0;
+    v[3] = D_00355D10;
+    t = *(u32 *)((char *)arg0 + 4);
+    if (t - 0x20 < 0x11) {
+        f32 f = (f32)(0x30 - t) * 0.0625f;
+        v[3].v[0] = v[3].v[1] = 0.0f;
+        v[3].v[2] = 24.0f;
+        func_0017D108(&v[3], f);
+    }
+    u = *(u32 *)((char *)arg0 + 4);
+    if (u < 0x20) {
+        f32 f = (f32)u * 0.03125f;
+        v[3].v[0] = v[3].v[1] = 0.0f;
+        v[3].v[2] = 24.0f;
+        func_0017D108(&v[3], f);
+    }
+    if (*(u32 *)((char *)arg0 + 4) == 0x30) {
+        func_001BCCF8(func_001BBC00((s16 *)D_001FF8B0, (s16 *)*(s32 *)((char *)arg0 + 0x70)) * 16 / 10);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00191640);
 
@@ -14132,7 +14437,6 @@ void func_00191DC8(void *arg0) {
 }
 
 extern s16 D_001FFB02[];
-extern const Vec4A D_00355D10;
 void func_00191F10(void);
 void func_00192088(void);
 void func_001922C0(void *);
@@ -14165,7 +14469,35 @@ void func_00191E10(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00191F10);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_00191F10(void) {
+    Vec4A v[4];
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355BD0;
+    v[3] = D_00355D10;
+    D_00248880[2] = 0x1C;
+    D_00248880[3] = 2;
+    v[2].v[0] = v[2].v[1] = 0.25f;
+    D_00248880[4] = -4;
+    D_00248880[5] = 0;
+    D_00248880[6] = 0;
+    v[0].v[0] = 32768.0f;
+    v[0].v[1] = 30976.0f;
+    v[0].v[2] = 16777200.0f;
+    D_002488A0[0] = 0.5f;
+    *(s64 *)D_00248880 = 0x6007C8059D30B140;
+    D_002488A0[1] = 0.5f;
+    D_002488A0[2] = 0.749999f;
+    v[0].v[3] = 0.0f;
+    D_002488A0[3] = 0.999999f;
+    func_0017CC28(v[3].v, 4, 1.0f);
+    func_0017CC28(&D_002488A0[5], 4, 1.0f);
+    func_00158AD8(0x69, 0x35, &v[0], &v[1], &v[2], &v[3]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00192088);
 
@@ -14212,7 +14544,36 @@ void func_001923D0(void *arg0) {
     func_001925D8();
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00192438);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_00192438(void *arg0) {
+    Vec4A v[4];
+    u32 t;
+    u32 u;
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355BD0;
+    v[3] = D_00355D10;
+    t = *(u32 *)((char *)arg0 + 4);
+    if (t - 0x2C < 0x11) {
+        f32 f = (f32)(0x3C - t) * 0.0625f;
+        v[3].v[0] = v[3].v[1] = 0.0f;
+        v[3].v[2] = 32.0f;
+        func_0017D108(&v[3], f);
+    }
+    u = *(u32 *)((char *)arg0 + 4);
+    if (u < 0x2C) {
+        f32 f = (f32)u / 44.0f;
+        v[3].v[0] = v[3].v[1] = 0.0f;
+        v[3].v[2] = 32.0f;
+        func_0017D108(&v[3], f);
+    }
+    if (*(u32 *)((char *)arg0 + 4) == 0x3C) {
+        func_001BCCF8(func_001BBC00((s16 *)D_001FF8B0, (s16 *)*(s32 *)((char *)arg0 + 0x70)) * 32 / 10);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001925D8);
 
@@ -14272,7 +14633,35 @@ void func_00192AB0(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00192BB0);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_00192BB0(void) {
+    Vec4A v[4];
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355BD0;
+    v[3] = D_00355D10;
+    D_00248880[2] = 0x36;
+    D_00248880[3] = 2;
+    v[2].v[0] = v[2].v[1] = 5.0f;
+    D_00248880[4] = 0x10;
+    D_00248880[5] = 0;
+    D_00248880[6] = 0;
+    v[0].v[0] = 32768.0f;
+    v[0].v[1] = 38144.0f;
+    v[0].v[2] = 16777200.0f;
+    D_002488A0[0] = 0.001f;
+    *(s64 *)D_00248880 = 0x6007D7059930B3F0;
+    D_002488A0[1] = 0.001f;
+    v[0].v[3] = 0.0f;
+    D_002488A0[2] = 0.999f;
+    D_002488A0[3] = 0.999f;
+    func_0017CC28(v[3].v, 4, 0.8f);
+    func_0017CC28(&D_002488A0[5], 4, 0.8f);
+    func_00158AD8(0x69, 0x35, &v[0], &v[1], &v[2], &v[3]);
+}
 
 extern void *func_00193020(char *, s32);
 
@@ -14543,7 +14932,41 @@ void func_00193608(void *arg0) {
     func_0017D900(arg0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00193658);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_00193658(char *arg0) {
+    Vec4A v[4];
+    f32 f; /* ruling 3.30: unset when the timer is above 0x20, as in the game. PORT NOTE: give it a value there */
+    u32 t;
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355BD0;
+    v[3] = D_00355D10;
+    t = *(u32 *)(arg0 + 4);
+    if (t - 0x10 < 0x11) {
+        f = (f32)(0x20 - t) * 0.0625f;
+        v[3].v[0] = 16.0f;
+        v[3].v[1] = 0.0f;
+        v[3].v[2] = 16.0f;
+        func_0017D108(&v[3], f);
+    } else if (t < 0x10) {
+        f = (f32)t * 0.0625f;
+        v[3].v[0] = 16.0f;
+        v[3].v[1] = 0.0f;
+        v[3].v[2] = 16.0f;
+        func_0017D108(&v[3], f);
+    }
+    D_00248880[0] = 1;
+    D_00248880[1] = 0;
+    D_00248880[7] = 0;
+    v[2].v[2] = f;
+    v[2].v[1] = f;
+    v[2].v[0] = f;
+    func_0017CC28(v[3].v, 5, 1.0f);
+    func_00158AD8(0x22, 9, arg0 + 0x50, arg0 + 0x60, &v[2], &v[3]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00193828);
 
@@ -14865,7 +15288,53 @@ void func_001949B0(char *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00194B38);
+extern void func_001A0E68(s32);
+extern void func_001A12C0(char *);
+extern void func_001A1490(s32);
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_00194B38(char *arg0) {
+    Vec4A v[4];
+    u8 *p;
+    s32 r;
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355DE0;
+    v[3] = D_00355BE0;
+    func_001C9B18((s32)D_0034C0B0, arg0 + 0x50);
+    D_0034BFA0[0]((s8 *)arg0);
+    r = func_0017C738((s8 *)arg0, 2, 0.041666668f);
+    if (r != 0) {
+    switch (r) {
+    case 1:
+    case 0x200:
+        func_001A1490((s32)arg0);
+        func_001A0E68((s32)arg0);
+        func_00165170(5, 0x3A0080, arg0 + 0x50, 2560.0f);
+        break;
+    case 0x100:
+        func_001A12C0((char *)((s32)arg0));
+        *(s32 *)(arg0 + 4) = 1;
+        break;
+    }
+    } else {
+        if (*(s32 *)(arg0 + 4) == 1) {
+            func_001A10E0((s32)arg0);
+        } else {
+            D_00248880[0] = 1;
+            D_00248880[1] = 0;
+            D_00248880[7] = 0;
+            p = (u8 *)&D_00248880[7];
+            p[2] |= 0x10;
+            v[2].v[0] = v[2].v[1] = v[2].v[2] = 0.3f;
+            func_0017CC28(v[3].v, 4, 1.0f);
+            func_00158AD8(0x74, 0xA, arg0 + 0x50, arg0 + 0x60, &v[2], &v[3]);
+        }
+    }
+}
 
 
 /* ER-014. Returns -1 on the two early exits and falls off the end after the call (no return value):
@@ -14916,7 +15385,13 @@ ok:
     func_0017D710(temp_2, 0x118);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00194DF8);
+extern void (*D_0034C238[])(void *);
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_00194DF8(void *arg0) {
+    D_0034C238[*(s32 *)((char *)arg0 + 0x18)](arg0);
+    func_0017D640(arg0);
+}
 
 extern const Vec4A D_00355DA0;
 extern const Vec4A D_00355DF0;
@@ -15445,7 +15920,43 @@ void func_00196690(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00196818);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001969F8);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_001969F8(char *arg0) {
+    Vec4A v[2];
+    f32 x;
+    f32 y;
+    f32 z;
+
+    v[0] = D_00355D90;
+    v[1] = D_00355BE0;
+    if (*(u32 *)(arg0 + 4) < 0x40) {
+        x = (f32)*(u32 *)(arg0 + 4) * 4.0f;
+        v[0].v[2] = x;
+        v[0].v[1] = x;
+        v[0].v[0] = x;
+    } else {
+        v[0].v[2] = 255.0f;
+        v[0].v[1] = 255.0f;
+        v[0].v[0] = 255.0f;
+    }
+    func_001A4710((s32)arg0, &v[0]);
+    if (*(u32 *)(arg0 + 4) >= 0x40) {
+        y = (f32)(*(u32 *)(arg0 + 4) - 0x40) * 0.015625f;
+        v[1].v[2] = 128.0f;
+        v[1].v[1] = 128.0f;
+        v[1].v[0] = 128.0f;
+        func_0017D108(&v[1], y);
+        func_001A4BC8(arg0);
+    }
+    z = (f32)*(u32 *)(arg0 + 4) * 223.0f * 0.0078125f + 32.0f;
+    v[1].v[1] = z;
+    v[1].v[0] = z;
+    v[1].v[2] = (f32)*(u32 *)(arg0 + 4) * 127.0f * 0.0078125f + 128.0f;
+    func_001A4A68(arg0, *(f32 *)(arg0 + 0x3C), *(f32 *)(arg0 + 0x40), 0.4f);
+    *(f32 *)(arg0 + 0x3C) -= 32.0f;
+    *(f32 *)(arg0 + 0x40) *= 0.95f;
+    func_001A4BC8(arg0);
+}
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the two scale cases each with its own
    call. Names, types and offsets are Unconfirmed readings. */
@@ -15645,7 +16156,6 @@ void func_00197390(void *arg0) {
     func_00197590();
 }
 
-extern s32 func_001BBC00();
 
 /* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
 void func_001973F8(char *arg0) {
@@ -15673,7 +16183,7 @@ void func_001973F8(char *arg0) {
         func_0017D108(&v[3], f);
     }
     if (*(u32 *)(arg0 + 4) == 0x3C) {
-        func_001BCCF8((func_001BBC00(D_001FF8B0, *(s32 *)(arg0 + 0x70)) << 5) / 10);
+        func_001BCCF8((func_001BBC00((s16 *)D_001FF8B0, (s16 *)*(s32 *)(arg0 + 0x70)) << 5) / 10);
     }
 }
 
@@ -16555,7 +17065,6 @@ s32 func_0019C3A0(char *arg0) {
     return 0;
 }
 
-extern const Vec4A D_00355C70;
 extern const Vec4A D_00355C80;
 
 /* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
@@ -17856,7 +18365,36 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A2820);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A2BE0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A2F58);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+s32 func_001A2F58(void *arg0, f32 fparg0) {
+    Vec4A v[4];
+    f32 s;
+    s32 j;
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355BD0;
+    v[3] = D_00355BE0;
+    D_00248880[0] = 0x3C;
+    D_00248880[1] = 0xA;
+    D_00248880[7] = 0;
+    D_002488A0[1] = -0.15f;
+    D_002488A0[2] = 0.09817477f;
+    D_002488A0[0] = 12.0f;
+    func_0017CC28(&D_002488A0[5], 0, 1.0f);
+    func_0017CC28(v[3].v, 0, 2.0f);
+    j = (s32)((3.1415927f - (f32)(func_001E9C70() & 0xFFFF) * 0.000015258789f * 6.2831855f) * 4096.0f / 6.2831855f) & 0xFFF;
+    v[0].v[0] = *(f32 *)((char *)arg0 + 0x50) - fparg0 * D_001F0380[j];
+    v[0].v[1] = *(f32 *)((char *)arg0 + 0x54);
+    v[0].v[2] = *(f32 *)((char *)arg0 + 0x58) - fparg0 * D_001F0380[j + 0x400];
+    v[1].v[0] = 1.5707964f - (f32)(func_001E9C70() & 0xFFFF) * 0.000015258789f * 0.3926991f;
+    s = (f32)(func_001E9C70() & 0xFFFF) * 0.000015258789f * 3.0f + 2.0f;
+    v[2].v[1] = s;
+    v[2].v[0] = s;
+    return func_00158AD8(0x56, 0x14, &v[0], &v[1], &v[2], &v[3]);
+}
 
 extern f32 D_002488B4[];
 extern const Vec4A D_00355E20;
@@ -18093,7 +18631,39 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A47B0);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A4A68);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A4BC8);
+extern const Vec4A D_00355E80;
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+s32 func_001A4BC8(void *arg0) {
+    Vec4A v[4];
+    u8 *p;
+    f32 r;
+    s32 j;
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    v[1] = D_00355E80;
+    v[2] = D_00355BD0;
+    v[3] = D_00355BE0;
+    D_00248880[0] = 0x1E;
+    D_00248880[1] = 5;
+    D_00248880[7] = 0;
+    p = (u8 *)&D_00248880[7];
+    p[3] |= 0xC;
+    j = (s32)((3.1415927f - (f32)(func_001E9C70() & 0xFFFF) * 0.000015258789f * 6.2831855f) * 4096.0f / 6.2831855f) & 0xFFF;
+    r = (f32)(func_001E9C70() & 0xFFFF) * 0.000015258789f * 350.0f;
+    v[0].v[0] = *(f32 *)((char *)arg0 + 0x50) - r * D_001F0380[j];
+    v[0].v[1] = *(f32 *)((char *)arg0 + 0x54);
+    v[0].v[2] = *(f32 *)((char *)arg0 + 0x58) - r * D_001F0380[j + 0x400];
+    v[2].v[1] = 6.0f;
+    v[2].v[0] = 1.0f;
+    D_002488A0[2] = 0.0f;
+    D_002488A0[1] = 6.0f;
+    D_002488A0[0] = 10.0f;
+    func_0017CC28(&D_002488A0[5], 3, 0.5f);
+    func_0017CC28(v[3].v, 3, 1.0f);
+    return func_00158AD8(0x25, 0x14, &v[0], &v[1], &v[2], &v[3]);
+}
 
 extern s32 func_001A4E18(void *);
 
@@ -18145,7 +18715,44 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A53E8);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A58B0);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A5BA0);
+typedef struct {
+    s32 v[2];
+} T1A5BA0;
+
+extern const T1A5BA0 D_0035C368[];
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+s32 func_001A5BA0(void *arg0) {
+    T1A5BA0 t;
+    Vec4A v[4];
+    f32 r;
+    s32 n;
+    s32 j;
+
+    n = func_001E9C70() % 2;
+    t = D_0035C368[0];
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    v[1] = D_00355E60;
+    v[2] = D_00355BD0;
+    v[3] = D_00355BE0;
+    D_00248880[0] = 0x3C;
+    D_00248880[1] = 0x14;
+    D_00248880[7] = 0;
+    j = (s32)((3.1415927f - (f32)(func_001E9C70() & 0xFFFF) * 0.000015258789f * 6.2831855f) * 4096.0f / 6.2831855f) & 0xFFF;
+    r = (f32)(func_001E9C70() & 0xFFFF) * 0.000015258789f * 350.0f;
+    v[0].v[0] = *(f32 *)((char *)arg0 + 0) - r * D_001F0380[j];
+    v[0].v[1] = *(f32 *)((char *)arg0 + 4) + 16.0f;
+    v[0].v[2] = *(f32 *)((char *)arg0 + 8) - r * D_001F0380[j + 0x400];
+    v[2].v[0] = 2.0f;
+    v[2].v[1] = 3.0f;
+    D_002488A0[0] = 0.0f;
+    D_002488A0[1] = 0.4f;
+    D_002488A0[2] = 0.0f;
+    func_0017CC28(&D_002488A0[5], 4, 1.0f);
+    func_0017CC28(v[3].v, 4, 1.5f);
+    return func_00158AD8(t.v[n], 0x14, &v[0], &v[1], &v[2], &v[3]);
+}
 
 extern const Vec4A D_00355ED0;
 void func_001A5360(void *arg0, void *arg1);
@@ -18177,7 +18784,39 @@ void func_001A5DE0(void *arg0, f32 fparg0) {
     func_00158AD8(0x98, 0xA, &v[0], &v[1], &v[2], &v[3]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A5F00);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_001A5F00(f32 *arg0) {
+    Vec4A v[4]; /* v[0] filled and never read: the game makes these stores (ruling 3.18) */
+    f32 z;
+    s32 i;
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355BD0;
+    func_001E9B0C(&v[3], 0, 0x10);
+    v[3].v[3] = 128.0f;
+    for (i = 0; i < 4; i++) {
+        D_00248880[0] = 0x3C;
+        D_00248880[1] = 0xF;
+        D_00248880[2] = (s32)arg0[1];
+        D_00248880[7] = 0;
+        D_002488A0[0] = (f32)(func_001E9C70() & 0xFFFF) * 0.000015258789f * 3.0f + 5.0f;
+        D_002488A0[1] = D_002488A0[0] / -30.0f;
+        D_002488A0[2] = (f32)(func_001E9C70() & 0xFFFF) * 0.000015258789f * 3.1415927f * 0.015625f;
+        D_002488A0[4] = 25.0f;
+        func_0017CC28(&D_002488A0[5], 4, 0.5f);
+        func_0017CC28(v[3].v, 4, 1.0f);
+        z = 0.0f;
+        v[1].v[2] = z;
+        v[1].v[1] = 3.1415927f - (f32)i * 6.2831855f * 0.25f;
+        v[1].v[0] = z;
+        v[2].v[0] = 1.5f;
+        v[2].v[1] = 4.5f;
+        func_00158AD8(0xC, 0x2C, arg0, &v[1], &v[2], &v[3]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A6140);
 
@@ -18672,7 +19311,37 @@ void func_001A8C70(char *arg0, char *arg1, f32 *arg2, f32 s) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A8DC8);
+extern void func_0017CC98(char *, void *, void *, f32);
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_001A8DC8(char *arg0) {
+    Vec4A v[4];
+    f32 h;
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00355BD0;
+    v[3] = D_00355BE0;
+    if (func_0017D670((f32 *)(arg0 + 0x50), &h) != 0) {
+        D_00248880[0] = 1;
+        D_00248880[1] = 0;
+        D_00248880[7] = 0;
+        D_002488A0[1] = 0.0f;
+        D_002488A0[2] = 0.0f;
+        D_002488A0[3] = 0.0f;
+        func_001C9B18((s32)&v[0], arg0 + 0x50);
+        v[0].v[1] = h - 5.0f;
+        v[1].v[0] = 1.5707964f;
+        v[1].v[1] = v[1].v[2] = 0.0f;
+        v[1].v[3] = 1.0f;
+        v[2].v[0] = v[2].v[1] = v[2].v[2] = 3.0f;
+        func_0017CC28(v[3].v, 5, (f32)(func_001E9C70() & 0xFFFF) * 0.000015258789f);
+        func_0017CC98(arg0, &v[2], &v[3], h);
+        func_00158AD8(0x22, 0xA, &v[0], &v[1], &v[2], &v[3]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A8F58);
 
@@ -19062,7 +19731,37 @@ INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001ACA68);
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AD0E8);
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001AD750);
+extern const Vec4A D_00356020;
+extern const Vec4A D_00356030;
+
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_001AD750(char *arg0) {
+    Vec4A v[4];
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00356020;
+    v[3] = D_00356030;
+    D_00248880[0] = 8;
+    D_00248880[1] = 4;
+    D_00248880[7] = 0;
+    D_002488A0[4] = 0.0f;
+    func_0017CC28(&D_002488A0[5], 3, 0.75f);
+    func_0017CC28(v[3].v, 3, 0.25f);
+    v[1].v[0] = v[1].v[1] = v[1].v[2] = 0.0f;
+    v[1].v[3] = 1.0f;
+    v[2].v[0] = 0.0f;
+    v[2].v[1] = 2.5f;
+    func_00158AD8(0x17, 0x10, arg0 + 0x50, &v[1], &v[2], &v[3]);
+    v[2].v[0] = 0.0f;
+    v[2].v[1] = 4.0f;
+    func_00158AD8(0x22, 0x10, arg0 + 0x50, &v[1], &v[2], &v[3]);
+    v[2].v[0] = 0.0f;
+    v[2].v[1] = 3.5f;
+    func_00158AD8(0x17, 0x10, arg0 + 0x50, &v[1], &v[2], &v[3]);
+}
 
 /* ER-098: by hand from the m2c draft (tools/m2c_bulk.py, recipes 2.20); names, types and offsets are Unconfirmed readings. */
 void func_001AD8F0(char *arg0) {
@@ -19100,8 +19799,6 @@ void func_001AD980(char *arg0) {
     }
 }
 
-extern const Vec4A D_00356020;
-extern const Vec4A D_00356030;
 extern s32 func_001B8F58(char *);
 extern u64 func_001B8FC8(char *);
 
@@ -20505,7 +21202,46 @@ void func_001B8020(void *arg0) {
     *(s32 *)((char *)arg0 + 4) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B8030);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_001B8030(char *arg0) {
+    Vec4A v[4];
+
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    func_001E9B0C(&v[2], 0, 0x10);
+    v[2].v[3] = 1.0f;
+    v[3] = D_003561A0;
+    D_00248880[0] = 0xC;
+    D_00248880[1] = 3;
+    D_00248880[7] = 0;
+    D_002488A0[1] = D_002488A0[2] = D_002488A0[3] = 0.0f;
+    D_002488A0[5] = D_002488A0[6] = D_002488A0[7] = 192.0f;
+    v[1].v[0] = 0.0f;
+    v[1].v[1] = 0.0f;
+    v[1].v[2] = 0.0f;
+    v[3].v[0] = v[3].v[1] = v[3].v[2] = 128.0f;
+    v[2].v[0] = 0.0f;
+    v[2].v[1] = 2.5f;
+    func_00158AD8(0x29, 0x12, arg0 + 0x50, &v[1], &v[2], &v[3]);
+    v[2].v[0] = 0.0f;
+    v[2].v[1] = 5.0f;
+    func_00158AD8(0x29, 0x12, arg0 + 0x50, &v[1], &v[2], &v[3]);
+    D_00248880[0] = 6;
+    D_00248880[1] = 1;
+    D_00248880[7] = 0;
+    D_002488A0[1] = D_002488A0[2] = D_002488A0[3] = 0.0f;
+    D_002488A0[5] = D_002488A0[6] = D_002488A0[7] = 192.0f;
+    v[1].v[0] = 1.5707964f;
+    v[1].v[1] = 0.0f;
+    v[1].v[2] = 0.0f;
+    v[3].v[0] = v[3].v[1] = v[3].v[2] = 128.0f;
+    v[2].v[0] = 0.0f;
+    v[2].v[1] = 2.0f;
+    func_00158AD8(0x9E, 0x12, arg0 + 0x50, &v[1], &v[2], &v[3]);
+    func_0017D900(arg0, 0);
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_001B8258(void *arg0) {
@@ -20956,7 +21692,32 @@ void func_001B9A38(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B9AF8);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+void func_001B9AF8(char *arg0) {
+    Vec4A v[4];
+    char *p;
+
+    p = *(char **)(arg0 + 0x18);
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00356020;
+    v[3] = D_003560D0;
+    D_00248880[0] = 0x3C;
+    D_00248880[1] = 0x14;
+    D_002488A0[0] = 0.0f;
+    D_00248880[2] = 0;
+    D_00248880[4] = 0;
+    D_00248880[7] = 0;
+    D_002488A0[4] = 0.05f;
+    D_002488A0[5] = D_002488A0[6] = D_002488A0[7] = 4.0f;
+    v[2].v[0] = v[2].v[1] = v[2].v[2] = 1.0f;
+    v[3].v[0] = v[3].v[1] = v[3].v[2] = 96.0f;
+    v[1].v[0] = v[1].v[2] = D_002488A0[0];
+    v[1].v[1] = -1.5707964f;
+    func_00158AD8(0x21, 0x20, p + 0x10, &v[1], &v[2], &v[3]);
+}
 
 /* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
 void func_001B9C28(s8 *arg0) {
@@ -21672,7 +22433,55 @@ void func_001BB750(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BBC00);
+/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
+s32 func_001BBC00(s16 *arg0, s16 *arg1) {
+    s32 buf[16];
+    s32 i;
+    s32 a;
+    s32 b;
+    s32 k;
+    s32 neg;
+
+    func_001BBD40();
+    for (i = 0; i < 8; i++) {
+        a = arg1[i];
+        neg = 0;
+        k = 0x1000;
+        if (a == 0) {
+            buf[i] = 0;
+        } else {
+            b = arg0[i];
+            if (a < 0) {
+                neg = 1;
+                a = abs(a);
+            }
+            if (b < 0) {
+                k = b * 8 + 0x1000;
+                b = abs(b);
+            }
+            b = b * k * 9 / 500 + k;
+            buf[i] = a * b;
+            if (neg) {
+                buf[i] = -buf[i] / 4;
+            }
+        }
+    }
+    b = 0;
+    for (i = 0; i < 7; i++) {
+        a = buf[i];
+        if (a < 0) {
+            a /= 2;
+        }
+        if (a > 0 && buf[i] != 0) {
+            b += a;
+        }
+    }
+    b /= 4096;
+    if (b < 0) {
+        b = 0;
+    }
+    return b;
+}
 
 /* ER-080: by hand from ER-060's m2c draft (recipes 2.10 / 2.20); names, types and offsets are Unconfirmed readings. */
 void func_001BBD40(void) {
