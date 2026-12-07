@@ -799,4 +799,33 @@ s32 func_0013D838(void *arg0, void *arg1) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013C510", func_0013D9D0);
+extern char *D_0035B8A4;
+extern f32 D_0035BB04;
+extern f32 func_001E3DE0(f32);
+extern f32 func_001E3EC8(f32);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_0013D9D0(void *arg0, void *arg1) {
+    f32 a;
+    f32 b;
+
+    *(f32 *)((char *)arg0 + 0x44) -= (f32)(s32)(*(f32 *)((char *)arg0 + 0x44) / *(f32 *)((char *)arg0 + 0x4C)) * *(f32 *)((char *)arg0 + 0x4C);
+    a = *(f32 *)((char *)arg0 + 0x44) / *(f32 *)((char *)arg0 + 0x4C) * 6.2831855f + -3.1415927f;
+    b = 1.5707964f - a;
+    *(f32 *)((char *)arg1 + 0x90) = *(f32 *)((char *)arg0 + 0x80) - *(f32 *)((char *)arg0 + 0x48) * func_001E3DE0(b);
+    *(f32 *)((char *)arg1 + 0x98) = *(f32 *)((char *)arg0 + 0x88) - *(f32 *)((char *)arg0 + 0x48) * func_001E3EC8(b);
+    *(f32 *)((char *)arg1 + 0xA4) = a + 1.7453293f;
+    while (3.1415927f < *(f32 *)((char *)arg1 + 0xA4)) {
+        *(f32 *)((char *)arg1 + 0xA4) -= 6.2831855f;
+    }
+    while (*(f32 *)((char *)arg1 + 0xA4) < -3.1415927f) {
+        *(f32 *)((char *)arg1 + 0xA4) += 6.2831855f;
+    }
+    *(f32 *)(D_0035B8A4 + 0x45A4) = a + D_0035BB04 * 3.1415927f / 180.0f;
+    while (3.1415927f < *(f32 *)(D_0035B8A4 + 0x45A4)) {
+        *(f32 *)(D_0035B8A4 + 0x45A4) -= 6.2831855f;
+    }
+    while (*(f32 *)(D_0035B8A4 + 0x45A4) < -3.1415927f) {
+        *(f32 *)(D_0035B8A4 + 0x45A4) += 6.2831855f;
+    }
+}
