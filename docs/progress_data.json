@@ -1244,11 +1244,11 @@
     {
       "code": "ER-105",
       "title": "Recomp: no sound (SPU2 options)",
-      "status": "Queued",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high",
-      "waits_on": "low priority",
-      "notes": ""
+      "waits_on": "",
+      "notes": "Done Mon 7 Dec 2026 (design, Recomp 1da40da, docs/sound_design.md); build cards ER-384 to ER-389; next for sound: ER-384."
     },
     {
       "code": "ER-106",
@@ -3134,11 +3134,11 @@
     {
       "code": "ER-316",
       "title": "Hardware GS-thread host cost (ER-280 f3)",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "the recomp build slot",
-      "notes": "GS thread 56-92% busy live in Hardware; measure per scene, then cut. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "Done Mon 7 Dec 2026 (Recomp patch 42 er316_gs_host.patch, spike 54): the Hardware GS thread about 18 -> about 6 ms per frame, byte-identical commands to the GPU; beach sea view 44 -> 60 FPS, the insect cave 40 -> 53-60. Full matrix 860 of 860 equal, live check 13,460 frames 0 mismatches. Next limit: the game thread (ER-377, ER-254)."
     },
     {
       "code": "ER-317",
@@ -3683,10 +3683,10 @@
     {
       "code": "ER-377",
       "title": "Bulk XGKICK cycles + bulk run end (ER-365 card 1)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, medium",
-      "waits_on": "build slot (after ER-364)",
+      "waits_on": "",
       "notes": "Filed by DISP-10, Sun 6 Dec 2026."
     },
     {
@@ -3733,6 +3733,69 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "Filed by DISP-10, Sun 6 Dec 2026."
+    },
+    {
+      "code": "ER-383",
+      "title": "Hand drafts: text_001000C0 + small files (ER-350's method)",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-384",
+      "title": "Sound S1: Movie sound + the IOP memory fix (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "build slot; after the speed cards",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-385",
+      "title": "Sound S2: Voice lines (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "after ER-384",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-386",
+      "title": "Sound S3: The sound driver runs, still silent (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "after ER-384; can swap with ER-385",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-387",
+      "title": "Sound S4: Music and effects (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high (xhigh if a voice fault resists)",
+      "waits_on": "after ER-386; Q2, Q3",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-388",
+      "title": "Sound S5: Reverb and the rest (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "after ER-387",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-389",
+      "title": "Sound S6: Sound check and finish (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, medium",
+      "waits_on": "after ER-388",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
     }
   ]
 }
