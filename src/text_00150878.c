@@ -40789,17 +40789,6 @@ extern s32 func_00101238(s32 *dst, s32 *src, u32 n);
 extern s32 func_001C3060(s32 arg0);
 extern s32 func_001C30C0(s32 arg0, s32 arg1);
 extern s32 func_001C30F0(void);
-typedef struct { char x0[0x2D]; u8 x2D; char pad2E[0x40 - 0x2E]; } T1C2448a;
-typedef struct { char x0[0x1F]; s8 x1F; char pad20[7]; s8 x27; s8 x28; s8 x29; char pad2A[0x3F - 0x2A]; s8 x3F; char pad40[4]; } T1C2448b;
-typedef struct {
-    s32 x0, x4, x8, xC, x10, x14, x18, x1C, x20, x24, x28, x2C, x30, x34, x38, x3C;
-    T1C2448a x40[8];
-    T1C2448b x240[8];
-    s32 x460[8];
-    s32 x480[8];
-    s32 x4A0, x4A4, x4A8, x4AC, x4B0;
-} T1C2448;
-#define G1C2448 ((T1C2448 *)D_001FEC00)
 
 INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001C2448);
 
