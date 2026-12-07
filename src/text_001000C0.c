@@ -10777,7 +10777,128 @@ void func_00123D70(void *arg0, void *arg1, f32 fparg0, f32 fparg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00123DF8);
+extern const f32 D_0035B970[]; /* -0.0f: probably the compiler's own literal; the shared .sdata is still asm */
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00123DF8(void *arg0, void *arg1, void *arg2, float fparg0, float fparg1, float fparg2) {
+    f32 p0[4];
+    f32 p1[4];
+    f32 d[4];
+    f32 e[4];
+    f32 n[4];
+    f32 q[4];
+    f32 r2;
+    f32 t;
+    f32 u;
+    f32 l;
+    f32 k;
+    f32 s;
+    f32 w;
+    f32 dx;
+    f32 dz;
+    f32 *c = arg0;
+    f32 *o = arg1;
+    f32 *v = arg2;
+
+    r2 = fparg0 * fparg0;
+    *(s32 *)0x70000010 = 0;
+    func_001C9B18(p0, o);
+    p1[0] = o[0] + v[0] * fparg2;
+    p1[1] = o[1] + v[1] * fparg2;
+    p1[2] = o[2] + v[2] * fparg2;
+    if (c[1] < p1[1] && c[1] < p0[1]) {
+        return;
+    }
+    if (p1[1] < c[1] - fparg1 && p0[1] < c[1] - fparg1) {
+        return;
+    }
+    func_001CA018(d, p1, p0);
+    n[0] = d[0];
+    n[1] = 0.0f;
+    n[2] = d[2];
+    if (r2 + fparg2 * fparg2 < d[0] * d[0] + d[2] * d[2]) {
+        return;
+    }
+    func_001D73D0(n, n);
+    t = n[0] * d[0] + n[1] * d[1] + n[2] * d[2];
+    if (-0.000001f < t && t < 0.000001f) {
+        q[0] = p0[0];
+        q[1] = c[1];
+        q[2] = p0[2];
+        func_001CA018(d, c, q);
+        l = d[0] * d[0] + d[2] * d[2];
+        if (l <= r2) {
+            *(s32 *)0x70000010 = 1;
+            *(f32 *)0x70000000 = q[0];
+            *(f32 *)0x70000004 = q[1];
+            *(f32 *)0x70000008 = q[2];
+        }
+        return;
+    }
+    u = n[0] * c[0] + n[1] * c[1] + n[2] * c[2];
+    w = -n[0] * p0[0] - n[1] * p0[1] - n[2] * p0[2];
+    t = 1.0f / t;
+    u += w;
+    u *= t;
+    q[0] = p0[0] + d[0] * u;
+    q[1] = p0[1] + d[1] * u;
+    q[2] = p0[2] + d[2] * u;
+    if (u < D_0035B970[0]) {
+        func_001CA018(e, c, p0);
+        l = e[0] * e[0] + e[2] * e[2];
+        if (l <= r2) {
+            s = q[0] - c[0];
+            k = q[2] - c[2];
+            k = s * s + k * k;
+            s = sqrtf(r2 - k);
+            s -= sqrtf(l - k);
+            k = sqrtf(d[0] * d[0] + d[2] * d[2]);
+            *(s32 *)0x70000010 = 1;
+            *(f32 *)0x70000014 = fparg2 * (k - s) / k;
+            *(f32 *)0x70000000 = q[0];
+            *(f32 *)0x70000004 = q[1];
+            *(f32 *)0x70000008 = q[2];
+        }
+    } else if (1.0f < u) {
+        func_001CA018(e, c, p1);
+        l = e[0] * e[0] + e[2] * e[2];
+        if (l <= r2) {
+            s = q[0] - c[0];
+            k = q[2] - c[2];
+            k = s * s + k * k;
+            s = sqrtf(r2 - k);
+            s -= sqrtf(l - k);
+            k = sqrtf(d[0] * d[0] + d[2] * d[2]);
+            *(s32 *)0x70000010 = 1;
+            *(f32 *)0x70000014 = fparg2 * (k - s) / k;
+            *(f32 *)0x70000000 = q[0];
+            *(f32 *)0x70000004 = q[1];
+            *(f32 *)0x70000008 = q[2];
+        }
+    } else {
+        func_001CA018(e, c, q);
+        l = e[0] * e[0] + e[2] * e[2];
+        if (l <= r2 && q[1] <= c[1] && c[1] - fparg1 <= q[1]) {
+            dx = c[0] - p0[0];
+            dz = c[2] - p0[2];
+            dx = dx * dx + dz * dz;
+            if (dx < r2) {
+                *(f32 *)0x70000014 = 0.0f;
+                *(f32 *)0x70000000 = p0[0];
+                *(f32 *)0x70000004 = p0[1];
+                *(f32 *)0x70000008 = p0[2];
+            } else {
+                k = sqrtf(r2 - l);
+                func_001CA018(e, q, p0);
+                *(f32 *)0x70000014 = sqrtf(e[0] * e[0] + e[2] * e[2]) - k;
+                *(f32 *)0x70000000 = q[0];
+                *(f32 *)0x70000004 = q[1];
+                *(f32 *)0x70000008 = q[2];
+            }
+            *(s32 *)0x70000010 = 1;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00124370);
 
