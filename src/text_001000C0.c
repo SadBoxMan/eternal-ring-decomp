@@ -2894,7 +2894,92 @@ void func_00108A18(void *arg0, void *arg1, void *arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00108B40);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00108E00);
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00108E00(void *arg0, void *arg1, u64 arg2, void *arg3, s32 arg4) {
+    s32 *a = arg0;
+    s32 *b = arg1;
+    f32 *c = arg3;
+    char *s = (char *)0x70000000;
+    T108518 *h1;
+    T108518 *h2;
+    T108518 *h3;
+    s64 *g1;
+    s64 *g2;
+    s32 *pk;
+    char *t = (char *)0x70000000;
+    s32 i;
+    s32 n;
+    s32 e;
+
+    ((T108518S *)(s + 0xE4))->i = (s32)D_0035B920[D_0035B898];
+    *(s32 *)(s + 0xA0) = 0x8004;
+    *(s32 *)(s + 0xA4) = 0x10004000;
+    *(s32 *)(s + 0xA8) = 0xE;
+    *(s32 *)(s + 0xAC) = 0;
+    *(s32 *)(s + 0xB0) = 0x8002;
+    *(s32 *)(s + 0xB4) = 0x10004000;
+    *(s32 *)(s + 0xB8) = 0xE;
+    *(s32 *)(s + 0xBC) = 0;
+    h1 = (T108518 *)((T108518S *)0x700000E4)->i;
+    *h1 = *(T108518 *)0x700000A0;
+    h1++;
+    ((T108518S *)0x700000E4)->i = (s32)h1;
+    g1 = (s64 *)((T108518S *)(s + 0xE4))->i;
+    g1[0] = 0;
+    g1[1] = 0;
+    g1[4] = arg2;
+    g1[5] = 6;
+    g1[2] = 0x60;
+    g1[3] = 0x14;
+    g1[6] = 0;
+    g1[7] = 8;
+    g1 += 8;
+    ((T108518S *)(s + 0xE4))->i = (s32)g1;
+    h2 = (T108518 *)((T108518S *)0x700000E4)->i;
+    *h2 = *(T108518 *)0x700000B0;
+    h2++;
+    ((T108518S *)0x700000E4)->i = (s32)h2;
+    g2 = (s64 *)((T108518S *)(s + 0xE4))->i;
+    g2[0] = 4;
+    g2[1] = 0x1C;
+    g2[2] = arg2;
+    g2[3] = 0x16;
+    *(s32 *)(s + 0x90) = 0x8003;
+    g2 += 4;
+    ((T108518S *)(s + 0xE4))->i = (s32)g2;
+    *(s32 *)(s + 0x94) = arg4;
+    *(s32 *)(s + 0x98) = 0x412;
+    *(s32 *)(s + 0x9C) = 0;
+    h3 = (T108518 *)((T108518S *)0x700000E4)->i;
+    *h3 = *(T108518 *)0x70000090;
+    h3++;
+    ((T108518S *)0x700000E4)->i = (s32)h3;
+    for (i = 0; i < 3; i++) {
+        pk = (s32 *)((T108518S *)(t + 0xE4))->i;
+        *(f32 *)&pk[0] = c[0];
+        *(f32 *)&pk[1] = c[1];
+        *(f32 *)&pk[2] = 1.0f;
+        *(f32 *)&pk[3] = 0.0f;
+        pk[8] = b[0];
+        pk[9] = b[1];
+        pk[10] = b[2];
+        pk[11] = b[3];
+        pk[4] = a[0];
+        pk[5] = a[1];
+        pk[6] = a[2];
+        pk[7] = a[3];
+        e = (s32)(pk + 12);
+        *(char **)(t + 0xE4) = (char *)e;
+        a += 4;
+        b += 4;
+        c += 4;
+    }
+    n = (e - (s32)D_0035B920[D_0035B898]) >> 4;
+    if (n != 0) {
+        func_00104478((s32)D_0035B920[D_0035B898], n);
+        D_0035B898 = D_0035B898 == 0;
+    }
+}
 
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } T109090; /* Unofficial: a 16-byte packet header */
 /* ER-339: by hand, as func_001091B8: a packet header built at scratchpad 0x70000090 and copied to the packet
@@ -4693,11 +4778,96 @@ s32 func_0010FEB0(char *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010FF30);
-
 extern float D_001FF240[];
 extern float D_0035B838;
 extern float D_0035B83C;
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+s32 func_0010FF30(void *arg0) {
+    char *p = arg0;
+    s32 v[4];
+    f32 dx;
+    f32 dz;
+    f32 t;
+
+    dx = D_001FF340[0] - *(f32 *)(p + 0x90);
+    if (!(dx > 0.0f)) {
+        dx = -dx;
+    }
+    if (dx > D_0035B838) {
+        *(u16 *)(p + 2) |= 2;
+        return 1;
+    }
+    dz = D_001FF340[2] - *(f32 *)(p + 0x98);
+    if (!(dz > 0.0f)) {
+        dz = -dz;
+    }
+    if (dz > D_0035B838) {
+        *(u16 *)(p + 2) |= 2;
+        return 1;
+    }
+    *(u16 *)(p + 2) &= ~2;
+    func_001C9EE8((float *)0x70000000, D_001FF240, p + 0x50);
+    if (*(f32 *)0x70000038 > 17010000.0f) {
+        return 1;
+    }
+    if (*(f32 *)0x70000038 > 16777400.0f) {
+        if (*(f32 *)0x70000030 < -1024000.0f || *(f32 *)0x70000030 > 1024000.0f) {
+            return 1;
+        }
+    }
+    dx = dx * dx + dz * dz;
+    if (dx > 1440000.0f) {
+        func_00111620((s32)(p + 0x90), (s32)v);
+        if (dx < 360000.0f) {
+            if (v[1] > 0x18000) {
+                return 1;
+            }
+            if (v[1] < -0x8000) {
+                return 1;
+            }
+            if (v[0] > 0x18000) {
+                return 1;
+            }
+            if (v[0] < -0x8000) {
+                return 1;
+            }
+        } else if (dx > 3240000.0f) {
+            if (v[1] > 0xC000) {
+                return 1;
+            }
+            if (v[1] < 0) {
+                return 1;
+            }
+            if (v[0] > 0xC000) {
+                return 1;
+            }
+            if (v[0] < 0x4000) {
+                return 1;
+            }
+        } else {
+            if (v[1] > 0x10000) {
+                return 1;
+            }
+            if (v[1] < 0) {
+                return 1;
+            }
+            if (v[0] > 0x10000) {
+                return 1;
+            }
+            if (v[0] < 0) {
+                return 1;
+            }
+        }
+    }
+    t = D_001FF340[1] - *(f32 *)(p + 0x94);
+    dx += t * t;
+    if (dx >= D_0035B83C) {
+        return 1;
+    }
+    return 0;
+}
+
 
 /* ER-189: by hand, the early exits first (recipes 2.43); one result variable, the first two range blocks jump to the
    tail (the game's beqz there; || folds the pair into one unsigned range test). 0x70000000 is the EE scratchpad.
@@ -7618,8 +7788,6 @@ void func_00117F88(void) {
     ((T890 *)D_001FF890)->x297 = 0;
 }
 
-extern s32 func_00108E00(void *, void *, u64, void *, s32); /* ER-353 ruling (LuciDin, Sat 5 Dec 2026): still asm; its code
-   leaves the D_0035B898 toggle in $v0, read as an int return */
 extern void func_0010EC20(void);
 extern void func_0010E690(void);
 extern void func_0010E550(s32, s32);
@@ -7980,7 +8148,7 @@ void func_00117FC0(s32 arg0) {
                 col[1][0] = col[1][1] = col[1][2] = c;
                 col[2][0] = col[2][1] = col[2][2] = t;
                 col[0][3] = col[1][3] = col[2][3] = 0x80;
-                func_00108E00(col, pos, tag, uv, 0x3025C000);
+                ((s32 (*)(void *, void *, u64, void *, s32))func_00108E00)(col, pos, tag, uv, 0x3025C000); /* ruling 3.22 */
             }
         }
         func_001CEC80(0, 0);
@@ -8046,7 +8214,7 @@ void func_00117FC0(s32 arg0) {
                 col[1][0] = col[1][1] = col[1][2] = c;
                 col[2][0] = col[2][1] = col[2][2] = t;
                 col[0][3] = col[1][3] = col[2][3] = 0x80;
-                func_00108E00(col, pos, tag, uv, 0x3025C000);
+                ((s32 (*)(void *, void *, u64, void *, s32))func_00108E00)(col, pos, tag, uv, 0x3025C000); /* ruling 3.22 */
             }
         }
         func_001CEC80(0, 0);
@@ -11405,7 +11573,45 @@ void func_00127658(void) {
     func_00115E48(0x3240, 0x80, 0x80, 0x13, 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001276B0);
+extern const Vec4 D_003543D0;
+extern const Vec4 D_003543E0;
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_001276B0(void) {
+    Vec4 a = D_003543D0;
+    Vec4 b;
+    Vec4 c;
+    Vec4 d;
+    Vec4 pad; /* ruling 3.13: unused, only sizes the frame */
+
+    func_001E9B0C(&b, 0, 0x10);
+    b.v[3] = 1.0f;
+    c = D_00354390;
+    d = D_003543E0;
+    a.v[0] = -1850.0f;
+    a.v[1] = -1555.0f;
+    a.v[2] = 2600.0f;
+    b.v[0] = 0.0f;
+    b.v[1] = -1.5f;
+    b.v[2] = 0.0f;
+    ((f32 *)D_002488A0)[0] = 256.0f;
+    D_00248880[0] = 3;
+    D_00248880[2] = -750;
+    D_00248880[1] = 1;
+    func_0017D968(0x25, (s32)&a, (s32)&b, 0, 0);
+    a.v[0] = 400.0f;
+    a.v[1] = -750.0f;
+    a.v[2] = 400.0f;
+    b.v[0] = 0.0f;
+    b.v[1] = 0.1f;
+    b.v[2] = 0.0f;
+    D_00248880[0] = 1;
+    D_00248880[1] = 1;
+    D_00248880[2] = 0x32;
+    ((f32 *)D_002488A0)[0] = 768.0f;
+    func_0017D968(0x25, (s32)&a, (s32)&b, 0, 0);
+    func_00115E48(0x3240, 0x80, 0x80, 0x13, 1);
+}
 
 typedef struct { s32 a, b, c, d; } T127840;
 /* ER-339 / ER-351: by hand. The base is kept in a copy and p stepped to the 16-byte records at +0x10, which gives
@@ -11815,7 +12021,75 @@ void func_00129900(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00129C70);
+extern s32 D_002103E0[];
+extern void func_0016E368(void);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_00129C70(void) {
+    f32 a[16];
+    f32 b[16];
+    char *p;
+    s32 i;
+
+    if (D_01ADE260[0] == 1) {
+        D_01ADE260[1]++;
+        if (D_01ADE260[1] >= 0x3F8 && D_01ADE260[1] < 0x418) {
+            char *g;
+
+            if (D_01ADE260[1] == 0x3F8) {
+                char *q;
+
+                q = D_001FF890;
+                q[0x215] = 4;
+                *(u16 *)(q + 0x216) = 0;
+            }
+            g = D_001FF890;
+            *(u16 *)(g + 0x216) += 8;
+        } else if (D_01ADE260[1] >= 0x422 && D_01ADE260[1] < 0x522) {
+            if (D_01ADE260[1] == 0x422) {
+                char *q;
+
+                q = D_001FF890;
+                q[0x218] = 1;
+                q[0x215] = 5;
+                *(u16 *)(q + 0x216) = 0;
+                func_0016E368();
+            }
+        }
+        if (D_01ADE260[1] == 0x522) {
+            char *q;
+
+            q = D_001FF890;
+            q[0x215] = 0;
+            *(u16 *)(q + 0x216) = 0;
+        }
+        if (D_01ADE260[1] >= 0x522 && D_01ADE260[1] < 0x542) {
+            *(f32 *)(D_0035B8F0 + 0xC8) += 8.8f;
+            *(f32 *)(D_0035B8F0 + 0xCC) -= 2400.0f;
+        }
+        if (D_01ADE260[1] == 0x542) {
+            func_001C9B18(D_0035B8F0 + 0xC0, D_001FF310);
+        }
+    }
+    if (D_002103E0[0] == 1) {
+        p = D_0035B8A8 + 0xD80;
+        *(f32 *)(p + 0xB8) = 0.3f;
+        *(f32 *)(p + 0xB4) = 0.3f;
+        *(f32 *)(p + 0xB0) = 0.3f;
+        func_0010D8F8(p, (f32 *)(p + 0x90), (f32 *)(p + 0xA0), (f32 *)(p + 0xB0));
+        for (i = 0; i < *(u16 *)(p + 4); i++) {
+            func_0010CAF0(p, *(char **)(p + 0xE0) + i * 0xA0, (float *)(*(char **)(p + 0xE0) + i * 0xA0));
+            func_001C9EE8((float *)(*(char **)(p + 0xE0) + i * 0xA0), (float *)(p + 0x50), *(char **)(p + 0xE0) + i * 0xA0);
+        }
+        func_0010CD98(p, (s32)a, (s32)b);
+        func_001CEC80(0, 0);
+        func_0010C790(p);
+        func_00110748(0, 1, 0, 1, 0x40, 1);
+        func_001107F8(1, 2, 0, 1, 0, 0, 1, 3, 1);
+        func_00107BF8(*(s32 *)(p + 0xEC), (s32)D_001FF200, (s32)a, (s32)b);
+        func_001CEC80(0, 0);
+    }
+}
 
 
 /* ER-081: by hand from the m2c draft; names, types and offsets are Unconfirmed readings. */
