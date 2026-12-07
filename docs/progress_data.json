@@ -1478,11 +1478,11 @@
     {
       "code": "ER-131",
       "title": "func_00120EF0 round 3",
-      "status": "Queued",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, xhigh",
       "waits_on": "",
-      "notes": "Retry with pointer-local scratchpad accesses (recipes 2.77, ER-308)."
+      "notes": "func_00120EF0 placed by ER-393, Mon 7 Dec 2026 (1,348 bytes)."
     },
     {
       "code": "ER-132",
