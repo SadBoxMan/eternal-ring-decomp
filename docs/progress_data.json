@@ -1244,11 +1244,11 @@
     {
       "code": "ER-105",
       "title": "Recomp: no sound (SPU2 options)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": ""
+      "notes": "Done Mon 7 Dec 2026 (design, Recomp 1da40da, docs/sound_design.md); build cards ER-384 to ER-389; next for sound: ER-384."
     },
     {
       "code": "ER-106",
@@ -3741,6 +3741,60 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-384",
+      "title": "Sound S1: Movie sound + the IOP memory fix (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "build slot; after the speed cards",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-385",
+      "title": "Sound S2: Voice lines (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "after ER-384",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-386",
+      "title": "Sound S3: The sound driver runs, still silent (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "after ER-384; can swap with ER-385",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-387",
+      "title": "Sound S4: Music and effects (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high (xhigh if a voice fault resists)",
+      "waits_on": "after ER-386; Q2, Q3",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-388",
+      "title": "Sound S5: Reverb and the rest (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, high",
+      "waits_on": "after ER-387",
+      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+    },
+    {
+      "code": "ER-389",
+      "title": "Sound S6: Sound check and finish (ER-105)",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, medium",
+      "waits_on": "after ER-388",
       "notes": "Filed by DISP-10, Mon 7 Dec 2026."
     }
   ]
