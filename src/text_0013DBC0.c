@@ -2377,11 +2377,11 @@ void func_001426D0(void *arg0, s32 arg1) {
     func_0014FE10(arg0, arg1);
 }
 
-extern void func_0012B238(void);
+extern void func_0012B238(void *, void *);
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00142718(void *arg0, void *arg1) {
-    func_0012B238();
+    func_0012B238(arg0, arg1);
     if (func_00131088(arg0) != *(s32 *)((char *)arg0 + 0xCC)) {
         func_00142860(arg0, arg1);
     }
@@ -2705,7 +2705,29 @@ void func_00142F88(s8 *arg0, s8 *arg1) {
     func_00131140(arg0, func_00142A68, func_00142A68, 0, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_001430E0);
+extern f32 D_0035BC28;
+extern void func_001308B8(char *, float, float);
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+void func_001430E0(s8 **arg0, s32 arg1) {
+    char *p;
+    f32 k;
+
+    if (func_00131088(arg0) != (s32)func_00142A68 && func_00131088(arg0) != (s32)func_00142F88) {
+        k = D_0035BC28;
+        *(f32 *)((char *)arg0 + 0x48) *= k;
+        *(f32 *)((char *)arg0 + 0x4C) *= k;
+    }
+    func_001308B8((char *)arg0, *(f32 *)((char *)arg0 + 0x48), *(f32 *)((char *)arg0 + 0x4C));
+    p = *(char **)arg0;
+    *(f32 *)(p + 0x90) += *(f32 *)((char *)arg0 + 0x90);
+    *(f32 *)(p + 0x98) += *(f32 *)((char *)arg0 + 0x98);
+    *(s32 *)((char *)arg0 + 0x2C) -= 1;
+    if (*(s32 *)((char *)arg0 + 0x2C) < 0) {
+        *(s32 *)((char *)arg0 + 0x2C) = 0;
+    }
+    func_0012B238(arg0, (void *)arg1);
+}
 
 s32 func_00131000(char *, void *);
 s32 func_0014FF38(void *, s32);
@@ -3096,7 +3118,7 @@ extern void func_001440A0(s32 arg0, void *arg1);
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00143EB8(void *arg0, void *arg1) {
-    func_0012B238();
+    func_0012B238(arg0, arg1);
     if (func_00131088(arg0) != *(s32 *)((char *)arg0 + 0xCC)) {
         func_001440A0((s32) arg0, arg1);
     }
@@ -3415,7 +3437,7 @@ extern void func_00144DE0(void *, s32);
 
 /* ER-072: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00144930(void *arg0, void *arg1) {
-    func_0012B238();
+    func_0012B238(arg0, arg1);
     *(f32 *)((char *)arg1 + 0xA0) = (f32) *(f32 *)((char *)arg0 + 0x40);
     *(f32 *)((char *)(*(void **)((char *)arg1 + 0xE0)) + 0xF8) = (f32) *(f32 *)((char *)arg0 + 0x44);
     if ((*(u8 *)((char *)arg0 + 7) != 0) && (func_00131088(arg0) != *(s32 *)((char *)arg0 + 0xCC))) {

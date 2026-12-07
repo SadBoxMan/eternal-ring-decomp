@@ -1710,10 +1710,21 @@ s32 func_00103B50(void *arg0, void *arg1) {
     return (s32)arg0 + *(s32 *)((char *)arg0 + 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00103BA0);
+extern s32 func_00103C20(void *, void *, s32);
 
 /* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
-s32 func_00103C20(void *arg0, void *arg1) {
+s32 func_00103BA0(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
+    if (func_00100EC0(arg0, arg1) != 0) {
+        func_001E9C10(D_0035B918, arg0);
+        func_001E9C10(D_003540E0);
+        return arg1;
+    }
+    return func_00103C20((void *)arg1, arg2, arg3);
+}
+
+/* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
+/* arg2 unread: func_00103BA0 passes it (2.105: the definition takes what its caller passes). */
+s32 func_00103C20(void *arg0, void *arg1, s32 arg2) {
     char *p;
     char *q;
 
@@ -13495,7 +13506,9 @@ void func_0012B218(void *arg0, s32 arg1) {
 
 
 /* ER-081: by hand; $a0 passes through to func_0012B218 (recipes 2.10). Names and types are Unconfirmed readings. */
-void func_0012B238(void *arg0) {
+/* ER-383: arg1 unread: the +0xC0 callbacks are called with two arguments (as this is, ER-350 2.105: the definition
+   takes what its callers pass). */
+void func_0012B238(void *arg0, void *arg1) {
     func_0012B218(arg0, 0xFF);
 }
 
@@ -17183,14 +17196,14 @@ s32 func_00132CA0(void *arg0) {
 }
 
 void func_001336E0(s8 *arg0);
-void func_001336D8(void *arg0);
+void func_001336D8(void *arg0, void *arg1);
 void func_00132CF8(s8 *arg0);
 
 /* ER-112: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00132CC0(s8 *arg0) {
     *(void (**)(s8 *))((char *)arg0 + 0xC4) = func_001336E0;
     *(void (**)(s8 *))((char *)arg0 + 0xC8) = func_001336E0;
-    *(void (**)(void *))((char *)arg0 + 0xC0) = func_001336D8;
+    *(void (**)(void *, void *))((char *)arg0 + 0xC0) = func_001336D8;
     *(f32 *)((char *)arg0 + 0xB4) = (f32) 0.2f;
     func_00131000(arg0, func_00132CF8);
 }
@@ -17491,8 +17504,8 @@ void func_00133648(s8 *arg0) {
 
 /* ER-049: clone of func_0014A940, placed by tools/clones.py (callee name is the only change). Tail call (`j`); reading Unconfirmed.
    ER-081: passes $a0 on to func_0012B238 (recipes 2.13); same code. */
-void func_001336D8(void *arg0) {
-    func_0012B238(arg0);
+void func_001336D8(void *arg0, void *arg1) {
+    func_0012B238(arg0, arg1);
 }
 
 extern s32 func_0014FF38(void *arg0, s32 arg1);
