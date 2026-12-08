@@ -123,8 +123,7 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4EC8);
 
 INCLUDE_RODATA("asm/nonmatchings/sdk/libdma", D_00357230);
 void func_001D4FB8(void) {
-    func_001E9C10("DSendM: not installed yet. sorry
-");
+    func_001E9C10("DSendM: not installed yet. sorry\n");
 }
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4FC8);
@@ -132,14 +131,12 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4FC8);
 INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D5090);
 
 s32 func_001D5160(void) {
-    func_001E9C10("DSyncN: not installed yet. sorry
-");
+    func_001E9C10("DSyncN: not installed yet. sorry\n");
     return 0;
 }
 
 void func_001D5188(void) {
-    func_001E9C10("DLastSyncTime: not installed yet. sorry
-");
+    func_001E9C10("DLastSyncTime: not installed yet. sorry\n");
 }
 
 s32 func_001D5198(T001D4A68 *d) {
@@ -157,7 +154,6 @@ s32 func_001D51B8(T001D4A68 *d) {
 }
 
 s32 func_001D51D8(void) {
-    func_001E9C10("DCallback: not installed yet. sorry
-");
+    func_001E9C10("DCallback: not installed yet. sorry\n");
     return 0;
 }

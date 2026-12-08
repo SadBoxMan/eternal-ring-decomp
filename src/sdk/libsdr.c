@@ -99,8 +99,7 @@ s32 func_001E2AE0(s32 arg0) {
     sp0.x10 = D_00360B70;
     sp0.x20 = func_001CFF60(&sp0);
     if (func_001CFF80(sp0.x20, 0) < 0) {
-        func_001E9C10("Can't start thread for streaming.
-");
+        func_001E9C10("Can't start thread for streaming.\n");
         return -1;
     }
     return sp0.x20;
