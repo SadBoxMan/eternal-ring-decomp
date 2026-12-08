@@ -112,6 +112,10 @@ segments:
       # the .rodata cut at 0x257830 show a seam between func_001DB2C8 and func_001DB898; which side func_001DB848 is on is
       # Unconfirmed (recipes 2.111). The file name is Unofficial.
       - [0x0DB848, c, sdk/libmpeg_001DB848]
+      # ER-396: 0x001DDF30 to 0x001DECF8 is hand-written MMI assembly: 17 routines and func_001DECA0 with its constant
+      # (ruling 3.3: stays assembly). The file names are Unofficial.
+      - [0x0DDF30, asm, sdk/libmpeg_mmi]
+      - [0x0DECF8, c, sdk/libmpeg_001DECF8]
       - [0x0E2128, c, sdk/libipu]        # Unconfirmed
       - [0x0E2788, c, sdk/libsdr]        # Unconfirmed (position only)
       - [0x0E2D00, c, sdk/libmc]
@@ -228,6 +232,7 @@ segments:
       - [0x257428, .rodata, sdk/libcdvd]      # ER-395
       - [0x2577F8, .rodata, sdk/libmpeg]      # ER-396
       - [0x257830, .rodata, sdk/libmpeg_001DB848]   # ER-396
+      - [0x257AC0, .rodata, sdk/libmpeg_001DECF8]   # ER-396
       - [0x257CD0, .rodata, sdk/libsdr]       # ER-395
       - [0x257D48, .rodata, sdk/libmc]        # ER-395
       # ER-394: the C runtime objects' own .rodata (dotted with no `c` sibling: linked, not split)
