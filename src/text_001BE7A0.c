@@ -5953,7 +5953,129 @@ void func_001C8ED0(void) {
     func_001C5B38(D_0034D120);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001BE7A0", func_001C8EE0);
+extern char *D_0035B8A0;
+extern char *D_0035B8A8;
+typedef struct { char pad0[0x219]; s8 x219; } T1C8EE0;
+extern s32 D_0035C40C;
+extern s32 func_0010FF30(char *);
+extern void func_001C92D0(void);
+extern void func_001C9680(void);
+
+/* ER-409: ER-350's hand draft, finished (recipes 2.120). ruling 3.80: nine empty loops the game has. Names, types and offsets are
+   Unconfirmed readings. */
+void func_001C8EE0(s32 arg0) {
+    char *q;
+    s32 i;
+    s32 j;
+    s32 f;
+    u8 t;
+
+    t = *(u8 *)((char *)D_0035B8F0 + 0xE0);
+    switch (arg0) {
+    case 3:
+        q = D_0035B8A0;
+        for (i = 0; i < *(u16 *)D_0035B8F0; i++, q += 0x180) {
+            s32 n = *(u16 *)(q + 4);
+
+            f = *(u16 *)(q + 2);
+            for (j = 0; j < n; j++) { /* ruling 3.80 */
+            }
+            if (f & 1) {
+                continue;
+            }
+            if (t != 0) {
+                if (f & 0x20) {
+                    continue;
+                }
+                if (func_0010FF30(q) != 0) {
+                    continue;
+                }
+            }
+            if ((*(u16 *)(*(char **)(q + 0xFC) + 0x34) & 1) == ((T1C8EE0 *)D_001FF890)->x219) {
+                s32 n = *(u16 *)(q + 4);
+
+                for (j = 0; j < n; j++) { /* ruling 3.80 */
+                }
+            }
+        }
+        q = D_0035B8A4;
+        for (i = 0; i < *(u16 *)(D_0035B8F0 + 2); i++, q += 0x180) {
+            s32 n = *(u16 *)(q + 4);
+
+            f = *(u16 *)(q + 2);
+            for (j = 0; j < n; j++) { /* ruling 3.80 */
+            }
+            if (f & 1) {
+                continue;
+            }
+            if (f & 0x20) {
+                continue;
+            }
+            if (t != 0 && func_0010FF30(q) != 0) {
+                continue;
+            }
+            if ((*(u16 *)(*(char **)(q + 0xFC) + 0x34) & 1) == ((T1C8EE0 *)D_001FF890)->x219) {
+                s32 n = *(u16 *)(q + 4);
+
+                for (j = 0; j < n; j++) { /* ruling 3.80 */
+                }
+            }
+        }
+        q = D_0035B8A8;
+        for (i = 0; i < *(u16 *)(D_0035B8F0 + 4); i++, q += 0x180) {
+            if (*(u16 *)(q + 0xE8) & 0x8000) {
+                s32 n = *(u16 *)(q + 4);
+
+                f = *(u16 *)(q + 2);
+                for (j = 0; j < n; j++) { /* ruling 3.80 */
+                }
+                if (f & 4) {
+                    continue;
+                }
+                if (f & 1) {
+                    continue;
+                }
+                if (f & 0x20) {
+                    continue;
+                }
+                if ((*(u16 *)(*(char **)(q + 0xFC) + 0x34) & 1) == ((T1C8EE0 *)D_001FF890)->x219) {
+                    s32 n = *(u16 *)(q + 4);
+
+                    for (j = 0; j < n; j++) { /* ruling 3.80 */
+                    }
+                }
+            }
+        }
+        break;
+    case 4:
+        if (D_0035C40C == 0) {
+            func_001C92D0();
+            if ((D_0035B830 & 0x800) && (D_0035B834 & 0x800)) {
+                D_0035C40C = 1;
+            }
+        } else if (D_0035C40C == 1) {
+            func_001C9680();
+            if ((D_0035B830 & 0x400) && (D_0035B834 & 0x400)) {
+                D_0035C40C = 0;
+            }
+        }
+        break;
+    case 5:
+        for (i = 0; i < D_001F65E8[33]; i++) { /* ruling 3.80 */
+        }
+        break;
+    case 7:
+        for (i = 0; i < 8; i++) { /* ruling 3.80 */
+        }
+        for (i = 0; i < 8; i++) { /* ruling 3.80 */
+        }
+        break;
+    case 1:
+    case 2:
+    case 6:
+        break;
+    }
+}
 
 extern s8 D_0034D1B8[4][4];
 extern f32 D_001F5880[4][4];

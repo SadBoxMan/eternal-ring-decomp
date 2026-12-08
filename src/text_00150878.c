@@ -16861,7 +16861,7 @@ void func_001777F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern s32 D_01ADEDA0[];
 
 /* ER-409: ER-350's hand draft, finished (recipes 2.120): the menu text draw. colsDiv / colsMul: the glyph columns, 0x2A, held twice
-   (the game rebuilds the constant at each use). Names, types and offsets are Unconfirmed readings, the local names Unofficial. */
+   (ruling 3.79). Names, types and offsets are Unconfirmed readings, the local names Unofficial. */
 void func_00177858(s32 x, s32 y, u8 *s) {
     ER132Vtx v[2];
     ER132Uv uv;
@@ -17126,7 +17126,7 @@ void func_00177858(s32 x, s32 y, u8 *s) {
 }
 
 /* ER-409: ER-350's hand draft, finished (recipes 2.120): the menu text draw, func_00177858's twin without the half-width letters. colsDiv / colsMul: the glyph columns, 0x2A, held twice
-   (the game rebuilds the constant at each use). Names, types and offsets are Unconfirmed readings, the local names Unofficial. */
+   (ruling 3.79). Names, types and offsets are Unconfirmed readings, the local names Unofficial. */
 void func_00178028(s32 x, s32 y, u8 *s) {
     ER132Vtx v[2];
     ER132Uv uv;
