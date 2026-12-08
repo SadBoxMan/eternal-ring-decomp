@@ -115,6 +115,8 @@ $(BUILD)/src/text_001CA0F0.s: CFLAGS += -fedge-lcm
 # flag wins over CFLAGS' -G8. Only gcc gets it; ee-as keeps -G8 for the INCLUDE_ASM parts.
 ER395_G0  := libdma libpad libcdvd libsdr libmc
 $(ER395_G0:%=$(BUILD)/src/sdk/%.s): CFLAGS += -G0
+# ER-398: libkernl too (ruling 3.49; evidence recipes 2.114: its 4-byte variables D_00351270 to D_0035128C go through %hi / %lo)
+$(BUILD)/src/sdk/libkernl.s: CFLAGS += -G0
 
 # ER-394: the C runtime (newlib's libm and libc in src/sdk/newlib, libgcc in src/sdk/gcc; public source) has its own
 # settings (rulings docs/decomp_recipes.md 3.49 and 3.57, LuciDin, Tue 8 Dec 2026; evidence recipes 2.109): -O2 -G0 with this gcc's
