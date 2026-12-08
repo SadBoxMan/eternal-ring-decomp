@@ -31,7 +31,7 @@
           "id": "m-dec-sdk",
           "phase": "Phase 1: matching",
           "name": "SDK library functions identified",
-          "done": 736,
+          "done": 734,
           "total": 775,
           "unit": "functions",
           "source": "ER-004 census",
