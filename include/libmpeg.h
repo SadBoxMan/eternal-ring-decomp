@@ -114,7 +114,7 @@ typedef struct {
 } T1DD958;
 
 typedef struct {
-    u8 *x0;
+    s16 *x0;
     u8 *x4;
     u8 *x8[4];
     u8 *x18[4];
@@ -342,7 +342,7 @@ extern u32 func_001DBE78(T1DBE40 *arg0, u32 arg1, u32 arg2);
 extern s32 func_001DBEF8(T1DBD20 *arg0);
 extern s32 func_001DC070(T1DBD20 *arg0, s32 arg1, s32 arg2);
 extern s32 func_001DC188(T1DBD20 *arg0, s32 arg1, s32 arg2);
-extern s32 func_001DC1C8(T1DBD20 *, s32, s32);
+extern s32 func_001DC1C8(T1DBD20 *arg0, s32 arg1, s32 arg2);
 extern s32 func_001DC340(T1DBD20 *arg0);
 extern void func_001DC3B0(void);
 extern void func_001DC3C0(s32 arg0);
@@ -355,7 +355,7 @@ extern void func_001DC5A8(u32 arg0, s32 arg1);
 extern s32 func_001DC688(T1DBC90 *arg0, s32 arg1, s32 arg2);
 extern void func_001DC6A8(void);
 extern void func_001DC800(T1DBD20 *arg0);
-extern void func_001DCB50(T1DBC90 *, T1DBC90 *, T1DBC90 *, T1DBC90 *, T1DBC90 *, T1DBC90 *, T1DBC90 *, T1DBC90 *, T1DBC90 *, u32, u32, u32);
+extern void func_001DCB50(T1DBC90 *arg0, T1DBC90 *arg1, T1DBC90 *arg2, T1DBC90 *arg3, T1DBC90 *arg4, T1DBC90 *arg5, T1DBC90 *arg6, T1DBC90 *arg7, T1DBC90 *arg8, u32 arg9, u32 arg10, u32 arg11);
 extern void func_001DCC38(u32 arg0, u32 arg1);
 extern void func_001DCF40(T1DBD20 *arg0);
 extern void func_001DCF50(T1DBD20 *arg0);

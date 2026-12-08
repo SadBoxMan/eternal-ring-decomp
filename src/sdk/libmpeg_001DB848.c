@@ -375,7 +375,52 @@ s32 func_001DC188(T1DBD20 *arg0, s32 arg1, s32 arg2) {
     return func_001DC070(arg0, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DB848", func_001DC1C8);
+s32 func_001DC1C8(T1DBD20 *arg0, s32 arg1, s32 arg2) {
+    T1DBC30 *p = arg0->x40;
+    s32 fl;
+    s32 r;
+    s32 t;
+    s32 k;
+
+    D_0035165C = 0;
+    fl = arg2 == -1 || arg1 < arg2;
+    if (p->x8 == 0) {
+        arg0->x8 = 0;
+        p->x8 = 1;
+    }
+    if (func_001E1170(0) && fl) {
+        func_001E0FD0(D_00351644, p->x4);
+    }
+    D_0035165C = 1;
+    if (func_001E06C8() == 0) {
+        func_001DC340(arg0);
+        p->x0 = 1;
+        return 0;
+    }
+    k = 2;
+    if (p->xD4 != 1) {
+        k = 1;
+    }
+    if (D_003516EC != k) {
+        return -1;
+    }
+    r = 0;
+    if (func_001E1170(1)) {
+        r = 1;
+    }
+    t = r && fl && func_001E0FD0(D_00351644, p->x4);
+    r = t;
+    func_001E10B8(D_00351644, p->x4);
+    D_0035165C = 0;
+    t = D_00351644 - p->xAC;
+    arg0->x8 = t;
+    D_00351644++;
+    p->x4++;
+    if (!fl) {
+        func_001DBD70(arg0);
+    }
+    return r;
+}
 
 s32 func_001DC340(T1DBD20 *arg0) {
     T1DBC30 *p = arg0->x40;
@@ -406,7 +451,14 @@ void func_001DC3C0(s32 arg0) {
     D_0035165C = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DB848", func_001DC448);
+void func_001DC448(void) {
+    func_001DECF8(1);
+    D_00351B38.x0[0].x0 = (s16 *)D_003514F0;
+    D_00351B38.x0[0].x4 = (u8 *)(D_003514F0 + 0x1800);
+    D_00351B38.x0[1].x0 = (s16 *)(D_003514F0 + 0x1B00);
+    D_00351B38.x0[1].x4 = (u8 *)(D_003514F0 + 0x3300);
+    D_00351B38.x280 = 0;
+}
 
 /* ruling 3.16: hardware registers (IPU, DMA) */
 void func_001DC498(void) {
@@ -552,7 +604,22 @@ void func_001DC800(T1DBD20 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DB848", func_001DCB50);
+/* ruling 3.29: read as an inlined helper, because the game multiplies by 0x180 once per address instead of sharing the
+   product. The name is Unofficial, after the function it stands in. */
+static inline void inline_001DCB50(T1DBC90 *arg0, T1DBC90 *arg1, T1DBC90 *arg2, u32 arg3, u32 arg4, u32 arg5) {
+    arg0->x0 = (arg3 & 0xFFFFFFF) | 0x20000000;
+    arg1->x0 = (arg4 & 0xFFFFFFF) | 0x20000000;
+    arg2->x0 = (arg5 & 0xFFFFFFF) | 0x20000000;
+}
+
+void func_001DCB50(T1DBC90 *arg0, T1DBC90 *arg1, T1DBC90 *arg2, T1DBC90 *arg3, T1DBC90 *arg4, T1DBC90 *arg5, T1DBC90 *arg6, T1DBC90 *arg7, T1DBC90 *arg8, u32 arg9, u32 arg10, u32 arg11) {
+    s32 n;
+
+    inline_001DCB50(arg0, arg1, arg2, arg9, arg10, arg11);
+    inline_001DCB50(arg3, arg4, arg5, arg9, arg10, arg11);
+    n = D_0035164C * D_00351650 / 512;
+    inline_001DCB50(arg6, arg7, arg8, arg9 + n * 0x180, arg10 + n * 0x180, arg11 + n * 0x180);
+}
 
 /* ruling 3.16: hardware registers (IPU, DMA) */
 void func_001DCC38(u32 arg0, u32 arg1) {
