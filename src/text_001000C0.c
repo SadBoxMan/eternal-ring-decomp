@@ -7146,9 +7146,86 @@ void func_001150C8(char *arg0, char *arg1, f32 *arg2, f32 *arg3) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001152D8);
+extern f32 D_001F0380[];
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00115408);
+/* ER-391: by hand from the asm (recipes 2.108). Names, types and offsets are Unconfirmed readings. */
+void func_001152D8(void *arg0, s32 *arg1, s32 arg2, f32 arg3) {
+    char *q;
+    char *p;
+    char *x;
+    char *y;
+    s32 i;
+    s32 c;
+    s32 w;
+    s32 j;
+    s32 k;
+    s32 a;
+
+    k = 0x1000 / arg2;
+    a = (s32)((u32)D_0035B810 % arg2) * k % 0x1000;
+    q = (char *)arg1;
+    p = *(char **)((char *)arg0 + 0x134);
+    for (i = 0; i < *(u16 *)((char *)arg0 + 6); i++) {
+        q += 0x30;
+        p += 0x30;
+        c = *(u16 *)(i * 16 + *(s32 *)((char *)arg0 + 0xF0) + 0xA);
+        do {
+            w = *(s32 *)q & 0xEFFFFFFF;
+            j = (w - 5) / 4;
+            y = q + 0x80;
+            x = p + 0x80;
+            do {
+                __asm__ __volatile__("pref 0x00, 0x40(%0)" : : "r"(y)); /* ruling 3.47 */
+                *(f32 *)(y + 0x28) = *(f32 *)(x + 0x28) + D_001F0380[a + j % 3 * 0x200] * arg3;
+                x += 0x40;
+                y += 0x40;
+            } while (--j != 0);
+            q = y + 0x10;
+            p = x + 0x10;
+        } while (--c != 0);
+    }
+}
+
+/* ER-391: by hand from the asm (recipes 2.108). Names, types and offsets are Unconfirmed readings. */
+void func_00115408(void *arg0, s32 *arg1, f32 arg2, s32 arg3) {
+    f32 v[4];
+    char *q;
+    char *p;
+    char *x;
+    char *y;
+    s32 i;
+    s32 c;
+    s32 n;
+    s32 j;
+    s32 k;
+    s32 a;
+
+    k = 0x800 / arg3;
+    a = (s32)((u32)D_0035B810 % arg3) * k % 0x800;
+    q = (char *)arg1;
+    p = *(char **)((char *)arg0 + 0x134);
+    for (i = 0; i < *(u16 *)((char *)arg0 + 6); i++) {
+        q += 0x30;
+        p += 0x30;
+        c = *(u16 *)(i * 16 + *(s32 *)((char *)arg0 + 0xF0) + 0xA);
+        do {
+            n = (*(s32 *)q & 0xEFFFFFFF) - 5;
+            j = n / 4;
+            x = q + 0x80;
+            y = p + 0x80;
+            do {
+                __asm__ __volatile__("pref 0x00, 0x40(%0)" : : "r"(x)); /* ruling 3.47 */
+                func_001C9F90(v, x, x);
+                n = (v[0] + v[2]) / 180000.0f * 2048.0f;
+                *(f32 *)(x + 0x14) = *(f32 *)(y + 0x14) * (D_001F0380[a + n] * arg2);
+                y += 0x40;
+                x += 0x40;
+            } while (--j != 0);
+            q = x + 0x10;
+            p = y + 0x10;
+        } while (--c != 0);
+    }
+}
 
 /* ER-355's draft (recipes 2.96), cleaned and placed by ER-351 (ER-361): a packet walk writing arg2 and two words; `pad` sizes the frame only (ruling 3.13). Names, types and offsets are Unconfirmed
    readings. */
