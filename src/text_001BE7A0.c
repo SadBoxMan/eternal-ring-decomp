@@ -9,9 +9,9 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec4A; /* ruling 3.15 
 extern s32 func_00101200(int *, u32); /* ruling 3.19 (func_001C4B40): void in its definition */
 extern float func_001114E8(char *, float *);
 extern float func_00111548(float *, float *);
-extern s32 func_00113238(char *, s32); /* ruling 3.19 (func_001BE7A8): void in its definition */
+extern void func_00113238(char *, s32);
 extern s32 func_001132B0(void *); /* ruling 3.19 (func_001BE7E8): void in its definition */
-extern s32 func_00113ED8(char *, s32, void *, s32); /* ruling 3.19 (func_001BF840): void in its definition */
+extern void func_00113ED8(char *, s32, void *, s32);
 extern s32 func_00158AD8(s32, s32, void *, void *, void *, void *);
 extern void func_00165080(s32, s32);
 extern s32 func_00175D38(s32);
