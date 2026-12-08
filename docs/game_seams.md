@@ -842,4 +842,4 @@ The start of cut 1 is the least certain (any function from `0x001313A8` to `0x00
 - That the state functions are `static` (a reading, though 463 of them fit it).
 - "Proven" means a boundary lies in the window; the exact first function is graded separately.
 - The boundaries graded Likely, and whether the long stretches left hold more files: most boundaries leave no trace.
-- The `la` reading for func_001694A0.
+- The `la` reading for func_001694A0 (confirmed since by ER-406, recipes 2.118).
