@@ -4003,6 +4003,95 @@ Branch `er-375` (worktree `C:\rs\wt\er391`), commit `a0e4c28`: **3 functions, 7,
 
 T1082A0 / D_001FF330 moved up again, above func_00104D48. Readings (Unconfirmed): every name, type and offset. Unofficial: T104D48E, the ER356_* macros.
 
+### 2.109 The C runtime is public source: newlib's libm and libc, and libgcc, all 138 units placed; the SDK plan (ER-394, Tue 8 Dec 2026; Confirmed by `make regress`)
+
+Branch `er-394` (worktree `C:\rs\wt\er394`, scratch `C:\rs\wt\er394_runs`): **136 functions, 49,656 bytes** (128 in C, 8 as
+assembly source by ruling 3.59; the other 2 of the 138 units were empty functions already counted). `make regress` PASS
+(whole-ELF SHA-1). Nothing parked. Model: Opus 5.5, high, no helpers.
+
+**The source.** The toolchain's own tree `C:\rs\toolchain\src-lf\ee` (2.9-ee-991111) holds the very source: every C function
+matches the upstream text unchanged. `src/sdk/newlib` and `src/sdk/gcc` hold it with its notices (LuciDin's yes, Tue 8 Dec
+2026, "Yes, with notices"; `src/sdk/README.md`). gcc's `longlong.h` and `gbl-ctors.h` carry no linking exception, so they are
+**not** copied: the build reads them, and the other gcc headers, from the toolchain tree (`GCC_INC` in the Makefile).
+
+**The settings** (rulings 3.49, 3.57). Scratch compiles of the 130 C units, relocations masked, one setting changed at a time:
+
+| Setting | C units that match (of 130) | Lost without it |
+|---|---|---|
+| **`-O2 -G0 -fno-builtin`, gcc's other defaults, ee-as r3 with `-G0`** | **130** | |
+| with `-fno-edge-lcm` (the game's, 3.11) | 96 | 34, among them `_vfprintf_r`, `_dtoa_r`, the 64-bit divides and `__kernel_rem_pio2f` |
+| with `-G8` in gcc and ee-as | 93 | 37: `_impure_ptr` and the like through `$gp`, float literals in `.lit4` |
+| with `-G8` in ee-as only | 121 | 9 libm functions (float literals) |
+| without `-fno-builtin` | 124 | 6 libm functions (`fabsf` inlined as `abs.s`) |
+| with `-fno-strict-aliasing` | 118 | 12 |
+| without `-DMALLOC_ALIGNMENT=16` (newlib's `configure.host` for this CPU) | 128 | 2 (malloc) |
+| ee-as **r4** (the game's, 3.12) | 128 | `_dtoa_r`, `_calloc_r`: `dsll32` / `mflo` before a `jal` stays there and the slot gets a `nop` |
+| ee-gcc without our div.s patch (3.7) | 125 | 5 libm functions: the patch holds in library code too |
+
+libgcc is built without `-fno-builtin` (gcc's own makefile; it matches either way). Why the libraries' assembler did not fill
+those two slots while the game's did (285 sites, 2.19) is Unconfirmed; two sites are all there is.
+
+**How it is built.** One object per original object, in the original link order, with its own `.rodata` / `.data` / `.bss`
+(the addresses follow from the matched relocations; the objects fill their ranges but for the data listed below).
+
+| Piece | Form |
+|---|---|
+| text | yaml subsegment type **`o`** (`[0x0E3DE0, o, sdk/newlib/libm/math/sf_cos]`, with `o_path: src`): splat leaves the range alone and links `build/src/<name>.o`. No INCLUDE order check applies, so `tools/split.py` is untouched; `make regress` is the check |
+| `.rodata`, `.data`, `.bss` | dotted subsegments with no `c` file of that name (`[0x257DB8, .rodata, sdk/newlib/libm/math/wf_acos]`): linked, not split |
+| a COMMON variable | `errno` (sbrkr.c) lands by itself in the last 4 bytes of `.sbss` through `*(.scommon)`; the asm `.sbss` ends 4 bytes sooner |
+| names | `symbol_addrs.txt` with `defined:True` (else splat writes them as absolute symbols, which would replace the real ones); the address names that the game's C still calls are `PROVIDE` lines in `aliases.ld`, so no game file changed |
+| several objects from one source | a two-line file of ours with the define (`freer.c`, `callocr.c`, `gcc/_divdi3.c`, ...), as upstream's makefiles do |
+
+**Names given** (all from the source, at addresses fixed by the match): the 138 units, listed in `symbol_addrs.txt` (116 new;
+the 9 static ones have no line there). Also, as link names only, what that source calls in code still asm: `_write`
+func_001D0660, `_read` func_001D06E0, `_close` func_001D0780, `_lseek` func_001D0790, `_sbrk` func_001D0798, `isatty` func_001D0840, `_fstat`
+func_001D0848, and the data `_impure_ptr`, `__fdlib_version`, `__CTOR_LIST__`, `__DTOR_LIST__` (`aliases.ld`).
+
+**The 8 assembly routines** (ruling 3.59; Cygnus's `machine/r5900/*.S`): `memchr`, `strcmp` unchanged; `memcpy`, `memset`,
+`memmove`, `strcpy`, `strlen`, `strncpy` with the nops the game has in their shortest loops. Whether a later source
+or another assembler put them there is Unconfirmed.
+
+**Left as asm data** (no function needs it): newlib's `impure.c` data (0x00352010), `s_lib_ver.c`'s word (0x003582C0), the 16 bytes at
+0x00358730, the constructor lists in `.sbss`.
+
+**Lesson for the method: look for the source first.** Compiling a whole public library and searching the game for each function
+(masked) took minutes and settled flags, names and link order together (`scan.py`, `map.py`, `objmap.py`, `controls.py` in the
+scratch folder).
+
+**The other SDK libraries (plan).** 637 units are left: 186 the census marks hand-written, 451 others. No public source for them is
+on this machine and none of Sony's is to be used, so they are written from the asm. While this card ran the dispatcher filed
+the cards; with what this one adds:
+
+| Card | Units | From ER-394 |
+|---|---|---|
+| ER-395: libcdvd, libpad, libmc, libdma, libgraph, libsdr | 142 | these settings do **not** carry over: newlib and libgcc need the edge LCM on, libipu needs it off (ER-396's scratch finding); `-G0` does (no SCE function in asm uses `$gp`). Try ee-as r3 where a slot that r4 fills is a `nop` in the game |
+| ER-396: libmpeg, libipu | 142 (18 marked hand-written) | the same |
+| ER-397: vudev, libvu0 | 87 (6 marked hand-written) | the same |
+| ER-398: libkernl, libkernl_tail, the hand-written units | 266 here, and the marked ones of ER-396 / ER-397 | the form below; the `o` subsegments above |
+| ER-399: the SDK's compiler (short-loop padding) | | "Short loops" below: it may be the assembler |
+
+ER-300's four libc functions (func_001ED2A8, func_001EDCE0, func_001EDCF0, func_001EDD20) are placed here; its others belong to the cards above.
+
+**Short loops in the C runtime** (for ER-399). Every C loop padded with nops matches with our ee-gcc r1, so newlib and libgcc were
+**not** built by the compiler ER-395 / ER-396 look for. But the six padded assembly routines (above) have exactly the SDK's form: nops
+before the branch, its slot filled, 7 words from the target to the slot. gcc never sees a `.S` file, so there the source or the
+assembler put them in. All ten loops of 6 words or fewer left unpadded in the runtime hold an inner branch or call, which the chip bug
+exempts (the comment in gcc's `mips.c`, line 8701), so nothing speaks against **an assembler that pads**, after slots are filled; it
+would also explain ER-395's padded `while (1);`. Unconfirmed: a Sony edit of those six files looks the same.
+
+**For ER-398, how to do the hand-written units.** (a) **The census's mark is wrong for some.** spimdisasm marks any function with a COP0
+instruction or a `syscall`: in libkernl 137 are true stubs (0x001CFD40 to 0x001D05CC, 16 bytes each, one block), but the other 21 are
+80 to 632 bytes, and func_001D0798 (`_sbrk`) is plainly compiled C with `di` / `ei` inlined. Ruling 3.3 counted all 158 as stubs:
+go through the 21 (and libvu0's 6, libmpeg's 18, libkernl-tail's 4) one by one first; a C function with `di` / `ei` / `mfc0`
+needs a question to LuciDin (3.3's inline asm covers VU0 / MMI only). (b) **Form**: for the true ones, the yaml's `asm` type, as crt0
+has (`[0x0CFD40, asm, sdk/...]`): the split writes the `.s` into the gitignored `asm/` and the link takes it, so no disassembly of
+Sony's code is committed. Each run needs a cut in its `c` file. (c) **Counting**: `tools/census.py` counts `src/**/*.S` as kind `S`
+(ER-394); add the functions of those `asm` subsegments to it, and crt0's four.
+
+**Not verified:** nothing was run on an emulator or the port (the ELF is byte-identical). **For the port:** its function map is made
+from the decomp's ELF symbols (`syms_to_csv.py`), so the next regeneration sees `memcpy`, `sinf`, `printf` and so on where it saw
+`func_...`; check that the recompiler does not bind such names to its own versions.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -4316,7 +4405,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin: "Yes, on clear evidence") | A file in `src/sdk` may be given its own stock compiler flags in the Makefile (as 3.21 / 3.23 / 3.34 did for three game files) without asking each time, when the evidence is clear and the whole ELF still builds byte-identical. Only the compiler's own flags, only SDK files. Each one is listed here and to LuciDin. Used so far: none yet |
+| **Accepted** (LuciDin: "Yes, on clear evidence") | A file in `src/sdk` may be given its own stock compiler flags in the Makefile (as 3.21 / 3.23 / 3.34 did for three game files) without asking each time, when the evidence is clear and the whole ELF still builds byte-identical. Only the compiler's own flags, only SDK files. Each one is listed here and to LuciDin. Used so far: `src/sdk/newlib` (`-O2 -G0 -fno-builtin`) and `src/sdk/gcc` (`-O2 -G0`) (ER-394, 2.109; asked as 3.57) |
 
 ### 3.50 to 3.53 ER-390: four rulings for `text_00150878` (asked together Mon 7 Dec 2026, after 20:45; answered before Tue 8 Dec 2026, 00:54 Eastern, LuciDin in the ER-390 session)
 
@@ -4334,6 +4423,15 @@ Standing rulings; each applies until LuciDin changes it.
 | **Accepted** (**3.54**; LuciDin: "Accept"; the question parked on 6 Dec for func_00104D48, ER-375) | A plain `ld` / `sd` pair that the game has inside a run of VU0 instructions may stand in that run's ruling 3.3 asm block, where plain C cannot give it (the game forms `addiu q + 8` and loads through it; gcc folds it into `ld 8(q)`). Marked. For func_00109FD8, func_0010A530, func_00106230 and func_00104D48. Used: all four (func_00104D48 by ER-375, recipes 2.113). In the first three the block names `$2` and has no clobber list: with a `"$2"` clobber func_00109FD8 is 15 words off |
 | **Accepted, this function** (**3.55**; LuciDin: "Accept") | func_00106A38's first packet loop: the asm block lists the address `D_0030EAC0 + (index << 4)` as an input it does not use. The game computes that address and never uses it; C would drop it. Marked |
 | **Accepted, this callee** (**3.56**; LuciDin: "Accept") | `extern s32 func_00109738(char *, char *);` for func_0010E690, while func_00109738 is still asm and its code leaves no real return value: 3.41's kind (4 words off as `void`). When func_00109738 is placed as `void`, this extern goes and 3.22's cast takes its place |
+
+### 3.57 to 3.59 ER-394: the C runtime from public source (Tue 8 Dec 2026, about 01:02 Eastern, LuciDin in the ER-394 session; numbered by ER-394, the dispatcher may renumber)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (**3.57**; LuciDin: "Accept") | The libm, libgcc and libc objects (`src/sdk/newlib`, `src/sdk/gcc`) are built with their own settings: `-O2 -G0`, newlib also `-fno-builtin`, the edge LCM on, and **ee-as r3 (without 3.12's delay-slot patch) with `-G0`**. The flags fall under 3.49; the assembler does not, so it was asked. These three libraries only. Evidence: 2.109's table |
+| **Accepted** (**3.58**; LuciDin: "Accept") | Forms that are the published newlib / libgcc source's own text may stay, with nothing of ours added: `goto` (`kf_rem_pio2.c`, `vfprintf.c`, `findfp.c`, `fvwrite.c`, `dtoa.c`, `mallocr.c`, `mprec.c`), the one-instruction inline asm `multu` (gcc's `longlong.h`, line 668, in `__muldi3`, `__divdi3`, `__moddi3`, `__udivdi3`, `__umoddi3`), unions, mode attributes, old-style definitions |
+| **Accepted** (**3.59**; LuciDin: "Yes, cover them") | 3.3's hand-written rule covers the 8 libc routines whose newlib source is assembly (memcpy, memset, memmove, memchr, strcpy, strcmp, strlen, strncpy): `.S` files from the public source plus the game's nops, counted as matched and listed apart from C |
+| **Accepted** (the source text; LuciDin: "Yes, with notices", about 00:37) | `src/sdk` may hold newlib's and libgcc's source text with the original copyright notices kept, in the public repository |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.

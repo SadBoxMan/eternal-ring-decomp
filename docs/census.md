@@ -154,6 +154,13 @@ libpad 1630, libcdvd 1650, libmpeg 1620, libipu 1620, libsdr 1620, libmc 1650. `
 with libvu0 (no tag) between libpad and libcdvd and an untagged VU / VIF block between libdma and libpad. These are
 SDK runtime 1.6.x versions, consistent with ER-002.
 
+**ER-394 (Tue 8 Dec 2026): libm, libgcc and libc are Confirmed, every function named.** All 138 units are compiled from the
+public newlib / libgcc source and the ELF is identical (`docs/decomp_recipes.md` 2.109). Corrections to the rows above: the two float
+functions before the libm wrappers are `cosf` and `sinf`; func_001E6508 is libgcc's (`__do_global_dtors`, `libgcc2.c` L__main), so that seam
+is Confirmed; libc links no `strtod` (the `Infinity` / `NaN` strings are `vfprintf`'s and `dtoa`'s). The "handwritten" column is
+spimdisasm's mark and is wrong for some units: libkernl has 137 true syscall stubs, and func_001D0798, for one, is compiled C
+with `di` / `ei` inlined.
+
 ### 4.3 File / object boundaries for ER-013
 
 Cut points (first address of each new file), in address order. ER-004 gave the table with seam windows; **ER-013
