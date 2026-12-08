@@ -30,3 +30,8 @@ D_0035C4A2 = 0x0035C4A2; // type:u16 size:0x2
 D_0035C480 = 0x0035C480; // size:0x4
 D_0035C484 = 0x0035C484; // size:0x4
 D_0035C488 = 0x0035C488; // size:0x4
+// ER-390: func_001C3118's own string literals, which later functions of the file share (gcc pools equal strings).
+D_00356608 = 0x00356608; // function_owner:func_001C3118
+D_00356630 = 0x00356630; // function_owner:func_001C3118
+D_00356640 = 0x00356640; // function_owner:func_001C3118
+D_00356650 = 0x00356650; // function_owner:func_001C3118
