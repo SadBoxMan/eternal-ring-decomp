@@ -3863,11 +3863,11 @@
     {
       "code": "ER-397",
       "title": "SDK wave, part 4: vudev and libvu0",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": ""
+      "notes": "In ER-391's session (local_638ab9de), branch er-397"
     },
     {
       "code": "ER-398",
