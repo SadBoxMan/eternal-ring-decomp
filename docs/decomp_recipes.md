@@ -4632,5 +4632,17 @@ Standing rulings; each applies until LuciDin changes it.
 | **Accepted** (**3.59**; LuciDin: "Yes, cover them") | 3.3's hand-written rule covers the 8 libc routines whose newlib source is assembly (memcpy, memset, memmove, memchr, strcpy, strcmp, strlen, strncpy): `.S` files from the public source plus the game's nops, counted as matched and listed apart from C |
 | **Accepted** (the source text; LuciDin: "Yes, with notices", about 00:37) | `src/sdk` may hold newlib's and libgcc's source text with the original copyright notices kept, in the public repository |
 
+### 3.60 ER-215: the game's ee-gcc rebuilt the normal way (Tue 8 Dec 2026, 02:07 Eastern, LuciDin in the DISP-11 session)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Yes, both", with 3.61; option 1 of three in `docs/toolchain.md` 4.5) | ee-gcc is rebuilt from the same patched source, configured as in a whole-tree build so that it knows its assembler: loops are aligned with `.p2align`, which adds no hazard `nop`s. No source patch; option 2 (a fifth ee-as patch) is not adopted. Landed by: ER-401 |
+
+### 3.61 ER-399: a second, patched compiler and assembler for nine of Sony's libraries (Tue 8 Dec 2026, 02:07 Eastern, LuciDin in the DISP-11 session)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Yes, both", with 3.60; `docs/toolchain.md` 4.6) | libgraph, libkernl, libdma, libpad, libcdvd, libmpeg, libipu, libsdr and libmc are built with the second pair of 4.6: ee-gcc without two r5900 special cases, and an ee-as that pads short loops. A documented reconstruction of another toolchain, as 3.5 and 3.7 were; the game keeps its own tools. These nine libraries only: newlib's six hand-written routines (3.59) were not put to him and stay as they are. Landed by: ER-401 |
+
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.

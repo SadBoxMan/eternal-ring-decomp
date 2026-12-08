@@ -5,7 +5,7 @@
     {
       "id": "decomp",
       "name": "Decomp",
-      "summary": "Matching decompilation of the EE ELF (SLUS_200.15, 2,485,924 bytes) into C that rebuilds byte-identical. Totals come from the split (ER-003) and the census (ER-004); nothing is measured yet. IOP modules are mostly Sony's (identified, not decompiled).",
+      "summary": "Matching decompilation of the EE ELF (SLUS_200.15, 2,485,924 bytes) into C that rebuilds byte-identical. Totals come from the split (ER-003) and the census (ER-004). The matched count includes Sony's hand-written routines, which stay assembly by ruling (3.3, 3.59): 158 of them on 8 Dec 2026. IOP modules are mostly Sony's (identified, not decompiled).",
       "metrics": [
         {
           "id": "m-dec-funcs",
@@ -63,9 +63,9 @@
           "id": "p1",
           "phase": "Phase 1: matching",
           "name": "Every game function in C that compiles byte-identical; SDK code matched or linked as library",
-          "status": "Not started",
+          "status": "In progress",
           "percent": 0,
-          "notes": "Waits on Phase 0 (toolchain, split, census)."
+          "notes": "8 Dec 2026: 334 of 3,609 functions are still assembly: 78 in the game's own files, 256 in Sony's libraries (some of those are done on ER-396's branch). Counted from src/."
         },
         {
           "id": "p2",
@@ -88,7 +88,7 @@
     {
       "id": "recomp",
       "name": "Recomp",
-      "summary": "Static recompile of the EE ELF to C, with the SCE library calls caught at their entry points and replaced by PC implementations (HLE). First look: ER-008 (PS2Recomp spike). Totals not measured yet.",
+      "summary": "Static recompile of the EE ELF to C, with the SCE library calls caught at their entry points and replaced by PC implementations (HLE). First look: ER-008 (PS2Recomp spike).",
       "metrics": [
         {
           "id": "m-rec-funcs",
@@ -2234,11 +2234,11 @@
     {
       "code": "ER-215",
       "title": "ee-as nops after mtc1 at .align (ruling first)",
-      "status": "Waiting",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, high",
-      "waits_on": "LuciDin's ruling",
-      "notes": "Tue 8 Dec 2026: cause found and two fixes proven (docs/toolchain.md 4.5). Our gcc was configured with no assembler in sight, so it writes .align at loops; a whole-tree configure writes .p2align, without the nops. Game sites 10 for, 0 against. Nine functions (8,452 bytes) ready, none placed; waits on LuciDin: rebuild gcc (recommended), patch ee-as, or neither"
+      "waits_on": "",
+      "notes": "Ruled Tue 8 Dec 2026 (3.60): rebuild ee-gcc the normal way. ER-401 adopts it and places the nine functions"
     },
     {
       "code": "ER-216",
@@ -3881,11 +3881,11 @@
     {
       "code": "ER-399",
       "title": "The SDK's compiler: short-loop padding (ER-395 + ER-396)",
-      "status": "Waiting",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, high",
-      "waits_on": "LuciDin's ruling",
-      "notes": "Tue 8 Dec 2026: proven, nothing adopted (docs/toolchain.md 4.6). Sony's libraries were built with an assembler that pads short loops and a gcc without two r5900 special cases; a second, patched pair for nine Sony libraries only gives whole-ELF PASS and 39 more matches in scratch (13,052 bytes). The game keeps today's tools"
+      "waits_on": "",
+      "notes": "Ruled Tue 8 Dec 2026 (3.61): a second, patched compiler and assembler for nine of Sony's libraries. ER-401 adopts it"
     },
     {
       "code": "ER-400",
@@ -3895,6 +3895,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": ""
+    },
+    {
+      "code": "ER-401",
+      "title": "Adopt rulings 3.60 and 3.61 (toolchain), place what they free",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Started Tue 8 Dec 2026"
     }
   ]
 }
