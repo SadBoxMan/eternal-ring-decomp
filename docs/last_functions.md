@@ -1,16 +1,15 @@
-# The last functions (ER-406, Tue 8 Dec 2026; ER-407, the same day)
+# The last functions (ER-406, Tue 8 Dec 2026; ER-407 and ER-409, the same day)
 
 Every function still in assembly on main `206aa18`: 82, **59,828 bytes** (60 game, 22 of Sony's; the 7 hand-written libvu0 units are not counted, ruling 3.3).
-ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 22 (7,508 bytes, recipes 2.119). **Left: 57 functions, 48,288 bytes** (44 game, 13 of Sony's).
+ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 22 (7,508 bytes, recipes 2.119), ER-409 5 (6,984 bytes, recipes 2.120). **Left: 52 functions, 41,304 bytes** (40 game, 12 of Sony's).
 
 | Waits for | Functions | Bytes |
 |---|---|---|
-| a yes from LuciDin | 8 | 1,924 |
-| Fable, Thursday 10 Dec | 31 | 27,212 |
-| nothing but work | 8 | 11,760 |
+| a yes from LuciDin | 9 | 3,356 |
+| Fable, Thursday 10 Dec | 33 | 30,556 |
 | a compiler question | 7 | 4,600 |
 | refused (7 and 8 Dec) | 3 | 2,792 |
-| **Total** | **57** | **48,288** |
+| **Total** | **52** | **41,304** |
 
 ## 1. Questions for LuciDin
 
@@ -42,12 +41,12 @@ Yes to 1 to 12 would free **23 functions, 8,300 bytes**; 13 to 16 hold 7 (1,652)
 
 Not asked again: the statement that does nothing (`b3 |= 0`) in func_00163368 and func_0018CAD0, refused on 7 Dec; and a looser check in `tools/split.py` for func_001198E8, refused on 8 Dec ("No, park it"; recipes 2.119).
 
-## 2. The 57 functions left
+## 2. The 52 functions left
 
 Distance = instructions that differ, measured tonight unless it says otherwise: the best of about 2,250 old drafts, with the compiler the build uses for that file. It is a test-compile
 score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes are the earlier cards' readings, not checked again.
 
-### A yes from LuciDin: 8 functions, 1,924 bytes
+### A yes from LuciDin: 9 functions, 3,356 bytes
 
 | Function | File | Bytes | Distance | Cause | Waits for | Best draft |
 |---|---|---|---|---|---|---|
@@ -58,9 +57,10 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 | func_001E1D78 | `sdk/libmpeg_001DECF8` | 176 | MATCH with `-fno-gcse`, 35 without | gcse | LuciDin, question 15 | `er402_runs/func_001E1D78_NOGCSE.c` |
 | func_001012C8 | `text_001000C0` | 168 | MATCH | a cast on its last call only stops a tail jump | LuciDin, question 14 | `er339_runs/w/12c8/f12c8_c.c` |
 | func_0016E408 | `text_00150878` | 556 | MATCH | a call with one value too many | LuciDin, question 13 | `er350_runs/h/EE/func_0016E408_RULING.c` |
+| func_0017A300 | `text_00150878` | 1,432 | MATCH | returns 0 early and no value at its end (3.33's kind), and a local for one test | LuciDin (recipes 2.120) | `er409_runs/func_0017A300_RULING.c` |
 | func_001CB808 | `text_001CB528` | 272 | 42, 4 bytes short | `<stdarg.h>`, then one instruction | question 2, then work | `er237_runs/best/hb808_v3.c` |
 
-### Fable, Thursday 10 Dec: 31 functions, 27,212 bytes
+### Fable, Thursday 10 Dec: 33 functions, 30,556 bytes
 
 | Function | File | Bytes | Distance | Cause | Waits for | Best draft |
 |---|---|---|---|---|---|---|
@@ -93,21 +93,10 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 | func_0019D090 | `text_00150878` | 348 | 2 | instruction order | Fable, Thursday | `er284_runs/t/a090.c` |
 | func_001A7000 | `text_00150878` | 300 | 12 | as 00181838 | Fable, Thursday | `er350_runs/h/Z/func_001A7000_best.c` |
 | func_001A8F58 | `text_00150878` | 592 | 40 | one load too early | Fable, Thursday | `er355_runs/r/func_001A8F58/n007.c` |
+| func_001AFBE0 | `text_00150878` | 1,680 | 55; or 4 bytes short and closer | one address built twice (recipes 2.120 has the exact remainder) | Fable, Thursday | `er409_runs/parked/func_001AFBE0_closest.c` |
+| func_001B55E8 | `text_00150878` | 1,664 | 65; or 4 bytes short and closer | as 001AFBE0: one answer closes both | Fable, Thursday | `er409_runs/parked/func_001B55E8_closest.c` |
 | func_001C8600 | `text_001BE7A0` | 68 | 2 | store order | Fable, Thursday | `er284_runs/t/a600.c` |
 | func_001C8758 | `text_001BE7A0` | 100 | 2 | load order | Fable, Thursday | `er284_runs/t/a758.c` |
-
-### Nothing but work: 8 functions, 11,760 bytes
-
-| Function | File | Bytes | Distance | Cause | Waits for | Best draft |
-|---|---|---|---|---|---|---|
-| func_001D0EB0 | `sdk/libkernl` | 336 | 60, 4 bytes short | a pointer copy ours merges | work | `er398_runs/k3.c` |
-| func_00177858 | `text_00150878` | 1,996 | 57 | first stores' order, one register | work | `er350_runs/h/R/func_00177858_f.c` |
-| func_00178028 | `text_00150878` | 1,752 | 68 | as 00177858, its twin | work | `er350_runs/h/R/g0.c` |
-| func_00179B30 | `text_00150878` | 1,896 | no draft (m2c's hang gcc) | never written by hand | work | `none` |
-| func_0017A300 | `text_00150878` | 1,432 | 156, 12 bytes long | an address hoisted out of the last loop | work | `er350_runs/h/R/func_0017A300_c.c` |
-| func_001AFBE0 | `text_00150878` | 1,680 | 60 (288 in the old list) | one address built twice | work | `er350_runs/h/U/func_001AFBE0_e.c` |
-| func_001B55E8 | `text_00150878` | 1,664 | 262, 8 bytes short | as 001AFBE0 | work | `er350_runs/func_001B55E8_best.c` |
-| func_001C8EE0 | `text_001BE7A0` | 1,004 | 60 | registers round the empty loops | work | `er350_runs/h/L/func_001C8EE0_e.c` |
 
 ### A compiler question: 7 functions, 4,600 bytes
 
@@ -131,8 +120,8 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 
 ## 3. Notes
 
-- **Changed since the old lists:** func_001AFBE0's best draft is 60 words off, not 288, and func_0019B6D0's 10, not 14.
+- **Changed since the old lists:** func_0019B6D0's best draft is 10 words off, not 14.
 - **Not on a Fable list yet, though the cause is the kind Fable gets:** func_0015FD28, func_0016A808, func_00181838, func_001A7000, func_001DAA88. The dispatcher decides.
 - **func_0012B240** and **func_001CB808** are not covered by the yes to questions 1 and 2 (rulings 3.67, 3.70): each needs its own before it can be placed.
 - **Compiler:** func_001D1410, func_001D3060, func_001DD290, func_001E0978, func_001E1170 (and question 15's four) all come from gcse doing more than Sony's compiler did (recipes 2.111, 2.114, 2.115). func_001CB918 and func_001CBA08 are ER-282's loop (recipes 2.69).
-- **Not verified:** func_00179B30 was not compiled.
+- **Nothing is left that waits only for work** (ER-409).
