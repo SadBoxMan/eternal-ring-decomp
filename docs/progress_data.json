@@ -3967,6 +3967,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "Done Tue 8 Dec 2026 (Recomp 607d53c): the map is c53d8c32 again"
+    },
+    {
+      "code": "ER-409",
+      "title": "The eight functions that need only work",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Filed Tue 8 Dec 2026 (DISP-12); docs/last_functions.md."
     }
   ]
 }
