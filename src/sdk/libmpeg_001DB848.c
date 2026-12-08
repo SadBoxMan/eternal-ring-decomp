@@ -713,7 +713,103 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DB848", func_001DCF60);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DB848", func_001DD290);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DB848", func_001DD958);
+void func_001DD958(T1DBC90 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+    s32 n;
+    T1DD958 *q;
+    T1DD958 *c;
+    s32 hx;
+    u8 *buf;
+    s32 cx;
+    u8 *t;
+    s32 h2;
+    s32 x;
+    s32 y;
+    s32 mx;
+    s32 my;
+    s32 y2;
+    s32 cy;
+    u8 *dst;
+    s32 hy;
+    s32 k;
+    s32 mb;
+    s32 dx;
+    s32 dy;
+
+    n = D_00351B38.x0[D_00351B38.x280].x12C;
+    q = &D_00351B38.x0[D_00351B38.x280].x48[n];
+    c = &D_00351B38.x0[D_00351B38.x280].xB8[n];
+    dst = D_003514F8;
+    x = (arg7 >> 1) + arg5;
+    y = arg9 ? ((arg8 >> 1) << 1) + (arg3 + arg1) + arg6 : (arg8 >> 1) + (arg3 + arg1) + arg6;
+    mx = x >> 4;
+    my = y >> 4;
+    hx = arg7 & 1;
+    mb = mx * arg0->x10 + my;
+    y -= my << 4;
+    q->x4 = x - (mx << 4);
+    q->x0 = dst + ((arg2 + arg3) << 5);
+    hy = arg8 & 1;
+    if (hy) {
+        if (y + (arg4 << arg9) >= 16) {
+            q->x8 = (16 >> arg9) - (y >> arg9) - 1;
+            q->xC = arg4 - q->x8;
+        } else {
+            q->x8 = arg4;
+            q->xC = 0;
+        }
+    } else {
+        if (y + (arg4 << arg9) > 16) {
+            q->x8 = (16 >> arg9) - (y >> arg9);
+            q->xC = arg4 - q->x8;
+        } else {
+            q->x8 = arg4;
+            q->xC = 0;
+        }
+    }
+    buf = (u8 *)D_00351B38.x0[D_00351B38.x280].x0 + n * 0x600;
+    q->x14 = buf + y * 16;
+    q->x18 = buf + (y * 16 + 0x300);
+    q->x10 = 16 << arg9;
+    k = (arg10 << 2) | (hx << 1) | hy;
+    dx = arg7 / 2;
+    dy = arg8 / 2;
+    x = (dx >> 1) + (arg5 >> 1);
+    y2 = arg3 >> 1;
+    h2 = arg4 >> 1;
+    y = arg9 ? ((dy >> 1) << 1) + (y2 + arg1) + (arg6 >> 1) : (dy >> 1) + (y2 + arg1) + (arg6 >> 1);
+    cx = x >> 3;
+    cy = y >> 3;
+    hx = dx & 1;
+    y -= cy << 3;
+    hy = dy & 1;
+    c->x4 = x - (cx << 3);
+    c->x0 = dst + (((arg2 + y2) << 4) + 0x200);
+    if (hy) {
+        if (y + (h2 << arg9) >= 8) {
+            c->x8 = (8 >> arg9) - (y >> arg9) - 1;
+            c->xC = h2 - c->x8;
+        } else {
+            c->x8 = h2;
+            c->xC = 0;
+        }
+    } else {
+        if (y + (h2 << arg9) > 8) {
+            c->x8 = (8 >> arg9) - (y >> arg9);
+            c->xC = h2 - c->x8;
+        } else {
+            c->x8 = h2;
+            c->xC = 0;
+        }
+    }
+    c->x14 = ((cx - mx) * 2 + (cy - my)) * 0x180 + buf + (y * 8 + 0x100);
+    c->x18 = ((cx - mx) * 2 + (cy - my)) * 0x180 + buf + (y * 8 + 0x400);
+    c->x10 = 8 << arg9;
+    D_00351B38.x0[D_00351B38.x280].x8[n] = (u8 *)(arg0->x0 + mb * 0x180);
+    D_00351B38.x0[D_00351B38.x280].x18[n] = (u8 *)arg0->x0 + (mb + arg0->x10) * 0x180;
+    D_00351B38.x0[D_00351B38.x280].x28[n] = D_00351E08[k];
+    D_00351B38.x0[D_00351B38.x280].x38[n] = D_00351E28[(arg10 << 2) | (hx << 1) | hy];
+    D_00351B38.x0[D_00351B38.x280].x12C++;
+}
 
 void func_001DDD80(s32 arg0) {
     s32 i;

@@ -4041,9 +4041,9 @@ Readings (Unconfirmed): every type, prototype and parameter; that `volatile` mar
 Unofficial: every `T...` name, field and local name.
 Not verified: the 47 in `RULING\` only by per-function compares, not linked; the helpers' compiler reasons beyond the matches themselves.
 
-### 2.111 libmpeg and libipu: 109 of 124 placed (ER-396, Tue 8 Dec 2026; Confirmed by `make regress`)
+### 2.111 libmpeg and libipu: 110 of 124 placed (ER-396, Tue 8 Dec 2026; Confirmed by `make regress`)
 
-Branch `er-396` (worktree `C:\rs\wt\er396`, scoring worktree `C:\rs\wt\er396s`): **109 functions, 19,860 bytes** (101 libmpeg, 8
+Branch `er-396` (worktree `C:\rs\wt\er396`, scoring worktree `C:\rs\wt\er396s`): **110 functions, 20,920 bytes** (102 libmpeg, 8
 libipu). Opus 5.5, medium; five helper batches A to E. Method `C:\rs\wt\er396_runs\AGENT396.md`; scratch in the same folder
 (`RULING\` = the C that waits, `tools\gen.py` writes the source files from it).
 
@@ -4076,7 +4076,7 @@ Rulings used: 3.49 (the four files); 3.16 (every function with `volatile`: IPU a
 plain call, the game's tail jump; PORT NOTE in the code). func_001DC1C8 uses one local for two values, which its match
 depends on (plain C, nothing dead).
 
-**Left (15):**
+**Left (14):**
 
 | Waits on | Functions (bytes) |
 |---|---|
@@ -4086,9 +4086,8 @@ depends on (plain C, nothing dead).
 | question 3 | func_001E0478 (376) |
 | ER-398's `sync; ei` question | func_001E1D78 (176, not drafted) |
 | `sync`, as question 4; also 3 words off | func_001DCF60 (812) |
-| the compiler: GCSE's constant propagation, below | func_001E0978 (556), func_001E1170 (952) |
+| the compiler: GCSE's constant propagation, below | func_001E0978 (556), func_001E1170 (952), func_001DD290 (1,736) |
 | parked: 6 words, the shifted value one register off (about 290 forms) | func_001DAA88 (144) |
-| still with a helper when this was written | func_001DD958 (1,060), func_001DD290 (1,736) |
 
 | # | Question for LuciDin | Function |
 |---|---|---|
@@ -4098,7 +4097,7 @@ depends on (plain C, nothing dead).
 | 4 | `sync` as one marked line of inline asm, as 3.47's `pref` | func_001DCF60 |
 
 **GCSE's constant propagation (unresolved).** A scratch ee-gcc without it (the lines under `CONST_INT:wip` in `gcse.c`) turns the written C of
-func_001E0978 and func_001E1170 into MATCHes, but loses func_001E1FD0 and func_001DED20. So it is not simply off; perhaps Sony's
+func_001E0978 and func_001E1170 into MATCHes and takes func_001DD290 from 282 words to 2, but loses func_001E1FD0 and func_001DED20. So it is not simply off; perhaps Sony's
 compiler propagates less far (a guess). Details: the notes folder, `ER-396_sdk_compiler.md`.
 
 Readings (Unconfirmed): every name, type, field and parameter. Unofficial: every `T<address>` name, `inline_001DCB50`, the file names. func_001DBC90 and
