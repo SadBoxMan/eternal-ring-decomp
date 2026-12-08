@@ -229,7 +229,7 @@ What the build needed (all in the script):
 | Patch | `tools/toolchain/patches/ee-gcc_r5900_fdiv_nops.patch` (`patch -p1` against `src-lf/ee`). In `gcc/config/mips/mips.md`, `divsf3` and `sqrtsf2` output `nop\n\tnop\n\tdiv.s` / `nop\n\tnop\n\tsqrt.s` with `length` 3 (was 1). `define_delay` takes only length-1 insns, so a divide or square root never goes in a delay slot, and it always has two `nop`s before it, as on all 832 sites in the game (754 `div.s` + 59 `sqrt.s` game, 19 `div.s` SDK; census in `decomp_recipes.md` 2.9). The tree already has an r5900 workaround of the same kind (`mips_r5900_lengthen_loops`, short loops). Why the chip needs it is not known (Unconfirmed: an FPU divide erratum). No `-m` option of this ee-gcc does it (`TARGET_SWITCHES` read) |
 | Script | `tools/toolchain/build_ee_gcc.sh` now applies every `patches/ee-gcc_*.patch` to `C:\rs\toolchain\src-lf\ee` once (reverse dry run), checks the `Ringsmith ER-034` marker in `mips.md`, and builds into `b-gcc-r1` / `ee-gcc-2.9-991111-r1`, log `build_ee_gcc-r1.log` (about 2 minutes). Run: `$env:MSYSTEM = "MSYS"; C:\msys64\usr\bin\bash.exe -lc "'<repo>/tools/toolchain/build_ee_gcc.sh'"` |
 | Output | SHA-1 `cc1.exe` `460DD93D37759A805EAC17A92BCF4731C544E78F`, `gcc.exe` `57E2CDB082982D2E124B6FEC1BF0ACE14A224504` (local builds) |
-| Where the path lives | `Makefile`: `GCC_DIR := $(TOOLCHAIN)/ee-gcc-2.9-991111-r1` |
+| Where the path lives | `Makefile`: `GCC_DIR` (r1 until ER-401; now `-r2`, the same source configured otherwise: 4.5) |
 | Fallback | ER-002's unpatched build stays in `C:\rs\toolchain\ee-gcc-2.9-991111\` (`b-gcc`); `src-lf` now carries the patch (`patch -R -p1 -d /c/rs/toolchain/src-lf/ee < <patch>` takes it out) |
 | Proof | `make regress` green with r1 (and ee-as r3); before any C function with a divide was placed, the whole ELF was already byte-identical with it (no C function had a divide). Control: with `func_001C12D0` placed, the stock compiler gives SHA-1 `65a10c55...` (FAIL), r1 gives `6087a8ca...` (OK) |
 
@@ -399,10 +399,18 @@ robots.txt, 404), `api.github.com` and `sourceware.org/pipermail` were fetched; 
 tree pages were not used). Skipped as already known to forbid: gamefaqs, mobygames, pcsx2.net, codeberg.org,
 decomp.me site, psdevwiki.com, tcrf.net.
 
-### 4.5 The loop alignment's hazard nops: how our gcc was configured (ER-215, Tue 8 Dec 2026; waits for LuciDin's ruling)
+### 4.5 The loop alignment's hazard nops: how our gcc was configured (ER-215, Tue 8 Dec 2026; option 1 adopted by ER-401, ruling 3.60)
 
-**Nothing is adopted: the build still uses ee-gcc r1 and ee-as r4.** Nine functions match except for extra `nop`s
-that our toolchain puts before a loop. Two separate fixes were built and proven; either one is enough.
+**In use: ee-gcc r2 (option 1), with ee-as r4.** LuciDin accepted option 1 on Tue 8 Dec 2026 (`docs/decomp_recipes.md` 3.60); ER-401 built it.
+The rest of this section is ER-215's evidence, written before the ruling, when nine functions matched except for extra `nop`s
+that our toolchain put before a loop and two separate fixes had been proven.
+
+| Item | Value |
+|---|---|
+| Compiler | `C:\rs\toolchain\ee-gcc-2.9-991111-r2\`, the Makefile's `GCC_DIR`; SHA-1 `cc1.exe` `462DC53CDC3053549731399A0026672653E934E0`, `gcc.exe` `91B9E4C7D029839CC372154488371CB14B26DD93` (local build) |
+| Script | `tools/toolchain/build_ee_gcc.sh` (run by ER-401): the same patched source as r1; an empty `gas/Makefile` beside the gcc build folder is what gcc's configure looks for, and the script stops if configure does not then define `HAVE_GAS_MAX_SKIP_P2ALIGN`. It builds inside `b-gcc-r2\` and refuses to overwrite an existing output folder |
+| Proof | `tools/regress.py` PASS on main's sources (`e531386`) with r2 |
+| Fallbacks | r1 (ER-034) and the unpatched build stay; ER-215's ee-as r5 (option 2) is not used |
 
 **Cause (Confirmed in the source and by test).** Two things meet:
 
@@ -480,9 +488,21 @@ how we built the compiler: on its own, so it did not know which assembler it had
 2. **Patch the assembler** (a fifth patch, like 3.5).
 3. **Neither:** the nine functions stay in assembly.
 
-### 4.6 Sony's libraries were built by another toolchain: short loops, varargs (ER-399, Tue 8 Dec 2026; waits for LuciDin's ruling)
+### 4.6 Sony's libraries were built by another toolchain: short loops, varargs (ER-399, Tue 8 Dec 2026; adopted by ER-401, ruling 3.61)
 
-**Nothing is adopted: everything is still built as before.** Found by ER-395 and ER-396, with leads from ER-394 and ER-398.
+**In use for nine libraries:** libgraph, libkernl, libdma, libpad, libcdvd, libmpeg, libipu, libsdr and libmc are compiled and assembled with the pair below
+(LuciDin, Tue 8 Dec 2026, `docs/decomp_recipes.md` 3.61); the game, vudev, libvu0, libkernl_tail, newlib and libgcc are not. newlib's six hand-written
+routines were not part of the ruling and keep their added `nop`s.
+
+| Item | Value |
+|---|---|
+| Makefile | `SDK_LIBS`, `SDK_GCC`, `SDK_AS`: each library's `.s` gets `GCC_DIR`, its `.o` gets `AS` (a `libmpeg_%` pattern covers the parts libmpeg is cut into, ER-396) |
+| Patches | `tools/toolchain/patches/sdk_ee-gcc_r5900_special_cases.patch`, `sdk_ee-as_r5900_loop_padding.patch`. The game's scripts apply `ee-gcc_*` and `ee-as_*` only, and stop if the source tree holds an sdk patch |
+| Script | `tools/toolchain/build_ee_sdk.sh`: copies `src-lf`, patches the copy, builds both. The folders in use are ER-399's build, made by `C:\rs\wt\er399_runs\build_sdk2.sh` |
+| Scratch tools | `tools/eematch.py` (so `cmpfunc.py`, `ordersearch.py`, `m2c_bulk.py`) asks make for a file's own compiler and assembler; nothing to pass |
+| Proof | `tools/regress.py` PASS on main's sources (`e531386`) with it |
+
+The rest of this section is ER-399's evidence, written before the ruling. Found by ER-395 and ER-396, with leads from ER-394 and ER-398.
 This replaces the section's first version (commit `ba03ed0`), whose patched compiler padded loops in gcc.
 
 **The reading.** Three things set Sony's own libraries apart from what today's tools give. All three come out right with one
@@ -544,8 +564,8 @@ A filled slot is the sign: 75 loops in Sony's libraries, none in the game. The e
 
 | Piece | What it is |
 |---|---|
-| `C:\rs\toolchain\ee-gcc-2.9-991111-sdk2\` | r1's source + `proposed_sdk_ee-gcc_r5900_special_cases.patch`, configured as 4.5's option 1; `cc1.exe` SHA-1 `8059459945038A875E0EB68CFE8057CF5AC9A192` |
-| `C:\rs\toolchain\ee-binutils-2.9-991111-sdk2\` | r4's source + `proposed_sdk_ee-as_r5900_loop_padding.patch`; `ee-as.exe` SHA-1 `B5CC48CDE4962A85C8AD63D1A2EAE32ADAB0FBF5` |
+| `C:\rs\toolchain\ee-gcc-2.9-991111-sdk2\` | r1's source + `sdk_ee-gcc_r5900_special_cases.patch`, configured as 4.5's option 1; `cc1.exe` SHA-1 `8059459945038A875E0EB68CFE8057CF5AC9A192` |
+| `C:\rs\toolchain\ee-binutils-2.9-991111-sdk2\` | r4's source + `sdk_ee-as_r5900_loop_padding.patch`; `ee-as.exe` SHA-1 `B5CC48CDE4962A85C8AD63D1A2EAE32ADAB0FBF5` |
 | `C:\rs\toolchain\ee-gcc-2.9-991111-sdk\` | the first version, superseded: do not use |
 
 | Test | Result |

@@ -1,13 +1,14 @@
-Ringsmith ER-399 (PROPOSED, not adopted: waits for LuciDin's ruling; docs/toolchain.md 4.6)
+Ringsmith ER-399 (adopted by ER-401, Tue 8 Dec 2026: ruling docs/decomp_recipes.md 3.61; docs/toolchain.md 4.6)
 
-ee-gcc for Sony's own libraries only (never the game, newlib or libgcc): two of this gcc's r5900 special cases are
+ee-gcc for nine of Sony's own libraries only (never the game, newlib or libgcc): two of this gcc's r5900 special cases are
 left out, because the gcc that built those libraries did not have them.
 - mips_r5900_lengthen_loops (nops in short loops, before delay-slot filling) is not called: there the assembler padded
-  (proposed_sdk_ee-as_r5900_loop_padding.patch).
+  (sdk_ee-as_r5900_loop_padding.patch).
 - A varargs function saves $f12 to $f18 again (SETUP_INCOMING_VARARGS): func_001E28D0.
 A documented reconstruction, not Sony's code.
 
-The name does not start with ee-gcc_ on purpose: build_ee_gcc.sh applies every ee-gcc_*.patch.
+The name does not start with ee-gcc_ on purpose: build_ee_gcc.sh applies every ee-gcc_*.patch to the game's
+compiler; this one is build_ee_sdk.sh's.
 Applies to SSXModding/ps2-ee-toolchain b595ded, directory ee/ (patch -p1 -d <src>/ee), after ee-gcc_r5900_fdiv_nops.patch.
 
 --- a/gcc/config/mips/mips.c

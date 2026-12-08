@@ -881,11 +881,9 @@ def mode_dump(args) -> int:
     out = (Path(args.out) if args.out else src.parent / f"{src.stem}_dump").resolve()
     out.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, out / src.name)
-    st = eematch.settings()
+    st = eematch.scratch_settings(src)
     flags = ["-da"] if args.passes == "all" else ["-dS", "-dR"]
-    cc = [st["CC"], f"-B{st['GCC_DIR']}/", *eematch.scratch_cflags(src), *(args.cflags.split() if args.cflags else []),
-          *[f.replace("-I", "-I" + eematch.ROOT.as_posix() + "/", 1) if f.startswith("-I") else f
-            for f in st["CPPFLAGS"].split()],
+    cc = [*eematch.gcc_command(st, args.cflags.split() if args.cflags else []),
           "-I" + src.parent.as_posix(), "-S", *flags, f"-fsched-verbose-{args.verbose}", src.name,
           "-o", src.stem + ".s"]
     r = subprocess.run(cc, cwd=out, capture_output=True, text=True, stdin=subprocess.DEVNULL)

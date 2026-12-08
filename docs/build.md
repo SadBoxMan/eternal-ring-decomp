@@ -55,13 +55,20 @@ dumped disc (ER-001, `docs/disc_layout.md`).
    $env:MSYSTEM = "MSYS"
    C:\msys64\usr\bin\bash.exe -lc "'/c/Users/<you>/Claude/Projects/Project Ringsmith/Decomp/tools/toolchain/build_ee_gcc.sh'"
    C:\msys64\usr\bin\bash.exe -lc "'/c/Users/<you>/Claude/Projects/Project Ringsmith/Decomp/tools/toolchain/build_ee_binutils.sh'"
+   C:\msys64\usr\bin\bash.exe -lc "'/c/Users/<you>/Claude/Projects/Project Ringsmith/Decomp/tools/toolchain/build_ee_sdk.sh'"
    ```
-   Run `build_ee_gcc.sh` first: it patches `config.sub`, which the binutils script checks for. Run the binutils
-   script from the repo (not a copy): it applies our gas patch from `tools/toolchain/patches/` (ER-026; the c.cond /
-   bc1 `nop`, ruling `docs/decomp_recipes.md` 3.4) to `src-lf` before building. Results:
-   `C:\rs\toolchain\ee-gcc-2.9-991111\` (`gcc.exe`, `cpp.exe`, `cc1.exe`) and
-   `C:\rs\toolchain\ee-binutils-2.9-991111-r1\` (`ee-as.exe`, `ee-ld.exe`, ...; the Makefile's `BIN_DIR`). The
-   unpatched assembler cannot build the game any more. Details and pitfalls: `docs/toolchain.md` 4.1 / 4.2.
+   In that order: `build_ee_gcc.sh` patches `config.sub`, which the binutils script checks for, and `build_ee_sdk.sh` copies
+   the patched source. Run them from the repo (not a copy): they apply our patches from `tools/toolchain/patches/`.
+   Results (ER-401, Tue 8 Dec 2026; details and pitfalls: `docs/toolchain.md` 4):
+
+   | Folder in `C:\rs\toolchain` | Builds | Makefile |
+   |---|---|---|
+   | `ee-gcc-2.9-991111-r2` (`gcc.exe`, `cpp.exe`, `cc1.exe`) | everything but the nine libraries below (ruling 3.60) | `GCC_DIR` |
+   | `ee-binutils-2.9-991111-r4` (`ee-as.exe`, `ee-ld.exe`, ...) | the game's assembly; links everything | `BIN_DIR` |
+   | `ee-gcc-2.9-991111-sdk2`, `ee-binutils-2.9-991111-sdk2` | nine of Sony's libraries in `src/sdk` (ruling 3.61, `docs/toolchain.md` 4.6) | `SDK_GCC`, `SDK_AS` |
+   | `ee-binutils-2.9-991111-r3` | the assembler for newlib and libgcc (ruling 3.57); r4 without `ee-as_r5900_delay_swap.patch`; no script builds it now | `BIN_R3` |
+
+   Older folders (`-r1`, unpatched) are fallbacks and cannot build the game any more.
    Another toolchain folder: `make TOOLCHAIN=D:/path ...`.
 3. Python venv in the repo root:
    ```

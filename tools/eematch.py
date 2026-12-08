@@ -2,8 +2,8 @@
 
 - build settings read from the Makefile itself (make --eval), so the tools always compile like the build does
 - compile one C file to an object: a file under src/ through `make build/src/<file>.o` (the real rule), any other
-  file (a scratch file) with the same gcc / ee-as command lines into build/scratch/, with the CFLAGS of the
-  function's home src file (Makefile target-specific lines included; ER-205)
+  file (a scratch file) with the same gcc / ee-as command lines into build/scratch/, with the compiler, assembler and
+  flags of the function's home src file (Makefile target-specific lines included; ER-205, ER-401)
 - read a relocatable EE object: sections, symbols, REL relocations (implicit addends)
 - compare one function of an object with the original ELF's bytes: exact where no relocation applies; where one
   does, the instruction's fixed part is compared and the game's target is resolved and checked against the symbol
@@ -58,13 +58,16 @@ def clean_env() -> dict[str, str]:
 
 
 _SETTINGS: dict[str, str] | None = None
+SETTING_NAMES = ("CC", "AS", "GCC_DIR", "CFLAGS", "CPPFLAGS", "ASFLAGS")
 
 
 def settings() -> dict[str, str]:
-    """CC, AS, GCC_DIR, CFLAGS, CPPFLAGS, ASFLAGS exactly as the Makefile expands them."""
+    """CC, AS, GCC_DIR, CFLAGS, CPPFLAGS, ASFLAGS exactly as the Makefile expands them, with no file's own lines (the
+    game's). To compile one file's functions use scratch_settings / file_settings: Sony's libraries have their own
+    compiler and assembler (ruling docs/decomp_recipes.md 3.61)."""
     global _SETTINGS
     if _SETTINGS is None:
-        names = ("CC", "AS", "GCC_DIR", "CFLAGS", "CPPFLAGS", "ASFLAGS")
+        names = SETTING_NAMES
         rule = "ermatch_vars: ; @echo " + "'" + "|".join(f"$({n})" for n in names) + "'"
         r = subprocess.run([str(MSYS / "make.exe"), "-s", "--no-print-directory", f"--eval={rule}", "ermatch_vars"],
                            cwd=ROOT, env=clean_env(), capture_output=True, text=True, stdin=subprocess.DEVNULL)
@@ -75,34 +78,45 @@ def settings() -> dict[str, str]:
     return _SETTINGS
 
 
-# --- per-file CFLAGS (ER-205) -----------------------------------------------------------------------------------
+# --- per-file settings (ER-205, ER-401) -------------------------------------------------------------------------
 # The Makefile can give one src file its own flags with a target-specific line (`$(BUILD)/src/X.s: CFLAGS += ...`,
-# ruling docs/decomp_recipes.md 3.21). A scratch copy of a function from that file must compile with the same flags,
-# so the Makefile stays the one source of truth: make itself is asked for CFLAGS as it applies to build/src/X.s (a
-# phony order-only prerequisite inherits the target's variables; -n, so nothing is built).
+# ruling docs/decomp_recipes.md 3.21), and its own compiler and assembler (`GCC_DIR`, `AS`: ruling 3.61). A scratch copy
+# of a function from that file must be built the same way, so the Makefile stays the one source of truth: make itself
+# is asked for the variables as they apply to build/src/X.s and X.o (a phony order-only prerequisite of each inherits the
+# target's variables; -n, so nothing is built).
 
 _LOCK = threading.Lock()
-_FILE_CFLAGS: dict[str, str] = {}
+_FILE_SETTINGS: dict[str, dict[str, str]] = {}
 _HOME: dict[str, str] | None = None
 _DEF_NAME = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 _INCLUDE_ASM = re.compile(r"INCLUDE_ASM\s*\(\s*\"[^\"]*\"\s*,\s*([A-Za-z_]\w*)\s*\)")
 
 
-def file_cflags(src_rel: str) -> str:
-    """CFLAGS exactly as the Makefile applies them to src/<file>.c (target-specific lines included)."""
+def file_settings(src_rel: str) -> dict[str, str]:
+    """CC, AS, GCC_DIR, CFLAGS, CPPFLAGS, ASFLAGS exactly as the Makefile applies them to src/<file>.c (target-specific
+    lines included)."""
     stem = src_rel[len("src/"):-len(".c")]
     with _LOCK:
-        if stem not in _FILE_CFLAGS:
-            tgt = f"build/src/{stem}.s"
-            r = subprocess.run([str(MSYS / "make.exe"), "-n", "-s", "--no-print-directory", "--eval=.PHONY: ermatch_cf",
-                                f"--eval={tgt}: | ermatch_cf",
-                                "--eval=ermatch_cf: ; @:$(info ermatch_cflags|$(CFLAGS))", tgt],
-                               cwd=ROOT, env=clean_env(), capture_output=True, text=True, stdin=subprocess.DEVNULL)
-            got = [ln.split("|", 1)[1] for ln in r.stdout.splitlines() if ln.startswith("ermatch_cflags|")]
-            if r.returncode != 0 or len(got) != 1:
-                raise SystemExit(f"eematch: cannot read the Makefile's CFLAGS for {src_rel}:\n{r.stdout}{r.stderr}")
-            _FILE_CFLAGS[stem] = got[0].strip()
-        return _FILE_CFLAGS[stem]
+        if stem not in _FILE_SETTINGS:
+            out: dict[str, str] = {}
+            for ext, names in ((".s", ("CC", "GCC_DIR", "CFLAGS", "CPPFLAGS")), (".o", ("AS", "ASFLAGS"))):
+                tgt = f"build/src/{stem}{ext}"
+                info = "|".join(f"$({n})" for n in names)
+                r = subprocess.run([str(MSYS / "make.exe"), "-n", "-s", "--no-print-directory",
+                                    "--eval=.PHONY: ermatch_cf", f"--eval={tgt}: | ermatch_cf",
+                                    f"--eval=ermatch_cf: ; @:$(info ermatch_vars|{info})", tgt],
+                                   cwd=ROOT, env=clean_env(), capture_output=True, text=True, stdin=subprocess.DEVNULL)
+                got = [ln.split("|")[1:] for ln in r.stdout.splitlines() if ln.startswith("ermatch_vars|")]
+                if r.returncode != 0 or len(got) != 1 or len(got[0]) != len(names):
+                    raise SystemExit(f"eematch: cannot read the Makefile's settings for {src_rel}:\n{r.stdout}{r.stderr}")
+                out.update((n, v.strip()) for n, v in zip(names, got[0]))
+            _FILE_SETTINGS[stem] = out
+        return dict(_FILE_SETTINGS[stem])
+
+
+def file_cflags(src_rel: str) -> str:
+    """CFLAGS exactly as the Makefile applies them to src/<file>.c (target-specific lines included)."""
+    return file_settings(src_rel)["CFLAGS"]
 
 
 def _strip_c(text: str) -> str:
@@ -163,11 +177,11 @@ def _strip_c_keep_strings(text: str) -> str:
     return re.sub(r"/\*.*?\*/|//[^\n]*", " ", text, flags=re.S)
 
 
-def scratch_cflags(c_path: Path, home: str | Path | None = None) -> list[str]:
-    """The CFLAGS for compiling c_path outside the make rule: those of its home src file. The home is `home` when
-    given, else c_path itself when it is under src/, else the src file(s) that hold the functions c_path defines
-    (home_index). Functions from files with different flags in one scratch file are an error; a scratch file with
-    no known function gets the global CFLAGS."""
+def scratch_settings(c_path: Path, home: str | Path | None = None) -> dict[str, str]:
+    """The compiler, assembler and flags (file_settings' names) for compiling c_path outside the make rule: those of
+    its home src file. The home is `home` when given, else c_path itself when it is under src/, else the src file(s)
+    that hold the functions c_path defines (home_index). Functions from files with different settings in one scratch
+    file are an error; a scratch file with no known function gets the global settings (the game's)."""
     c_path = Path(c_path).resolve()
     if home is None:
         try:
@@ -181,22 +195,36 @@ def scratch_cflags(c_path: Path, home: str | Path | None = None) -> list[str]:
         h = (h if h.is_absolute() else ROOT / h).resolve().relative_to(ROOT).as_posix()
         if not (h.startswith("src/") and h.endswith(".c") and (ROOT / h).exists()):
             raise SystemExit(f"eematch: home file {home} is not a src/*.c file")
-        return file_cflags(h).split()
+        return file_settings(h)
     idx = home_index()
     homes = sorted({idx[n] for n in defined_functions(c_path.read_text(errors="replace")) if n in idx})
     if not homes:
-        return settings()["CFLAGS"].split()
-    flags = {h: file_cflags(h) for h in homes}
-    if len(set(flags.values())) > 1:
-        raise SystemExit(f"eematch: {c_path.name} holds functions from src files with different CFLAGS ("
-                         + "; ".join(f"{h}: {f}" for h, f in flags.items()) + "): split it, or pass the home file")
-    return flags[homes[0]].split()
+        return dict(settings())
+    sets = {h: file_settings(h) for h in homes}
+    if len({tuple(sorted(v.items())) for v in sets.values()}) > 1:
+        raise SystemExit(f"eematch: {c_path.name} holds functions from src files with different settings ("
+                         + "; ".join(f"{h}: {v['GCC_DIR']}, {v['AS']}, {v['CFLAGS']}" for h, v in sets.items())
+                         + "): split it, or pass the home file")
+    return sets[homes[0]]
+
+
+def scratch_cflags(c_path: Path, home: str | Path | None = None) -> list[str]:
+    """scratch_settings' CFLAGS. A caller that runs gcc itself must take CC, GCC_DIR and AS from scratch_settings too."""
+    return scratch_settings(c_path, home)["CFLAGS"].split()
+
+
+def gcc_command(st: dict[str, str], extra: list[str] | None = None) -> list[str]:
+    """The gcc command line of these settings, up to (not including) `-S <in> -o <out>`: compiler, CFLAGS, extra flags
+    (later, so they win), CPPFLAGS with their relative include folders under the repo root."""
+    inc = ["-I" + str(ROOT) + "/" + f[2:] if f.startswith("-I") and not Path(f[2:]).is_absolute() else f
+           for f in st["CPPFLAGS"].split()]
+    return [st["CC"], f"-B{st['GCC_DIR']}/", *st["CFLAGS"].split(), *(extra or []), *inc]
 
 
 def compile_c(c_path: Path, extra_cflags: list[str] | None = None, home: str | Path | None = None) -> Path:
     """Compile a C file to an object and return its path. Raises SystemExit with gcc's / ee-as's message on error.
-    A scratch compile uses the CFLAGS of the function's home src file (scratch_cflags), then extra_cflags (which,
-    coming later on the command line, win over them)."""
+    A scratch compile uses the compiler, assembler and flags of the function's home src file (scratch_settings), then
+    extra_cflags (which, coming later on the command line, win over them)."""
     c_path = c_path.resolve()
     try:
         rel = c_path.relative_to(ROOT).as_posix()
@@ -209,13 +237,11 @@ def compile_c(c_path: Path, extra_cflags: list[str] | None = None, home: str | P
         if r.returncode != 0:
             raise SystemExit(f"compile failed (make build/{rel[:-2]}.o):\n{r.stdout}{r.stderr}")
         return obj
-    st = settings()
+    st = scratch_settings(c_path, home)
     SCRATCH.mkdir(parents=True, exist_ok=True)
     stem = c_path.stem
     s_path, o_path = SCRATCH / f"{stem}.s", SCRATCH / f"{stem}.o"
-    cc = [st["CC"], f"-B{st['GCC_DIR']}/", *scratch_cflags(c_path, home), *(extra_cflags or []),
-          *[f.replace("-I", "-I" + str(ROOT) + "/", 1) if f.startswith("-I") else f for f in st["CPPFLAGS"].split()],
-          "-S", str(c_path), "-o", str(s_path)]
+    cc = [*gcc_command(st, extra_cflags), "-S", str(c_path), "-o", str(s_path)]
     r = subprocess.run(cc, cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if r.returncode != 0:
         raise SystemExit(f"gcc failed on {c_path.name}:\n{r.stdout}{r.stderr}")

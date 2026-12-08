@@ -1,4 +1,4 @@
-Ringsmith ER-215 (PROPOSED, not adopted: waits for LuciDin's ruling; docs/toolchain.md 4.5)
+Ringsmith ER-215 (NOT ADOPTED: ruling docs/decomp_recipes.md 3.60 chose the other fix; docs/toolchain.md 4.5)
 
 ee-as for the r5900: no hazard nops at an alignment or a section change. gas's s_align calls
 mips_emit_delays (false), which after an mtc1 / li.s (one nop), an mfc1 (one) or a c.cond.s (two) in reorder
