@@ -97,6 +97,7 @@ segments:
       - [0x04D930, c, text_0014D930]     # S16
       - [0x04E2E8, c, text_0014E2E8]     # S17
       - [0x050878, c, text_00150878]     # S20
+      - [0x0BA038, c, text_001BA038]     # ER-403 (ruling 3.66, docs/game_seams.md 10.5)
       - [0x0C9B18, c, text_001C9B18]     # game VU0 helpers (Unconfirmed)
       - [0x0CA0F0, c, text_001CA0F0]     # game-unk block (Unconfirmed)
       - [0x0CA8D8, c, text_001CA8D8]     # S22 (ER-051; .bss decides, docs/game_seams.md 9.5, 9.10)
@@ -235,6 +236,7 @@ segments:
       - [0x254A28, .rodata, text_0014D930]
       - [0x254A30, .rodata, text_0014E2E8]
       - [0x254A90, .rodata, text_00150878]
+      - [0x2561D0, .rodata, text_001BA038]   # ER-403
       - [0x256AF0, .rodata, sdk/libgraph]     # ER-395: SDK .rodata; the runs below without a dot are still shared asm
       - [0x256E50, .rodata, sdk/libgraph_001CF440]   # ER-401
       - [0x257020, .rodata, sdk/libkernl]     # ER-398
@@ -289,6 +291,7 @@ segments:
       - [0x259A1C, .lit4, text_0014D930]
       - [0x259A4C, .lit4, text_0014E2E8]
       - [0x259ACC, .lit4, text_00150878]
+      - [0x25B60C, .lit4, text_001BA038]   # ER-403
       - [0x25B784, pad]
       - [0x25B800, sdata, sdata_0035B800]
       - [0x25BA08, .sdata, text_001388E8]   # ER-051

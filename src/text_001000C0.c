@@ -7705,8 +7705,9 @@ void func_001131C0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, f
 }
 
 /* ER-125: from an m2c draft by hand (the count is a plain int loaded from a u16, so no andi in the loop); clears the
-   word at 0x7C of each 0xA0-byte record. Names and types Unconfirmed. */
-void func_00113238(char *arg0, u8 arg1) {
+   word at 0x7C of each 0xA0-byte record. ER-403: arg1 is s32 (it was u8): func_001BE7A8 passes a whole word. Names and
+   types Unconfirmed. */
+void func_00113238(char *arg0, s32 arg1) {
     s32 n;
     s32 *p;
 
@@ -11052,7 +11053,7 @@ void func_00119FE0(void) {
             } else {
                 D_001FF390.xC1 = 1;
             }
-            ((s32 (*)(char *, u8))func_00113238)((char *)&D_00204360, 0); /* ruling 3.22 */
+            ((s32 (*)(char *, s32))func_00113238)((char *)&D_00204360, 0); /* ruling 3.22 */
             func_00113ED8((char *)&D_00204360, ((u8 *)D_001FF390.fc)[3], D_0035B8CC, 0);
             func_00113ED8((char *)&D_00204360, ((u8 *)D_001FF390.fc)[3], (char *)D_0035B8CC + 0x10, 1);
         }
