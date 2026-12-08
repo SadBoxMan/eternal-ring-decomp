@@ -30,7 +30,6 @@
    each symbol of the range is written to asm/nonmatchings/<file>/<sym>.s and the C file must include all of them in
    address order (INCLUDE_SDATA / INCLUDE_DATA, include/include_asm.h; `--fix-includes` writes the block after the
    first #include when the file has none). gas makes gp-relative loads of .sdata symbols defined in the same file.
-   A -0.0f word that the C file does not name is gcc's own literal and needs no line (ER-407).
 
 Everything else is splat 0.50.1 as pinned in requirements.txt.
 
@@ -279,13 +278,8 @@ def _owned_data(seg, sect: str, data_seg):
     asm_dir = options.opts.nonmatchings_path / seg.dir / seg.name
     asm_dir.mkdir(parents=True, exist_ok=True)
     names = []
-    c_text = seg.out_path().read_text(encoding="utf-8")
     for s in data_seg.spim_section.get_section().symbolList:
         name = s.getNameUnquoted()
-        # ER-407: gcc puts its own literal -0.0f in .sdata, with no name; such a word that the C file never names is
-        # taken to be one (the byte check, make regress, judges)
-        if sect == ".sdata" and s.words == [0x80000000] and name not in c_text:
-            continue
         names.append(name)
         with (asm_dir / f"{name}.s").open("w", encoding="utf-8", newline="\n") as f:
             f.write(f".section {sect}\n\n")
