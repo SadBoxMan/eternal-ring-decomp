@@ -3896,7 +3896,7 @@ Standing rulings; each applies until LuciDin changes it.
 |---|---|
 | **Accepted** | SDK units that were hand-written assembly in Sony's SDK (158 syscall stubs and 28 other routines, `docs/census.md`) and the 4 crt0 routines stay as faithful `.s` files and count as matched, listed apart from C (their original source was assembly) |
 | **Accepted** | Inline `__asm__` only for VU0 macro / MMI instructions that C cannot express (Sony's libvu0 used it), in SDK and game code alike; each use marked with a comment and listed here; everything else in such functions stays plain C. **Convention: recipes 2.74** (ER-299, confirmed by LuciDin Tue 1 Dec 2026). Used so far: `text_001C9B18`'s 26 VU0 helpers, func_001C9B38 to func_001CA0C0 except func_001C9B18 / func_001C9B28 (ER-299, 2.74). Inside C functions (ER-308, 2.77; LuciDin's two additions, Wed 2 Dec 2026: C-expression operands written destination first, no clobbers; a run inside a loop split by operation where the game's short-loop padding shows more statements): func_0010DFD0, func_0010FE20, func_0010FEB0, func_00107A60 (split, 6 statements), func_0010FB18, func_00122B68, func_00122FD8, func_00123708, func_001239B0; func_0010AAA0 (ER-314, 2.78: one 6-instruction block in the packet loop), func_001245A8 (ER-314, 2.78: ER-308's one-block vertex loop).; func_00177098 (ER-312, 2.79: ER-314's draft, one block per record). Not covered: the `lq` / `sq` copies func_001C9B18 / func_001C9B28 (ER-243: "not now, park them", LuciDin, Tue 1 Dec 2026); func_001145F8 (ER-314's draft, two blocks in the vertex loop; placed by ER-328, 2.93) |
-| **Scope** | The SDK libraries (775 units) are in the matching scope (true 100%), matched after the 2,830 game functions |
+| **Scope** | The SDK libraries (775 units) are in the matching scope (true 100%), matched after the 2,830 game functions (the order is lifted by 3.48) |
 
 ### 3.4 ER-014 rulings (Wed 18 Nov 2026, about 16:20 Eastern, via DISP-01)
 
@@ -4171,6 +4171,12 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** (LuciDin: "Yes, allow pref"; answers ER-307 (c), parked on 6 Dec) | Where the game's code has a `pref` instruction, it is written as a one-line inline `__asm__`, one per `pref`, only that instruction in it, marked `/* ruling 3.47 */`; everything else stays plain C. Each function that uses it is listed here. Not covered: the plain `ld` / `sd` inside func_00104D48's VU0 block (ER-375, still parked). Used so far: none yet (ER-391) |
+
+### 3.48 The SDK functions start before the game code is finished (Tue 8 Dec 2026, about 00:35 Eastern, LuciDin in the DISP-11 session)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Yes, start SDK") | Replaces the order in 3.3's Scope row: the SDK libraries in `src/sdk` may be matched now, beside the game functions still in asm. The rest of 3.3 is unchanged (hand-written units as faithful `.s` files, inline asm only for VU0 macro / MMI) |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
