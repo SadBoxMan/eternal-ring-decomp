@@ -83,8 +83,9 @@ segments:
       # File names are address names or the census's library labels (Unofficial); grades in census.md 4.3.
       - [0x0000C0, c, text_001000C0]     # game (main = func_001000C0)
       # ER-022: game files cut at the Strong seams whose data cuts line up (docs/game_seams.md 8; seam S#)
-      - [0x0343E8, c, text_001343E8]     # S1
-      # ER-051: the exact seams inside S1's file (docs/game_seams.md 9.7, 9.10); S3 waits for matching (LuciDin)
+      # ER-403: 0x00132200 instead of S1 (0x001343E8), which it takes in; no cut at S3 (ruling 3.66, docs/game_seams.md 10.4, 10.5)
+      - [0x032200, c, text_00132200]
+      # ER-051: the exact seams after it (docs/game_seams.md 9.7, 9.10)
       - [0x0388E8, c, text_001388E8]
       - [0x03A410, c, text_0013A410]
       - [0x03B748, c, text_0013B748]
@@ -96,6 +97,8 @@ segments:
       - [0x04D930, c, text_0014D930]     # S16
       - [0x04E2E8, c, text_0014E2E8]     # S17
       - [0x050878, c, text_00150878]     # S20
+      - [0x0BA038, c, text_001BA038]     # ER-403 (ruling 3.66, docs/game_seams.md 10.5)
+      - [0x0BE7A0, c, text_001BE7A0]     # ER-403
       - [0x0C9B18, c, text_001C9B18]     # game VU0 helpers (Unconfirmed)
       - [0x0CA0F0, c, text_001CA0F0]     # game-unk block (Unconfirmed)
       - [0x0CA8D8, c, text_001CA8D8]     # S22 (ER-051; .bss decides, docs/game_seams.md 9.5, 9.10)
@@ -227,7 +230,7 @@ segments:
       # only, the runs in link order; docs/game_seams.md 8.6). splat migrates each function's .rodata into its
       # INCLUDE_ASM file; the rest is INCLUDE_RODATA in the C file. .lit4 comes from `li.s` (tools/split.py).
       - [0x253E00, .rodata, text_001000C0]
-      - [0x2546D8, .rodata, text_001343E8]
+      - [0x254570, .rodata, text_00132200]   # ER-403
       - [0x254750, .rodata, text_001388E8]   # ER-051
       - [0x2547D0, .rodata, text_0013A410]   # ER-051
       - [0x254830, .rodata, text_0013B748]   # ER-051
@@ -237,6 +240,8 @@ segments:
       - [0x254A28, .rodata, text_0014D930]
       - [0x254A30, .rodata, text_0014E2E8]
       - [0x254A90, .rodata, text_00150878]
+      - [0x2561D0, .rodata, text_001BA038]   # ER-403
+      - [0x256500, .rodata, text_001BE7A0]   # ER-403
       - [0x256AF0, .rodata, sdk/libgraph]     # ER-395: SDK .rodata; the runs below without a dot are still shared asm
       - [0x256CF0, .rodata, sdk/libgraph_001CEF98]   # ER-402
       - [0x256E50, .rodata, sdk/libgraph_001CF440]   # ER-401
@@ -280,7 +285,7 @@ segments:
       - [0x2589F0, .rodata, sdk/newlib/libc/stdlib/mprec]
       - [0x258B18, pad]
       - [0x258B80, .lit4, text_001000C0]      # .lit4 is all game code; no SDK file uses it
-      - [0x2592C4, .lit4, text_001343E8]
+      - [0x259230, .lit4, text_00132200]   # ER-403
       - [0x2593F8, .lit4, text_001388E8]
       - [0x259460, .lit4, text_0013A410]
       - [0x2594D0, .lit4, text_0013B748]
@@ -292,6 +297,8 @@ segments:
       - [0x259A1C, .lit4, text_0014D930]
       - [0x259A4C, .lit4, text_0014E2E8]
       - [0x259ACC, .lit4, text_00150878]
+      - [0x25B60C, .lit4, text_001BA038]   # ER-403
+      - [0x25B618, .lit4, text_001BE7A0]   # ER-403
       - [0x25B784, pad]
       - [0x25B800, sdata, sdata_0035B800]
       - [0x25BA08, .sdata, text_001388E8]   # ER-051

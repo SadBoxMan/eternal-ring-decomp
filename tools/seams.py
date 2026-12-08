@@ -142,7 +142,8 @@ STRONG = [
 ]
 CENSUS_CUTS = (0x001C9B18, 0x001CA0F0)          # existing game files (ER-013): always cuts
 # ER-022: the seams cut in slus_200.15.yaml (Strong number, first function of the new file); docs/game_seams.md 8
-CUT_STARTS = [(1, 0x001343E8), (9, 0x00145120), (12, 0x0014A968), (15, 0x0014C840), (16, 0x0014D930),
+# ER-403: without S1, whose cut is withdrawn (0x00132200 is cut instead; docs/game_seams.md 10.4, 10.5)
+CUT_STARTS = [(9, 0x00145120), (12, 0x0014A968), (15, 0x0014C840), (16, 0x0014D930),
               (17, 0x0014E2E8), (20, 0x00150878)]
 
 

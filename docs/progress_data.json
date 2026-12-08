@@ -11,7 +11,7 @@
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 3518,
+          "done": 3527,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 902724,
+          "done": 917284,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -2441,11 +2441,11 @@
     {
       "code": "ER-238",
       "title": "Cut text_001343E8 at S3 and place its three (ER-221's cut part)",
-      "status": "Waiting",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
-      "waits_on": "ER-403",
-      "notes": "Ruled Tue 8 Dec 2026 (3.66): no cut at S3; the file starts at 0x00132200 instead of S1. ER-403 makes the cut and places the five"
+      "waits_on": "",
+      "notes": "Done Tue 8 Dec 2026 by ER-403 (ruling 3.66): cut at 0x00132200 instead of S1, no cut at S3; all five functions placed, 3,412 bytes (recipes 2.117)"
     },
     {
       "code": "ER-239",
@@ -3435,7 +3435,7 @@
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Ruled Tue 8 Dec 2026 (3.66): all three cuts. ER-403 makes them"
+      "notes": "Ruled Tue 8 Dec 2026 (3.66): all three cuts; made by ER-403"
     },
     {
       "code": "ER-350",
@@ -3669,7 +3669,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "2 placed, 1,844 bytes (Tue 8 Dec 2026; recipes 2.113): func_0010EC20 (ER-392 question 2), func_00125330. func_00104D48 came out again (ER-397b): question 5 of recipes 2.112"
+      "notes": "2 placed, 1,844 bytes (Tue 8 Dec 2026; recipes 2.113): func_0010EC20 (ER-392 question 2), func_00125330. func_00104D48 came out again (ER-397b) and was placed by ER-403 under ruling 3.64"
     },
     {
       "code": "ER-376",
@@ -3813,7 +3813,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "17 placed, 32,824 bytes (Tue 8 Dec 2026; recipes 2.108). func_00106A38 came out again (ER-397b): question 5 of recipes 2.112. Rulings 3.47, 3.54-3.56"
+      "notes": "17 placed, 32,824 bytes (Tue 8 Dec 2026; recipes 2.108). func_00106A38 came out again (ER-397b) and was placed by ER-403 under ruling 3.64. Rulings 3.47, 3.54-3.56"
     },
     {
       "code": "ER-392",
@@ -3917,11 +3917,11 @@
     {
       "code": "ER-403",
       "title": "ER-349's three file cuts (ruling 3.66) and what they free",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Started Tue 8 Dec 2026"
+      "notes": "Done Tue 8 Dec 2026 (branch er-403; recipes 2.117): the three file cuts (ruling 3.66: text_00132200, text_001BA038, text_001BE7A0) and 9 functions, 14,560 bytes, regress PASS: eight of the card's nine and func_001C4B40. Parked on a question each: func_001BE0B0, func_001BE700"
     },
     {
       "code": "ER-404",

@@ -112,14 +112,15 @@ all objects, crt0 first --ee-ld -s--> build/SLUS_200.15.elf  --sha1--> OK
 `.text` after crt0 is cut into one `c` subsegment per region of `docs/census.md` 4.1, seams on function starts
 (census 4.3 has each seam's evidence and grade); ER-022 cut the game region further at the 7 Strong seams of
 `docs/game_seams.md` whose data cuts line up (section 8 there), and ER-051 at seven more (the five exact seams inside
-S1's file, S22 and `0x001CB528` in game-unk; section 9.10 there). Each file's INCLUDE_ASM points at its own folder
+S1's file, S22 and `0x001CB528` in game-unk; section 9.10 there). ER-403 (Tue 8 Dec 2026, ruling 3.66) replaced S1 by `0x00132200` and cut
+`0x001BA038` and `0x001BE7A0` (section 10.5 there). Each file's INCLUDE_ASM points at its own folder
 `asm/nonmatchings/<file>/`. ER-022 left the data as one subsegment per section (`docs/game_seams.md` 8.4); since
 ER-024 the game files own their data where the references pin it (3.2).
 
 | File | Starts | Units (C) | Region |
 |---|---|---|---|
-| `src/text_001000C0.c` | 0x001000C0 | 576 (22) | game: main, boot and everything up to the first Strong seam |
-| `src/text_001343E8.c` | 0x001343E8 | 83 (3) | game, seam S1 (`docs/game_seams.md` 8.2); S3 inside, uncut (waits for matching) |
+| `src/text_001000C0.c` | 0x001000C0 | 539 | game: main, boot and everything up to the next cut |
+| `src/text_00132200.c` | 0x00132200 | 120 | game, ER-403 (`docs/game_seams.md` 10.3 to 10.5): takes in the old `text_001343E8` (seam S1, withdrawn) |
 | `src/text_001388E8.c` | 0x001388E8 | 41 (2) | game, exact seam (ER-051, `docs/game_seams.md` 9.10) |
 | `src/text_0013A410.c` | 0x0013A410 | 19 (1) | game, exact seam (ER-051) |
 | `src/text_0013B748.c` | 0x0013B748 | 16 (2) | game, exact seam (ER-051) |
@@ -130,7 +131,9 @@ ER-024 the game files own their data where the references pin it (3.2).
 | `src/text_0014C840.c` | 0x0014C840 | 30 (2) | game, seam S15 |
 | `src/text_0014D930.c` | 0x0014D930 | 23 (6) | game, seam S16 |
 | `src/text_0014E2E8.c` | 0x0014E2E8 | 59 (0) | game, seam S17 |
-| `src/text_00150878.c` | 0x00150878 | 1,542 (83) | game, seam S20, up to the VU0 helpers |
+| `src/text_00150878.c` | 0x00150878 | 1,224 | game, seam S20 |
+| `src/text_001BA038.c` | 0x001BA038 | 75 | game, ER-403 (`docs/game_seams.md` 10.2, 10.5) |
+| `src/text_001BE7A0.c` | 0x001BE7A0 | 243 | game, ER-403, up to the VU0 helpers |
 | `src/text_001C9B18.c` | 0x001C9B18 | 28 | game VU0 helpers (Unconfirmed) |
 | `src/text_001CA0F0.c` | 0x001CA0F0 | 9 | game-unk (Unconfirmed) |
 | `src/text_001CA8D8.c` | 0x001CA8D8 | 19 | game-unk, seam S22 (ER-051; `.bss` decides) |
@@ -166,14 +169,14 @@ the linker places `build/src/<file>.o(<section>)` where that run lies, and the d
 
 | Section | Owners | Still shared asm |
 |---|---|---|
-| `.lit4` | all 13 game files that use it: `text_001000C0` 0x00358B80, `text_001343E8` 0x003592C4, `text_001388E8` 0x003593F8, `text_0013A410` 0x00359460, `text_0013B748` 0x003594D0, `text_0013C510` 0x00359504, `text_0013DBC0` 0x0035957C, `text_00145120` 0x003597CC, `text_0014A968` 0x00359970, `text_0014C840` 0x003599D4, `text_0014D930` 0x00359A1C, `text_0014E2E8` 0x00359A4C, `text_00150878` 0x00359ACC to 0x0035B784 | nothing (no SDK file uses `.lit4`) |
-| `.rodata` | `text_001000C0` 0x00353E00, `text_001343E8` 0x003546D8, `text_001388E8` 0x00354750, `text_0013A410` 0x003547D0, `text_0013B748` 0x00354830, `text_0013C510` 0x00354850, `text_0013DBC0` 0x00354910, `text_00145120` 0x00354990, `text_0014D930` 0x00354A28, `text_0014E2E8` 0x00354A30, `text_00150878` 0x00354A90 to 0x00356AF0 (`text_0014A968`, `text_0014C840` have none) | `rodata_00356AF0` (the SDK, libgraph on) |
-| `.sdata` | `text_001388E8` 0x0035BA08, `text_0013A410` 0x0035BA68, `text_0013B748` 0x0035BAB0, `text_0013C510` 0x0035BAC8, `text_0013DBC0` 0x0035BB08, `text_00145120` 0x0035BC94, `text_0014A968` 0x0035BDD8, `text_0014C840` 0x0035BE3C, `text_0014D930` 0x0035BE90, `text_0014E2E8` 0x0035BEC8 to 0x0035BF2C | `sdata_0035B800` (`text_001000C0`, `text_001343E8`), `sdata_0035BF2C` (`text_00150878` on) |
-| `.data` | `text_001388E8` 0x0032FE68, `text_0013DBC0` 0x0032FEA0, `text_00145120` 0x0032FF20, `text_0014A968` 0x0032FF90, `text_0014C840` 0x0032FFB0, `text_0014E2E8` 0x0032FFE0 to 0x00330208 (`text_0013A410`, `text_0013B748`, `text_0013C510`, `text_0014D930` have none) | `data_001F0380` (`text_001000C0`, `text_001343E8`), `data_00330208` (`text_00150878` on) |
+| `.lit4` | all 15 game files that use it: `text_001000C0` 0x00358B80, `text_00132200` 0x00359230, `text_001388E8` 0x003593F8, `text_0013A410` 0x00359460, `text_0013B748` 0x003594D0, `text_0013C510` 0x00359504, `text_0013DBC0` 0x0035957C, `text_00145120` 0x003597CC, `text_0014A968` 0x00359970, `text_0014C840` 0x003599D4, `text_0014D930` 0x00359A1C, `text_0014E2E8` 0x00359A4C, `text_00150878` 0x00359ACC, `text_001BA038` 0x0035B60C, `text_001BE7A0` 0x0035B618 to 0x0035B784 | nothing (no SDK file uses `.lit4`) |
+| `.rodata` | `text_001000C0` 0x00353E00, `text_00132200` 0x00354570, `text_001388E8` 0x00354750, `text_0013A410` 0x003547D0, `text_0013B748` 0x00354830, `text_0013C510` 0x00354850, `text_0013DBC0` 0x00354910, `text_00145120` 0x00354990, `text_0014D930` 0x00354A28, `text_0014E2E8` 0x00354A30, `text_00150878` 0x00354A90, `text_001BA038` 0x003561D0, `text_001BE7A0` 0x00356500 to 0x00356AF0 (`text_0014A968`, `text_0014C840` have none) | `rodata_00356AF0` (the SDK, libgraph on) |
+| `.sdata` | `text_001388E8` 0x0035BA08, `text_0013A410` 0x0035BA68, `text_0013B748` 0x0035BAB0, `text_0013C510` 0x0035BAC8, `text_0013DBC0` 0x0035BB08, `text_00145120` 0x0035BC94, `text_0014A968` 0x0035BDD8, `text_0014C840` 0x0035BE3C, `text_0014D930` 0x0035BE90, `text_0014E2E8` 0x0035BEC8 to 0x0035BF2C | `sdata_0035B800` (`text_001000C0`, `text_00132200`), `sdata_0035BF2C` (`text_00150878` on) |
+| `.data` | `text_001388E8` 0x0032FE68, `text_0013DBC0` 0x0032FEA0, `text_00145120` 0x0032FF20, `text_0014A968` 0x0032FF90, `text_0014C840` 0x0032FFB0, `text_0014E2E8` 0x0032FFE0 to 0x00330208 (`text_0013A410`, `text_0013B748`, `text_0013C510`, `text_0014D930` have none) | `data_001F0380` (`text_001000C0`, `text_00132200`), `data_00330208` (`text_00150878` on) |
 
-`.sdata` / `.data` of `text_001000C0`, `text_001343E8` and `text_00150878` are not owned yet: those files are each
+`.sdata` / `.data` of `text_001000C0`, `text_00132200`, `text_00150878`, `text_001BA038` and `text_001BE7A0` are not owned yet: some of those files are
 several real files (uncut seams), their runs mix globals used across files, and the ends are not checked symbol by
-symbol (ER-051: `text_001343E8`'s runs are now pinned at both ends, `.sdata` 0x0035B9F0-0x0035BA08 and `.data`
+symbol (ER-051, before ER-403's cut: `text_001343E8`'s runs are pinned at both ends, `.sdata` 0x0035B9F0-0x0035BA08 and `.data`
 0x0032FD20-0x0032FE68, `docs/game_seams.md` 9.10; left for ER-032). The new game-unk files (`text_001CA0F0`,
 `text_001CA8D8`, `text_001CB528`) use no data of the owned sections. `.sbss` / `.bss` are not owned (NOBITS; `.bss` mixes COMMON).
 
@@ -206,10 +209,10 @@ symbol (ER-051: `text_001343E8`'s runs are now pinned at both ends, `.sdata` 0x0
 that boundary. gcc emits jump tables with `.align 4` (16 bytes); spimdisasm writes `.align 3`. `tools/split.py`
 writes `.align 4` before every jump table and before every label on a 16-byte boundary that has 8+ zero bytes before
 it in the file's run (8-byte alignment cannot explain such a gap), so when the item before it comes from C (without
-the zeros), the padding still comes out. While everything is asm the directive changes nothing. Not in
-`text_001343E8` (its `.rodata` starts at 0x003546D8, not 16-aligned): there a 16-aligned item would move the whole
-object, so **a C jump table cannot be placed in `text_001343E8`** until the file is cut where its real files meet
-(`docs/game_seams.md` 8.6; seam S3 waits for matching, LuciDin 22 Nov 2026). The five files ER-051 cut from it
+the zeros), the padding still comes out. While everything is asm the directive changes nothing. Not in a file whose
+run does not start 16-aligned. Until ER-403 (Tue 8 Dec 2026) that was `text_001343E8` (its `.rodata` started at 0x003546D8): there a 16-aligned item would move the whole
+object, so no C jump table could be placed in it. **Solved:** `text_00132200`, which took it in, starts at 0x00354570
+(`docs/game_seams.md` 10.4), and the jump tables that waited are C now. The five files ER-051 cut from it
 start 16-aligned and take C jump tables (func_0013D4D0, `docs/game_seams.md` 9.10). `text_0014D930`'s run is one 8-byte item, so nothing to do.
 
 **The same rule for 8 bytes (ER-072, Sun 22 Nov 2026).** A label on an 8-byte boundary with 4 zero bytes before it in
@@ -251,8 +254,8 @@ func_0014DF08 (`D_00354A28`), func_0014EEF0 (`D_00354A68`), none with a jump tab
   `.rodata` range starts 16-aligned: then `.align 4` (the rule under "Alignment" above, or the next object's own
   alignment at the end of the range) makes the padding again once the double comes from C. **Not in
   `text_001343E8`** (its range starts at 0x003546D8): nothing would make the padding there, so `D_00354720`
-  (func_00137A10) waits for the file's cut, as the file's C jump tables do (LuciDin, Tue 24 Nov 2026: wait for the
-  cut, no explicit `.space` padding).
+  (func_00137A10) waited for the file's cut, as the file's C jump tables did (LuciDin, Tue 24 Nov 2026: wait for the
+  cut, no explicit `.space` padding); ER-403 cut it and placed them.
 - **A symbol not next to its function in splat's order.** splat places a standalone symbol just before the next
   function with migrated `.rodata`, so a C function's constant can sit several functions away, with other
   standalone symbols between (`D_00354938`, used by func_0013E2F0, between func_0013F580 and its `D_00354940`;

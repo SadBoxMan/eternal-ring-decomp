@@ -3357,7 +3357,7 @@ def job(name: str, asm_path: Path, out: Path, m2c_dir: Path, ctxs: list[tuple[Pa
     if info.has_vu0:
         flags.append("VU0")
     if info.has_jtable:
-        flags.append("jump table" + (" in text_001343E8 (needs the file cut)" if row.file == "text_001343E8" else ""))
+        flags.append("jump table")
     if info.unknown_c1:
         flags.append("unknown " + ", ".join(sorted(set(info.unknown_c1))))
     row.flags = "; ".join(flags)
