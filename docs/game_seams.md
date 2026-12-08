@@ -12,7 +12,8 @@ tracker's references were 41% wrong against spimdisasm's (new: 97% agree). Game:
 windows; S21 keeps Strong (the binding was a misread), S22 is decided by `.bss` at `0x001CA8D8` (not COMMON); ranked
 cut list in 9.7.
 **ER-349 (section 10, Tue 8 Dec 2026) proves several boundaries from duplicated constants and alignment, rules out S3
-and finds S1 very likely wrong; section 10 is current where it differs from sections 1-9.**
+and finds S1 very likely wrong; section 10 is current where it differs from sections 1-9.** ER-403 made its three cuts (10.5)
+the same day.
 
 ## 1. Summary
 
@@ -298,7 +299,7 @@ seam. The local view is clean at all 7 cut seams, and no cut seam has a binding 
 
 | Seam | First function (file) | Funcs in file | Data cut: `.rodata` / `.sdata` / `.data` | Note |
 |---|---|---|---|---|
-| S1 | 0x001343E8 (`text_001343E8.c`) | 338 | `0x003546D8` / none / `0x0032FD20` (local view) | full view: far labels only (8.1); the file runs to S9 because S2-S8 stay uncut |
+| S1 (withdrawn by ER-403: 10.4, 10.5) | 0x001343E8 (`text_001343E8.c`) | 338 | `0x003546D8` / none / `0x0032FD20` (local view) | full view: far labels only (8.1); the file runs to S9 because S2-S8 stay uncut |
 | S9 | 0x00145120 (`text_00145120.c`) | 105 | `0x00354980`-`0x00354990` (2) / `0x0035BC94` / `0x0032FF20` | clean in both views |
 | S12 | 0x0014A968 (`text_0014A968.c`) | 52 | none / `0x0035BDD8` / `0x0032FF90` | clean |
 | S15 | 0x0014C840 (`text_0014C840.c`) | 30 | none / `0x0035BE3C` / `0x0032FFB0` | clean |
@@ -694,7 +695,7 @@ is clean on all the new files).
 `func_00134BB0` and `func_00134DB0`: neither uses data of any section, both are called from both sides
 (`func_00134958` on the left, `func_001352B8` / `func_00135378` on the right), and `func_00134DB0` is the only caller
 of `func_00134F70`. As with the windows after S20 (ER-052), the cut waits until matching shows the start. Until then
-`text_001343E8` (S1 to `0x001388E8`, 83 functions) still cannot take a C jump table.
+`text_001343E8` (S1 to `0x001388E8`, 83 functions) still cannot take a C jump table (until ER-403, 10.5).
 
 **References.** Every run below was listed from spimdisasm's references in the asm (`%hi` / `%lo` pairs, `$gp`
 loads, jump-table bases) plus gcc's output for the C functions (scratch script, not in the repo), and agrees with
@@ -751,7 +752,7 @@ the original source; whether game-unk is one or three real files (the `.bss` cav
 
 ## 10. File boundaries proven from the game's own constants (ER-349, Tue 8 Dec 2026)
 
-ER-349 (Opus 5.5, high; read-only, nothing cut). **`text_00150878` is not one source file: it holds at least five, and
+ER-349 (Opus 5.5, high; read-only, nothing cut; ER-403 made the cuts, 10.5). **`text_00150878` is not one source file: it holds at least five, and
 `text_001000C0` at least four. S3 is ruled out and S1, which is cut, is very likely wrong.** Three cuts would unlock eight functions
 (4,660 bytes); each was proven in a scratch build. The question for LuciDin is in 10.5. Scripts and listings:
 `C:\rs\wt\er349_runs\`.
@@ -812,6 +813,11 @@ State functions also settle 4.1's and 9.4's windows elsewhere (not proof of a bo
 `0x0014B2C0` or `0x0014F680` in its window; S2, S11, S19, M5, M7 and M8 have no start left.
 
 ### 10.5 The cuts that unlock functions, and the question
+
+**Answered and landed (Tue 8 Dec 2026).** LuciDin, 02:38 Eastern: all three (ruling 3.66). ER-403 made them: `text_00132200`, `text_001BA038`, `text_001BE7A0`, regress PASS at each (recipes 2.117).
+Seven of the eight functions are placed (func_001BE700 waits for its other question), and func_001C4B40, which cut 3 freed too. Two facts fit the cuts and prove nothing more: func_001C4B40
+needs func_00101200 seen as `int` where func_0017D968 needs it `void`, so a boundary lies between those two; and every caller of func_00164240, func_00164378 and func_00164890 in
+`text_001BA038`, and of func_00176388 in `text_001BE7A0`, matches with the callee seen as `int`, though all four are defined `void` in `text_00150878`.
 
 | Cut | Data runs | Scratch build (whole ELF) |
 |---|---|---|
