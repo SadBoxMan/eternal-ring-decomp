@@ -399,6 +399,83 @@ robots.txt, 404), `api.github.com` and `sourceware.org/pipermail` were fetched; 
 tree pages were not used). Skipped as already known to forbid: gamefaqs, mobygames, pcsx2.net, codeberg.org,
 decomp.me site, psdevwiki.com, tcrf.net.
 
+### 4.5 The loop alignment's hazard nops: how our gcc was configured (ER-215, Tue 8 Dec 2026; waits for LuciDin's ruling)
+
+**Nothing is adopted: the build still uses ee-gcc r1 and ee-as r4.** Nine functions match except for extra `nop`s
+that our toolchain puts before a loop. Two separate fixes were built and proven; either one is enough.
+
+**Cause (Confirmed in the source and by test).** Two things meet:
+
+1. Our ee-gcc writes `.align 3` before a loop label. gas's MIPS `.align` (`s_align`, `mips_align` in
+   `gas/config/tc-mips.c`) calls `mips_emit_delays (false)`, which after an `mtc1` / `li.s` or `mfc1` emits one hazard
+   `nop` (a `c.cond.s`: two) without looking at the next instruction. Rulings 3.4, 3.5 and 3.8 patched `append_insn`
+   only. When the `mtc1` ends on an 8-byte boundary, the hazard `nop` breaks it and the alignment adds a second one:
+   two `nop`s the game lacks. When it does not, the hazard `nop` sits where the pad would go: same bytes.
+2. `.align` is there only because **ee-gcc was configured without seeing an assembler**. `build_ee_gcc.sh` configures
+   `gcc/` alone, so configure's "assembler alignment features" test came out empty (`build_ee_gcc-r1.log`, line 107)
+   and `HAVE_GAS_MAX_SKIP_P2ALIGN` is undefined. With it defined, `gcc/config/mips/mips.h` writes `.p2align 3`
+   instead, which goes to gas's generic code (`gas/read.c`, `do_align`): alignment only, no hazard `nop`s. Configured
+   as part of the whole tree, this same gcc defines it (configure reads the tree's gas version, 2.9; run and checked).
+
+That Sony's gcc was configured with its assembler, so wrote `.p2align`, is **Unconfirmed** (likely: the two come from
+one source tree). The row's reading (ER-202: `s_align` calls `mips_emit_delays`) was right about step 1 and did not
+have step 2. Recipes 2.69's loop `nop` (func_001CB918, func_001CBA08) is **not** this: no coprocessor instruction
+comes before those loops.
+
+**Game sites** (`C:\rs\wt\er215_runs\scan.py`: every backward-branch target inside a function in the original `.text`,
+1,908 of them, whose previous instruction is a coprocessor move or compare):
+
+| Sites | Game | SDK |
+|---|---:|---:|
+| The two behaviours differ, the game has **no** hazard `nop`s (for) | **10** | 0 |
+| The two behaviours differ, the game **has** them (against) | **0** | 0 |
+| Same bytes either way (no evidence) | 17 | 0 |
+
+All are `mtc1`; there is no `mfc1` or `c.cond.s` site. The scan's eleventh hit, 0x00114E60 in func_00114E30, is left
+out: it is a shared label and not a loop, and gcc puts no alignment there. The ten: func_0012DF90 (0x0012DFF0),
+func_0013FF70 (0x0013FFB8), func_00184C18 (0x00184CE8), func_00184E68 (0x00185058 and 0x00185580), func_001856F0
+(0x00185A28), func_001866F8 (0x00186818), func_0018C550 (0x0018C628), func_0018D300 (0x0018D3B8), func_001B7D70
+(0x001B7E98). These are the nine waiting functions and no others.
+
+| | Option 1: ee-gcc r2 (recommended) | Option 2: ee-as r5 |
+|---|---|---|
+| What changes | no source: the same ee-gcc r1 source, configured with an assembler in sight | one condition in `mips_emit_delays`: for the r5900, no hazard `nop`s when called for an alignment or a section change (`tools/toolchain/patches/proposed_ee-as_r5900_align_delays.patch`) |
+| Standing | a fault in our own build put right | a fifth reconstruction patch, as 3.4 / 3.5 / 3.8 / 3.12 |
+| Built in | `C:\rs\wt\er215_runs\ee-gcc-r2test\` (test build: `AS` = ee-as r4 given to configure) | `C:\rs\toolchain\ee-binutils-2.9-991111-r5\`, from its own source copy; `src-lf` and r4 untouched |
+| SHA-1 | `cc1.exe` `E7C040EADF71392180E41519D79C1F9802516DBE` | `ee-as.exe` `AFE059D238E9BE5A84671F9ECC13031079FB00A8` |
+| To adopt | `C:\rs\wt\er215_runs\PLACE\adopt_option1.diff` (Makefile `GCC_DIR`, `build_ee_gcc.sh`; the changed script has not been run) | rename the patch to `ee-as_...`, point `BIN_DIR` at r5, update `build_ee_binutils.sh` |
+
+The patch file's name does not start with `ee-as_` on purpose: `build_ee_binutils.sh` applies every `ee-as_*.patch`.
+
+**Proof** (worktree `C:\rs\wt\er215`, main at `53b13a7`, `tools/regress.py` each time):
+
+| Sources | ee-gcc | ee-as | Result |
+|---|---|---|---|
+| main's | r1 | r4 | PASS (baseline) |
+| main's | r2 test | r4 | PASS |
+| main's | r1 | r5 | PASS |
+| main's + the nine in C | r1 | r4 | **FAIL** (control: 80 bytes too long, ten sites of two `nop`s) |
+| main's + the nine in C | r2 test | r4 | PASS |
+| main's + the nine in C | r1 | r5 | PASS |
+| main's + the nine in C | r2 test | r5 | PASS |
+
+Every `src/` file's assembly from the r2 test compiler is identical to r1's except the alignment lines. The game's
+bytes cannot tell the two options apart.
+
+**What it unlocks:** nine functions, 8,452 bytes, ready in `C:\rs\wt\er215_runs\PLACE\` (`place_all.py <worktree>`
+puts them in). func_0018C550's leftover load order is solved too (its 160.0 in a local set between the two halves of
+the angle).
+
+**Risk:** low. Nothing placed changes under either option, and the game has no site against. A draft scored with
+today's toolchain stays valid unless it has a coprocessor move right before a loop.
+
+**Question for LuciDin:** nine finished functions (8,452 bytes) are held up by extra `nop`s before loops. The cause is
+how we built the compiler: on its own, so it did not know which assembler it had. Which fix?
+
+1. **Rebuild the compiler the normal way (recommended).** No patch; the source stays the same.
+2. **Patch the assembler** (a fifth patch, like 3.5).
+3. **Neither:** the nine functions stay in assembly.
+
 ## 5. Flags
 
 | Flag | Status | Evidence |

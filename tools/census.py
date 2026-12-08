@@ -365,6 +365,8 @@ def main() -> int:
     alt = sorted(s.name for s in syms if s.name.startswith("func_") and s.size == 0 and s.shndx == 0xFFF1)
     dsyms = sorted((s.value, s.size, s.name) for s in syms if s.type == 1 and s.name not in DATA_BLOCKS)
     asm_set, c_set = load_c_status()
+    s_set = {m for p in glob.glob(os.path.join(SRC_DIR, "**", "*.S"), recursive=True)
+             for m in re.findall(r"^\s*\.globl\s+(\w+)", open(p, encoding="latin-1").read(), re.M)}
     marks = load_marks()
     fstarts = {a for a, _, _ in funcs}
     rows = []
@@ -377,8 +379,10 @@ def main() -> int:
             kind = "C"
         elif nm in asm_set:
             kind = "asm"
+        elif nm in s_set:
+            kind = "S"   # ER-394: a hand-written routine kept as assembly source (src/**/*.S; ruling 3.59)
         else:
-            kind = "?"
+            kind = "C"   # ER-394: in the link, not INCLUDE_ASM, not src/**/*.S: compiled C (old-style definitions, macros)
         r = analyse(nm, a, sz, img, fstarts, kind)
         reg = region_of(a)
         r["region"], r["rkind"] = reg[1], reg[2]
@@ -495,12 +499,12 @@ def assign_categories(rows, fam_strict):
     medium 33-128, large 129-400, huge 401+."""
     for k, mem in fam_strict.items():
         has_c = any(m["kind"] == "C" for m in mem)
-        asm_mem = sorted((m for m in mem if m["kind"] != "C"), key=lambda m: m["addr"])
+        asm_mem = sorted((m for m in mem if m["kind"] not in ("C", "S")), key=lambda m: m["addr"])
         for i, m in enumerate(asm_mem):
             m["clone"] = "of-matched" if has_c else ("copy" if i > 0 else "")
     for r in rows:
         f = r["flags"]
-        if r["kind"] == "C":
+        if r["kind"] in ("C", "S"):
             c = "matched"
         elif r["kind"] == "crt0":
             c = "crt0"

@@ -428,7 +428,7 @@ extern s32 func_001E1170(s32);
 extern s32 func_001E1528(T1DBC90 *arg0);
 extern void func_001E15C8(T1DBC90 *);
 extern void func_001E17E8(void);
-extern void func_001E1820(T1DBC90 *, s64 *, s64 *, s64 *);
+extern void func_001E1820(T1DBC90 *arg0, s64 *arg1, s64 *arg2, s64 *arg3);
 extern void func_001E19B8(T1DBC90 *arg0, s32 arg1);
 extern void func_001E1AD0(T1DBC90 *arg0, T1DBC90 *arg1, s32 arg2);
 extern void func_001E1C98(u32, s32);
@@ -2229,7 +2229,32 @@ void func_001E17E8(void) {
     D_00351DC0 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg", func_001E1820);
+void func_001E1820(T1DBC90 *arg0, s64 *arg1, s64 *arg2, s64 *arg3) {
+    T1DBC30 *p = D_003514FC->x40;
+    s32 n;
+    s32 a;
+    s32 b;
+
+    if (p->x70 != 0 && arg0->x18 < 0 && p->x80 >= 0) {
+        n = p->x88;
+        a = (n & 1) * (p->x78 & 1) * (p->x90 & 1);
+        b = (p->x78 * n) >> 1;
+        *arg1 = p->x80 + (b + a);
+        if ((n & 1) * (p->x78 & 1)) {
+            p->x90++;
+        }
+    } else {
+        *arg1 = arg0->x18;
+    }
+    if (p->xF8 == 2 && p->xF0 >= 0) {
+        *arg1 = p->xF0;
+        p->xF0 = -1;
+        p->xF8 = 0;
+    }
+    *arg2 = arg0->x20;
+    *arg3 = ((s64)arg0->x34 << 8) | ((s64)arg0->x38 << 7) | ((s64)arg0->x3C << 6) | ((s64)arg0->x40 << 5)
+        | ((s64)arg0->x30 << 3) | arg0->x2C;
+}
 
 void func_001E19B8(T1DBC90 *arg0, s32 arg1) {
     T1DBC30 *p = D_003514FC->x40;
