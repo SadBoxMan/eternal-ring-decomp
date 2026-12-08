@@ -4814,7 +4814,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin: "Accept") | `extern s32 func_00177858(s32, s32, u8 *);` in `text_00150878`, where the callee (the menu text draw) is still asm and its code leaves no real return value (so 3.35 does not cover it). All ten callers placed before still match; read as called undeclared, so implicit int (Unconfirmed). This callee only. Used: func_0016B6F0, func_001731F0, func_001734F8, func_00173738, func_00174AD0, func_00174DC0 (ER-350) need it; every other caller in the file sees it too. The one caller in `text_001BE7A0` since ER-403's cut sees it as `void` and matches |
+| **Accepted** (LuciDin: "Accept") | `extern s32 func_00177858(s32, s32, u8 *);` in `text_00150878`, where the callee (the menu text draw) is still asm and its code leaves no real return value (so 3.35 does not cover it). All ten callers placed before still match; read as called undeclared, so implicit int (Unconfirmed). This callee only. Used: func_0016B6F0, func_001731F0, func_001734F8, func_00173738, func_00174AD0, func_00174DC0 (ER-350) need it; every other caller in the file sees it too. The one caller in `text_001BE7A0` since ER-403's cut sees it as `void` and matches **Replaced by 3.22's cast** (ER-409, 2.120): func_00177858 is C now and `void`, so this extern is gone; the cast stands at 11 calls in func_0016B6F0, func_0016DA60, func_001731F0, func_001734F8, func_00173738, func_00173A20 (two), func_001741C8, func_00174AD0, func_00174DC0, func_001750F0 |
 
 ### 3.42 ER-350: a dead re-read that leaves no instruction, in two named functions (Mon 7 Dec 2026, about 09:42 Eastern, LuciDin in the ER-350 session; numbered by ER-350)
 
@@ -4935,8 +4935,8 @@ The questions are `docs/last_functions.md` section 1, by its numbers; a yes cove
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (**3.79**) | **The same constant in two locals**, in func_00177858 and its twin func_00178028 only: `colsDiv = 0x2A; colsMul = 0x2A;` (the glyph columns), one used for the division and remainder, the other for the multiplication. Both are used; LuciDin was told that having two is only to steer the compiler (about 5 words off with a plain 0x2A, more with one local). Used so far: none yet (ER-409) |
-| **Accepted** (**3.80**) | **Nine empty loops the game has**, in func_001C8EE0 only (3.69's kind): six times `s32 n = *(u16 *)(q + 4); for (j = 0; j < n; j++) { }`, once `for (i = 0; i < D_001F65E8[33]; i++) { }`, twice `for (i = 0; i < 8; i++) { }`. Without them the function is 0x1A8 bytes instead of 0x3EC. Used so far: none yet (ER-409) |
+| **Accepted** (**3.79**) | **The same constant in two locals**, in func_00177858 and its twin func_00178028 only: `colsDiv = 0x2A; colsMul = 0x2A;` (the glyph columns), one used for the division and remainder, the other for the multiplication. Both are used; LuciDin was told that having two is only to steer the compiler (about 5 words off with a plain 0x2A, more with one local). Used so far: both (ER-409, 2.120) |
+| **Accepted** (**3.80**) | **Nine empty loops the game has**, in func_001C8EE0 only (3.69's kind): six times `s32 n = *(u16 *)(q + 4); for (j = 0; j < n; j++) { }`, once `for (i = 0; i < D_001F65E8[33]; i++) { }`, twice `for (i = 0; i < 8; i++) { }`. Without them the function is 0x1A8 bytes instead of 0x3EC. Used so far: func_001C8EE0 (ER-409, 2.120) |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.

@@ -140,7 +140,7 @@ extern void func_001D03E0(s32);
 extern void func_001D0540(void);
 extern void func_001D1B08(const char *, ...);
 extern s32 func_001D3E40(s32, s8);
-extern s32 func_001D3E70(s32);
+extern void func_001D3E70(s32);
 extern void func_001D4028(void);
 extern s32 func_001D4510(s32);
 extern s32 func_001D3FE0(s32);
@@ -494,7 +494,50 @@ void func_001D0D30(s32 arg0, s32 arg1, T01B73FD0 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D0EB0);
+/* ER-409 (recipes 2.120). ruling 3.62 (di, sync.p, mfc0, ei), ruling 3.63 (the volatile fields). */
+s32 func_001D0EB0(u8 *arg0, s32 arg1) {
+    T001D10D8 *m;
+    u8 *q;
+    s32 sr;
+    s32 n = 0;
+    s32 i = 0;
+
+    if (D_01B73FD0.xC != 0) {
+        return -1;
+    }
+    DI_WAIT(sr);
+    q = D_01B73FD0.x10 = (u8 *)((u32)D_01B74000 | 0x20000000);
+    D_01B73FD0.xC = 1;
+    m = (T001D10D8 *)q;
+    q = m->xC;
+    do {
+        if (--arg1 == -1) {
+            break;
+        }
+        if (*(s8 *)arg0 == 0xA) {
+            *q++ = 0xD;
+            i++;
+            if (i >= 0x100) {
+                break;
+            }
+        }
+        *q++ = *arg0++;
+        i++;
+        n++;
+    } while (i < 0x100);
+    D_01B73FD0.x4 = i + 0xC;
+    m->x0 = D_01B73FD0.x4;
+    if (func_001D3E40(D_01B73FD0.x0, m->x7) < 0) {
+        D_01B73FD0.xC = 0;
+        ASM_EI();
+        return -1;
+    }
+    while (D_01B73FD0.xC != 0) {
+        func_001D3E70(D_01B73FD0.x0);
+    }
+    ASM_EI();
+    return n;
+}
 
 s32 func_001D1000(u8 *arg0, s32 arg1) {
     s32 i;
@@ -1868,11 +1911,11 @@ s32 func_001D3E40(s32 arg0, s8 arg1) {
     return func_001D0590(3, s);
 }
 
-s32 func_001D3E70(s32 arg0) {
+void func_001D3E70(s32 arg0) {
     s32 s[4];
 
     s[0] = arg0;
-    return func_001D0590(4, s);
+    func_001D0590(4, s);
 }
 
 s32 func_001D3E98(s32 arg0, s32 arg1, u16 arg2) {
