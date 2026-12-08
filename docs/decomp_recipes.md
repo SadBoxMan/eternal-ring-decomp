@@ -4436,7 +4436,16 @@ func_001CEC80 and func_001CEF98, which are neighbours.
 | func_001DCF60 (libmpeg) | 812 | 3 words with `sync` (3.62): a `lui` and a `lw` in the other order (41 forms) |
 | func_001D4510 | 288 | MATCH only with `volatile` on both the packet and the stack copy; 23 and 57 words without one or the other. Evidence for the packet: func_001D4028 passes func_001D4510 to the syscall func_001CFE70 with the number 5 (read as registering an interrupt handler, Unconfirmed), points the record it reads the packet through at D_01B76680 (uncached), and sends that buffer's address away in a command, so something outside writes it. Nothing shows the stack copy shared |
 
-Rulings used: 3.62 to 3.65 (their rows have the lists); **3.16** func_001D4028, func_001CE280, func_001D7FF0, func_001E1E28, func_001E2578; **3.28** func_001CE280, func_001CEF98, func_001CF180,
+**For LuciDin to look over** (DISP-12 asked whether each is needed; the plain forms were tried, and none matches):
+
+| Function | Form | Why |
+|---|---|---|
+| func_001D9A58 | `case 0:` and `case 1:` beside `default:` (3.9) | the game tests `arg0 < 0`, `arg0 < 2`, `arg0 != 5`; 40 or 41 words off with either label or both left out, or as `if` / `else` |
+| func_001D9A58 | `if (n != 0xFF)` round `if (n == 0xFE)` (3.31) | the game branches on 0xFF, then on 0xFE; 54 words off with only the second test, as `&&` or as a `switch` |
+| func_001CE608 | its last parameter (`s16`) copied into an `s32` local | 111 words off with the parameter used directly; 99 or more with it as `s32`, `u16` or `u32` |
+| func_001D3D30 | 3.62's syscall block three times | the game has three syscalls there |
+
+Rulings used: 3.62 to 3.65 (their rows have the lists); **3.9** and **3.31** func_001D9A58; **3.16** func_001D4028, func_001CE280, func_001D7FF0, func_001E1E28, func_001E2578; **3.28** func_001CE280, func_001CEF98, func_001CF180,
 func_001D7FF0, func_001E2578, and vudev's 128-bit types; **3.49** the new libgraph file (`-fno-gcse`, as the rest of it).
 Unconfirmed: every type, prototype and parameter; that the variables of 3.63 are shared with handlers. Unofficial: every `T<address>` name, the macro names.
 Not verified: nothing was run; the earlier cards' readings were not checked again.
@@ -4508,7 +4517,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** | A `switch` that lists explicit `case` labels sharing the `default` body (func_0013D4D0: `case 0:` and `case 12:` beside `default:`), when that is the only C shape that gives the original's jump table (its base and entry count) and the listing reads as the original source naming those values. Natural C, not a matching trick; ER-072 may use the same shape on the other jump-table functions |
-| **Accepted** (extension, Sun 22 Nov 2026, about 14:34 Eastern, LuciDin in the ER-085 session) | The same for a compare tree: func_0014CCD0's two-state `switch` (0, 1) lists an empty `case 2:` beside the default, the only shape found that gives the game's `==1`, `<2`, `!=0` tests (2.20) Used also: func_0017D328 (ER-301 part 2, 2.76: an empty `case 0:` beside the implicit default); func_001CAB10 (ER-318, 2.84: case 0's inner switch lists the empty cases 2, 3, 5, 6, 0x100 and 0x200 beside the implicit default, ER-192's shape, 2.48; 0x200 Unofficial); func_0019C2A0 (ER-322, 2.82: `case 0:` beside the default) |
+| **Accepted** (extension, Sun 22 Nov 2026, about 14:34 Eastern, LuciDin in the ER-085 session) | The same for a compare tree: func_0014CCD0's two-state `switch` (0, 1) lists an empty `case 2:` beside the default, the only shape found that gives the game's `==1`, `<2`, `!=0` tests (2.20) Used also: func_0017D328 (ER-301 part 2, 2.76: an empty `case 0:` beside the implicit default); func_001CAB10 (ER-318, 2.84: case 0's inner switch lists the empty cases 2, 3, 5, 6, 0x100 and 0x200 beside the implicit default, ER-192's shape, 2.48; 0x200 Unofficial); func_0019C2A0 (ER-322, 2.82: `case 0:` beside the default); func_001D9A58 (ER-402, 2.116: `case 0:` and `case 1:` beside the default, for the game's `< 0`, `< 2`, `!= 5` tests) |
 
 ### 3.10 ER-072: a double literal replaces its standalone .rodata constant (Sun 22 Nov 2026, about 05:35 Eastern, via DISP-02)
 
@@ -4646,7 +4655,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin: "Place it") | A test that can never be true in C's own logic but whose code the game's binary really contains (func_00158AD8: `if (i >= 0x200) return 0;` after the search loop): the C reproduces code the original had, as 3.18 does for stores. Not for tests the game does not have, nor for code that only steers registers or scheduling. Used: func_00158AD8 (ER-322, recipes 2.82) |
+| **Accepted** (LuciDin: "Place it") | A test that can never be true in C's own logic but whose code the game's binary really contains (func_00158AD8: `if (i >= 0x200) return 0;` after the search loop): the C reproduces code the original had, as 3.18 does for stores. Not for tests the game does not have, nor for code that only steers registers or scheduling. Used: func_00158AD8 (ER-322, recipes 2.82); func_001D9A58 (ER-402, 2.116: a test against 0xFF before the one against 0xFE that decides) |
 
 ### 3.32 ER-311: two names for libgcc's float-to-s64 routine; `fptoui` named (Thu 3 Dec 2026, before noon, LuciDin in the ER-311 session; numbered by DISP-09)
 
