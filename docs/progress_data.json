@@ -3890,11 +3890,11 @@
     {
       "code": "ER-400",
       "title": "The port's function map after ER-394's names",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "In ER-377's session from Tue 8 Dec 2026, 02:46 (DISP-12)."
+      "notes": "Done Tue 8 Dec 2026 (Recomp spike 56): the decomp's names do not reach the recompiler; its new split at 0x001D8220 would have changed the map (handled by ER-404)."
     },
     {
       "code": "ER-401",
@@ -3922,6 +3922,15 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "Started Tue 8 Dec 2026"
+    },
+    {
+      "code": "ER-404",
+      "title": "The port's function map cannot change unnoticed (ER-400 f1)",
+      "status": "Done",
+      "track": "recomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Done Tue 8 Dec 2026 (Recomp spike 57): syms_to_csv.py gives the game's map (3,609 functions) from main's ELF and stops if it would differ."
     }
   ]
 }
