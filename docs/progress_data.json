@@ -3521,11 +3521,11 @@
     {
       "code": "ER-359",
       "title": "Dip survey past the beach (ER-354 fd, optional)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Filed by DISP-09, Fri 4 Dec 2026."
+      "notes": "Started Tue 8 Dec 2026 (local_6f350de2): what still dips below 60 FPS after patch 44"
     },
     {
       "code": "ER-360",
