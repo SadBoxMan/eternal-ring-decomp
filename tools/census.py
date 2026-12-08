@@ -367,6 +367,12 @@ def main() -> int:
     asm_set, c_set = load_c_status()
     s_set = {m for p in glob.glob(os.path.join(SRC_DIR, "**", "*.S"), recursive=True)
              for m in re.findall(r"^\s*\.globl\s+(\w+)", open(p, encoding="latin-1").read(), re.M)}
+    # ER-398: ruling 3.3's hand-written units that the yaml keeps as `asm` subsegments (crt0 has its own kind)
+    asm_root = os.path.dirname(ASM_DIR)
+    for p in glob.glob(os.path.join(asm_root, "**", "*.s"), recursive=True):
+        top = os.path.relpath(p, asm_root).replace("\\", "/").split("/")[0]
+        if top not in ("nonmatchings", "data", "elf"):
+            s_set |= set(re.findall(r"(?m)^glabel (\w+)", open(p, encoding="utf-8").read()))
     marks = load_marks()
     fstarts = {a for a, _, _ in funcs}
     rows = []
