@@ -1,4 +1,5 @@
 #include "common.h"
+#include <stdarg.h> /* ruling 3.70 (func_001CA6B0): gcc's own, from the compiler's source folder (Makefile) */
 
 extern void func_001CFE40(s32, s32, s32);
 extern void func_001D09B8(s32);
@@ -195,7 +196,14 @@ void func_001CA630(void *arg0, void *arg1) {
     D_01B31D80[19] += n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001CA0F0", func_001CA6B0);
+/* ER-341's C, placed by ER-407 (recipes 2.119): printf-like, on func_001CA630. Ruling 3.70: gcc's <stdarg.h>. Names, types and offsets are Unconfirmed readings. */
+void func_001CA6B0(void *arg0, ...) {
+    va_list ap;
+
+    va_start(ap, arg0);
+    func_001CA630(arg0, ap);
+    va_end(ap);
+}
 
 /* ER-338: ER-330's hand draft with the cursor slot D_01B31D80[0] stored and read as a pointer (as func_001CA408) and
    the code after the loop addressing D_01B31D80 directly, so gcse shares only its %hi (kept in $s7, as the game does);

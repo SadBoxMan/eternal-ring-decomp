@@ -5955,7 +5955,83 @@ void func_001C8ED0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/text_001BE7A0", func_001C8EE0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001BE7A0", func_001C92D0);
+extern s8 D_0034D1B8[4][4];
+extern f32 D_001F5880[4][4];
+
+/* ER-312's C, placed by ER-407 (recipes 2.119). Names, types and offsets are Unconfirmed readings. */
+void func_001C92D0(void) {
+    s8 t[4];
+    s8 c;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) { /* ruling 3.69: an empty loop the game has */
+        for (j = 0; j < 4; j++) {
+        }
+    }
+    if ((D_0035B830 & 0x10) && (D_0035B834 & 0x10)) {
+        for (i = 0; i < 4; i++) {
+            t[i] = D_0034D1B8[0][i];
+        }
+        for (i = 0; i < 3; i++) {
+            for (j = 0; j < 4; j++) {
+                D_0034D1B8[i][j] = D_0034D1B8[i + 1][j];
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            D_0034D1B8[3][i] = t[i];
+        }
+    }
+    if ((D_0035B830 & 0x40) && (D_0035B834 & 0x40)) {
+        for (i = 0; i < 4; i++) {
+            t[i] = D_0034D1B8[3][i];
+        }
+        for (i = 3; i > 0; i--) {
+            for (j = 0; j < 4; j++) {
+                D_0034D1B8[i][j] = D_0034D1B8[i - 1][j];
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            D_0034D1B8[0][i] = t[i];
+        }
+    }
+    if ((D_0035B830 & 0x20) && (D_0035B834 & 0x20)) {
+        for (i = 0; i < 4; i++) {
+            c = D_0034D1B8[i][3];
+            for (j = 3; j > 0; j--) {
+                D_0034D1B8[i][j] = D_0034D1B8[i][j - 1];
+            }
+            D_0034D1B8[i][0] = c;
+        }
+    }
+    if ((D_0035B830 & 0x80) && (D_0035B834 & 0x80)) {
+        for (i = 0; i < 4; i++) {
+            c = D_0034D1B8[i][0];
+            for (j = 0; j < 3; j++) {
+                D_0034D1B8[i][j] = D_0034D1B8[i][j + 1];
+            }
+            D_0034D1B8[i][3] = c;
+        }
+    }
+    if (D_0035B830 & 0x1000) {
+        for (i = 0; i < 4; i++) {
+            for (j = 0; j < 4; j++) {
+                if (D_0034D1B8[i][j] != 0) {
+                    D_001F5880[i][j] += 0.001f;
+                }
+            }
+        }
+    }
+    if (D_0035B830 & 0x4000) {
+        for (i = 0; i < 4; i++) {
+            for (j = 0; j < 4; j++) {
+                if (D_0034D1B8[i][j] != 0) {
+                    D_001F5880[i][j] -= 0.001f;
+                }
+            }
+        }
+    }
+}
 
 extern s8 D_0034D1B8[4][4];
 

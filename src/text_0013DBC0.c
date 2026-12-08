@@ -1464,7 +1464,41 @@ void func_00140250(char *arg0, f32 *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_00140698);
+extern float func_001E41B8(float, float);
+extern float sqrtf(float);
+/* ER-403's C (ER-406), placed by ER-407 (recipes 2.119). Names, types and offsets are Unconfirmed readings. */
+void func_00140698(char *arg0, float *arg1, f32 fparg0, f32 fparg1, f32 fparg2) {
+    f32 m[4][4]; /* ruling 3.75: never used */
+    f32 v[2][4]; /* ruling 3.75: only the first two are used */
+    f32 x;
+    f32 z;
+    f32 t;
+    f32 r;
+    f32 r2;
+
+    x = arg1[0];
+    z = arg1[2];
+    v[0][0] = -func_001E41B8(-arg1[1], sqrtf(x * x + z * z));
+    t = func_001E41B8(arg1[0], arg1[2]);
+    v[0][1] = ((t + 6.2831855f) - ((f32)(s32)((func_001E41B8(arg1[0], arg1[2]) + 6.2831855f) / 6.2831855f) * 6.2831855f)) - 3.1415927f;
+    if (v[0][0] < fparg0) {
+        r = -fparg0;
+    } else if (fparg0 < v[0][0]) {
+        r = fparg0;
+    } else {
+        r = v[0][0];
+    }
+    ((f32 *)arg0)[0] = r;
+    if (v[0][1] < fparg1) {
+        r2 = -fparg1;
+    } else if (fparg1 < v[0][1]) {
+        r2 = fparg1;
+    } else {
+        r2 = v[0][1];
+    }
+    ((f32 *)arg0)[1] = r2;
+    ((s32 *)arg0)[2] = 0;
+}
 
 /* ER-154: drafted with m2c (tools/m2c_bulk.py --plain), fixed by hand; names, types and offsets are Unconfirmed readings. */
 void func_001407F0(void *arg0, void *arg1) {

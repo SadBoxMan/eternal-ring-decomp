@@ -157,6 +157,10 @@ $(BUILD)/src/sdk/gcc/%.s: CPPFLAGS := -nostdinc -Isrc/sdk/gcc/src $(GCC_INC) -I$
 $(BUILD)/src/sdk/newlib/%.o $(BUILD)/src/sdk/gcc/%.o: AS := $(BIN_R3)/ee-as.exe
 $(BUILD)/src/sdk/newlib/%.o $(BUILD)/src/sdk/gcc/%.o: ASFLAGS := -G0 -O2 -mabi=eabi -Iinclude -I$(BUILD)/include
 
+# ER-407: gcc's own <stdarg.h> for the files with functions that take a variable number of arguments (ruling
+# docs/decomp_recipes.md 3.70): func_001CA6B0; func_001D1B08, func_001D1B50; func_001E28D0.
+$(BUILD)/src/text_001CA0F0.s $(BUILD)/src/sdk/libkernl.s $(BUILD)/src/sdk/libsdr.s: CPPFLAGS += -I$(EE_SRC)/gcc/ginclude
+
 $(BUILD)/src/%.s: src/%.S
 	@mkdir -p $(@D)
 	$(CC) -B$(GCC_DIR)/ -E -x assembler-with-cpp $(CFLAGS) $(CPPFLAGS) $< -o $@

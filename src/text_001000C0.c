@@ -4133,7 +4133,102 @@ void func_00108A18(void *arg0, void *arg1, void *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00108B40);
+/* ER-383's C, placed by ER-407 (recipes 2.119). Names, types and offsets are Unconfirmed readings. */
+void func_00108B40(s32 *arg0, s32 *arg1, s64 arg2, f32 *arg3, s32 arg4) {
+    s32 *a = arg0;
+    s32 *b = arg1;
+    f32 *c = arg3;
+    char *s = (char *)0x70000000;
+    T108518 *h1;
+    T108518 *h2;
+    T108518 *h3;
+    s64 *g1;
+    s64 *g2;
+    s32 *pk;
+    f32 *g;
+    char *t = (char *)0x70000000;
+    s32 i;
+    s32 n;
+    s32 e;
+
+    ((T108518S *)(s + 0xE4))->i = (s32)D_0035B920[D_0035B898];
+    *(s32 *)(s + 0xA0) = 0x8004;
+    *(s32 *)(s + 0xA4) = 0x10004000;
+    *(s32 *)(s + 0xA8) = 0xE;
+    *(s32 *)(s + 0xAC) = 0;
+    *(s32 *)(s + 0xB0) = 0x8002;
+    *(s32 *)(s + 0xB4) = 0x10004000;
+    *(s32 *)(s + 0xB8) = 0xE;
+    *(s32 *)(s + 0xBC) = 0;
+    h1 = (T108518 *)((T108518S *)0x700000E4)->i;
+    *h1 = *(T108518 *)0x700000A0;
+    h1++;
+    ((T108518S *)0x700000E4)->i = (s32)h1;
+    g1 = (s64 *)((T108518S *)(s + 0xE4))->i;
+    g1[0] = 0;
+    g1[1] = 0;
+    g1[4] = arg2;
+    g1[5] = 6;
+    g1[2] = 0x60;
+    g1[3] = 0x14;
+    g1[6] = 0;
+    g1[7] = 8;
+    g1 += 8;
+    ((T108518S *)(s + 0xE4))->i = (s32)g1;
+    h2 = (T108518 *)((T108518S *)0x700000E4)->i;
+    *h2 = *(T108518 *)0x700000B0;
+    h2++;
+    ((T108518S *)0x700000E4)->i = (s32)h2;
+    g2 = (s64 *)((T108518S *)(s + 0xE4))->i;
+    g2[0] = 4;
+    g2[1] = 0x1C;
+    g2[2] = arg2;
+    g2[3] = 0x16;
+    *(s32 *)(s + 0x90) = 0x8004;
+    g2 += 4;
+    ((T108518S *)(s + 0xE4))->i = (s32)g2;
+    *(s32 *)(s + 0x94) = arg4;
+    *(s32 *)(s + 0x98) = 0x412;
+    *(s32 *)(s + 0x9C) = 0;
+    h3 = (T108518 *)((T108518S *)0x700000E4)->i;
+    *h3 = *(T108518 *)0x70000090;
+    h3++;
+    ((T108518S *)0x700000E4)->i = (s32)h3;
+    for (i = 0; i < 4; i++) {
+        pk = (s32 *)*(char **)(t + 0xE4);
+        pk[8] = b[0];
+        pk[9] = b[1];
+        pk[10] = b[2];
+        pk[11] = b[3];
+        pk[4] = a[0];
+        pk[5] = a[1];
+        pk[6] = a[2];
+        pk[7] = a[3];
+        if (i & 1) {
+            ((f32 *)*(char **)(t + 0xE4))[0] = c[2];
+        } else {
+            ((f32 *)*(char **)(t + 0xE4))[0] = c[0];
+        }
+        if (i >= 2) {
+            ((f32 *)*(char **)(t + 0xE4))[1] = c[3];
+        } else {
+            ((f32 *)*(char **)(t + 0xE4))[1] = c[1];
+        }
+        s = (char *)0x70000000; /* ruling 3.71: s already holds it; only steers the compiler */
+        g = (f32 *)((T108518S *)(s + 0xE4))->i;
+        g[2] = 1.0f;
+        g[3] = 0.0f;
+        e = (s32)(g + 12);
+        *(char **)(t + 0xE4) = (char *)e;
+        a += 4;
+        b += 4;
+    }
+    n = (e - (s32)D_0035B920[D_0035B898]) >> 4;
+    if (n != 0) {
+        func_00104478((s32)D_0035B920[D_0035B898], n);
+        D_0035B898 = D_0035B898 == 0;
+    }
+}
 
 /* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
 void func_00108E00(void *arg0, void *arg1, u64 arg2, void *arg3, s32 arg4) {
@@ -16447,7 +16542,65 @@ void func_00123DF8(void *arg0, void *arg1, void *arg2, float fparg0, float fparg
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00124370);
+extern const f32 D_0035B974[]; /* -0.0f in the shared .sdata */
+
+/* ER-383's C, placed by ER-407 (recipes 2.119). goto: ruling 3.68. Names, types and offsets are Unconfirmed readings. */
+void func_00124370(void *arg0, void *arg1, f32 fparg0, f32 fparg1, f32 fparg2) {
+    f32 v[4];
+    f32 w[4];
+    f32 d;
+    s32 *p;
+
+    p = (s32 *)0x70000000;
+    p[4] = 0;
+    d = ((f32 *)arg0)[1] - ((f32 *)arg1)[1];
+    func_001CA018(v, arg0, arg1);
+    *(f32 *)&p[5] = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    if (d < -fparg2) {
+        return;
+    }
+    if (fparg1 + fparg2 < d) {
+        return;
+    }
+    if (fparg1 < d) goto A; /* ruling 3.68 */
+    if (d < D_0035B974[0]) goto B; /* ruling 3.68 */
+    d = v[0] * v[0] + v[2] * v[2];
+    fparg2 = (fparg0 + fparg2) * (fparg0 + fparg2);
+    goto end;
+A:
+        v[1] = 0.0f;
+        func_001D73D0(w, v);
+        func_001CA048(w, w, fparg0);
+        func_001C9FE8(w, w, arg0);
+        w[1] -= fparg1;
+        func_001CA018(w, arg1, w);
+        d = w[0] * w[0] + w[1] * w[1] + w[2] * w[2];
+        fparg2 = fparg2 * fparg2;
+        if (d < fparg2) {
+            *(s32 *)0x70000010 = 1;
+            return;
+        }
+    goto tail;
+B:
+        v[1] = 0.0f;
+        func_001D73D0(w, v);
+        func_001CA048(w, w, fparg0);
+        func_001C9FE8(w, w, arg0);
+        func_001CA018(w, arg1, w);
+        d = w[0] * w[0] + w[1] * w[1] + w[2] * w[2];
+        fparg2 = fparg2 * fparg2;
+        if (d < fparg2) {
+            *(s32 *)0x70000010 = 1;
+            return;
+        }
+tail:
+        fparg2 = fparg0 * fparg0;
+        d = v[0] * v[0] + v[2] * v[2];
+end:
+    if (d < fparg2) {
+        *(s32 *)0x70000010 = 1;
+    }
+}
 
 /* ER-314: the loop-C angle wrap as a static inline helper (Unofficial name; drafted by a helper,
    placed on LuciDin's go in the ER-314 session, Thu 3 Dec 2026).
@@ -17754,7 +17907,118 @@ void func_00127180(void) {
     *(s8 *)((char *)(*(void **)((char *)D_0035B8A8 + 0x3E0)) + 0xD98) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00127198);
+extern void func_0012C788(void *);
+
+/* ER-383's C, placed by ER-407 (recipes 2.119). Ruling 3.67: func_0012DDA0 is called with nothing declared above it, so the
+   1.0f goes as a double, in $9, as in the game.
+   PORT NOTE: func_0012DDA0 reads its last parameter from $f12, which is never set here: as shipped it gets what
+   func_0012C788 left there, not 1.0. Names, types and offsets are Unconfirmed readings. */
+void func_00127198(void) {
+    s32 i;
+    char *p;
+    char *q;
+
+    *(u16 *)(D_0035B8A0 + 0x182) |= 1;
+    *(f32 *)(D_0035B8A0 + 0x224) += 0.015f;
+    *(u16 *)(D_0035B8A0 + 0x482) |= 1;
+    *(f32 *)(D_0035B8A0 + 0x524) -= 0.015f;
+    *(u16 *)(D_0035B8A0 + 0x602) |= 1;
+    *(f32 *)(D_0035B8A0 + 0x6A4) -= 0.005f;
+    *(u16 *)(D_0035B8A0 + 0x782) |= 1;
+    *(f32 *)(D_0035B8A0 + 0x824) += 0.005f;
+    *(u16 *)(D_0035B8A0 + 0x902) |= 1;
+    if (3.1415927f < *(f32 *)(D_0035B8A0 + 0x224)) {
+        *(f32 *)(D_0035B8A0 + 0x224) -= 6.2831855f;
+    }
+    if (*(f32 *)(D_0035B8A0 + 0x224) < -3.1415927f) {
+        *(f32 *)(D_0035B8A0 + 0x224) += 6.2831855f;
+    }
+    if (3.1415927f < *(f32 *)(D_0035B8A0 + 0x524)) {
+        *(f32 *)(D_0035B8A0 + 0x524) -= 6.2831855f;
+    }
+    if (*(f32 *)(D_0035B8A0 + 0x524) < -3.1415927f) {
+        *(f32 *)(D_0035B8A0 + 0x524) += 6.2831855f;
+    }
+    if (3.1415927f < *(f32 *)(D_0035B8A0 + 0x6A4)) {
+        *(f32 *)(D_0035B8A0 + 0x6A4) -= 6.2831855f;
+    }
+    if (*(f32 *)(D_0035B8A0 + 0x6A4) < -3.1415927f) {
+        *(f32 *)(D_0035B8A0 + 0x6A4) += 6.2831855f;
+    }
+    if (3.1415927f < *(f32 *)(D_0035B8A0 + 0x824)) {
+        *(f32 *)(D_0035B8A0 + 0x824) -= 6.2831855f;
+    }
+    if (*(f32 *)(D_0035B8A0 + 0x824) < -3.1415927f) {
+        *(f32 *)(D_0035B8A0 + 0x824) += 6.2831855f;
+    }
+    if (3.1415927f < *(f32 *)(D_0035B8A0 + 0x9A4)) {
+        *(f32 *)(D_0035B8A0 + 0x9A4) -= 6.2831855f;
+    }
+    if (*(f32 *)(D_0035B8A0 + 0x9A4) < -3.1415927f) {
+        *(f32 *)(D_0035B8A0 + 0x9A4) += 6.2831855f;
+    }
+    *(u16 *)(D_0035B8A4 + 0x182) |= 1;
+    *(u16 *)(D_0035B8A4 + 0x302) |= 1;
+    p = D_0035B8A4 + 0x180;
+    q = D_0035B8A8;
+    for (i = 0; i < 2; i++) {
+        if (i == 0) {
+            *(f32 *)(*(char **)(p + 0xE0) + 0xF4) += 0.01f;
+            if (3.1415927f < *(f32 *)(*(char **)(p + 0xE0) + 0xF4)) {
+                *(f32 *)(*(char **)(p + 0xE0) + 0xF4) -= 6.2831855f;
+            }
+            if (*(f32 *)(*(char **)(p + 0xE0) + 0xF4) < -3.1415927f) {
+                *(f32 *)(*(char **)(p + 0xE0) + 0xF4) += 6.2831855f;
+            }
+            *(f32 *)(*(char **)(p + 0xE0) + 0x194) -= 0.01f;
+            if (3.1415927f < *(f32 *)(*(char **)(p + 0xE0) + 0x194)) {
+                *(f32 *)(*(char **)(p + 0xE0) + 0x194) -= 6.2831855f;
+            }
+            if (*(f32 *)(*(char **)(p + 0xE0) + 0x194) < -3.1415927f) {
+                *(f32 *)(*(char **)(p + 0xE0) + 0x194) += 6.2831855f;
+            }
+            *(f32 *)(p + 0xA8) -= 0.005f;
+            if (3.1415927f < *(f32 *)(p + 0xA8)) {
+                *(f32 *)(p + 0xA8) -= 6.2831855f;
+            }
+            if (*(f32 *)(p + 0xA8) < -3.1415927f) {
+                *(f32 *)(p + 0xA8) += 6.2831855f;
+            }
+        } else {
+            *(f32 *)(*(char **)(p + 0xE0) + 0xF4) -= 0.01f;
+            if (3.1415927f < *(f32 *)(*(char **)(p + 0xE0) + 0xF4)) {
+                *(f32 *)(*(char **)(p + 0xE0) + 0xF4) -= 6.2831855f;
+            }
+            if (*(f32 *)(*(char **)(p + 0xE0) + 0xF4) < -3.1415927f) {
+                *(f32 *)(*(char **)(p + 0xE0) + 0xF4) += 6.2831855f;
+            }
+            *(f32 *)(*(char **)(p + 0xE0) + 0x194) += 0.01f;
+            if (3.1415927f < *(f32 *)(*(char **)(p + 0xE0) + 0x194)) {
+                *(f32 *)(*(char **)(p + 0xE0) + 0x194) -= 6.2831855f;
+            }
+            if (*(f32 *)(*(char **)(p + 0xE0) + 0x194) < -3.1415927f) {
+                *(f32 *)(*(char **)(p + 0xE0) + 0x194) += 6.2831855f;
+            }
+            *(f32 *)(p + 0xA8) += 0.005f;
+            if (3.1415927f < *(f32 *)(p + 0xA8)) {
+                *(f32 *)(p + 0xA8) -= 6.2831855f;
+            }
+            if (*(f32 *)(p + 0xA8) < -3.1415927f) {
+                *(f32 *)(p + 0xA8) += 6.2831855f;
+            }
+        }
+        p += 0x180;
+    }
+    p = q + 0x300;
+    *(s8 *)(*(char **)(p + 0xE0) + 0xD98) = 1;
+    *(s8 *)(*(char **)(p + 0xE0) + 0xDA8) = 1;
+    func_0012C788(p);
+    func_0012DDA0(p, 0x15, 2, D_001FF340, 0, 1.0f);
+    func_0012C788(p);
+    func_0012DDA0(p, 0x15, 2, D_001FF340, 0, 1.0f);
+    func_0012C788(p);
+    func_0012DDA0(p, 0x15, 2, D_001FF340, 0, 1.0f);
+}
 
 /* ER-301: by hand from the m2c draft: two flag words of D_0035B8A8's records (bit 0x100 set, bit 2 by the 0x210 / 0x390 test against -510);
    the second record through a pointer local (the game reloads the global once into $v1). Names, types and offsets are

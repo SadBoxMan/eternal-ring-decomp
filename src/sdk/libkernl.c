@@ -1,4 +1,5 @@
 #include "common.h"
+#include <stdarg.h> /* ruling 3.70: gcc's own, from the compiler's source folder (Makefile) */
 #include "sdk_asm.h"
 
 /* ER-398: C by hand from the asm (recipes 2.114). Every T<address> / x<offset> name is Unofficial; types, prototypes and
@@ -71,6 +72,8 @@ s32 func_001D3DD0(u16, void *, void *);
 s32 func_001D3E98(s32, s32, u16);
 s32 func_001D3ED0(s32, s32, u16);
 extern void (*D_0035127C)(s32);
+/* func_001D15B0: the next argument, 8 bytes each (Unofficial) */
+#define ARG(T) (*(T *)((arg1 += 8) - 8))
 /* ruling 3.25: the packet words from 0x20 on are pointers in some packets and ints in others */
 typedef struct { s32 x0[4]; s32 x10; T001D1E20 *x14; s32 x18; void *x1C;
     union {
@@ -624,11 +627,237 @@ INCLUDE_RODATA("asm/nonmatchings/sdk/libkernl", D_003570B0);
 INCLUDE_RODATA("asm/nonmatchings/sdk/libkernl", D_003570B8);
 INCLUDE_RODATA("asm/nonmatchings/sdk/libkernl", D_003570C0);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D15B0);
+extern void func_001D1410(double);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D1B08);
+/* ER-398's C, placed by ER-407 (recipes 2.119): the text printer; names, types and prototypes are Unconfirmed readings. */
+void func_001D15B0(const char *arg0, u8 *arg1) {
+    char buf[32];
+    char *s;
+    char *pad;
+    char *p;
+    s64 v;
+    s32 mod;
+    s32 n;
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D1B50);
+    for (; *arg0 != 0; arg0++) {
+        pad = 0;
+        mod = 0;
+        if (*arg0 == '%') {
+        again:
+            arg0++;
+            switch (*arg0) {
+            case '0':
+                {
+                    char c = arg0[1];
+                    char c2 = arg0[2];
+                    char *q;
+
+                    if (c >= '0' && c <= '9') {
+                        if (c2 >= '0' && c2 <= '9') {
+                            n = (c - '0') * 10 + (c2 - '0');
+                            arg0 += 2;
+                            if (n > 31) {
+                                n = 31;
+                            }
+                        } else {
+                            n = c - '0';
+                            arg0++;
+                        }
+                        q = &buf[31];
+                        pad = q - n;
+                        if (n > 0) {
+                            q = pad;
+                            do {
+                                *q++ = '0';
+                                n--;
+                            } while (n > 0);
+                        }
+                    }
+                }
+                goto again; /* ruling 3.68 */
+            case 'l':
+                mod = 'l';
+                goto again; /* ruling 3.68 */
+            case 'h':
+                mod = 'h';
+                goto again; /* ruling 3.68 */
+            case 'o':
+                if (mod == 'l') {
+                    v = ARG(u64);
+                } else if (mod == 'h') {
+                    v = ARG(u16);
+                } else {
+                    v = ARG(u32);
+                }
+                s = &buf[31];
+                *s = 0;
+                if (v == 0) {
+                    *--s = '0';
+                } else {
+                    while (v != 0) {
+                        *--s = (v & 7) + '0';
+                        v = (u64)v >> 3;
+                    }
+                }
+                if (pad != 0) {
+                    if (pad < s) {
+                        s = pad;
+                    }
+                }
+                while (*s != 0) {
+                    D_0035127C(*s++);
+                }
+                break;
+            case 'x':
+                if (mod == 'l') {
+                    v = ARG(u64);
+                } else if (mod == 'h') {
+                    v = ARG(u16);
+                } else {
+                    v = ARG(u32);
+                }
+                s = &buf[31];
+                *s = 0;
+                if (v == 0) {
+                    *--s = '0';
+                } else {
+                    while (v != 0) {
+                        u64 d = v & 0xF;
+
+                        if (d < 10) {
+                            *--s = d + '0';
+                        } else {
+                            *--s = d + 'a' - 10;
+                        }
+                        v = (u64)v >> 4;
+                    }
+                }
+                if (pad != 0) {
+                    if (pad < s) {
+                        s = pad;
+                    }
+                }
+                while (*s != 0) {
+                    D_0035127C(*s++);
+                }
+                break;
+            case 'd':
+                if (mod == 'l') {
+                    v = ARG(s64);
+                } else if (mod == 'h') {
+                    v = ARG(s16);
+                } else {
+                    v = ARG(s32);
+                }
+                s = &buf[31];
+                *s = 0;
+                if (v == 0) {
+                    *--s = '0';
+                } else {
+                    if (v < 0) {
+                        v = -v;
+                        D_0035127C('-');
+                    }
+                    while (v != 0) {
+                        *--s = v % 10 + '0';
+                        v = v / 10;
+                    }
+                }
+                if (pad != 0) {
+                    if (pad < s) {
+                        s = pad;
+                    }
+                }
+                while (*s != 0) {
+                    D_0035127C(*s++);
+                }
+                break;
+            case 'u':
+                if (mod == 'l') {
+                    v = ARG(u64);
+                } else if (mod == 'h') {
+                    v = ARG(u16);
+                } else {
+                    v = ARG(u32);
+                }
+                s = &buf[31];
+                *s = 0;
+                if (v == 0) {
+                    *--s = '0';
+                } else {
+                    while (v != 0) {
+                        *--s = (u64)v % 10 + '0';
+                        v = (u64)v / 10;
+                    }
+                }
+                if (pad != 0) {
+                    if (pad < s) {
+                        s = pad;
+                    }
+                }
+                while (*s != 0) {
+                    D_0035127C(*s++);
+                }
+                break;
+            case 'e':
+            case 'f': {
+                f32 f = ARG(f32);
+
+                if (f == 0.0f) {
+                    D_0035127C('0');
+                } else {
+                    func_001D1410(f);
+                }
+                break;
+            }
+            case 's':
+                p = ARG(char *);
+                if (*p == 0) {
+                    D_0035127C('(');
+                    D_0035127C('n');
+                    D_0035127C('u');
+                    D_0035127C('l');
+                    D_0035127C('l');
+                    D_0035127C(')');
+                } else {
+                    s = p;
+                    while (*s != 0) {
+                        D_0035127C(*s++);
+                    }
+                }
+                break;
+            case 'c':
+                v = ARG(s8);
+                D_0035127C(v);
+                break;
+            }
+        } else {
+            D_0035127C(*arg0);
+        }
+    }
+}
+
+/* ER-401's C, placed by ER-407 (recipes 2.119). Ruling 3.70: gcc's <stdarg.h>. */
+void func_001D1B08(const char *arg0, ...) {
+    va_list ap;
+
+    va_start(ap, arg0);
+    func_001D15B0(arg0, ap);
+    va_end(ap);
+}
+
+/* As func_001D1B08 (ruling 3.70), with func_001D11D0 as the output routine meanwhile. */
+void func_001D1B50(const char *arg0, ...) {
+    va_list ap;
+    void (*old)(s32);
+
+    old = D_0035127C;
+    D_0035127C = func_001D11D0;
+    va_start(ap, arg0);
+    func_001D15B0(arg0, ap);
+    va_end(ap);
+    D_0035127C = old;
+}
 
 void func_001D1BC0(s32 arg0) {
     T001D1E20 *p;
