@@ -11,7 +11,7 @@
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 3275,
+          "done": 3384,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 845012,
+          "done": 864872,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -31,7 +31,7 @@
           "id": "m-dec-sdk",
           "phase": "Phase 1: matching",
           "name": "SDK library functions identified",
-          "done": 517,
+          "done": 626,
           "total": 775,
           "unit": "functions",
           "source": "ER-004 census",
@@ -3858,7 +3858,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": ""
+      "notes": "109 of 124 placed, 19,860 bytes (libmpeg, libipu); 5 more after ER-401; rulings asked (recipes 2.111)"
     },
     {
       "code": "ER-397",

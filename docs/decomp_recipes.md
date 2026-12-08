@@ -4041,6 +4041,69 @@ Readings (Unconfirmed): every type, prototype and parameter; that `volatile` mar
 Unofficial: every `T...` name, field and local name.
 Not verified: the 47 in `RULING\` only by per-function compares, not linked; the helpers' compiler reasons beyond the matches themselves.
 
+### 2.111 libmpeg and libipu: 109 of 124 placed (ER-396, Tue 8 Dec 2026; Confirmed by `make regress`)
+
+Branch `er-396` (worktree `C:\rs\wt\er396`, scoring worktree `C:\rs\wt\er396s`): **109 functions, 19,860 bytes** (101 libmpeg, 8
+libipu). Opus 5.5, medium; five helper batches A to E. Method `C:\rs\wt\er396_runs\AGENT396.md`; scratch in the same folder
+(`RULING\` = the C that waits, `tools\gen.py` writes the source files from it).
+
+**Flags: `-G0` for all four files (ruling 3.49).** No function of either library uses `$gp`, and their small globals are read through
+`lui`. `-fno-edge-lcm` stays: func_001E2180 is 37 words off with edge LCM on. `-O3`, `-fno-strict-aliasing` and `-g` changed
+nothing in the functions tried.
+
+**Files.** libmpeg is three C files and one assembly file now; the file names are Unofficial.
+
+| File | From | Why cut there |
+|---|---|---|
+| `libmpeg` | 0x001DAA88 | |
+| `libmpeg_001DB848` | 0x001DB848 | func_001DBEF8's jump table makes the object 16-aligned, and libmpeg's `.rodata` starts at 0x003577F8. The seam lies between func_001DB2C8 and func_001DB898; func_001DB848's side is Unconfirmed |
+| `libmpeg_mmi` (asm) | 0x001DDF30 | hand-written MMI, 18 units (ruling 3.3; counted by ER-398) |
+| `libmpeg_001DECF8` | 0x001DECF8 | the C after it |
+
+| Lesson | Proved by |
+|---|---|
+| **A global's `lui` before the call whose result it stores = a type conversion** (`s32` global, `u32` function): gcc then expands the left side first. With equal types the `lui` follows the call | every reader that calls func_001E0478: func_001DCE60, func_001E07F0, func_001E0F20 |
+| **`jal` + epilogue at the end = the value is returned; `j` = `void`.** `return f();` gives no sibling call in this gcc | func_001DAFE8, func_001DEEF0 against func_001DCF40 |
+| Neighbouring struct fields of different pointer types let a store move past `addiu`s | func_001DC448 |
+| The same product computed again for each address = arguments of an inlined helper (3.29) | func_001DCB50 |
+| A comparison with a constant kept in a register, then `movn`: `n = n <= 10 ? n : 0;`, not an `if` | func_001E08B8 |
+| A limit written out each time (`x < arg2 * 8`) hoists differently from a local | func_001DAD18 |
+| One variable per life, declared inside each block | func_001DB2C8 |
+| Bit fields taken from one word: lowest bits first | func_001DC6A8, func_001DCCF8 |
+
+Rulings used: 3.49 (the four files); 3.16 (every function with `volatile`: IPU and DMA registers); 3.29 (func_001DCB50,
+`inline_001DCB50`). **For LuciDin to look over:** 3.4 on func_001DB898 (`s32`; `return 0` on the error path, and the other path ends in a
+plain call, the game's tail jump; PORT NOTE in the code). func_001DC1C8 uses one local for two values, which its match
+depends on (plain C, nothing dead).
+
+**Left (15):**
+
+| Waits on | Functions (bytes) |
+|---|---|
+| the second toolchain (3.61, ER-401): MATCH with it in scratch | func_001E15C8 (540), func_001E1C98 (220), func_001E1FD0 (340), func_001E2328 (200), func_001E23F0 (284) |
+| question 1, and the second toolchain | func_001E1E28 (424) |
+| question 2, and the second toolchain | func_001E2578 (524) |
+| question 3 | func_001E0478 (376) |
+| ER-398's `sync; ei` question | func_001E1D78 (176, not drafted) |
+| `sync`, as question 4; also 3 words off | func_001DCF60 (812) |
+| the compiler: GCSE's constant propagation, below | func_001E0978 (556), func_001E1170 (952) |
+| parked: 6 words, the shifted value one register off (about 290 forms) | func_001DAA88 (144) |
+| still with a helper when this was written | func_001DD958 (1,060), func_001DD290 (1,736) |
+
+| # | Question for LuciDin | Function |
+|---|---|---|
+| 1 | `volatile` on a RAM counter (D_00351F00) that an interrupt handler increments and a wait loop polls, 3.26's kind | func_001E1E28: MATCH |
+| 2 | `volatile` on two constant tables (D_00351F20, D_00351F70) copied to the IPU's input register: the game reads one entry four times | func_001E2578: MATCH; 69 words without |
+| 3 | Either a mask that emits nothing (`(c & 0xF0000000) >> 28`, 3.50's kind) or a `static inline` wait test | func_001E0478: MATCH with either; 10 words without. The function contains func_001DFF48's body, but inlining that whole body did not match |
+| 4 | `sync` as one marked line of inline asm, as 3.47's `pref` | func_001DCF60 |
+
+**GCSE's constant propagation (unresolved).** A scratch ee-gcc without it (the lines under `CONST_INT:wip` in `gcse.c`) turns the written C of
+func_001E0978 and func_001E1170 into MATCHes, but loses func_001E1FD0 and func_001DED20. So it is not simply off; perhaps Sony's
+compiler propagates less far (a guess). Details: the notes folder, `ER-396_sdk_compiler.md`.
+
+Readings (Unconfirmed): every name, type, field and parameter. Unofficial: every `T<address>` name, `inline_001DCB50`, the file names. func_001DBC90 and
+func_001DB258 take a parameter they do not read, because their callers pass it.
+
 ### 2.112 The SDK's VU / VIF block and libvu0: 41 of `vudev`, 21 of `libvu0` (ER-397, Tue 8 Dec 2026; Confirmed by `make regress`)
 
 Branch `er-397` (worktree `C:\rs\wt\er391`), commit `bb7dd54` and the next one, which took four out again: **62 functions, 5,192 bytes** (`vudev` 41, 3,444 bytes; `libvu0` 21, 1,748 bytes).
@@ -4484,7 +4547,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin allowed a static inline helper for the func_00111AB0 family in the ER-308 session, Wed 2 Dec 2026; in the ER-314 session, Thu 3 Dec 2026, "Both" for func_0012DDA0 / func_0012DF90 and "Place it" for func_001245A8) | A `static inline` helper function with an Unofficial name, where the game's code reads as an inlined helper (two copies of a base pointer; an inlined function's frame as a stack temp addressed through one pseudo, recipes 2.78; a loop-C angle wrap) and the rest of the function matches; each use carries a comment naming the helper as Unofficial. Used: func_0012DDA0 (`inline_0012DDA0`), func_001245A8 (`inline_001245A8`) (ER-314, recipes 2.78). Waiting: func_00111CB0 (`inline_00111C10`, after ER-307 (d)), func_0012DF90 (`inline_0012DF30` + `inline_0012DDA0`, after ER-215). Not a licence for helpers that only steer the compiler without the inlined-code reading |
+| **Accepted** (LuciDin allowed a static inline helper for the func_00111AB0 family in the ER-308 session, Wed 2 Dec 2026; in the ER-314 session, Thu 3 Dec 2026, "Both" for func_0012DDA0 / func_0012DF90 and "Place it" for func_001245A8) | A `static inline` helper function with an Unofficial name, where the game's code reads as an inlined helper (two copies of a base pointer; an inlined function's frame as a stack temp addressed through one pseudo, recipes 2.78; a loop-C angle wrap) and the rest of the function matches; each use carries a comment naming the helper as Unofficial. Used: func_0012DDA0 (`inline_0012DDA0`), func_001245A8 (`inline_001245A8`) (ER-314, recipes 2.78); func_001DCB50 (`inline_001DCB50`) (ER-396, 2.111). Waiting: func_00111CB0 (`inline_00111C10`, after ER-307 (d)), func_0012DF90 (`inline_0012DF30` + `inline_0012DDA0`, after ER-215). Not a licence for helpers that only steer the compiler without the inlined-code reading |
 
 ### 3.30 ER-322: a local read uninitialised where the game reads it (Thu 3 Dec 2026, about 10:17 Eastern, LuciDin in the ER-322 session; numbered by DISP-08)
 
@@ -4604,7 +4667,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin: "Yes, on clear evidence") | A file in `src/sdk` may be given its own stock compiler flags in the Makefile (as 3.21 / 3.23 / 3.34 did for three game files) without asking each time, when the evidence is clear and the whole ELF still builds byte-identical. Only the compiler's own flags, only SDK files. Each one is listed here and to LuciDin. Used so far: `src/sdk/newlib` (`-O2 -G0 -fno-builtin`) and `src/sdk/gcc` (`-O2 -G0`) (ER-394, 2.109; asked as 3.57); `libdma`, `libpad`, `libcdvd`, `libsdr`, `libmc` (`-G0`) and `libgraph` (`-fno-gcse`) (ER-395, 2.110); `libkernl` (`-G0`) (ER-398, 2.114) |
+| **Accepted** (LuciDin: "Yes, on clear evidence") | A file in `src/sdk` may be given its own stock compiler flags in the Makefile (as 3.21 / 3.23 / 3.34 did for three game files) without asking each time, when the evidence is clear and the whole ELF still builds byte-identical. Only the compiler's own flags, only SDK files. Each one is listed here and to LuciDin. Used so far: `src/sdk/newlib` (`-O2 -G0 -fno-builtin`) and `src/sdk/gcc` (`-O2 -G0`) (ER-394, 2.109; asked as 3.57); `libdma`, `libpad`, `libcdvd`, `libsdr`, `libmc` (`-G0`) and `libgraph` (`-fno-gcse`) (ER-395, 2.110); `libkernl` (`-G0`) (ER-398, 2.114); `libmpeg`, `libmpeg_001DB848`, `libmpeg_001DECF8`, `libipu` (`-G0`) (ER-396, 2.111) |
 
 ### 3.50 to 3.53 ER-390: four rulings for `text_00150878` (asked together Mon 7 Dec 2026, after 20:45; answered before Tue 8 Dec 2026, 00:54 Eastern, LuciDin in the ER-390 session)
 
