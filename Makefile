@@ -110,6 +110,12 @@ $(BUILD)/src/text_001CB528.s: CFLAGS += -fedge-lcm
 # the file before it matches either way. The later flag wins over CFLAGS' -fno-edge-lcm.
 $(BUILD)/src/text_001CA0F0.s: CFLAGS += -fedge-lcm
 
+# ER-396: Sony's libmpeg and libipu are built without small data (ruling docs/decomp_recipes.md 3.49, LuciDin, Tue 8 Dec
+# 2026; evidence recipes 2.111): neither has a $gp access, and their small globals are read through lui. The later flag
+# wins over CFLAGS' -G8; -fno-edge-lcm stays (func_001E2180 needs it).
+ER396_G0  := libmpeg libmpeg_001DB848 libmpeg_001DECF8 libipu
+$(ER396_G0:%=$(BUILD)/src/sdk/%.s): CFLAGS += -G0
+
 # ER-395: these Sony libraries are built with -G0 (ruling docs/decomp_recipes.md 3.49, LuciDin, Tue 8 Dec 2026; evidence
 # in recipes 2.110): their small variables lie in .data and are reached through %hi / %lo, never through $gp. The later
 # flag wins over CFLAGS' -G8. Only gcc gets it; ee-as keeps -G8 for the INCLUDE_ASM parts.
