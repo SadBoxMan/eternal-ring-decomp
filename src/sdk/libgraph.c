@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sdk_asm.h"
 
 /* ER-395: C by hand from the asm (recipes 2.110). Every T<address> / x<offset> name is Unofficial; types, prototypes and
    parameters are Unconfirmed readings. */
@@ -42,7 +43,7 @@ extern void func_001CE548(T1CE548 *);
 extern s32 func_001CE7F0(T1CE7F0 *);
 extern void func_001D05D0(void);
 extern s64 func_001D0608(void);
-typedef struct T1CEF98 { T1CE7F0 x0; u64 x10, x18, x20, x28, x30, x38, x40, x48; T1CE7F0 x50; } T1CEF98;
+extern T351230Q D_00351230[2];
 /* end of declarations */
 
 void func_001CE130(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
@@ -75,7 +76,23 @@ T351220* func_001CE270(void) {
     return &D_00351220;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libgraph", func_001CE280);
+void func_001CE280(void) {
+    s32 t;
+
+    *(volatile u32 *)0x10003C10 = 1; /* ruling 3.16 */
+    *(volatile u32 *)0x10003C20 = 2; /* ruling 3.16 */
+    t = 0;
+    ASM_SYNC();
+    __asm__ __volatile__( /* ruling 3.3; the ori: ruling 3.65 */
+        "cfc2.ni %0, $28\n\t"
+        "ori %0, %0, 0x200\n\t"
+        "ctc2.ni %0, $28"
+        : "=r"(t) : "0"(t));
+    ASM_SYNC_P();
+    *(volatile T351230Q *)0x10005000 = D_00351230[0]; /* ruling 3.16 */
+    *(volatile T351230Q *)0x10005000 = D_00351230[1]; /* ruling 3.16 */
+    *(volatile u32 *)0x10003000 = 1; /* ruling 3.16 */
+}
 
 void func_001CE2E8(T1CE548 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
     T351220 *p;
@@ -125,7 +142,41 @@ void func_001CE548(T1CE548 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libgraph", func_001CE608);
+s32 func_001CE608(T1CE608 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
+    s32 z;
+
+    arg0->x8 = 0x4C;
+    arg0->x0 = ((u64)(((arg2 + 63) >> 6) & 0x3F) << 16) | ((u64)(arg1 & 0xF) << 24);
+    arg0->x18 = 0x4E;
+    z = arg5;
+    if (arg4 == 0) {
+        arg0->x10 = (u64)func_001CFB60(arg1, arg2, arg3) | ((u64)(z & 0xF) << 24) | ((u64)1 << 32);
+    } else {
+        arg0->x10 = (u64)func_001CFB60(arg1, arg2, arg3) | ((u64)(z & 0xF) << 24);
+    }
+    arg0->x28 = 0x18;
+    arg0->x20 = ((0x800 - (u64)(arg2 >> 1)) << 4) | ((0x800 - (u64)(arg3 >> 1)) << 36);
+    arg0->x38 = 0x40;
+    arg0->x30 = ((u64)(arg2 - 1) << 16) | ((u64)(arg3 - 1) << 48);
+    arg0->x48 = 0x1A;
+    arg0->x40.b0 = 1;
+    arg0->x58 = 0x46;
+    arg0->x50.b0 = 1;
+    arg0->x68 = 0x45;
+    if (arg1 & 2) {
+        arg0->x60.b0 = 1;
+    } else {
+        arg0->x60.b0 = 0;
+    }
+    arg0->x78 = 0x47;
+    if (arg4 != 0) {
+        arg0->x70 = ((u64)(arg4 & 3) << 17) | 0x10000;
+    } else {
+        arg0->x70 = 0x30000;
+    }
+    ASM_SYNC();
+    return 8;
+}
 
 s32 func_001CE7F0(T1CE7F0 *arg0) {
     u32 i;
@@ -320,41 +371,4 @@ s32 func_001CEC80(s32 arg0, s32 arg1) {
         r |= 0x10;
     }
     return r;
-}
-
-INCLUDE_ASM("asm/nonmatchings/sdk/libgraph", func_001CEF98);
-
-INCLUDE_ASM("asm/nonmatchings/sdk/libgraph", func_001CF180);
-
-s32 func_001CF2C0(T1CEF98 *arg0, void *arg1) {
-    u32 i;
-
-    i = 0;
-    while (*(volatile u32 *)0x1000A000 & 0x100) { /* ruling 3.16 */
-        if (i++ > 0x1000000) {
-            func_001E9C10("sceGsExecLoadImage: DMA Ch.2 does not terminate\r\n");
-            return -1;
-        }
-    }
-    *(volatile u32 *)0x1000A020 = 6; /* ruling 3.16 */
-    if (((u32)arg0 & 0x70000000) == 0x70000000) {
-        *(volatile u32 *)0x1000A010 = ((u32)arg0 & 0xFFFFFFF) | 0x80000000; /* ruling 3.16 */
-    } else {
-        *(volatile u32 *)0x1000A010 = (u32)arg0 & 0xFFFFFFF; /* ruling 3.16 */
-    }
-    *(volatile u32 *)0x1000A000 = 0x101; /* ruling 3.16 */
-    while (*(volatile u32 *)0x1000A000 & 0x100) { /* ruling 3.16 */
-        if (i++ > 0x1000000) {
-            func_001E9C10("sceGsExecLoadImage: DMA Ch.2 does not terminate\r\n");
-            return -1;
-        }
-    }
-    *(volatile u32 *)0x1000A020 = arg0->x50.b0; /* ruling 3.16 */
-    if (((u32)arg1 & 0x70000000) == 0x70000000) {
-        *(volatile u32 *)0x1000A010 = ((u32)arg1 & 0xFFFFFFF) | 0x80000000; /* ruling 3.16 */
-    } else {
-        *(volatile u32 *)0x1000A010 = (u32)arg1 & 0xFFFFFFF; /* ruling 3.16 */
-    }
-    *(volatile u32 *)0x1000A000 = 0x101; /* ruling 3.16 */
-    return 0;
 }
