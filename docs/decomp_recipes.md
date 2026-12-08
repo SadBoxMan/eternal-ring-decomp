@@ -4216,6 +4216,81 @@ Sony's code is committed. Each run needs a cut in its `c` file. (c) **Counting**
 from the decomp's ELF symbols (`syms_to_csv.py`), so the next regeneration sees `memcpy`, `sinf`, `printf` and so on where it saw
 `func_...`; check that the recompiler does not bind such names to its own versions.
 
+### 2.114 libkernl, and which SDK units are really hand-written (ER-398, Tue 8 Dec 2026; Confirmed by `make regress`)
+
+Branch `er-398` (worktree `C:\rs\wt\er394`, scratch `C:\rs\wt\er398_runs`). **78 functions placed in C, 6,756 bytes** (76 in `libkernl.c`, 2 in
+`libkernl_tail.c`), and **150 units counted under ruling 3.3** (3,468 bytes), listed apart below. 49 functions wait, 48 of them with the
+C found or the cause known. `make regress` PASS. Opus 5.5, high; four helpers (Opus, 190-240k tokens each; method
+`AGENT398.md` in the scratch folder).
+
+**Which of ruling 3.3's 190 units are hand-written.** The census's mark is spimdisasm's: it marks any function with a COP0, `cache` or
+`syscall` instruction or an `addi`, so compiled C with such an instruction inlined is marked too. Read one by one:
+
+| Group | Marked | Hand-written | Evidence | Compiled C |
+|---|---|---|---|---|
+| libkernl syscall stubs, 0x001CFD40 to 0x001D05CF | 137 | **137** | `li $3, N; syscall; jr; nop`, 16 bytes each, one block | |
+| libkernl, the rest | 21 | **1**: func_001D4630 | a `cache` loop in $8 to $11 and $25 with no frame (gcc takes $2, $3 first) | 20: frames, gcc's schedules and loop alignment; matched in scratch as C (19 of the 20) |
+| libkernl_tail | 4 | 0 | | 4: loop alignment `nop`s; all 4 matched in scratch as C |
+| libmpeg | 18 | **17**, 0x001DDF30 to 0x001DEC9F | MMI code with `addi` (gcc never emits it); the constant of the routines lies in `.text` (0x001DECE0) | 1: func_001E1D78 (ends `sync; ei`) |
+| libvu0 | 6 | **6** | `addi`; three keep `$ra` in `$6` and share inner entries | |
+| crt0 | 4 | **4** | the program's entry | |
+| **Total** | **190** | **165** | | **25** |
+
+Two blocks splat labels as data belong to the hand-written runs: func_001D7658 (libvu0: called with `$ra` saved in `$6`, its values in VU0
+registers) and func_001DECA0 (libmpeg: the last routine of the MMI run). The pad word func_001D46DC after func_001D4630 is counted with it.
+
+**Form.** libkernl's are yaml `asm` subsegments, as crt0 is (`sdk/libkernl_stubs`, `sdk/libkernl_cache`): the split writes them, nothing is in
+git. libvu0's 7 stay INCLUDE_ASM lines with the comment `/* ruling 3.3: hand-written */`: in an `asm` subsegment splat writes VU0
+operands as `$ACC`, which ee-as rejects. `tools/census.py` counts both as kind `S` (with `src/**/*.S`); libmpeg's run is ER-396's to cut.
+Counted under 3.3 by this card: libkernl 139, libvu0 7, crt0 4.
+
+**libkernl's settings: `-G0`** (ruling 3.49): its 4-byte variables D_00351270 to D_0035128C lie in `.data` and go through `%hi` / `%lo`. GCSE on and the
+edge LCM off, as the game: 16 of the 125 drafts match only with GCSE.
+
+**What matched.** 57 fell to a first draft from the asm plus two rounds of store orders and polarities. Lessons beyond 2.105's:
+
+- **A packet's payload as a union** (ruling 3.25: ints in one packet, pointers in another) lets loads and stores pass each other as in the
+  game: func_001D1F60, func_001D2148, func_001D2318, func_001D23A8.
+- **A pointer local for a global buffer, declared before the first call** (`s32 *p = D_01B75B40;`), where the game forms the address early.
+- **`i = 0x100000; while (--i != -1) {}`** is the delay loop that compares with -1.
+- **A stack frame of 0x10 spare bytes** in func_001D31E0: ruling 3.13's unused array.
+- In a file that owns its `.rodata`, write `T* func_X(`, not `T *func_X(`: splat's function regex takes the `*` into the name.
+
+**Waiting (49 functions, 10,108 bytes).** All the C is in `C:\rs\wt\er398_runs\k3.c` (game code, outside git).
+
+| Cause | Functions | Bytes | State |
+|---|---|---|---|
+| inline asm only (question 1) | func_001D0798, 0950, 09B8, 0A20, 0A88, 0AF0, 0B60, 0BC8, 0BE8, 0C08, 0C28, 0C48, 0C68, 1D78, 26A8, 27B0, 3D30; func_001F00E8, 0190, 0220, 02C8 | 2,056 (21) | MATCH with our compiler |
+| `volatile` on the TTY record only (question 2) | func_001D0D30, 1000, 10D8 | 784 (3) | MATCH with our compiler |
+| the SDK compiler (ER-399) | func_001D1198, 1348, 2AB8, 3278, 34D0, 3A98, 3C38; func_001D15B0 (also question 3) | 2,708 (8) | MATCH with ER-396's scratch compiler |
+| the SDK compiler and question 1 | func_001D1BC0, 25A0, 2618, 2728, 2800, 2A20, 4028; func_001D4510 (also question 2) | 2,304 (8) | MATCH with it |
+| a further compiler difference | func_001D05D0, 0608 (also question 2), 1410, 3060, 3590, 4350 | 1,736 (6) | MATCH only with other scratch compilers (below) |
+| varargs that save $f12 to $f18 | func_001D1B08, 1B50 | 184 (2) | not drafted: ER-395's func_001E28D0 case |
+| not matched | func_001D0EB0 | 336 (1) | 49 words; needs questions 1 and 2 too |
+
+**The further compiler differences** (for ER-399's question; notes folder `ER-398_sdk_compiler.md`). All are our gcc's global constant and
+copy propagation (gcse.c's cprop) doing what the original's did not: func_001D05D0, func_001D0608 and func_001D3060 match with
+constants left alone (ER-396's `gcc2` for the first two), func_001D4350 with register copies left alone too (`C:\rs\wt\er398_runs\g2`),
+func_001D1410 with that and one libcall rule (`h\A\g\v2`). func_001D3590 needs the loop padding counted in words. `g2` is not the
+whole answer: func_001D4028 matches with ER-396's compiler and not with `g2`. `-fno-gcse` is not it either (16 functions need GCSE).
+Reading (Unconfirmed): the SCE libraries come from an ee-gcc older than 991111.
+
+**Questions for LuciDin**
+
+1. **Inline asm for instructions C cannot express, in SDK code** (3.3 covers VU0 / MMI only, 3.47 `pref`): one instruction per statement, marked,
+   everything else plain C: `di`, `ei`, `sync`, `sync.p`, `mfc0 %0, $12`, `mfc0 %0, $28`, `cache op, ofs(%0)`; and in func_001D3D30 one block of three
+   lines (`li $3, -0x2F; syscall; move %0, $2`). The interrupts-off loop is
+   `do { __asm__ __volatile__("di"); __asm__ __volatile__("sync.p"); __asm__ __volatile__("mfc0 %0, $12" : "=r"(sr)); } while (sr & 0x10000);`.
+   It places the 21 functions at once, and is needed by 9 more here and by libmpeg's func_001E1D78.
+2. **`volatile` in the TTY and SIF code** (as 3.26 / 3.44 / 3.46): fields x0, x4, x8, xC of the record at D_01B73FD0 and the count x4 of the ring at
+   D_01B73EC0 (written from a handler, polled here: the game reads them back right after storing them): func_001D0D30, func_001D1000,
+   func_001D10D8 at once, func_001D0EB0 later; two locals of func_001D0608 (a flag its syscall lets the interrupt set); the packet copy and
+   its pointer in func_001D4510.
+3. **`goto` in func_001D15B0** (the print formatter: `again: arg0++; switch (*arg0)`, jumped back to from three cases). Only with the SDK compiler.
+
+Not verified: types, prototypes and field names are readings; whether the interrupt wrappers return their call's value cannot be told from
+the bytes. Nothing was run.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -4529,7 +4604,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin: "Yes, on clear evidence") | A file in `src/sdk` may be given its own stock compiler flags in the Makefile (as 3.21 / 3.23 / 3.34 did for three game files) without asking each time, when the evidence is clear and the whole ELF still builds byte-identical. Only the compiler's own flags, only SDK files. Each one is listed here and to LuciDin. Used so far: `src/sdk/newlib` (`-O2 -G0 -fno-builtin`) and `src/sdk/gcc` (`-O2 -G0`) (ER-394, 2.109; asked as 3.57); `libdma`, `libpad`, `libcdvd`, `libsdr`, `libmc` (`-G0`) and `libgraph` (`-fno-gcse`) (ER-395, 2.110) |
+| **Accepted** (LuciDin: "Yes, on clear evidence") | A file in `src/sdk` may be given its own stock compiler flags in the Makefile (as 3.21 / 3.23 / 3.34 did for three game files) without asking each time, when the evidence is clear and the whole ELF still builds byte-identical. Only the compiler's own flags, only SDK files. Each one is listed here and to LuciDin. Used so far: `src/sdk/newlib` (`-O2 -G0 -fno-builtin`) and `src/sdk/gcc` (`-O2 -G0`) (ER-394, 2.109; asked as 3.57); `libdma`, `libpad`, `libcdvd`, `libsdr`, `libmc` (`-G0`) and `libgraph` (`-fno-gcse`) (ER-395, 2.110); `libkernl` (`-G0`) (ER-398, 2.114) |
 
 ### 3.50 to 3.53 ER-390: four rulings for `text_00150878` (asked together Mon 7 Dec 2026, after 20:45; answered before Tue 8 Dec 2026, 00:54 Eastern, LuciDin in the ER-390 session)
 

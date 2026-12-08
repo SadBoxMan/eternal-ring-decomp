@@ -101,7 +101,11 @@ segments:
       - [0x0CA8D8, c, text_001CA8D8]     # S22 (ER-051; .bss decides, docs/game_seams.md 9.5, 9.10)
       - [0x0CB528, c, text_001CB528]     # ER-051; .bss decides (docs/game_seams.md 9.9, 9.10)
       - [0x0CE130, c, sdk/libgraph]      # SCE libraries from here, in link order
-      - [0x0CFD40, c, sdk/libkernl]      # syscall stub table; 20-byte pad to a 64-byte boundary before it
+      # ER-398: hand-written assembly kept as assembly, as crt0 is (ruling 3.3; docs/decomp_recipes.md 2.114): the split
+      # writes it, so none of it is in git. The 137 syscall stubs, and the cache routine at libkernl's end
+      - [0x0CFD40, asm, sdk/libkernl_stubs]   # 20-byte pad to a 64-byte boundary before it
+      - [0x0D05D0, c, sdk/libkernl]
+      - [0x0D4630, asm, sdk/libkernl_cache]
       - [0x0D46E0, c, sdk/libdma]
       - [0x0D5200, c, sdk/vudev]         # VU / VIF device block (Unconfirmed, no version tag)
       - [0x0D6280, c, sdk/libpad]
@@ -217,7 +221,7 @@ segments:
       - [0x254A30, .rodata, text_0014E2E8]
       - [0x254A90, .rodata, text_00150878]
       - [0x256AF0, .rodata, sdk/libgraph]     # ER-395: SDK .rodata; the runs below without a dot are still shared asm
-      - [0x257020, rodata, rodata_00357020]
+      - [0x257020, .rodata, sdk/libkernl]     # ER-398
       - [0x257230, .rodata, sdk/libdma]       # ER-395
       - [0x2572F0, .rodata, sdk/vudev]        # ER-397: its two jump tables
       - [0x257328, .rodata, sdk/libpad]       # ER-395

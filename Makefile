@@ -115,6 +115,8 @@ $(BUILD)/src/text_001CA0F0.s: CFLAGS += -fedge-lcm
 # flag wins over CFLAGS' -G8. Only gcc gets it; ee-as keeps -G8 for the INCLUDE_ASM parts.
 ER395_G0  := libdma libpad libcdvd libsdr libmc
 $(ER395_G0:%=$(BUILD)/src/sdk/%.s): CFLAGS += -G0
+# ER-398: libkernl too (ruling 3.49; evidence recipes 2.114: its 4-byte variables D_00351270 to D_0035128C go through %hi / %lo)
+$(BUILD)/src/sdk/libkernl.s: CFLAGS += -G0
 # ER-395: libgraph is built without GCSE (ruling 3.49 too): func_001CE130 and func_001CE8D8 match only so (77 and 165 words
 # off without the flag); the rest of the file matches either way. libdma, libpad, libcdvd and libmc need GCSE.
 $(BUILD)/src/sdk/libgraph.s: CFLAGS += -fno-gcse

@@ -367,17 +367,30 @@ def main() -> int:
     asm_set, c_set = load_c_status()
     s_set = {m for p in glob.glob(os.path.join(SRC_DIR, "**", "*.S"), recursive=True)
              for m in re.findall(r"^\s*\.globl\s+(\w+)", open(p, encoding="latin-1").read(), re.M)}
+    # ER-398: ruling 3.3's hand-written units that the yaml keeps as `asm` subsegments (crt0 has its own kind)
+    asm_root = os.path.dirname(ASM_DIR)
+    for p in glob.glob(os.path.join(asm_root, "**", "*.s"), recursive=True):
+        top = os.path.relpath(p, asm_root).replace("\\", "/").split("/")[0]
+        if top not in ("nonmatchings", "data", "elf"):
+            s_set |= set(re.findall(r"(?m)^(?:glabel|dlabel) ((?!D_|jtbl_)\w+)", open(p, encoding="utf-8").read()))
+    # ER-398: and those that stay INCLUDE_ASM lines marked "ruling 3.3: hand-written" (splat's VU0 operands in an `asm`
+    # subsegment, "$ACC", are not ee-as's, so libvu0's cannot be one)
+    for p in glob.glob(os.path.join(SRC_DIR, "**", "*.c"), recursive=True):
+        s_set |= set(re.findall(r"INCLUDE_ASM\([^,]+,\s*(\w+)\s*\);\s*/\* ruling 3\.3: hand-written",
+                                open(p, encoding="utf-8", errors="replace").read()))
     marks = load_marks()
     fstarts = {a for a, _, _ in funcs}
     rows = []
     for a, sz, nm in funcs:
         if a < 0x001000C0:
             kind = "crt0"
+        elif nm in DATA_BLOCKS and nm in s_set:
+            kind = "S"   # ER-398: a data-labelled block inside a hand-written run
         elif nm in DATA_BLOCKS:
             kind = "data-block"
         elif nm in c_set:
             kind = "C"
-        elif nm in asm_set:
+        elif nm in asm_set and nm not in s_set:
             kind = "asm"
         elif nm in s_set:
             kind = "S"   # ER-394: a hand-written routine kept as assembly source (src/**/*.S; ruling 3.59)
