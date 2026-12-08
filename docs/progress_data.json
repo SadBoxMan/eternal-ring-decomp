@@ -11,7 +11,7 @@
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 3034,
+          "done": 3047,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 830528,
+          "done": 834788,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -31,7 +31,7 @@
           "id": "m-dec-sdk",
           "phase": "Phase 1: matching",
           "name": "SDK library functions identified",
-          "done": 280,
+          "done": 293,
           "total": 775,
           "unit": "functions",
           "source": "ER-004 census",
@@ -3845,11 +3845,11 @@
     {
       "code": "ER-395",
       "title": "SDK wave, part 2: libcdvd, libpad, libmc, libdma, libgraph, libsdr",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": ""
+      "notes": "95 of 142 placed, 15,188 bytes (recipes 2.110). The other 47 match in scratch and wait on LuciDin's rulings: the SDK compiler, volatile on seven libcdvd variables, .p2align (ER-215), sync as inline asm, two single functions."
     },
     {
       "code": "ER-396",
