@@ -1,18 +1,20 @@
-# The last functions (ER-406, Tue 8 Dec 2026)
+# The last functions (ER-406, Tue 8 Dec 2026; ER-407, the same day)
 
 Every function still in assembly on main `206aa18`: 82, **59,828 bytes** (60 game, 22 of Sony's; the 7 hand-written libvu0 units are not counted, ruling 3.3).
-ER-406 placed 3 of them (4,032 bytes, recipes 2.118). **Left: 79 functions, 55,796 bytes.**
+ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 23 (8,300 bytes, recipes 2.119). **Left: 56 functions, 47,496 bytes** (43 game, 13 of Sony's).
 
 | Waits for | Functions | Bytes |
 |---|---|---|
-| a yes from LuciDin | 31 | 10,224 |
+| a yes from LuciDin | 8 | 1,924 |
 | Fable, Thursday 10 Dec | 31 | 27,212 |
 | nothing but work | 8 | 11,760 |
 | a compiler question | 7 | 4,600 |
 | refused (7 Dec) | 2 | 2,000 |
-| **Total** | **79** | **55,796** |
+| **Total** | **56** | **47,496** |
 
 ## 1. Questions for LuciDin
+
+**Answered Tue 8 Dec 2026: yes to 1 to 12** (rulings 3.67 to 3.78); all 23 functions are placed (ER-407). 13 to 16 stay parked.
 
 Each is a yes or no. A yes covers exactly the form described, in the functions named. **"Matches" means the game's exact bytes come out in a test compile**; each is
 built into the whole game before it counts. Numbers in brackets are bytes. "Words off" counts the instructions that come out wrong without the form.
@@ -40,45 +42,22 @@ Yes to 1 to 12 would free **23 functions, 8,300 bytes**; 13 to 16 hold 7 (1,652)
 
 Not asked again: the statement that does nothing (`b3 |= 0`) in func_00163368 and func_0018CAD0, refused on 7 Dec.
 
-## 2. All 79 functions
+## 2. The 56 functions left
 
 Distance = instructions that differ, measured tonight unless it says otherwise: the best of about 2,250 old drafts, with the compiler the build uses for that file. It is a test-compile
 score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes are the earlier cards' readings, not checked again.
 
-### A yes from LuciDin: 31 functions, 10,224 bytes
+### A yes from LuciDin: 8 functions, 1,924 bytes
 
 | Function | File | Bytes | Distance | Cause | Waits for | Best draft |
 |---|---|---|---|---|---|---|
-| func_001DA6C0 | `sdk/libcdvd` | 376 | MATCH | a loop body in its own condition | LuciDin, question 11 | `er395_runs/RULING/func_001DA6C0_RULING.c` |
 | func_001D05D0 | `sdk/libkernl` | 56 | MATCH with `-fno-gcse`, 9 without | gcse | LuciDin, question 15 | `er398_runs/k3.c` |
 | func_001D0608 | `sdk/libkernl` | 88 | MATCH with `-fno-gcse`, 14 without | gcse, and `volatile` on a local | LuciDin, question 15 | `er398_runs/k3.c` |
-| func_001D15B0 | `sdk/libkernl` | 1,368 | MATCH | `goto` | LuciDin, question 3 | `er398_runs/k3.c` |
-| func_001D1B08 | `sdk/libkernl` | 72 | MATCH | `<stdarg.h>` | LuciDin, question 2 | `er401_runs/x/kern.c` |
-| func_001D1B50 | `sdk/libkernl` | 112 | MATCH | `<stdarg.h>` | LuciDin, question 2 | `er401_runs/x/kern.c` |
 | func_001D4350 | `sdk/libkernl` | 320 | MATCH with `-fno-gcse`, 75 without | gcse | LuciDin, question 15 | `er398_runs/k3.c` |
 | func_001D4510 | `sdk/libkernl` | 288 | MATCH | `volatile` twice | LuciDin, question 16 | `er398_runs/k3.c` |
-| func_001E0478 | `sdk/libmpeg_001DECF8` | 376 | MATCH | an inline helper or an empty mask | LuciDin, question 12 | `er396_runs/RULING/func_001E0478_RULING_inline.c` |
 | func_001E1D78 | `sdk/libmpeg_001DECF8` | 176 | MATCH with `-fno-gcse`, 35 without | gcse | LuciDin, question 15 | `er402_runs/func_001E1D78_NOGCSE.c` |
-| func_001E28D0 | `sdk/libsdr` | 528 | MATCH | `<stdarg.h>` | LuciDin, question 2 | `er395_runs/RULING/func_001E28D0_RULING.c` |
-| func_001D73D0 | `sdk/libvu0` | 56 | MATCH | one instruction as a number | LuciDin, question 7 | `er397_runs/RULING/func_001D73D0.c` |
-| func_001D75B8 | `sdk/libvu0` | 12 | MATCH (asm) | `lq` / `sq` copy | LuciDin, question 7 | `er397_runs/RULING/func_001D75B8.c` |
-| func_001D75C8 | `sdk/libvu0` | 36 | MATCH (asm) | `lq` / `sq` copy | LuciDin, question 7 | `er397_runs/RULING/func_001D75C8.c` |
 | func_001012C8 | `text_001000C0` | 168 | MATCH | a cast on its last call only stops a tail jump | LuciDin, question 14 | `er339_runs/w/12c8/f12c8_c.c` |
-| func_00108B40 | `text_001000C0` | 700 | MATCH | a pointer set again to the value it holds | LuciDin, question 9 | `er383_runs/RULING/func_00108B40_MATCH.c` |
-| func_001198E8 | `text_001000C0` | 792 | MATCH | float passed as a double | LuciDin, question 1 | `er383_runs/RULING/func_001198E8_MATCH.c` |
-| func_00124370 | `text_001000C0` | 568 | MATCH | `goto` | LuciDin, question 3 | `er383_runs/RULING/func_00124370_RULING_goto.c` |
-| func_00127198 | `text_001000C0` | 1,044 | MATCH | float passed as a double | LuciDin, question 1 | `er383_runs/RULING/func_00127198_MATCH_RULING.c` |
-| func_00140698 | `text_0013DBC0` | 340 | MATCH | unused stack space | LuciDin, question 8 | `er403_runs/e406/c698.py (form v[2][4])` |
-| func_0015BA28 | `text_00150878` | 124 | MATCH | ends with no return value | LuciDin, question 4 | `er350_runs/h/EE/func_0015BA28_RULING.c` |
-| func_00166A60 | `text_00150878` | 136 | MATCH (3 before the new compiler) | a test with the same answer both ways | LuciDin, question 10 | `er390_runs/c/func_00166A60_b.c` |
 | func_0016E408 | `text_00150878` | 556 | MATCH | a call with one value too many | LuciDin, question 13 | `er350_runs/h/EE/func_0016E408_RULING.c` |
-| func_001B4C38 | `text_00150878` | 368 | MATCH | a result thrown away | LuciDin, question 6 | `er342_runs/u/func_001B4C38/u000.c` |
-| func_001BE0B0 | `text_001BA038` | 156 | MATCH | float passed as a double | LuciDin, question 1 | `er403_runs/func_001BE0B0_RULING.c` |
-| func_001BE700 | `text_001BA038` | 112 | MATCH | ends with no return value | LuciDin, question 4 | `er390_runs/m/func_001BE700_RULING327.c` |
-| func_001C92D0 | `text_001BE7A0` | 944 | MATCH | an empty loop the game has | LuciDin, question 5 | `er312_runs/h3/eC/func_001C92D0/func_001C92D0_b.c` |
-| func_001C9B18 | `text_001C9B18` | 12 | MATCH (asm) | `lq` / `sq` copy | LuciDin, question 7 | `er239_runs/vcopy/diag_asm.c` |
-| func_001C9B28 | `text_001C9B18` | 12 | MATCH (asm) | `lq` / `sq` copy | LuciDin, question 7 | `er239_runs/vcopy/diag_asm.c` |
-| func_001CA6B0 | `text_001CA0F0` | 56 | MATCH | `<stdarg.h>` | LuciDin, question 2 | `er341_runs/a6b0/v1.c` |
 | func_001CB808 | `text_001CB528` | 272 | 42, 4 bytes short | `<stdarg.h>`, then one instruction | question 2, then work | `er237_runs/best/hb808_v3.c` |
 
 ### Fable, Thursday 10 Dec: 31 functions, 27,212 bytes
@@ -151,8 +130,8 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 
 ## 3. Notes
 
-- **Changed since the old lists:** func_00166A60 matches (3 words before the rebuilt compiler, ruling 3.60). func_001AFBE0's best draft is 60 words off, not 288, and func_0019B6D0's 10, not 14.
+- **Changed since the old lists:** func_001AFBE0's best draft is 60 words off, not 288, and func_0019B6D0's 10, not 14.
 - **Not on a Fable list yet, though the cause is the kind Fable gets:** func_0015FD28, func_0016A808, func_00181838, func_001A7000, func_001DAA88. The dispatcher decides.
-- **func_0012B240** also needs question 1, and **func_001CB808** question 2, before they can be placed.
+- **func_0012B240** and **func_001CB808** are not covered by the yes to questions 1 and 2 (rulings 3.67, 3.70): each needs its own before it can be placed.
 - **Compiler:** func_001D1410, func_001D3060, func_001DD290, func_001E0978, func_001E1170 (and question 15's four) all come from gcse doing more than Sony's compiler did (recipes 2.111, 2.114, 2.115). func_001CB918 and func_001CBA08 are ER-282's loop (recipes 2.69).
-- **Not verified:** the question 1, 3 and 4 forms were not built into the real files; func_00127198's undeclared call meets that function's definition further down, where gcc may object. func_00179B30 was not compiled.
+- **Not verified:** func_00179B30 was not compiled.
