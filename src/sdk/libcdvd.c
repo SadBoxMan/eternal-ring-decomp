@@ -836,7 +836,7 @@ s32 func_001D9A58(s32 arg0) {
         }
     }
     n = *(s32 *)((u32)&p[3] | 0x20000000);
-    if (n != 0xFF) {
+    if (n != 0xFF) { /* ruling 3.31: redundant, but the game tests for 0xFF too */
         if (n == 0xFE) {
             D_003513D0 = 1;
         }
@@ -853,7 +853,7 @@ s32 func_001D9A58(s32 arg0) {
         D_003513E8 = -1;
         break;
     case 0:
-    case 1:
+    case 1: /* ruling 3.9: the game compares with 0 and 2 before 5 */
     default:
         func_001D8390();
         func_001D85A0();
