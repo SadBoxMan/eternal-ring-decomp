@@ -38162,7 +38162,49 @@ void func_001BCDA0(s32 arg0) {
     func_001BE770();
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001BCE20);
+extern s8 D_001FF990[];
+extern void *func_001BCFB0(u32 *);
+typedef struct { u16 x0; u32 *x4; void *x8; s32 xC[16][0x29]; char padA4C[0xC4C - 0xA4C]; } T1BCE20;
+
+/* ER-390: by hand from the asm (ER-350); x8 read as a pointer (recipes 2.107). Names, types and offsets are Unconfirmed
+   readings. */
+s32 func_001BCE20(s32 arg0, s32 arg1) {
+    T1BCE20 *p;
+    u32 i;
+    u32 j;
+    u32 w;
+    u32 lo;
+    u32 hi;
+    char buf[0x50]; /* ruling 3.13: frame-sizing local */
+
+    p = NULL;
+    for (i = 0; i < 24; i++) {
+        if (((T1BCE20 *)D_01B1F2B0)[i].x0 == 0) {
+            p = &((T1BCE20 *)D_01B1F2B0)[i];
+            break;
+        }
+    }
+    if (p == NULL) {
+        D_001FF990[0] = 1;
+        return 0;
+    }
+    p->x0 = arg0;
+    p->x4 = (u32 *)D_0035C550;
+    p->x8 = (void *)arg1;
+    while (1) {
+        w = p->x4[0];
+        lo = w & 0xFFFF;
+        hi = w >> 16;
+        if (hi == 0x190 && lo == arg0) {
+            break;
+        }
+        p->x4 = func_001BCFB0(p->x4);
+    }
+    for (j = 0; j < 16; j++) {
+        p->xC[j][0] = 0;
+    }
+    return i;
+}
 
 /* ER-080: by hand from ER-060's m2c draft (recipes 2.10 / 2.20); names, types and offsets are Unconfirmed readings. */
 s32 func_001BCF48(s32 arg0) {
