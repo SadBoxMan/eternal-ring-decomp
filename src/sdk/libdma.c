@@ -34,7 +34,7 @@ typedef struct {
     u16 x6;
     u16 x8;
     u16 xA;
-    u32 xC;
+    void *xC;
     s32 x10;
 } T001D4830;
 extern T001D4A68 *D_00351290[];
@@ -93,7 +93,47 @@ s32 func_001D4820(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4830);
+s32 func_001D4830(T001D4830 *e) {
+    /* ruling 3.16: DMA controller registers */
+    u32 v0 = *(volatile u32 *)0x1000E000;
+    u32 v1 = *(volatile u32 *)0x1000E020;
+    u32 v2 = *(volatile u32 *)0x1000E030;
+    u32 v3 = *(volatile u32 *)0x1000E050;
+    u32 v4 = *(volatile u32 *)0x1000E040;
+
+    if (e->x0 >= 10) {
+        return -1;
+    }
+    if (e->x1 >= 10) {
+        return -2;
+    }
+    if (e->x2 >= 10) {
+        return -3;
+    }
+    if (e->x3 >= 7) {
+        return -4;
+    }
+    v0 = (v0 & 0xFFFFFFCF) | (D_003512F8[e->x0] << 4);
+    v0 = (v0 & 0xFFFFFF3F) | (D_00351308[e->x1] << 6);
+    v0 = (v0 & 0xFFFFFFF3) | (D_00351318[e->x2] << 2);
+    if (e->x3 != 0) {
+        v0 |= 2;
+        v0 = (v0 & 0xFFFFFCFF) | ((e->x3 - 1) << 8);
+    } else {
+        v0 &= 0xFFFFFFFD;
+    }
+    v1 = (e->x4 << 16) | e->x6;
+    v2 = (e->xA << 16) | e->x8;
+    v4 = e->x10;
+    v3 = (u32)e->xC;
+    *(volatile u32 *)0x1000E000 = v0;
+    *(volatile u32 *)0x1000E020 = v1;
+    *(volatile u32 *)0x1000E030 = v2;
+    *(volatile u32 *)0x1000E050 = v3;
+    *(volatile u32 *)0x1000E040 = v4;
+    D_00351328 = *e;
+    return 0;
+}
 
 T001D4830* func_001D4A08(T001D4830 *arg0) {
     *arg0 = D_00351328;

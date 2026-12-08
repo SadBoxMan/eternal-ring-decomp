@@ -111,6 +111,9 @@ $(BUILD)/src/text_001CA0F0.s: CFLAGS += -fedge-lcm
 # flag wins over CFLAGS' -G8. Only gcc gets it; ee-as keeps -G8 for the INCLUDE_ASM parts.
 ER395_G0  := libdma libpad libcdvd libsdr libmc
 $(ER395_G0:%=$(BUILD)/src/sdk/%.s): CFLAGS += -G0
+# ER-395: libgraph is built without GCSE (ruling 3.49 too): func_001CE130 and func_001CE8D8 match only so (77 and 165 words
+# off without the flag); the rest of the file matches either way. libdma, libpad, libcdvd and libmc need GCSE.
+$(BUILD)/src/sdk/libgraph.s: CFLAGS += -fno-gcse
 
 $(BUILD)/src/%.o: $(BUILD)/src/%.s $(GP_INC) include/macro.inc include/labels.inc
 	$(AS) $(ASFLAGS) -o $@ $<
