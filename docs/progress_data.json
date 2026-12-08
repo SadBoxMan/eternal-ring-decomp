@@ -11,7 +11,7 @@
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 3036,
+          "done": 3034,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 840012,
+          "done": 830528,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -3669,7 +3669,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "3 placed, 7,192 bytes (Tue 8 Dec 2026; branch er-375; recipes 2.113): func_00104D48, func_0010EC20 (ER-392 question 2), func_00125330; no new ruling"
+      "notes": "2 placed, 1,844 bytes (Tue 8 Dec 2026; recipes 2.113): func_0010EC20 (ER-392 question 2), func_00125330. func_00104D48 came out again (ER-397b): question 5 of recipes 2.112"
     },
     {
       "code": "ER-376",
@@ -3813,7 +3813,7 @@
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "All 18 placed, 36,960 bytes (Tue 8 Dec 2026; branch er-391; recipes 2.108). Rulings 3.47, 3.54-3.56. func_00104D48 stays with ER-375, unblocked by 3.54"
+      "notes": "17 placed, 32,824 bytes (Tue 8 Dec 2026; recipes 2.108). func_00106A38 came out again (ER-397b): question 5 of recipes 2.112. Rulings 3.47, 3.54-3.56"
     },
     {
       "code": "ER-392",
