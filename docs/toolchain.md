@@ -605,6 +605,24 @@ libraries be built with a second, patched pair?
    then also use that assembler, unedited.
 2. **No:** the functions that need it (31 ready, about 50 in all) stay in assembly.
 
+**One older gcc for everything? No (ER-399, Tue 8 Dec 2026, 02:24 Eastern; ER-398's question; scratch only).** The pair above explains the
+padding, the varargs saves and the block moves in every library, and the edge LCM stays off in all of them. But gcc's global constant
+and copy propagation (`cprop`, in `gcse.c`) goes by library, so no single gcc fits them all. Test: the same gcc with the `cprop` table
+left empty (`C:\rs\wt\er349_runs\gccx\v1`), on the cards' drafts and the 252 Sony functions placed on main:
+
+| Library | Functions that need `cprop` off | Functions that need it on | Placed functions that would change |
+|---|---|---|---|
+| libkernl | 4: func_001D05D0, func_001D0608, func_001D3060, func_001D4350 (844 bytes) | 0 | 0 of 76 |
+| libgraph | 2: func_001CE130, func_001CE8D8 (already placed with the stock `-fno-gcse`) | 0 | these 2 (`-fno-gcse` left out of the test) |
+| libdma | 0 | 1: func_001D4A40 | that 1 of 12 |
+| libpad | 0 | 2: func_001D6DA8, func_001D6E40 | 0 of 27 |
+| libmpeg | 0 | 3: func_001DED20, func_001DEF10, func_001E1FD0 | 0 of 7 (`libmpeg.c`; its later files not tested) |
+| libcdvd, libipu, libsdr, libmc, vudev, libvu0 | 0 | 0 | 0 |
+
+Reading (Unconfirmed): libkernl and libgraph come from an older gcc than libdma, libpad and libmpeg. Leaving out only the propagation of constants
+(ER-396's test) does not settle it: it gives libkernl three of its four and loses func_001D4A40, func_001DED20 and func_001E1FD0. Not tested again:
+ER-396's func_001E0978 and func_001E1170. Those four libkernl functions would need a third gcc, for that library only: a question for later, not asked yet.
+
 ## 5. Flags
 
 | Flag | Status | Evidence |
