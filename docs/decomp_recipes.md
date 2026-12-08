@@ -4931,7 +4931,7 @@ The questions are `docs/last_functions.md` section 1, by its numbers; a yes cove
 | **Accepted** (**3.77**, question 10) | **A test with the same answer both ways**: func_00166A60's ending `if (arg0 == 0x7F) { return 6; } arg0 = 6; return arg0;` (the game loads the 0x7F). This function only. Used so far: func_00166A60 (ER-407, 2.119) |
 | **Accepted** (**3.78**, question 7) | **Single assembly instructions that no C gives**: func_001C9B18, func_001C9B28, func_001D75B8, func_001D75C8 as one block of `lq` / `sq` through `$6` (to `$9` in func_001D75C8) and nothing else (settles ER-243, 'not now' on 1 Dec); func_001D73D0 as 3.3's VU0 code with one instruction written `.word 0x4A2503BD`, which our assembler cannot spell. Used so far: all five (ER-407, 2.119) |
 
-### 3.79 and 3.80 ER-409: two rulings (Tue 8 Dec 2026, about 11:52 Eastern, LuciDin in the DISP-12 session: "Yes, both")
+### 3.79 and 3.80 ER-409: two rulings (Tue 8 Dec 2026, 14:45 Eastern, LuciDin in the DISP-12 session: "Yes, both")
 
 | Ruling | Item |
 |---|---|
