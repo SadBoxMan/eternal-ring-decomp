@@ -3881,11 +3881,11 @@
     {
       "code": "ER-399",
       "title": "The SDK's compiler: short-loop padding (ER-395 + ER-396)",
-      "status": "In progress",
+      "status": "Waiting",
       "track": "decomp",
       "model": "Opus, high",
-      "waits_on": "",
-      "notes": "In ER-215's session (local_5981dd2a); ends in a ruling question for LuciDin"
+      "waits_on": "LuciDin's ruling",
+      "notes": "Tue 8 Dec 2026: counted and proven, nothing adopted (docs/toolchain.md 4.6). Sony's libraries pad short loops after the delay slots are filled, the game before; no stock choice explains it. A patched ee-gcc for nine Sony libraries only: whole-ELF PASS with 19 functions; 27 match in scratch (8,232 bytes), about 51 need it. The game and newlib / libgcc keep r1"
     },
     {
       "code": "ER-400",
