@@ -142,4 +142,45 @@ s32 func_001E2510(s32 arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libipu", func_001E2578);
+typedef unsigned int T1E2578Q __attribute__((mode(TI))); /* ruling 3.28 */
+extern volatile T1E2578Q D_00351F20[]; /* ruling 3.63 */
+extern volatile T1E2578Q D_00351F70[]; /* ruling 3.63 */
+
+/* ruling 3.16: hardware registers (IPU, DMA) */
+void func_001E2578(void) {
+    *(volatile u32 *)0x1000B400 = 1;
+    *(volatile u32 *)0x10002010 = 0x40000000;
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+    *(volatile u32 *)0x10002000 = 0;
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+    *(volatile T1E2578Q *)0x10007010 = D_00351F20[0];
+    *(volatile T1E2578Q *)0x10007010 = D_00351F20[1];
+    *(volatile T1E2578Q *)0x10007010 = D_00351F20[2];
+    *(volatile T1E2578Q *)0x10007010 = D_00351F20[3];
+    *(volatile T1E2578Q *)0x10007010 = D_00351F20[4];
+    *(volatile T1E2578Q *)0x10007010 = D_00351F20[4];
+    *(volatile T1E2578Q *)0x10007010 = D_00351F20[4];
+    *(volatile T1E2578Q *)0x10007010 = D_00351F20[4];
+    *(volatile u32 *)0x10002000 = 0x50000000;
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+    *(volatile u32 *)0x10002000 = 0x58000000;
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+    *(volatile T1E2578Q *)0x10007010 = D_00351F70[0];
+    *(volatile T1E2578Q *)0x10007010 = D_00351F70[1];
+    *(volatile u32 *)0x10002000 = 0x60000000;
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+    *(volatile u32 *)0x10002000 = 0x90000000;
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+    *(volatile u32 *)0x10002010 = 0x40000000;
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+    *(volatile u32 *)0x10002000 = 0;
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+}

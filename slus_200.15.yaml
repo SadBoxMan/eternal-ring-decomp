@@ -104,6 +104,9 @@ segments:
       - [0x0CA8D8, c, text_001CA8D8]     # S22 (ER-051; .bss decides, docs/game_seams.md 9.5, 9.10)
       - [0x0CB528, c, text_001CB528]     # ER-051; .bss decides (docs/game_seams.md 9.9, 9.10)
       - [0x0CE130, c, sdk/libgraph]      # SCE libraries from here, in link order
+      # ER-402: its own object: the .rodata before func_001CEF98's string is padded to 16 bytes, and func_001CEC80 right before it
+      # uses the run before the pad (recipes 2.116). The file name is Unofficial.
+      - [0x0CEF98, c, sdk/libgraph_001CEF98]
       # ER-401: its own object: the .rodata before func_001CF440's strings is padded to 16 bytes, and func_001CF2C0 right before
       # it uses the run before the pad (recipes 2.115). The file name is Unofficial.
       - [0x0CF440, c, sdk/libgraph_001CF440]
@@ -240,6 +243,7 @@ segments:
       - [0x2561D0, .rodata, text_001BA038]   # ER-403
       - [0x256500, .rodata, text_001BE7A0]   # ER-403
       - [0x256AF0, .rodata, sdk/libgraph]     # ER-395: SDK .rodata; the runs below without a dot are still shared asm
+      - [0x256CF0, .rodata, sdk/libgraph_001CEF98]   # ER-402
       - [0x256E50, .rodata, sdk/libgraph_001CF440]   # ER-401
       - [0x257020, .rodata, sdk/libkernl]     # ER-398
       - [0x257230, .rodata, sdk/libdma]       # ER-395

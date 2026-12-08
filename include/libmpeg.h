@@ -184,7 +184,7 @@ typedef struct {
 } T1DAD18_1;
 
 typedef struct {
-    s32 x0;
+    volatile s32 x0; /* ruling 3.63: counted up by the interrupt handler func_001E1D78 */
     u32 x4;
     s32 x8;
     s32 xC;

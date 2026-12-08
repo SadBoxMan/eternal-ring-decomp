@@ -935,7 +935,37 @@ void func_001E1C98(u32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DECF8", func_001E1D78);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DECF8", func_001E1E28);
+/* ruling 3.16: hardware registers (INTC, IPU, DMA); ruling 3.63: D_00351F00.x0 */
+void func_001E1E28(u32 arg0, s32 arg1) {
+    T1E06C8 m;
+    s32 b = 0x3FF;
+    s32 n = arg1 - b;
+    s32 k = n << 6;
+    s32 id;
+
+    D_00351F00.x0 = 0;
+    D_00351F00.x4 = (arg0 + (n << 10)) & 0xFFFFFFF;
+    D_00351F00.x8 = b << 6;
+    D_00351F00.xC = b;
+    D_00351EF8 = 0;
+    while (*(volatile s32 *)0x10002010 < 0) {}
+    id = func_001CFE70(3, func_001E1D78, 0);
+    *(volatile u32 *)0x1000E010 = 8;
+    func_001D0A88(3);
+    *(volatile u32 *)0x1000B010 = arg0 & 0xFFFFFFF;
+    *(volatile u32 *)0x1000B020 = k;
+    *(volatile u32 *)0x1000B000 = 0x100;
+    *(volatile u32 *)0x10002000 = n | 0x70000000;
+    m.x0 = 4;
+    func_001DBD20(D_003514FC, &m);
+    while (D_00351F00.x0 < 2) {}
+    if (D_00351EF8 != 0) {
+        func_001DC550("CSC handler error\n");
+    }
+    while (*(volatile s32 *)0x10002010 < 0) {}
+    func_001D0A20(3);
+    func_001CFE90(3, id);
+}
 
 /* ruling 3.16: hardware registers (IPU, DMA) */
 void func_001E1FD0(T1DBC90 *arg0) {

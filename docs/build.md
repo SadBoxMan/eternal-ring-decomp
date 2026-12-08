@@ -144,7 +144,7 @@ with dotted `.rodata` / `.data` / `.bss` lines; `aliases.ld` keeps their address
 2.109. The build therefore needs the toolchain's source tree and `ee-binutils-2.9-991111-r3` as well as `-r4`.
 
 **ER-396 and ER-401 (Tue 8 Dec 2026):** libmpeg, libgraph and libsdr are more than one file, because their `.rodata` shows more than one object:
-`libmpeg_001DB848`, `libmpeg_001DECF8` (and the assembly `libmpeg_mmi`), `libgraph_001CF440`, `libsdr_001E2AE0` (`docs/decomp_recipes.md` 2.111, 2.115).
+`libmpeg_001DB848`, `libmpeg_001DECF8` (and the assembly `libmpeg_mmi`), `libgraph_001CEF98`, `libgraph_001CF440`, `libsdr_001E2AE0` (`docs/decomp_recipes.md` 2.111, 2.115, 2.116).
 Each is named in the Makefile beside its library (`-G0` / `-fno-gcse`, `SDK_LIBS`): a new file of a library must be added there.
 
 A new game file is cut by adding a `c` line to the yaml and moving its INCLUDE_ASM lines (with the folder renamed)

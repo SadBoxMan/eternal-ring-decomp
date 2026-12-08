@@ -1,6 +1,7 @@
 #include "common.h"
+#include "sdk_asm.h"
 
-/* ER-401: the second part of libgraph, its own object in the original link (recipes 2.115). */
+/* ER-401: the third part of libgraph, its own object in the original link (recipes 2.115). */
 /* ER-395: C by hand from the asm (recipes 2.110). Every T<address> / x<offset> name is Unofficial; types, prototypes and
    parameters are Unconfirmed readings. */
 typedef union T351220 { struct { s16 x0, x2, x4, x6; s32 x8, xC; } s; u64 d[2]; } T351220;
@@ -257,4 +258,23 @@ s16 func_001CFB60(s16 arg0, s16 arg1, s16 arg2) {
     return a * b * 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libgraph_001CF440", func_001CFC28);
+s32 func_001CFC28(T1CFC28 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u32 arg10) {
+    arg0->x8 = 0x47;
+    arg0->x0 = 0x30000;
+    arg0->x18 = 0;
+    arg0->x10 = 6;
+    arg0->x28 = 1;
+    arg0->x20 = (u64)arg6 | ((u64)arg7 << 8) | ((u64)arg8 << 16) | ((u64)arg9 << 24) | ((u64)0x3F800000 << 32);
+    arg0->x38 = 5;
+    arg0->x30 = (u64)(arg2 << 4) | ((u64)(arg3 << 4) << 16) | ((u64)arg10 << 32);
+    arg0->x48 = 5;
+    arg0->x40 = (u64)((arg2 + arg4) << 4) | ((u64)((arg3 + arg5) << 4) << 16) | ((u64)arg10 << 32);
+    arg0->x58 = 0x47;
+    if (arg1 != 0) {
+        arg0->x50 = ((u64)(arg1 & 3) << 17) | 0x10000;
+    } else {
+        arg0->x50 = 0x30000;
+    }
+    ASM_SYNC();
+    return 6;
+}
