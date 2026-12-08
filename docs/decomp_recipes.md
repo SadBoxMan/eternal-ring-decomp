@@ -4022,7 +4022,7 @@ func_001CE7F0, func_001CEBE8, func_001CEC80, func_001CF2C0; **3.28** func_001D65
 
 | # | Question | Functions | Bytes |
 |---|---|---|---|
-| 1 | The SDK-only compiler (ER-399, `docs/toolchain.md` 4.6) | 17: libdma func_001D46E0, func_001D4A68, func_001D4B40, func_001D4C28, func_001D4D10, func_001D4DD8, func_001D4EC8, func_001D4FC8, func_001D5090; libpad func_001D6308, func_001D6DA8, func_001D6E40; libmc func_001E2D00, func_001E3360; libsdr func_001E2788; libgraph func_001CF440; libcdvd func_001D85A0 | 5,244 |
+| 1 (**answered: 3.61; all 17 placed by ER-401**, 2.115) | The SDK-only compiler (ER-399, `docs/toolchain.md` 4.6) | 17: libdma func_001D46E0, func_001D4A68, func_001D4B40, func_001D4C28, func_001D4D10, func_001D4DD8, func_001D4EC8, func_001D4FC8, func_001D5090; libpad func_001D6308, func_001D6DA8, func_001D6E40; libmc func_001E2D00, func_001E3360; libsdr func_001E2788; libgraph func_001CF440; libcdvd func_001D85A0 | 5,244 |
 | 2 | `volatile` on seven libcdvd variables: D_003513E0, D_003513E4, D_003513E8, D_003513EC, D_003513F0, D_00351420, D_00351424 (the last for func_001D8090 and func_001D8148 only). Read (Unconfirmed) as semaphore numbers and command flags shared with the end-of-command callbacks; the functions placed that use them still match | 9 on this alone: func_001D8148 (splat's block holds two functions, the second at 0x001D8220), func_001D8390, func_001D8418, func_001D8C38, func_001D8F10, func_001D90E0, func_001D97C8, func_001D9EF0, func_001DA508 | 2,752 |
 | 1 + 2 | both | 6: func_001D8700, func_001D89F0, func_001D9228, func_001D98D8, func_001D9A58, func_001D9CF8 | 3,304 |
 | 2 + ER-215 | `volatile`, and `.p2align` for `.align` (`docs/toolchain.md` 4.5) | 8: func_001D8090, func_001D8B70, func_001D9498, func_001D9580, func_001D9640, func_001D9708, func_001D9FA8, func_001DA0F8 | 1,444 |
@@ -4323,7 +4323,7 @@ edge LCM off, as the game: 16 of the 125 drafts match only with GCSE.
 |---|---|---|---|
 | inline asm only (question 1) | func_001D0798, 0950, 09B8, 0A20, 0A88, 0AF0, 0B60, 0BC8, 0BE8, 0C08, 0C28, 0C48, 0C68, 1D78, 26A8, 27B0, 3D30; func_001F00E8, 0190, 0220, 02C8 | 2,056 (21) | MATCH with our compiler |
 | `volatile` on the TTY record only (question 2) | func_001D0D30, 1000, 10D8 | 784 (3) | MATCH with our compiler |
-| the SDK compiler (ER-399) | func_001D1198, 1348, 2AB8, 3278, 34D0, 3A98, 3C38; func_001D15B0 (also question 3) | 2,708 (8) | MATCH with ER-396's scratch compiler |
+| the SDK compiler (ER-399; **3.61: placed by ER-401 but func_001D15B0**, and func_001D3590 below: 2.115) | func_001D1198, 1348, 2AB8, 3278, 34D0, 3A98, 3C38; func_001D15B0 (also question 3) | 2,708 (8) | MATCH with ER-396's scratch compiler |
 | the SDK compiler and question 1 | func_001D1BC0, 25A0, 2618, 2728, 2800, 2A20, 4028; func_001D4510 (also question 2) | 2,304 (8) | MATCH with it |
 | a further compiler difference | func_001D05D0, 0608 (also question 2), 1410, 3060, 3590, 4350 | 1,736 (6) | MATCH only with other scratch compilers (below) |
 | varargs that save $f12 to $f18 | func_001D1B08, 1B50 | 184 (2) | not drafted: ER-395's func_001E28D0 case |
@@ -4351,6 +4351,51 @@ Reading (Unconfirmed): the SCE libraries come from an ee-gcc older than 991111.
 
 Not verified: types, prototypes and field names are readings; whether the interrupt wrappers return their call's value cannot be told from
 the bytes. Nothing was run.
+
+### 2.115 Rulings 3.60 and 3.61 landed; the 34 functions they freed (ER-401, Tue 8 Dec 2026; Confirmed by `make regress`)
+
+Branch `er-401` (worktree `C:\rs\wt\er401`, scratch `C:\rs\wt\er401_runs`). **34 functions placed, 15,512 bytes**; Opus 5.5, high; no helpers.
+What the build uses now: `docs/toolchain.md` 4.5 and 4.6, `docs/build.md` 2.
+
+| Freed by | Placed | Bytes |
+|---|---|---|
+| 3.60, ee-gcc r2 | ER-215's nine: func_0012DF90, func_0013FF70, func_00184C18, func_00184E68, func_001856F0, func_001866F8, func_0018C550, func_0018D300, func_001B7D70 | 8,452 |
+| 3.61, the second pair | ER-395's 17 (2.110, question 1): libdma 9, libpad 3, libmc 2, func_001E2788 (libsdr), func_001CF440 (libgraph), func_001D85A0 (libcdvd) | 5,244 |
+| 3.61 | 8 of libkernl (2.114): func_001D1198, func_001D1348, func_001D2AB8, func_001D3278, func_001D34D0, func_001D3A98, func_001D3C38, and func_001D3590, one of the six "further compiler difference" ones (the assembler counts words, so it needs nothing more) | 1,816 |
+
+| Lesson | Proved by |
+|---|---|
+| **A library is several objects, and a 16-byte boundary in its `.rodata` shows the seam.** gcc aligns strings to 8; the pad to 16 comes from the next object, which holds a jump table. While a function is asm its file carries the pad; once it is C, the library's data comes out 8 or 16 bytes short | func_001CF440, func_001E2788 |
+| **A string that several functions share, once all are C, needs `function_owner`** in `symbol_addrs.txt` (2.107's line), or `split.py` still asks for its `INCLUDE_RODATA` | D_00357230 (libdma) |
+
+Two files are cut, each with its library's own flags and tools; the names are Unofficial:
+
+| File | From | Why there |
+|---|---|---|
+| `src/sdk/libgraph_001CF440.c` | 0x001CF440 | the pad before 0x00356E50 lies between the strings of func_001CF2C0 and func_001CF440, which are neighbours: no other place is possible |
+| `src/sdk/libsdr_001E2AE0.c` | 0x001E2AE0 | the pad before 0x00357CE0 lies between the strings of func_001E2788 and func_001E2AE0. Which side func_001E2850, func_001E28C0 and func_001E28D0 are on is Unconfirmed; func_001E28D0 uses the variable func_001E2788 sets up (D_00351FA8) |
+
+**Parked**
+
+| Functions | Bytes | Cause |
+|---|---|---|
+| func_001D1B08, func_001D1B50 | 184 | MATCH with the second pair; they need gcc's `<stdarg.h>` (the open question of ER-199 / ER-245). So does libsdr's func_001E28D0 (528), which also matches |
+| func_001D05D0, func_001D4350 | 376 | gcc's global constant and copy propagation, which the original did not do there (`docs/toolchain.md` 4.6). **Both MATCH with the stock `-fno-gcse`**, and so does func_001D0608's draft; but 17 other functions and drafts of libkernl need GCSE, so it would take files of their own: question below |
+| func_001D3060, func_001D1410 | 796 | the same cause; no stock flag and no plain-C form found (about 140 flag sets; for func_001D3060 also 18 forms, its flag variable's type and place) |
+| func_001D0608, func_001D15B0 | | as before: `volatile` locals; `goto` |
+
+All the C that waits on another ruling was compared again with the pair in use: 2.110's 30 in `RULING\` match (func_001D8148 in its first half only:
+splat's block holds two functions), and libkernl's and libkernl_tail's in `k3.c`, except func_001D0EB0, func_001D0608 and the four GCSE ones of the table above.
+
+**Question for LuciDin.** May func_001D05D0 and func_001D4350 be built without GCSE, as libgraph is (3.49)? That means cutting libkernl into
+more files: one for func_001D05D0 and func_001D0608 (the first two functions, called only by libgraph), one from func_001D4350 (or some
+function after func_001D4028) to the end. No data shows a seam at either place, so ER-401 did not count it as 3.49's "clear evidence". The other
+way is a third compiler for libkernl (4.6), which would free func_001D3060 too.
+
+Rulings used: **3.13** and **3.29** func_0012DF90; **3.16** libdma's eight that poll a register, func_001CF440, func_001D1198; **3.22** func_001D3C38 (its call
+of func_001D1D50; 5 words without); **3.28** func_001CF440; **3.49** the two new files (their libraries' flags).
+Unconfirmed: every type, prototype and parameter. Unofficial: every `T<address>` name, `inline_0012DF30`, the file names.
+Not verified: nothing was run; the C is the earlier cards', moved over (their readings were not checked again).
 
 ## 3. Rulings (LuciDin)
 
@@ -4502,7 +4547,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** (the same-file case 3.19 left open) | A call through a cast to an `int`-returning function type, `((s32 (*)(void))func_X)();`, when the callee is defined `void` earlier in the same `src/` file (so no `extern` with another return type can be written there) and the caller matches only with the call setting `$v0` (func_0017BC40: the int return moves its clear loop's registers to the game's, 2.53). Read as the original caller seeing the callee undeclared (implicit `int`) or declared so in another source file (Unconfirmed). The definition keeps its own type. Each use carries the comment `ruling 3.22`. Used so far: func_0017BC40 (ER-212, 2.53); func_001BE678 calling func_00164890 (ER-302, 2.75); func_0017BBB8 calling func_0017A2E0 (ER-301 part 2, 2.76, as func_0017BC40); func_001BE4D8 calling func_00164378 and func_00164240 (ER-322, 2.82); func_001145F8 calling func_0010CAF0 and func_00104478 (ER-314's draft placed by ER-328, 2.93) |
-| **Accepted** (extension, Thu 3 Dec 2026, 04:39 Eastern, LuciDin in the ER-314 session: "Extend 3.22") | The same cast where the `void` callee is defined **later** in the same file: an `s32` extern above would conflict with the definition, so no declaration with another return type can be written there either. Used: func_0010AAA0 calling func_0010CAF0 (ER-314, 2.78; 3 words without); with the callee defined earlier (the first row): func_00101A58 calling func_001014F8, func_00119458 calling func_00111F50, func_00128940 and func_00129900 calling func_001107F8 (ER-339, 2.91: the callers were written against `s32` externs that the `void` definitions replace); func_00164068 calling func_001649C0 (ER-285, 2.93; 5 words without); func_001045E8 calling func_0010CAF0 (ER-319's draft placed by ER-328, 2.93); func_00119FE0 calling func_00113238, func_00117630 calling func_0010CD98 / func_0010CE20, func_00117FC0 calling func_00110748 / func_001107F8 / func_0010CD98, func_001000C0 calling func_00101200, func_001014F8, func_00119D10, func_00119F30, func_0010E3C0, func_00104378, func_00117418 (ER-353, 2.97); func_00163A58 calling func_001649C0 (ER-367, 2.98; 5 words without) |
+| **Accepted** (extension, Thu 3 Dec 2026, 04:39 Eastern, LuciDin in the ER-314 session: "Extend 3.22") | The same cast where the `void` callee is defined **later** in the same file: an `s32` extern above would conflict with the definition, so no declaration with another return type can be written there either. Used: func_0010AAA0 calling func_0010CAF0 (ER-314, 2.78; 3 words without); with the callee defined earlier (the first row): func_00101A58 calling func_001014F8, func_00119458 calling func_00111F50, func_00128940 and func_00129900 calling func_001107F8 (ER-339, 2.91: the callers were written against `s32` externs that the `void` definitions replace); func_00164068 calling func_001649C0 (ER-285, 2.93; 5 words without); func_001045E8 calling func_0010CAF0 (ER-319's draft placed by ER-328, 2.93); func_00119FE0 calling func_00113238, func_00117630 calling func_0010CD98 / func_0010CE20, func_00117FC0 calling func_00110748 / func_001107F8 / func_0010CD98, func_001000C0 calling func_00101200, func_001014F8, func_00119D10, func_00119F30, func_0010E3C0, func_00104378, func_00117418 (ER-353, 2.97); func_00163A58 calling func_001649C0 (ER-367, 2.98; 5 words without); with the callee defined earlier: func_001D3C38 calling func_001D1D50 (ER-401, 2.115) |
 
 ### 3.23 ER-206: -fedge-lcm for `text_001CB528` too (Tue 24 Nov 2026, 19:08 Eastern, LuciDin in the DISP-05 session)
 
@@ -4545,7 +4590,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin allowed a static inline helper for the func_00111AB0 family in the ER-308 session, Wed 2 Dec 2026; in the ER-314 session, Thu 3 Dec 2026, "Both" for func_0012DDA0 / func_0012DF90 and "Place it" for func_001245A8) | A `static inline` helper function with an Unofficial name, where the game's code reads as an inlined helper (two copies of a base pointer; an inlined function's frame as a stack temp addressed through one pseudo, recipes 2.78; a loop-C angle wrap) and the rest of the function matches; each use carries a comment naming the helper as Unofficial. Used: func_0012DDA0 (`inline_0012DDA0`), func_001245A8 (`inline_001245A8`) (ER-314, recipes 2.78); func_001DCB50 (`inline_001DCB50`) (ER-396, 2.111). Waiting: func_00111CB0 (`inline_00111C10`, after ER-307 (d)), func_0012DF90 (`inline_0012DF30` + `inline_0012DDA0`, after ER-215). Not a licence for helpers that only steer the compiler without the inlined-code reading |
+| **Accepted** (LuciDin allowed a static inline helper for the func_00111AB0 family in the ER-308 session, Wed 2 Dec 2026; in the ER-314 session, Thu 3 Dec 2026, "Both" for func_0012DDA0 / func_0012DF90 and "Place it" for func_001245A8) | A `static inline` helper function with an Unofficial name, where the game's code reads as an inlined helper (two copies of a base pointer; an inlined function's frame as a stack temp addressed through one pseudo, recipes 2.78; a loop-C angle wrap) and the rest of the function matches; each use carries a comment naming the helper as Unofficial. Used: func_0012DDA0 (`inline_0012DDA0`), func_001245A8 (`inline_001245A8`) (ER-314, recipes 2.78); func_001DCB50 (`inline_001DCB50`) (ER-396, 2.111); func_0012DF90 (`inline_0012DF30` + `inline_0012DDA0`) (ER-401, 2.115). Waiting: func_00111CB0 (`inline_00111C10`, after ER-307 (d)). Not a licence for helpers that only steer the compiler without the inlined-code reading |
 
 ### 3.30 ER-322: a local read uninitialised where the game reads it (Thu 3 Dec 2026, about 10:17 Eastern, LuciDin in the ER-322 session; numbered by DISP-08)
 
@@ -4665,7 +4710,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin: "Yes, on clear evidence") | A file in `src/sdk` may be given its own stock compiler flags in the Makefile (as 3.21 / 3.23 / 3.34 did for three game files) without asking each time, when the evidence is clear and the whole ELF still builds byte-identical. Only the compiler's own flags, only SDK files. Each one is listed here and to LuciDin. Used so far: `src/sdk/newlib` (`-O2 -G0 -fno-builtin`) and `src/sdk/gcc` (`-O2 -G0`) (ER-394, 2.109; asked as 3.57); `libdma`, `libpad`, `libcdvd`, `libsdr`, `libmc` (`-G0`) and `libgraph` (`-fno-gcse`) (ER-395, 2.110); `libkernl` (`-G0`) (ER-398, 2.114); `libmpeg`, `libmpeg_001DB848`, `libmpeg_001DECF8`, `libipu` (`-G0`) (ER-396, 2.111) |
+| **Accepted** (LuciDin: "Yes, on clear evidence") | A file in `src/sdk` may be given its own stock compiler flags in the Makefile (as 3.21 / 3.23 / 3.34 did for three game files) without asking each time, when the evidence is clear and the whole ELF still builds byte-identical. Only the compiler's own flags, only SDK files. Each one is listed here and to LuciDin. Used so far: `src/sdk/newlib` (`-O2 -G0 -fno-builtin`) and `src/sdk/gcc` (`-O2 -G0`) (ER-394, 2.109; asked as 3.57); `libdma`, `libpad`, `libcdvd`, `libsdr`, `libmc` (`-G0`) and `libgraph` (`-fno-gcse`) (ER-395, 2.110); `libkernl` (`-G0`) (ER-398, 2.114); `libmpeg`, `libmpeg_001DB848`, `libmpeg_001DECF8`, `libipu` (`-G0`) (ER-396, 2.111); the second files of libsdr (`-G0`) and libgraph (`-fno-gcse`), as their first (ER-401, 2.115) |
 
 ### 3.50 to 3.53 ER-390: four rulings for `text_00150878` (asked together Mon 7 Dec 2026, after 20:45; answered before Tue 8 Dec 2026, 00:54 Eastern, LuciDin in the ER-390 session)
 

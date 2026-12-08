@@ -143,6 +143,10 @@ each, in `src/sdk/newlib` (libm, libc) and `src/sdk/gcc` (libgcc), with its own 
 with dotted `.rodata` / `.data` / `.bss` lines; `aliases.ld` keeps their address names for C callers. How and why: `docs/decomp_recipes.md`
 2.109. The build therefore needs the toolchain's source tree and `ee-binutils-2.9-991111-r3` as well as `-r4`.
 
+**ER-396 and ER-401 (Tue 8 Dec 2026):** libmpeg, libgraph and libsdr are more than one file, because their `.rodata` shows more than one object:
+`libmpeg_001DB848`, `libmpeg_001DECF8` (and the assembly `libmpeg_mmi`), `libgraph_001CF440`, `libsdr_001E2AE0` (`docs/decomp_recipes.md` 2.111, 2.115).
+Each is named in the Makefile beside its library (`-G0` / `-fno-gcse`, `SDK_LIBS`): a new file of a library must be added there.
+
 A new game file is cut by adding a `c` line to the yaml and moving its INCLUDE_ASM lines (with the folder renamed)
 into a new `src/` file; splat never overwrites an existing `.c`. `make regress` re-splits from clean, so stale
 `asm/nonmatchings` folders do no harm.

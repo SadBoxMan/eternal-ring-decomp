@@ -409,7 +409,7 @@ that our toolchain put before a loop and two separate fixes had been proven.
 |---|---|
 | Compiler | `C:\rs\toolchain\ee-gcc-2.9-991111-r2\`, the Makefile's `GCC_DIR`; SHA-1 `cc1.exe` `462DC53CDC3053549731399A0026672653E934E0`, `gcc.exe` `91B9E4C7D029839CC372154488371CB14B26DD93` (local build) |
 | Script | `tools/toolchain/build_ee_gcc.sh` (run by ER-401): the same patched source as r1; an empty `gas/Makefile` beside the gcc build folder is what gcc's configure looks for, and the script stops if configure does not then define `HAVE_GAS_MAX_SKIP_P2ALIGN`. It builds inside `b-gcc-r2\` and refuses to overwrite an existing output folder |
-| Proof | `tools/regress.py` PASS on main's sources (`e531386`) with r2 |
+| Proof | `tools/regress.py` PASS on main's sources (`e531386`) with r2, and with the nine functions in C (ER-401; `docs/decomp_recipes.md` 2.115) |
 | Fallbacks | r1 (ER-034) and the unpatched build stay; ER-215's ee-as r5 (option 2) is not used |
 
 **Cause (Confirmed in the source and by test).** Two things meet:
@@ -496,11 +496,11 @@ routines were not part of the ruling and keep their added `nop`s.
 
 | Item | Value |
 |---|---|
-| Makefile | `SDK_LIBS`, `SDK_GCC`, `SDK_AS`: each library's `.s` gets `GCC_DIR`, its `.o` gets `AS` (a `libmpeg_%` pattern covers the parts libmpeg is cut into, ER-396) |
+| Makefile | `SDK_LIBS`, `SDK_GCC`, `SDK_AS`: each library's `.s` gets `GCC_DIR`, its `.o` gets `AS` (a name with an address is a second file of that library; a `libmpeg_%` pattern covers the parts libmpeg is cut into, ER-396) |
 | Patches | `tools/toolchain/patches/sdk_ee-gcc_r5900_special_cases.patch`, `sdk_ee-as_r5900_loop_padding.patch`. The game's scripts apply `ee-gcc_*` and `ee-as_*` only, and stop if the source tree holds an sdk patch |
-| Script | `tools/toolchain/build_ee_sdk.sh`: copies `src-lf`, patches the copy, builds both. The folders in use are ER-399's build, made by `C:\rs\wt\er399_runs\build_sdk2.sh` |
+| Script | `tools/toolchain/build_ee_sdk.sh`: copies `src-lf`, patches the copy, builds both. The folders in use are ER-399's build, made by `C:\rs\wt\er399_runs\build_sdk2.sh`; the script was run by ER-401 into a scratch folder and gives the same assembly and objects for all the libraries' files |
 | Scratch tools | `tools/eematch.py` (so `cmpfunc.py`, `ordersearch.py`, `m2c_bulk.py`) asks make for a file's own compiler and assembler; nothing to pass |
-| Proof | `tools/regress.py` PASS on main's sources (`e531386`) with it |
+| Proof | `tools/regress.py` PASS on main's sources (`e531386`) with it, and with the 25 functions it freed in C (ER-401; `docs/decomp_recipes.md` 2.115) |
 
 The rest of this section is ER-399's evidence, written before the ruling. Found by ER-395 and ER-396, with leads from ER-394 and ER-398.
 This replaces the section's first version (commit `ba03ed0`), whose patched compiler padded loops in gcc.
@@ -621,7 +621,8 @@ left empty (`C:\rs\wt\er349_runs\gccx\v1`), on the cards' drafts and the 252 Son
 
 Reading (Unconfirmed): libkernl and libgraph come from an older gcc than libdma, libpad and libmpeg. Leaving out only the propagation of constants
 (ER-396's test) does not settle it: it gives libkernl three of its four and loses func_001D4A40, func_001DED20 and func_001E1FD0. Not tested again:
-ER-396's func_001E0978 and func_001E1170. Those four libkernl functions would need a third gcc, for that library only: a question for later, not asked yet.
+ER-396's func_001E0978 and func_001E1170. Those four libkernl functions would need a third gcc, for that library only: a question for later, not asked yet. (ER-401: three of the four, not
+func_001D3060, also match with the stock `-fno-gcse`, if they get files of their own: `docs/decomp_recipes.md` 2.115.)
 
 ## 5. Flags
 
