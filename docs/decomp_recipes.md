@@ -4023,10 +4023,10 @@ func_001CE7F0, func_001CEBE8, func_001CEC80, func_001CF2C0; **3.28** func_001D65
 | # | Question | Functions | Bytes |
 |---|---|---|---|
 | 1 (**answered: 3.61; all 17 placed by ER-401**, 2.115) | The SDK-only compiler (ER-399, `docs/toolchain.md` 4.6) | 17: libdma func_001D46E0, func_001D4A68, func_001D4B40, func_001D4C28, func_001D4D10, func_001D4DD8, func_001D4EC8, func_001D4FC8, func_001D5090; libpad func_001D6308, func_001D6DA8, func_001D6E40; libmc func_001E2D00, func_001E3360; libsdr func_001E2788; libgraph func_001CF440; libcdvd func_001D85A0 | 5,244 |
-| 2 | `volatile` on seven libcdvd variables: D_003513E0, D_003513E4, D_003513E8, D_003513EC, D_003513F0, D_00351420, D_00351424 (the last for func_001D8090 and func_001D8148 only). Read (Unconfirmed) as semaphore numbers and command flags shared with the end-of-command callbacks; the functions placed that use them still match | 9 on this alone: func_001D8148 (splat's block holds two functions, the second at 0x001D8220), func_001D8390, func_001D8418, func_001D8C38, func_001D8F10, func_001D90E0, func_001D97C8, func_001D9EF0, func_001DA508 | 2,752 |
+| 2 (**answered: 3.63; with "1 + 2" and "2 + ER-215" below all 23 placed by ER-402**, 2.116) | `volatile` on seven libcdvd variables: D_003513E0, D_003513E4, D_003513E8, D_003513EC, D_003513F0, D_00351420, D_00351424 (the last for func_001D8090 and func_001D8148 only). Read (Unconfirmed) as semaphore numbers and command flags shared with the end-of-command callbacks; the functions placed that use them still match | 9 on this alone: func_001D8148 (splat's block holds two functions, the second at 0x001D8220), func_001D8390, func_001D8418, func_001D8C38, func_001D8F10, func_001D90E0, func_001D97C8, func_001D9EF0, func_001DA508 | 2,752 |
 | 1 + 2 | both | 6: func_001D8700, func_001D89F0, func_001D9228, func_001D98D8, func_001D9A58, func_001D9CF8 | 3,304 |
 | 2 + ER-215 | `volatile`, and `.p2align` for `.align` (`docs/toolchain.md` 4.5) | 8: func_001D8090, func_001D8B70, func_001D9498, func_001D9580, func_001D9640, func_001D9708, func_001D9FA8, func_001DA0F8 | 1,444 |
-| 3 | `sync` (a plain MIPS instruction C cannot give) as one line of marked inline asm, as 3.47 for `pref`; func_001CE280 as one block `sync`, `cfc2`, `ori`, `ctc2`, `sync.p` (2.112's question 4) whose register is an input the block writes | 5: func_001CE280, func_001CE608, func_001CEF98, func_001CF180, func_001CFC28 | 1,652 |
+| 3 (**answered: 3.62 and 3.65; all five placed by ER-402**, 2.116) | `sync` (a plain MIPS instruction C cannot give) as one line of marked inline asm, as 3.47 for `pref`; func_001CE280 as one block `sync`, `cfc2`, `ori`, `ctc2`, `sync.p` (2.112's question 4) whose register is an input the block writes | 5: func_001CE280, func_001CE608, func_001CEF98, func_001CF180, func_001CFC28 | 1,652 |
 | 4 | a loop whose whole body is a comma expression in its `while` condition (the ordinary `while (1)` / `break` is 71 words off) | func_001DA6C0 | 376 |
 | 5 | func_001E28D0 (variable arguments): gcc's `<stdarg.h>` (ER-199 / ER-245), a compiler that saves `$f12` to `$f18` in a varargs prologue (our gcc leaves them out for the R5900; libc's func_001E9C10 follows our rule), and 3.13 + 3.30 | func_001E28D0 | 528 |
 
@@ -4397,6 +4397,50 @@ of func_001D1D50; 5 words without); **3.28** func_001CF440; **3.49** the two new
 Unconfirmed: every type, prototype and parameter. Unofficial: every `T<address>` name, `inline_0012DF30`, the file names.
 Not verified: nothing was run; the C is the earlier cards', moved over (their readings were not checked again).
 
+### 2.116 What rulings 3.62 to 3.65 freed in Sony's libraries: 76 functions (ER-402, Tue 8 Dec 2026; Confirmed by `make regress`)
+
+Branch `er-402` (worktree `C:\rs\wt\er401`, scratch `C:\rs\wt\er402_runs`). **76 units placed, 16,220 bytes**; Opus 5.5, high; no helpers. Nearly all the C is
+ER-395's, ER-396's, ER-397's and ER-398's, moved over.
+
+| File | Placed | Bytes | Left in asm |
+|---|---|---|---|
+| libkernl | 27 | 4,296 | func_001D05D0, 0608, 0EB0, 1410, 15B0, 1B08, 1B50, 3060, 4350, 4510 |
+| libkernl_tail | 4 | 560 | none |
+| libcdvd | 23 (24 functions: below) | 7,500 | func_001DA6C0 |
+| libgraph | 5 | 1,652 | none |
+| libvu0 | 11 | 544 | func_001D73D0, 75B8, 75C8, and the hand-written ones |
+| vudev | 4 | 720 | none |
+| libmpeg, libipu | func_001E1E28, func_001E2578 | 948 | libmpeg: func_001DAA88, DCF60, DD290, E0478, E0978, E1170, E1D78; libipu: none |
+
+**Form of 3.62's asm:** macros in `include/sdk_asm.h`, one instruction each (`ASM_DI`, `ASM_EI`, `ASM_SYNC`, `ASM_SYNC_P`, `ASM_GET_STATUS`, `ASM_GET_TAGLO`, `ASM_CACHE`), and
+`DI_WAIT(sr)`, the interrupts-off loop of 2.114's question 1. Their names are Unofficial. ER-398's inline helpers and `do { } while (0)` wrapper are gone: the
+functions match written out.
+
+| Lesson | Proved by |
+|---|---|
+| **`struct T *` and the typedef `T *` are two pointer types to this gcc's alias analysis.** A field declared `T001D2618 *` and one declared `struct T001D2618 *` did not alias, so a load moved above two stores (8 words). Spell all pointers to one struct the same way | func_001D2618 |
+| **An asm block that reads and writes its register** takes it as `"=r"(t) : "0"(t)`, not as an input it overwrites; with `sync` and `sync.p` as statements of their own it matches | func_001CE280 |
+| **`align:0x40` on a function in `symbol_addrs.txt`** makes splat write `.align 6`: the syscall stubs start on a 64-byte boundary. While libgraph's last function was asm, it carried the 20 zero bytes before them. The original `.text` section is aligned to 64 too; the stubs may be why (Unconfirmed) | func_001CFD40 |
+| **A second function inside what splat took for one**: `func_001D8220 = 0x001D8220; // type:func` in `symbol_addrs.txt`. func_check counts 3,607 now; the census still counts one unit there | func_001D8148 |
+
+**libgraph is cut once more**, at 0x001CEF98 (`src/sdk/libgraph_001CEF98.c`, an Unofficial name), by 2.115's rule: the pad before 0x00356CF0 lies between the strings of
+func_001CEC80 and func_001CEF98, which are neighbours.
+
+**Parked**
+
+| Function | Bytes | Cause |
+|---|---|---|
+| func_001E1D78 (libmpeg) | 176 | drafted here as plain C with 3.62's `sync` / `ei`: MATCH with the stock `-fno-gcse` only (35 words with GCSE). 2.115's question, with one more function; the C is in `er402_runs\func_001E1D78_NOGCSE.c` |
+| func_001D0608 | 88 | 3.63 covers its flag; it also needs its second `volatile` local and `-fno-gcse` |
+| func_001D0EB0 | 336 | 59 words with 3.62 and 3.63 (28 forms, with and without GCSE). The game keeps a copy of the pointer it stores in x10, which ours merges |
+| func_001DCF60 (libmpeg) | 812 | 3 words with `sync` (3.62): a `lui` and a `lw` in the other order (41 forms) |
+| func_001D4510 | 288 | MATCH only with `volatile` on both the packet and the stack copy; 23 and 57 words without one or the other. Evidence for the packet: func_001D4028 passes func_001D4510 to the syscall func_001CFE70 with the number 5 (read as registering an interrupt handler, Unconfirmed), points the record it reads the packet through at D_01B76680 (uncached), and sends that buffer's address away in a command, so something outside writes it. Nothing shows the stack copy shared |
+
+Rulings used: 3.62 to 3.65 (their rows have the lists); **3.16** func_001D4028, func_001CE280, func_001D7FF0, func_001E1E28, func_001E2578; **3.28** func_001CE280, func_001CEF98, func_001CF180,
+func_001D7FF0, func_001E2578, and vudev's 128-bit types; **3.49** the new libgraph file (`-fno-gcse`, as the rest of it).
+Unconfirmed: every type, prototype and parameter; that the variables of 3.63 are shared with handlers. Unofficial: every `T<address>` name, the macro names.
+Not verified: nothing was run; the earlier cards' readings were not checked again.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -4754,10 +4798,10 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (**3.62**) | **One-line inline asm in Sony's libraries for CPU instructions C cannot express**, as 3.47 for `pref`: `di`, `ei`, `sync`, `sync.p`, `mfc0`, `cache`, one instruction per statement, marked `/* ruling 3.62 */`, everything else plain C; and one three-line syscall block, in func_001D3D30 only. `src/sdk` only. The questions: recipes 2.114 (1), 2.110 (3), 2.111 (4). Used so far: none yet (ER-402) |
-| **Accepted** (**3.63**) | **`volatile` on library variables that appear to be shared with interrupt handlers or callbacks, plus two tables**: libcdvd's D_003513E0, D_003513E4, D_003513E8, D_003513EC, D_003513F0, D_00351420 and D_00351424 (2.110 question 2); fields x0, x4, x8, xC of the record at D_01B73FD0 and x4 of the ring at D_01B73EC0, and func_001D0608's flag that the interrupt sets (2.114 question 2); the counter D_00351F00 and the tables D_00351F20 and D_00351F70 (2.111 questions 1 and 2). Not settled by it: func_001D4510's packet copy and its pointer, unless a handler is shown to share them. Every placed user must still match. Used so far: none yet (ER-402) |
-| **Accepted** (**3.64**) | **VU0 asm grouped outside the 2.74 / 2.77 convention, in six named functions**: func_00106A38, func_00104D48, func_001D53C0, func_001D5640, func_001D5680, func_001D54A0 (2.112 question 5, with each one's form). These six only; any other asks again. Used so far: none yet (ER-402, ER-403) |
-| **Accepted** (**3.65**) | **A plain instruction that the game has inside a VU0 / MMI run may stand in that run's 3.3 block** (as 3.54 did for four functions): `lq` / `sq` in func_001D7408, func_001D7450, func_001D7588; `mfc1` in func_001D74C0, func_001D74E0, func_001D7500, func_001D7570, func_001D7918, func_001D7E70, func_001D7EA0; `sync.p` and `ori` in func_001D7FF0, and in func_001CE280 with 3.62 (2.112 questions 1, 2, 4). Not covered: func_001D73D0's `.word` (question 3: the request did not describe it) and ER-243's plain copies, which have no VU0 run. Used so far: none yet (ER-402) |
+| **Accepted** (**3.62**) | **One-line inline asm in Sony's libraries for CPU instructions C cannot express**, as 3.47 for `pref`: `di`, `ei`, `sync`, `sync.p`, `mfc0`, `cache`, one instruction per statement, marked `/* ruling 3.62 */`, everything else plain C; and one three-line syscall block, in func_001D3D30 only. `src/sdk` only. The questions: recipes 2.114 (1), 2.110 (3), 2.111 (4). Used so far (ER-402, 2.116; macros in `include/sdk_asm.h`): libkernl func_001D0798, func_001D0950, func_001D09B8, func_001D0A20, func_001D0A88, func_001D0AF0, func_001D0B60, func_001D0BC8, func_001D0BE8, func_001D0C08, func_001D0C28, func_001D0C48, func_001D0C68, func_001D1BC0, func_001D1D78, func_001D25A0, func_001D2618, func_001D26A8, func_001D2728, func_001D27B0, func_001D2800, func_001D2A20, func_001D4028, and func_001D3D30 (the syscall block, once for each of its three syscalls); libkernl_tail func_001F00E8, func_001F0190, func_001F0220, func_001F02C8; libgraph func_001CE280, func_001CE608, func_001CEF98, func_001CF180, func_001CFC28 |
+| **Accepted** (**3.63**) | **`volatile` on library variables that appear to be shared with interrupt handlers or callbacks, plus two tables**: libcdvd's D_003513E0, D_003513E4, D_003513E8, D_003513EC, D_003513F0, D_00351420 and D_00351424 (2.110 question 2); fields x0, x4, x8, xC of the record at D_01B73FD0 and x4 of the ring at D_01B73EC0, and func_001D0608's flag that the interrupt sets (2.114 question 2); the counter D_00351F00 and the tables D_00351F20 and D_00351F70 (2.111 questions 1 and 2). Not settled by it: func_001D4510's packet copy and its pointer, unless a handler is shown to share them. Every placed user must still match. Used so far (ER-402, 2.116; every user matches): the seven libcdvd variables (libcdvd's 23 and its functions placed before); x0, x4, x8, xC and the ring's x4 (func_001D0D30, func_001D1000, func_001D10D8; also func_001D0C88, func_001D0CB0, func_001D0CF0); D_00351F00.x0 (func_001E1E28); D_00351F20, D_00351F70 (func_001E2578). Not used: func_001D0608's flag |
+| **Accepted** (**3.64**) | **VU0 asm grouped outside the 2.74 / 2.77 convention, in six named functions**: func_00106A38, func_00104D48, func_001D53C0, func_001D5640, func_001D5680, func_001D54A0 (2.112 question 5, with each one's form). These six only; any other asks again. Used so far: func_001D53C0, func_001D54A0, func_001D5640, func_001D5680 (ER-402, 2.116); the other two are ER-403's |
+| **Accepted** (**3.65**) | **A plain instruction that the game has inside a VU0 / MMI run may stand in that run's 3.3 block** (as 3.54 did for four functions): `lq` / `sq` in func_001D7408, func_001D7450, func_001D7588; `mfc1` in func_001D74C0, func_001D74E0, func_001D7500, func_001D7570, func_001D7918, func_001D7E70, func_001D7EA0; `sync.p` and `ori` in func_001D7FF0, and in func_001CE280 with 3.62 (2.112 questions 1, 2, 4). Not covered: func_001D73D0's `.word` (question 3: the request did not describe it) and ER-243's plain copies, which have no VU0 run. Used so far: all twelve (ER-402, 2.116); func_001CE280 has only its `ori` in the block |
 | **Accepted** (**3.66**) | **ER-349's three file cuts** (`docs/game_seams.md` 10.5): 0x00132200 instead of S1, 0x001BA038, 0x001BE7A0. This settles ER-238 (no cut at S3) and withdraws S1. func_001BE700's fall off the end after a `switch` is its own question. Landed by: ER-403 |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a

@@ -11,7 +11,7 @@
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 3501,
+          "done": 3518,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 900512,
+          "done": 902724,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -31,7 +31,7 @@
           "id": "m-dec-sdk",
           "phase": "Phase 1: matching",
           "name": "SDK library functions identified",
-          "done": 734,
+          "done": 751,
           "total": 775,
           "unit": "functions",
           "source": "ER-004 census",
@@ -3908,11 +3908,11 @@
     {
       "code": "ER-402",
       "title": "Place what rulings 3.62 to 3.65 free in Sony's libraries",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "In ER-401's session (local_be9873f6)"
+      "notes": "Done Tue 8 Dec 2026: 76 units placed in Sony's libraries (16,220 bytes); recipes 2.116"
     },
     {
       "code": "ER-403",
