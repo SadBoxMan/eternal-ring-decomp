@@ -4021,7 +4021,7 @@ Data: `vudev` owns its two jump tables (`.rodata` 0x003572F0 to 0x00357328).
 | func_001D7658 (splat's data block) | hand-written too: it takes its arguments in `$7` and VU0 registers from the trio above. ER-398 |
 | func_001D75B8, func_001D75C8 | plain `lq` / `sq` copies (ER-243, "not now") |
 | func_001D7408, func_001D7450, func_001D7588 | plain `lq` / `sq` in `$7` to `$11` inside an MMI / VU0 run: **question 1** |
-| func_001D74C0, func_001D74E0, func_001D7500, func_001D7570, func_001D7918, func_001D7E70, func_001D7EA0 | a plain `mfc1 $8, $f12` inside the VU0 run (gcc's own `mfc1` goes before the block and not to `$8`; that it cannot give `$8` was not tested): **question 2** |
+| func_001D74C0, func_001D74E0, func_001D7500, func_001D7570, func_001D7918, func_001D7E70, func_001D7EA0 | a plain `mfc1 $8, $f12` inside the VU0 run (as a C operand gcc takes `$v0`: func_001D7570, the one tried, is 2 words off): **question 2** |
 | func_001D73D0 (splat's data block) | no tool change needed: placed as C, func_check counts it (3,607) and regress passes. But its `vsqrt` has a field bit set (0x4A2503BD) that our ee-as cannot write, so the block holds that one instruction as `.word`: **question 3** |
 | func_001D7FF0 | `sync.p`, and an `ori $8` between its `cfc2` and `ctc2` (5 words off with a C variable): **question 4** |
 

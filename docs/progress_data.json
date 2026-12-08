@@ -11,7 +11,7 @@
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 2955,
+          "done": 3021,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 832312,
+          "done": 838224,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -31,7 +31,7 @@
           "id": "m-dec-sdk",
           "phase": "Phase 1: matching",
           "name": "SDK library functions identified",
-          "done": 199,
+          "done": 265,
           "total": 775,
           "unit": "functions",
           "source": "ER-004 census",
@@ -3863,11 +3863,11 @@
     {
       "code": "ER-397",
       "title": "SDK wave, part 4: vudev and libvu0",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "In ER-391's session (local_638ab9de), branch er-397"
+      "notes": "66 placed, 5,912 bytes (Tue 8 Dec 2026; branch er-397; recipes 2.112): vudev 45 (all), libvu0 21. Left in libvu0: 7 hand-written (ER-398), 2 on ER-243, 12 on four ruling questions (MATCH in scratch)"
     },
     {
       "code": "ER-398",
