@@ -10103,18 +10103,844 @@ void func_0011CEF8(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011CF80);
+extern void func_00122FD8(float *, float *, float *, float *, float, float);
+extern void func_001239B0(float *, float *, float *, float *);
+extern int func_00123BA8(float *a0, float *a1, float r);
+extern void func_00123C28(void *, f32 fparg0, f32 fparg1, void *, f32 fparg2, f32 fparg3);
+extern const Vec4 D_00354360;
+/* Unofficial: the D_001FF890 fields func_0011CF80 uses. */
+typedef struct {
+    char pad0[6];
+    u16 x6;
+    char pad8[0x208];
+    u16 x210;
+    char pad212[0x5E];
+    u16 x270;
+    char pad272[0x10];
+    u16 x282;
+} T11CF80;
+/* Unofficial: the D_001FF390 fields func_0011CF80 uses. */
+typedef struct {
+    char pad0[0x163];
+    u8 x163;
+    s16 x164;
+    u16 x166;
+} T11CF80G;
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011D9E0);
+/* ER-391: VU0 macro inline asm, ruling 3.3 (recipes 2.74); pref, ruling 3.47. Names, types and offsets are Unconfirmed readings. */
+
+void func_0011CF80(void) {
+    Vec4 p;
+    Vec4 d;
+    Vec4 c;
+    f32 r;
+    f32 y;
+    f32 t;
+    f32 u;
+    f32 best;
+    f32 best2;
+    f32 h;
+    s32 hit;
+    char *hobj; /* ruling 3.30: unset when only the first loop sets hit. PORT NOTE: give it a value */
+    s32 cntA;
+    s32 cntB;
+    s32 cntC;
+    s32 kind;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 fl;
+    char *obj;
+    char *mesh;
+    char *src;
+    char *dst;
+    char *strip;
+    char *v;
+    f32 lim;
+    f32 *sp = (f32 *)0x70000000;
+
+    c = D_00354360; /* ruling 3.18: filled, never read */
+    kind = 0;
+    if (D_001FF390.xC7 & 1) {
+        return;
+    }
+    ((T11CF80 *)D_001FF890)->x270 = ((T11CF80 *)D_001FF890)->x210;
+    if ((u8)D_001FF390.xC5 == 0) {
+        D_001FF390.xCC = 0;
+    }
+    if ((u8)D_001FF390.xC6 == 0) {
+        D_001FF390.xCE = 0;
+    }
+    obj = D_0035B8A8;
+    r = D_001FF390.xDC;
+    h = D_001FF390.xE0;
+    cntB = *(u16 *)D_0035B8F0;
+    y = D_001FF390.xE4;
+    p.v[0] = D_001FF340[0];
+    p.v[1] = D_001FF340[1];
+    hit = 0;
+    cntC = *(u16 *)(D_0035B8F0 + 2);
+    cntA = *(u16 *)(D_0035B8F0 + 4);
+    p.v[2] = D_001FF340[2];
+    best = 65536.0f;
+    best2 = best;
+    for (i = 0; i < cntA; i++, obj += 0x180) {
+        char *q = *(char **)(obj + 0x11C);
+        fl = *(u16 *)(obj + 2);
+        if (fl & 4) {
+            continue;
+        }
+        if (fl & 2) {
+            continue;
+        }
+        if (fl & 0x20) {
+            continue;
+        }
+        if (!(*(u8 *)(q + 8) & 4)) {
+            continue;
+        }
+        p.v[1] = y;
+        *(s32 *)&sp[4] = 0;
+        func_00123C28(p.v, r, h, obj + 0x90, *(f32 *)(obj + 0x114), *(f32 *)(obj + 0x118));
+        if (*(s32 *)&sp[4] == 0) {
+            continue;
+        }
+        if (*(f32 *)(obj + 0x94) < y - h * 0.8f) {
+            *(f32 *)(obj + 0x94) = p.v[1] - h;
+            continue;
+        }
+        if (!(*(u8 *)(*(char **)(obj + 0xC) + 0x5A) & 8)) {
+            if (y < *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118) * 0.8f) {
+                best2 = *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118);
+                hit = 1;
+                continue;
+            }
+        }
+        d.v[0] = p.v[0] - *(f32 *)(obj + 0x90);
+        d.v[1] = 0.0f;
+        d.v[2] = p.v[2] - *(f32 *)(obj + 0x98);
+        func_001D73D0(d.v, d.v);
+        func_001CA048(d.v, d.v, r + 0.1f);
+        p.v[0] = sp[0] + d.v[0];
+        p.v[2] = sp[2] + d.v[2];
+    }
+    obj = D_0035B8A0;
+    for (i = 0; i < cntB; i++, obj += 0x180) {
+        fl = *(u16 *)(obj + 2);
+        if (fl & 2) {
+            continue;
+        }
+        if (fl & 0x20) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        lim = *(f32 *)(mesh + 0x10) + r;
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        if (func_00123BA8((float *)obj, p.v, lim)) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(u32 *)(mesh + 0xC) / 3;
+        do {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        } while (--k != 0);
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__("pref 0x00, 0x10(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        strip = *(char **)(mesh + 4);
+        k = *(s32 *)mesh;
+        do {
+            v = strip + 0x20;
+            j = *(u16 *)strip - 2;
+            if (*(s32 *)(v + 4) == 0xFF) {
+                p.v[1] = y;
+                do {
+                    func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r, h);
+                    if (*(s32 *)&sp[4] != 0) {
+                        d.v[0] = p.v[0] - sp[0];
+                        d.v[1] = 0.0f;
+                        d.v[2] = p.v[2] - sp[2];
+                        func_001D73D0(d.v, d.v);
+                        func_001CA048(d.v, d.v, r);
+                        p.v[0] = sp[0] + d.v[0];
+                        p.v[2] = sp[2] + d.v[2];
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else if (*(s32 *)(v + 8) == 0xFF) {
+                p.v[1] = y - 80.0f;
+                do {
+                    func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                    if (*(s32 *)&sp[4] != 0) {
+                        t = sp[1];
+                        if (t < best) {
+                            best = t;
+                            kind = *(u8 *)(v + 0xC);
+                            ((T11CF80G *)&D_001FF390)->x166 = i;
+                            hobj = obj;
+                            hit = 1;
+                        }
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else {
+                v += k * 0x10;
+            }
+            strip = v + 0x20;
+        } while (--k != 0);
+    }
+    obj = D_0035B8A4;
+    for (i = 0; i < cntC; i++, obj += 0x180) {
+        if (*(u16 *)(obj + 2) & 2) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        lim = *(f32 *)(mesh + 0x10) + r;
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        if (func_00123BA8((float *)obj, p.v, lim)) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(s32 *)(mesh + 0xC);
+        k = (u32)k / 3;
+        while (--k != -1) {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        }
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        strip = *(char **)(mesh + 4);
+        k = *(s32 *)mesh;
+        do {
+            v = strip + 0x20;
+            j = *(u16 *)strip - 2;
+            if (*(s32 *)(v + 4) == 0xFF) {
+                p.v[1] = y;
+                do {
+                    func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r, h);
+                    if (*(s32 *)&sp[4] != 0) {
+                        d.v[0] = p.v[0] - sp[0];
+                        d.v[1] = 0.0f;
+                        d.v[2] = p.v[2] - sp[2];
+                        func_001D73D0(d.v, d.v);
+                        func_001CA048(d.v, d.v, r);
+                        p.v[0] = sp[0] + d.v[0];
+                        p.v[2] = sp[2] + d.v[2];
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else if (*(s32 *)(v + 8) == 0xFF) {
+                p.v[1] = y - 80.0f;
+                do {
+                    func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                    if (*(s32 *)&sp[4] != 0) {
+                        t = sp[1];
+                        if (t < best) {
+                            best = t;
+                            kind = *(u8 *)(v + 0xC);
+                            hobj = obj;
+                            hit = 1;
+                        }
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else {
+                v += k * 0x10;
+            }
+            strip = v + 0x20;
+        } while (--k != 0);
+    }
+    if (hit != 0) {
+        if (best2 < best) {
+            best = best2;
+        }
+        if (y < best) {
+            D_001FF390.xC6 = 0;
+            D_001FF390.xCE = 0;
+            D_001FF390.xEC = best;
+            ((s32 (*)(void))func_0011C620)(); /* ruling 3.22 */
+            switch (kind) {
+            case 1:
+                if (-50.0f < y - D_001FF390.xEC) {
+                    ((T11CF80G *)&D_001FF390)->x163 = kind;
+                    ((T11CF80 *)D_001FF890)->x282 = ((T11CF80 *)D_001FF890)->x6;
+                    ((T11CF80G *)&D_001FF390)->x164 = 0x7FFF;
+                }
+                break;
+            case 2:
+                if (-50.0f < y - D_001FF390.xEC) {
+                    ((T11CF80G *)&D_001FF390)->x163 = kind;
+                    ((T11CF80 *)D_001FF890)->x282 = ((T11CF80 *)D_001FF890)->x6;
+                    ((T11CF80G *)&D_001FF390)->x164 = 0x7FFF;
+                }
+                break;
+            default:
+                ((T11CF80G *)&D_001FF390)->x163 = kind;
+                break;
+            }
+        } else if (best < y) {
+            D_001FF390.xC5 = 0;
+            D_001FF390.xCC = 0;
+            D_001FF390.xEC = best;
+            ((s32 (*)(void))func_0011C7A0)(); /* ruling 3.22 */
+            switch (kind) {
+            case 1:
+                if (-50.0f < y - D_001FF390.xEC) {
+                    ((T11CF80G *)&D_001FF390)->x163 = kind;
+                    ((T11CF80 *)D_001FF890)->x282 = ((T11CF80 *)D_001FF890)->x6;
+                    ((T11CF80G *)&D_001FF390)->x164 = 0x7FFF;
+                }
+                break;
+            case 2:
+                if (-50.0f < y - D_001FF390.xEC) {
+                    ((T11CF80G *)&D_001FF390)->x163 = kind;
+                    ((T11CF80 *)D_001FF890)->x282 = ((T11CF80 *)D_001FF890)->x6;
+                    ((T11CF80G *)&D_001FF390)->x164 = 0x7FFF;
+                }
+                break;
+            default:
+                ((T11CF80G *)&D_001FF390)->x163 = kind;
+                break;
+            }
+        } else {
+            D_001FF390.xC6 = 0;
+            D_001FF390.xC5 = 0;
+            D_001FF390.xCE = 0;
+            D_001FF390.xCC = 0;
+        }
+        u = best - D_001FF390.xE4;
+        if (u < 0.0f) {
+            u = -u;
+        }
+        if (u < 80.0f) {
+            D_001FF390.xC3 = 1;
+            if (D_001FF390.xD8 != hobj) {
+                func_001C9B18((char *)&D_001FF390 + 0x40, hobj + 0x90);
+                func_001C9B18((char *)&D_001FF390 + 0x50, hobj + 0xA0);
+            }
+            D_001FF390.xD8 = hobj;
+        } else {
+            D_001FF390.xC3 = 0;
+        }
+    }
+    D_001FF340[0] = p.v[0];
+    D_001FF340[2] = p.v[2];
+    ((T11CF80 *)D_001FF890)->x210 = *(u8 *)(*(char **)(D_0035B8A0 + ((T11CF80G *)&D_001FF390)->x166 * 0x180 + 0xFC) + 0x3C);
+}
+
+/* Unofficial: the D_001FF890 fields func_0011D9E0 uses. */
+typedef struct {
+    char pad0[6];
+    u16 x6;
+    char pad8[0x208];
+    u16 x210;
+    char pad212[7];
+    s8 x219;
+    char pad21A[0x68];
+    u16 x282;
+} T11D9E0;
+/* Unofficial: the D_001FF390 fields func_0011D9E0 uses. */
+typedef struct {
+    char pad0[0x163];
+    u8 x163;
+    s16 x164;
+    u16 x166;
+} T11D9E0G;
+
+/* ER-391: VU0 macro inline asm, ruling 3.3 (recipes 2.74); pref, ruling 3.47. Names, types and offsets are Unconfirmed readings. */
+
+void func_0011D9E0(void) {
+    Vec4 p;
+    Vec4 d;
+    Vec4 c;
+    f32 r;
+    f32 y;
+    f32 t;
+    f32 u;
+    f32 best;
+    f32 best2;
+    f32 h;
+    s32 hit;
+    char *hobj; /* ruling 3.30: unset when only the first loop sets hit. PORT NOTE: give it a value */
+    s32 cntA;
+    s32 cntB;
+    s32 cntC;
+    s32 side;
+    s32 kind;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 fl;
+    char *obj;
+    char *mesh;
+    char *src;
+    char *dst;
+    char *strip;
+    char *v;
+    f32 lim;
+    f32 *sp = (f32 *)0x70000000;
+
+    c = D_00354360; /* ruling 3.18: filled, never read */
+    kind = 0;
+    if (D_001FF390.xC7 & 1) {
+        return;
+    }
+    if ((u8)D_001FF390.xC5 == 0) {
+        D_001FF390.xCC = 0;
+    }
+    if ((u8)D_001FF390.xC6 == 0) {
+        D_001FF390.xCE = 0;
+    }
+    obj = D_0035B8A8;
+    r = D_001FF390.xDC;
+    h = D_001FF390.xE0;
+    cntB = *(u16 *)D_0035B8F0;
+    y = D_001FF390.xE4;
+    p.v[0] = D_001FF340[0];
+    p.v[1] = D_001FF340[1];
+    side = ((T11D9E0 *)D_001FF890)->x219;
+    hit = 0;
+    cntC = *(u16 *)(D_0035B8F0 + 2);
+    cntA = *(u16 *)(D_0035B8F0 + 4);
+    p.v[2] = D_001FF340[2];
+    best = 65536.0f;
+    best2 = best;
+    for (i = 0; i < cntA; i++, obj += 0x180) {
+        char *q = *(char **)(obj + 0x11C);
+        fl = *(u16 *)(obj + 2);
+        if (fl & 4) {
+            continue;
+        }
+        if (fl & 2) {
+            continue;
+        }
+        if (fl & 0x20) {
+            continue;
+        }
+        if (!(*(u8 *)(q + 8) & 4)) {
+            continue;
+        }
+        if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != side) {
+            continue;
+        }
+        p.v[1] = y;
+        *(s32 *)&sp[4] = 0;
+        func_00123C28(p.v, r, h, obj + 0x90, *(f32 *)(obj + 0x114), *(f32 *)(obj + 0x118));
+        if (*(s32 *)&sp[4] == 0) {
+            continue;
+        }
+        if (*(f32 *)(obj + 0x94) < y - h * 0.8f) {
+            *(f32 *)(obj + 0x94) = p.v[1] - h;
+            continue;
+        }
+        if (!(*(u8 *)(*(char **)(obj + 0xC) + 0x5A) & 8)) {
+            if (y < *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118) * 0.8f) {
+                best2 = *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118);
+                hit = 1;
+                continue;
+            }
+        }
+        d.v[0] = p.v[0] - *(f32 *)(obj + 0x90);
+        d.v[1] = 0.0f;
+        d.v[2] = p.v[2] - *(f32 *)(obj + 0x98);
+        func_001D73D0(d.v, d.v);
+        func_001CA048(d.v, d.v, r + 0.1f);
+        p.v[0] = sp[0] + d.v[0];
+        p.v[2] = sp[2] + d.v[2];
+    }
+    obj = D_0035B8A0;
+    for (i = 0; i < cntB; i++, obj += 0x180) {
+        fl = *(u16 *)(obj + 2);
+        if (fl & 2) {
+            continue;
+        }
+        if (fl & 0x20) {
+            continue;
+        }
+        if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != side) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        lim = *(f32 *)(mesh + 0x10) + r;
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        if (func_00123BA8((float *)obj, p.v, lim)) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(u32 *)(mesh + 0xC) / 3;
+        do {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        } while (--k != 0);
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__("pref 0x00, 0x10(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        strip = *(char **)(mesh + 4);
+        k = *(s32 *)mesh;
+        do {
+            v = strip + 0x20;
+            j = *(u16 *)strip - 2;
+            if (*(s32 *)(v + 4) == 0xFF) {
+                p.v[1] = y;
+                do {
+                    func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r, h);
+                    if (*(s32 *)&sp[4] != 0) {
+                        d.v[0] = p.v[0] - sp[0];
+                        d.v[1] = 0.0f;
+                        d.v[2] = p.v[2] - sp[2];
+                        func_001D73D0(d.v, d.v);
+                        func_001CA048(d.v, d.v, r);
+                        p.v[0] = sp[0] + d.v[0];
+                        p.v[2] = sp[2] + d.v[2];
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else if (*(s32 *)(v + 8) == 0xFF) {
+                p.v[1] = y - 80.0f;
+                do {
+                    func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                    if (*(s32 *)&sp[4] != 0) {
+                        t = sp[1];
+                        if (t < best) {
+                            best = t;
+                            kind = *(u8 *)(v + 0xC);
+                            ((T11D9E0G *)&D_001FF390)->x166 = i;
+                            hobj = obj;
+                            hit = 1;
+                        }
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else {
+                v += k * 0x10;
+            }
+            strip = v + 0x20;
+        } while (--k != 0);
+    }
+    obj = D_0035B8A4;
+    for (i = 0; i < cntC; i++, obj += 0x180) {
+        if (*(u16 *)(obj + 2) & 2) {
+            continue;
+        }
+        if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != side) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        lim = *(f32 *)(mesh + 0x10) + r;
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        if (func_00123BA8((float *)obj, p.v, lim)) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(s32 *)(mesh + 0xC);
+        k = (u32)k / 3;
+        while (--k != -1) {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        }
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        strip = *(char **)(mesh + 4);
+        k = *(s32 *)mesh;
+        do {
+            v = strip + 0x20;
+            j = *(u16 *)strip - 2;
+            if (*(s32 *)(v + 4) == 0xFF) {
+                p.v[1] = y;
+                do {
+                    func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r, h);
+                    if (*(s32 *)&sp[4] != 0) {
+                        d.v[0] = p.v[0] - sp[0];
+                        d.v[1] = 0.0f;
+                        d.v[2] = p.v[2] - sp[2];
+                        func_001D73D0(d.v, d.v);
+                        func_001CA048(d.v, d.v, r);
+                        p.v[0] = sp[0] + d.v[0];
+                        p.v[2] = sp[2] + d.v[2];
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else if (*(s32 *)(v + 8) == 0xFF) {
+                p.v[1] = y - 80.0f;
+                do {
+                    func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                    if (*(s32 *)&sp[4] != 0) {
+                        t = sp[1];
+                        if (t < best) {
+                            best = t;
+                            kind = *(u8 *)(v + 0xC);
+                            hobj = obj;
+                            hit = 1;
+                        }
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else {
+                v += k * 0x10;
+            }
+            strip = v + 0x20;
+        } while (--k != 0);
+    }
+    if (hit != 0) {
+        if (best2 < best) {
+            best = best2;
+        }
+        if (y < best) {
+            D_001FF390.xC6 = 0;
+            D_001FF390.xCE = 0;
+            D_001FF390.xEC = best;
+            ((s32 (*)(void))func_0011C620)(); /* ruling 3.22 */
+            switch (kind) {
+            case 1:
+                if (-50.0f < y - D_001FF390.xEC) {
+                    ((T11D9E0G *)&D_001FF390)->x163 = kind;
+                    ((T11D9E0 *)D_001FF890)->x282 = ((T11D9E0 *)D_001FF890)->x6;
+                    ((T11D9E0G *)&D_001FF390)->x164 = 0x7FFF;
+                }
+                break;
+            case 2:
+                if (-50.0f < y - D_001FF390.xEC) {
+                    ((T11D9E0G *)&D_001FF390)->x163 = kind;
+                    ((T11D9E0 *)D_001FF890)->x282 = ((T11D9E0 *)D_001FF890)->x6;
+                    ((T11D9E0G *)&D_001FF390)->x164 = 0x7FFF;
+                }
+                break;
+            default:
+                ((T11D9E0G *)&D_001FF390)->x163 = kind;
+                break;
+            }
+        } else if (best < y) {
+            D_001FF390.xC5 = 0;
+            D_001FF390.xCC = 0;
+            D_001FF390.xEC = best;
+            ((s32 (*)(void))func_0011C7A0)(); /* ruling 3.22 */
+            switch (kind) {
+            case 1:
+                if (-50.0f < y - D_001FF390.xEC) {
+                    ((T11D9E0G *)&D_001FF390)->x163 = kind;
+                    ((T11D9E0 *)D_001FF890)->x282 = ((T11D9E0 *)D_001FF890)->x6;
+                    ((T11D9E0G *)&D_001FF390)->x164 = 0x7FFF;
+                }
+                break;
+            case 2:
+                if (-50.0f < y - D_001FF390.xEC) {
+                    ((T11D9E0G *)&D_001FF390)->x163 = kind;
+                    ((T11D9E0 *)D_001FF890)->x282 = ((T11D9E0 *)D_001FF890)->x6;
+                    ((T11D9E0G *)&D_001FF390)->x164 = 0x7FFF;
+                }
+                break;
+            default:
+                ((T11D9E0G *)&D_001FF390)->x163 = kind;
+                break;
+            }
+        } else {
+            D_001FF390.xC6 = 0;
+            D_001FF390.xC5 = 0;
+            D_001FF390.xCE = 0;
+            D_001FF390.xCC = 0;
+        }
+        u = best - D_001FF390.xE4;
+        if (u < 0.0f) {
+            u = -u;
+        }
+        if (u < 80.0f) {
+            D_001FF390.xC3 = 1;
+            if (D_001FF390.xD8 != hobj) {
+                func_001C9B18((char *)&D_001FF390 + 0x40, hobj + 0x90);
+                func_001C9B18((char *)&D_001FF390 + 0x50, hobj + 0xA0);
+            }
+            D_001FF390.xD8 = hobj;
+        } else {
+            D_001FF390.xC3 = 0;
+        }
+    }
+    D_001FF340[0] = p.v[0];
+    D_001FF340[2] = p.v[2];
+    ((T11D9E0 *)D_001FF890)->x210 = *(u8 *)(*(char **)(D_0035B8A0 + ((T11D9E0G *)&D_001FF390)->x166 * 0x180 + 0xFC) + 0x3C);
+}
 
 extern char *D_01ADDE60[];
 extern char D_001FF710[];
-extern const Vec4 D_00354360;
 extern const Vec4 D_00354370;
 extern void func_00122FD8(float *arg0, float *arg1, float *arg2, float *arg3, float arg4, float arg5);
-extern void func_00123C28(void *, f32 fparg0, f32 fparg1, void *, f32 fparg2, f32 fparg3);
 extern void func_001239B0(float *arg0, float *arg1, float *arg2, float *arg3);
-extern int func_00123BA8(float *a0, float *a1, float r);
 extern void func_00120B30(char *arg0);
 extern void func_00120BE0(char *arg0);
 
@@ -11710,7 +12536,345 @@ s32 func_00121438(f32 *arg0, f32 *arg1) {
     return id + 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00121720);
+/* Unofficial: the D_001FF890 fields func_00121720 uses. */
+typedef struct {
+    char pad0[6];
+    u16 x6;
+    char pad8[0x208];
+    u16 x210;
+    char pad212[7];
+    s8 x219;
+    char pad21A[0x56];
+    u16 x270;
+    char pad272[0x10];
+    u16 x282;
+} T121720;
+/* Unofficial: the D_001FF390 fields func_00121720 uses. */
+typedef struct {
+    char pad0[0x163];
+    u8 x163;
+    s16 x164;
+    u16 x166;
+} T121720G;
+
+/* ER-391: VU0 macro inline asm, ruling 3.3 (recipes 2.74); pref, ruling 3.47. Names, types and offsets are Unconfirmed readings. */
+
+void func_00121720(void) {
+    Vec4 p;
+    Vec4 d;
+    Vec4 c;
+    f32 r;
+    f32 y;
+    f32 t;
+    f32 best;
+    s32 hit;
+    s32 cntA;
+    s32 cntB;
+    s32 cntC;
+    s32 side;
+    s32 kind;
+    s32 i;
+    s32 j;
+    s32 k;
+    u16 fl;
+    char *obj;
+    char *mesh;
+    char *src;
+    char *dst;
+    char *strip;
+    char *v;
+    f32 lim;
+    f32 *sp = (f32 *)0x70000000;
+
+    c = D_00354360; /* ruling 3.18: filled, never read */
+    best = 65536.0f;
+    hit = 0;
+    kind = 0;
+    r = D_001FF390.xDC;
+    p.v[0] = D_001FF340[0];
+    p.v[1] = D_001FF390.xE4;
+    y = D_001FF340[1] + D_001FF390.xE0;
+    p.v[2] = D_001FF340[2];
+    side = ((T121720 *)D_001FF890)->x219;
+    cntB = *(u16 *)D_0035B8F0;
+    cntC = *(u16 *)(D_0035B8F0 + 2);
+    cntA = *(u16 *)(D_0035B8F0 + 4);
+    obj = D_0035B8A8;
+    for (i = 0; i < cntA; i++, obj += 0x180) {
+        char *q = *(char **)(obj + 0x11C);
+        fl = *(u16 *)(obj + 2);
+        if (fl & 4) {
+            continue;
+        }
+        if (fl & 2) {
+            continue;
+        }
+        if (!(*(u8 *)(q + 8) & 4)) {
+            continue;
+        }
+        if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != side) {
+            continue;
+        }
+        p.v[1] = y;
+        *(s32 *)&sp[4] = 0;
+        func_00123C28(p.v, r, D_001FF390.xE0, obj + 0x90, *(f32 *)(obj + 0x114), *(f32 *)(obj + 0x118));
+        if (*(s32 *)&sp[4] != 0) {
+            d.v[0] = p.v[0] - sp[0];
+            d.v[1] = 0.0f;
+            d.v[2] = p.v[2] - sp[2];
+            func_001D73D0(d.v, d.v);
+            func_001CA048(d.v, d.v, r);
+            p.v[0] = sp[0] + d.v[0];
+            p.v[2] = sp[2] + d.v[2];
+        }
+    }
+    obj = D_0035B8A0;
+    for (i = 0; i < cntB; i++, obj += 0x180) {
+        if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != side) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        lim = *(f32 *)(mesh + 0x10) + r;
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        if (func_00123BA8((float *)obj, D_001FF340, lim)) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(u32 *)(mesh + 0xC) / 3;
+        while (--k != -1) {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        }
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__("pref 0x00, 0x10(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        strip = *(char **)(mesh + 4);
+        k = *(s32 *)mesh;
+        do {
+            v = strip + 0x20;
+            j = *(u16 *)strip - 2;
+            if (*(s32 *)(v + 4) == 0xFF) {
+                do {
+                    p.v[1] = y;
+                    func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r, D_001FF390.xE0);
+                    if (*(s32 *)&sp[4] != 0) {
+                        d.v[0] = p.v[0] - sp[0];
+                        d.v[1] = 0.0f;
+                        d.v[2] = p.v[2] - sp[2];
+                        func_001D73D0(d.v, d.v);
+                        func_001CA048(d.v, d.v, r);
+                        p.v[0] = sp[0] + d.v[0];
+                        p.v[2] = sp[2] + d.v[2];
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else if (*(s32 *)(v + 8) == 0xFF) {
+                do {
+                    p.v[1] = y - 80.0f;
+                    func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                    if (*(s32 *)&sp[4] != 0) {
+                        t = sp[1];
+                        if (t < best) {
+                            best = t;
+                            kind = *(u8 *)(v + 0xC);
+                            ((T121720G *)&D_001FF390)->x166 = i;
+                            hit = 1;
+                        }
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else {
+                v += j * 0x10;
+            }
+            strip = v + 0x20;
+        } while (--k != 0);
+    }
+    obj = D_0035B8A4;
+    for (i = 0; i < cntC; i++, obj += 0x180) {
+        fl = *(u16 *)(obj + 2);
+        if (fl & 1) {
+            continue;
+        }
+        if (fl & 2) {
+            continue;
+        }
+        if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != side) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        lim = *(f32 *)(mesh + 0x10) + r;
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        if (func_00123BA8((float *)obj, D_001FF340, lim)) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(s32 *)(mesh + 0xC);
+        k = (u32)k / 3;
+        while (--k != -1) {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        }
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        strip = *(char **)(mesh + 4);
+        k = *(s32 *)mesh;
+        do {
+            v = strip + 0x20;
+            j = *(u16 *)strip - 2;
+            if (*(s32 *)(v + 4) == 0xFF) {
+                do {
+                    __asm__ __volatile__("pref 0x00, 0x10(%0)" : : "r"(v)); /* ruling 3.47 */
+                    p.v[1] = y;
+                    func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r, D_001FF390.xE0);
+                    if (*(s32 *)&sp[4] != 0) {
+                        d.v[0] = p.v[0] - sp[0];
+                        d.v[1] = 0.0f;
+                        d.v[2] = p.v[2] - sp[2];
+                        func_001D73D0(d.v, d.v);
+                        func_001CA048(d.v, d.v, r);
+                        p.v[0] = sp[0] + d.v[0];
+                        p.v[2] = sp[2] + d.v[2];
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else if (*(s32 *)(v + 8) == 0xFF) {
+                do {
+                    __asm__ __volatile__("pref 0x00, 0x10(%0)" : : "r"(v)); /* ruling 3.47 */
+                    p.v[1] = y - 80.0f;
+                    func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                    if (*(s32 *)&sp[4] != 0) {
+                        t = sp[1];
+                        if (t < best) {
+                            best = t;
+                            kind = *(u8 *)(v + 0xC);
+                            hit = 1;
+                        }
+                    }
+                    v += 0x10;
+                } while (--j != 0);
+            } else {
+                v += j * 0x10;
+            }
+            strip = v + 0x20;
+        } while (--k != 0);
+    }
+    if (hit != 0) {
+        if (y < best) {
+            D_001FF390.xEC = best;
+            D_001FF390.xC6 = 0;
+            D_001FF390.xCE = 0;
+            ((s32 (*)(void))func_0011C620)(); /* ruling 3.22 */
+            if (kind == 1 && -50.0f < D_001FF390.xE4 - D_001FF390.xEC) {
+                ((T121720G *)&D_001FF390)->x163 = kind;
+                ((T121720 *)D_001FF890)->x282 = ((T121720 *)D_001FF890)->x6;
+                ((T121720G *)&D_001FF390)->x164 = 0x7FFF;
+            }
+        } else if (best < D_001FF390.xE4) {
+            D_001FF390.xEC = best;
+            D_001FF390.xCC = 0;
+            D_001FF390.xC5 = 0;
+            func_0011C7A0();
+        } else {
+            D_001FF390.xC6 = 0;
+            D_001FF390.xC5 = 0;
+            D_001FF390.xCE = 0;
+            D_001FF390.xCC = 0;
+        }
+    }
+    D_001FF340[0] = p.v[0];
+    D_001FF340[2] = p.v[2];
+    ((T121720 *)D_001FF890)->x210 = *(u8 *)(*(char **)(D_0035B8A0 + ((T121720G *)&D_001FF390)->x166 * 0x180 + 0xFC) + 0x3C);
+    ((T121720 *)D_001FF890)->x270 = 0xFF;
+    func_001197B8(D_0035B824);
+}
 
 /* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); pref, ruling 3.47. Names, types and offsets are
    Unconfirmed readings. */
