@@ -4041,10 +4041,10 @@ Readings (Unconfirmed): every type, prototype and parameter; that `volatile` mar
 Unofficial: every `T...` name, field and local name.
 Not verified: the 47 in `RULING\` only by per-function compares, not linked; the helpers' compiler reasons beyond the matches themselves.
 
-### 2.111 libmpeg and libipu: 110 of 124 placed (ER-396, Tue 8 Dec 2026; Confirmed by `make regress`)
+### 2.111 libmpeg and libipu: 115 of 124 placed (ER-396, Tue 8 Dec 2026; Confirmed by `make regress`)
 
-Branch `er-396` (worktree `C:\rs\wt\er396`, scoring worktree `C:\rs\wt\er396s`): **110 functions, 20,920 bytes** (102 libmpeg, 8
-libipu). Opus 5.5, medium; five helper batches A to E. Method `C:\rs\wt\er396_runs\AGENT396.md`; scratch in the same folder
+Branch `er-396` (worktree `C:\rs\wt\er396`, scoring worktree `C:\rs\wt\er396s`): **115 functions, 22,504 bytes** (105 libmpeg, 10
+libipu; the last five with ruling 3.61's tools). Opus 5.5, medium; five helper batches A to E. Method `C:\rs\wt\er396_runs\AGENT396.md`; scratch in the same folder
 (`RULING\` = the C that waits, `tools\gen.py` writes the source files from it).
 
 **Flags: `-G0` for all four files (ruling 3.49).** No function of either library uses `$gp`, and their small globals are read through
@@ -4071,18 +4071,17 @@ nothing in the functions tried.
 | One variable per life, declared inside each block | func_001DB2C8 |
 | Bit fields taken from one word: lowest bits first | func_001DC6A8, func_001DCCF8 |
 
-Rulings used: 3.49 (the four files); 3.16 (every function with `volatile`: IPU and DMA registers); 3.29 (func_001DCB50,
+Rulings used: 3.49 (the four files); 3.61 (func_001E15C8, func_001E1C98, func_001E1FD0, func_001E2328, func_001E23F0); 3.16 (every function with `volatile`: IPU and DMA registers); 3.29 (func_001DCB50,
 `inline_001DCB50`). **For LuciDin to look over:** 3.4 on func_001DB898 (`s32`; `return 0` on the error path, and the other path ends in a
 plain call, the game's tail jump; PORT NOTE in the code). func_001DC1C8 uses one local for two values, which its match
 depends on (plain C, nothing dead).
 
-**Left (14):**
+**Left (9):**
 
 | Waits on | Functions (bytes) |
 |---|---|
-| the second toolchain (3.61, ER-401): MATCH with it in scratch | func_001E15C8 (540), func_001E1C98 (220), func_001E1FD0 (340), func_001E2328 (200), func_001E23F0 (284) |
-| question 1, and the second toolchain | func_001E1E28 (424) |
-| question 2, and the second toolchain | func_001E2578 (524) |
+| question 1 | func_001E1E28 (424) |
+| question 2 | func_001E2578 (524) |
 | question 3 | func_001E0478 (376) |
 | ER-398's `sync; ei` question | func_001E1D78 (176, not drafted) |
 | `sync`, as question 4; also 3 words off | func_001DCF60 (812) |

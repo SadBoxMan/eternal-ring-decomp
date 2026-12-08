@@ -184,7 +184,7 @@ typedef struct {
 } T1DAD18_1;
 
 typedef struct {
-    volatile s32 x0;
+    s32 x0;
     u32 x4;
     s32 x8;
     s32 xC;
@@ -397,15 +397,15 @@ extern s32 func_001E0FD0(s32 arg0, s32 arg1);
 extern void func_001E10B8(s32 arg0, s32 arg1);
 extern s32 func_001E1170(s32);
 extern s32 func_001E1528(T1DBC90 *arg0);
-extern void func_001E15C8(T1DBC90 *);
+extern void func_001E15C8(T1DBC90 *arg0);
 extern void func_001E17E8(void);
 extern void func_001E1820(T1DBC90 *arg0, s64 *arg1, s64 *arg2, s64 *arg3);
 extern void func_001E19B8(T1DBC90 *arg0, s32 arg1);
 extern void func_001E1AD0(T1DBC90 *arg0, T1DBC90 *arg1, s32 arg2);
-extern void func_001E1C98(u32, s32);
+extern void func_001E1C98(u32 arg0, s32 arg1);
 extern s32 func_001E1D78();
 extern void func_001E1E28(u32, s32);
-extern void func_001E1FD0(T1DBC90 *);
+extern void func_001E1FD0(T1DBC90 *arg0);
 extern void func_001E2128(T1E2128 *, s32, s32, s32);
 extern s32 func_001E2160(void *, s32);
 extern s32 func_001E2208(void *, s32);

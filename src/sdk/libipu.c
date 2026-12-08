@@ -83,9 +83,47 @@ u8* func_001E22F8(T1E2128 *arg0, s32 arg1) {
     return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libipu", func_001E2328);
+/* ruling 3.16: hardware registers (IPU, DMA) */
+void func_001E2328(u32 *arg0) {
+    *(volatile u32 *)0x1000B400 = 1;
+    arg0[0] = *(volatile u32 *)0x1000B410;
+    arg0[1] = *(volatile u32 *)0x1000B430;
+    arg0[2] = *(volatile u32 *)0x1000B420;
+    arg0[3] = *(volatile u32 *)0x1000B400;
+    while (*(volatile u32 *)0x10002010 & 0xF0) {
+    }
+    *(volatile u32 *)0x1000B000 = 0;
+    arg0[4] = *(volatile u32 *)0x1000B010;
+    arg0[5] = *(volatile u32 *)0x1000B020;
+    arg0[6] = *(volatile u32 *)0x1000B000;
+    arg0[7] = *(volatile u32 *)0x10002020;
+    arg0[8] = *(volatile u32 *)0x10002010;
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libipu", func_001E23F0);
+/* ruling 3.16: hardware registers (IPU, DMA) */
+void func_001E23F0(u32 *arg0) {
+    u32 bp = arg0[7] & 0x7F;
+    u32 n = ((arg0[7] >> 16) & 3) + ((arg0[7] >> 8) & 0xF);
+    u32 a = arg0[0] - n * 16;
+    u32 q = arg0[2] + n;
+
+    if (arg0[4] != 0 && arg0[5] != 0) {
+        *(volatile u32 *)0x1000B010 = arg0[4];
+        *(volatile u32 *)0x1000B020 = arg0[5];
+        *(volatile u32 *)0x1000B000 = arg0[6] | 0x100;
+    }
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+    *(volatile u32 *)0x10002000 = bp;
+    while (*(volatile s32 *)0x10002010 < 0) {
+    }
+    if (a != 0 && q != 0) {
+        *(volatile u32 *)0x1000B410 = a;
+        *(volatile u32 *)0x1000B430 = arg0[1];
+        *(volatile u32 *)0x1000B420 = q;
+        *(volatile u32 *)0x1000B400 = arg0[3] | 0x100;
+    }
+}
 
 /* ruling 3.16: hardware register (0x10002010) */
 s32 func_001E2510(s32 arg0, s32 arg1) {
