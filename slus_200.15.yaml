@@ -144,6 +144,8 @@ segments:
       - [0x254A30, .rodata, text_0014E2E8]
       - [0x254A90, .rodata, text_00150878]
       - [0x256AF0, rodata, rodata_00356AF0]   # SDK .rodata (libgraph on), still shared asm
+      - [0x2572F0, .rodata, sdk/vudev]        # ER-397: its two jump tables
+      - [0x257328, rodata, rodata_00357328]   # SDK .rodata (libpad on), still shared asm
       - [0x258B18, pad]
       - [0x258B80, .lit4, text_001000C0]      # .lit4 is all game code; no SDK file uses it
       - [0x2592C4, .lit4, text_001343E8]
