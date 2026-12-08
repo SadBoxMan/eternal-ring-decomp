@@ -4058,23 +4058,28 @@ or another assembler put them there is Unconfirmed.
 (masked) took minutes and settled flags, names and link order together (`scan.py`, `map.py`, `objmap.py`, `controls.py` in the
 scratch folder).
 
-**The other SDK libraries (plan).** 637 units are left: 186 the census marks hand-written, 451 others. No public source for
-them is on this machine, and none of Sony's is to be used: they are written from the asm (2.105's method).
-**Start with the settings**: none of the SCE library functions still in asm uses `$gp`, which points to `-G0` there too; whether
-the edge LCM and ee-as r3 hold is open, and each library may differ. ER-300's clones are the cheapest test (their C exists).
+**The other SDK libraries (plan).** 637 units are left: 186 the census marks hand-written, 451 others. No public source for them is
+on this machine and none of Sony's is to be used, so they are written from the asm. While this card ran the dispatcher filed
+the cards; with what this one adds:
 
-| Card | Files and units | Work | Model |
-|---|---|---|---|
-| S1 | `libdma.c` (21), `libpad.c` (30), `libmc.c` (22), `libsdr.c` (7), `libkernl_tail.c` (2) | the settings of the SCE libraries, with ER-300's clones func_001D4FB8, func_001D5188, func_001D7080 (and func_001CE270, func_001D4018 as scratch tests) first; then place. First: every later card needs its result | Opus, high |
-| S2 | `libkernl.c` (102 not marked hand-written), `libgraph.c` (18) | place; includes func_001D4018, func_001CE270 | Opus, medium |
-| S3 | `libcdvd.c` (44), `libipu.c` (11) | place | Opus, medium |
-| S4 | `libmpeg.c` (113 not marked hand-written) | place; ER-300's func_001DCF00 to func_001DCF30, func_001DC510 | Opus, high (helpers) |
-| S5 | `vudev.c` (45), `libvu0.c` (36 not marked) | ruling 3.3's inline asm, 2.74's convention | Opus, high |
-| S6 | the hand-written units (186) and crt0 (4) | below | Opus, medium, after S1 |
+| Card | Units | From ER-394 |
+|---|---|---|
+| ER-395: libcdvd, libpad, libmc, libdma, libgraph, libsdr | 142 | these settings do **not** carry over: newlib and libgcc need the edge LCM on, libipu needs it off (ER-396's scratch finding); `-G0` does (no SCE function in asm uses `$gp`). Try ee-as r3 where a slot that r4 fills is a `nop` in the game |
+| ER-396: libmpeg, libipu | 142 (18 marked hand-written) | the same |
+| ER-397: vudev, libvu0 | 87 (6 marked hand-written) | the same |
+| ER-398: libkernl, libkernl_tail, the hand-written units | 266 here, and the marked ones of ER-396 / ER-397 | the form below; the `o` subsegments above |
+| ER-399: the SDK's compiler (short-loop padding) | | "Short loops" below: it may be the assembler |
 
-ER-300 is covered: its libc functions (func_001ED2A8, func_001EDCE0, func_001EDCF0, func_001EDD20) are placed here, the rest sit in S1, S2, S4.
+ER-300's four libc functions (func_001ED2A8, func_001EDCE0, func_001EDCF0, func_001EDD20) are placed here; its others belong to the cards above.
 
-**S6, how to do the hand-written units.** (a) **The census's mark is wrong for some.** spimdisasm marks any function with a COP0
+**Short loops in the C runtime** (for ER-399). Every C loop padded with nops matches with our ee-gcc r1, so newlib and libgcc were
+**not** built by the compiler ER-395 / ER-396 look for. But the six padded assembly routines (above) have exactly the SDK's form: nops
+before the branch, its slot filled, 7 words from the target to the slot. gcc never sees a `.S` file, so there the source or the
+assembler put them in. All ten loops of 6 words or fewer left unpadded in the runtime hold an inner branch or call, which the chip bug
+exempts (the comment in gcc's `mips.c`, line 8701), so nothing speaks against **an assembler that pads**, after slots are filled; it
+would also explain ER-395's padded `while (1);`. Unconfirmed: a Sony edit of those six files looks the same.
+
+**For ER-398, how to do the hand-written units.** (a) **The census's mark is wrong for some.** spimdisasm marks any function with a COP0
 instruction or a `syscall`: in libkernl 137 are true stubs (0x001CFD40 to 0x001D05CC, 16 bytes each, one block), but the other 21 are
 80 to 632 bytes, and func_001D0798 (`_sbrk`) is plainly compiled C with `di` / `ei` inlined. Ruling 3.3 counted all 158 as stubs:
 go through the 21 (and libvu0's 6, libmpeg's 18, libkernl-tail's 4) one by one first; a C function with `di` / `ei` / `mfc0`
