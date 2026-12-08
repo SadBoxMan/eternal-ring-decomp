@@ -4931,5 +4931,12 @@ The questions are `docs/last_functions.md` section 1, by its numbers; a yes cove
 | **Accepted** (**3.77**, question 10) | **A test with the same answer both ways**: func_00166A60's ending `if (arg0 == 0x7F) { return 6; } arg0 = 6; return arg0;` (the game loads the 0x7F). This function only. Used so far: func_00166A60 (ER-407, 2.119) |
 | **Accepted** (**3.78**, question 7) | **Single assembly instructions that no C gives**: func_001C9B18, func_001C9B28, func_001D75B8, func_001D75C8 as one block of `lq` / `sq` through `$6` (to `$9` in func_001D75C8) and nothing else (settles ER-243, 'not now' on 1 Dec); func_001D73D0 as 3.3's VU0 code with one instruction written `.word 0x4A2503BD`, which our assembler cannot spell. Used so far: all five (ER-407, 2.119) |
 
+### 3.79 and 3.80 ER-409: two rulings (Tue 8 Dec 2026, about 11:52 Eastern, LuciDin in the DISP-12 session: "Yes, both")
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (**3.79**) | **The same constant in two locals**, in func_00177858 and its twin func_00178028 only: `colsDiv = 0x2A; colsMul = 0x2A;` (the glyph columns), one used for the division and remainder, the other for the multiplication. Both are used; LuciDin was told that having two is only to steer the compiler (about 5 words off with a plain 0x2A, more with one local). Used so far: none yet (ER-409) |
+| **Accepted** (**3.80**) | **Nine empty loops the game has**, in func_001C8EE0 only (3.69's kind): six times `s32 n = *(u16 *)(q + 4); for (j = 0; j < n; j++) { }`, once `for (i = 0; i < D_001F65E8[33]; i++) { }`, twice `for (i = 0; i < 8; i++) { }`. Without them the function is 0x1A8 bytes instead of 0x3EC. Used so far: none yet (ER-409) |
+
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
