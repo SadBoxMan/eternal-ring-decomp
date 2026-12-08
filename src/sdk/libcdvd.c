@@ -59,6 +59,11 @@ extern T01B78590 D_01B78590;
 extern s32 D_01B77080[];
 extern s32 func_001D89F0(s32);
 extern char D_00357598[]; /* "cdread end": shared with functions still in asm */
+extern s32 func_001D1BC0(s32);
+extern s32 func_001D21F8(T1D21F8 *, u32, s32);
+extern s32 D_003513F4;
+extern T1D21F8 D_01B770E0;
+extern s32 D_01B77108;
 /* end of declarations */
 
 s32 func_001D8050(s32 arg0) {
@@ -118,7 +123,42 @@ s32 func_001D8540(u8 *arg0) {
     return (m * 60 + s) * 75 + f - 150;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libcdvd", func_001D85A0);
+s32 func_001D85A0(void) {
+    s32 i;
+    s32 n;
+
+    func_001D1BC0(0);
+    if (D_003513F4 < 0) {
+        i = 0;
+        while (1) {
+            if (func_001D21F8(&D_01B770E0, 0x80000596, 0) < 0) {
+                if (D_003513D0 > 0) {
+                    func_001E9C10("Libcdvd bind err PowerOffCB\n");
+                }
+                n = 0x100000;
+                while (--n != -1) {
+                }
+                continue;
+            }
+            if (D_01B770E0.x24 != 0) {
+                break;
+            }
+            n = 0x100000;
+            while (--n != -1) {
+            }
+            if (i++ > 16) {
+                return 0;
+            }
+        }
+        D_003513F4 = 0;
+    }
+    D_01B77108 = 0xB;
+    n = func_001D23A8(&D_01B770E0, 1, 1, 0, 0, 0, 0, func_001D8090, &D_01B77108);
+    if (n < 0) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libcdvd", func_001D8700);
 

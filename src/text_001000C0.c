@@ -19487,7 +19487,30 @@ void func_0012DF30(void *arg0, s32 arg1, s32 arg2, void *arg3, f32 *arg4, f32 ar
     func_0012DDA0(arg0, arg1, arg2, arg3, r, arg5);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0012DF90);
+/* ER-314's match (recipes 2.78); placed with ee-gcc r2 (ruling 3.60).
+   inline_0012DF30 is an Unofficial name (ruling 3.29: the game's code reads as the inlined bodies of func_0012DF30 and
+   func_0012DDA0). Names, types and offsets are Unconfirmed readings. */
+static inline void inline_0012DF30(f32 *r, f32 *arg4) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        r[i] = (arg4[i] * 3.1415927f) / 180.0f;
+    }
+}
+
+extern void func_0012EB60(f32 *arg0, f32 *arg1, f32 arg2);
+
+void func_0012DF90(void *arg0, s32 arg1, s32 arg2, void *arg3, f32 *arg4, f32 arg5, f32 arg6) {
+    f32 c[4][4];
+    f32 pad[4][4]; /* ruling 3.13: frame-sizing local */
+    f32 r[4];
+
+    inline_0012DF30(r, arg4);
+    inline_0012DDA0(arg0, arg1, arg2, arg3, r, c);
+    func_001CA078(c[0], c[1], c[2]);
+    func_0012EB60(c[0], c[0], (arg6 * 3.1415927f) / 180.0f);
+    func_0012F160((s8 *)(*(char **)((char *)arg0 + 0xE0) + arg1 * 0xA0 + 0x50), c[0], arg5);
+}
 
 /* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
 void func_0012E198(f32 *arg0, f32 (*arg1)[4], void *arg2, void *arg3, f32 *arg4) {

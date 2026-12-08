@@ -72,6 +72,9 @@ extern s32 func_001D6F80(s32 arg0, s32 arg1, s32 arg2);
 typedef struct {
     u8 x0[12];
 } T001D70A0;
+extern s32 func_001D21F8(T01B76900 *arg0, u32 arg1, s32 arg2);
+extern s32 func_001D72A8(void);
+extern s32 func_001D6418(s32 arg0);
 /* end of declarations */
 
 void func_001D6280(s32 arg0, s32 arg1) {
@@ -93,7 +96,32 @@ void func_001D6280(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libpad", func_001D6308);
+s32 func_001D6308(s32 arg0) {
+    s32 i;
+
+    D_00351350 = 1;
+    while (1) {
+        func_001D21F8(&D_01B76900[0], 0x80000100, 0);
+        if (D_01B76900[0].x24 != 0) {
+            break;
+        }
+        for (i = 0x10000; --i != -1;) {
+        }
+    }
+    while (1) {
+        func_001D21F8(&D_01B76900[1], 0x80000101, 0);
+        if (D_01B76900[1].x24 != 0) {
+            break;
+        }
+        for (i = 0x10000; --i != -1;) {
+        }
+    }
+    if (func_001D72A8() < 0x204) {
+        func_001E9C10("libpad: Module version mismatch\n");
+        return 0;
+    }
+    return func_001D6418(arg0);
+}
 
 s32 func_001D6418(s32 arg0) {
     s32 i;
@@ -354,9 +382,46 @@ s32 func_001D6CF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return D_01B76F80[5];
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libpad", func_001D6DA8);
+s32 func_001D6DA8(s32 arg0, s32 arg1, u8 *arg2) {
+    s32 i;
+    s32 *p;
+    u8 *q;
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libpad", func_001D6E40);
+    D_01B76F80[0] = 7;
+    D_01B76F80[1] = arg0;
+    D_01B76F80[2] = arg1;
+    p = D_01B76F80;
+    q = (u8 *)&p[3];
+    for (i = 0; i < 6; i++) {
+        q[i] = arg2[i];
+    }
+    if (func_001D23A8(&D_01B76900[0], 1, 0, p, 0x80, p, 0x80, 0, 0) < 0) {
+        return 0;
+    }
+    return p[5];
+}
+
+s32 func_001D6E40(s32 arg0, s32 arg1, u8 *arg2) {
+    s32 i;
+    s32 *p;
+    u8 *q;
+
+    D_01B76F80[0] = 8;
+    D_01B76F80[1] = arg0;
+    D_01B76F80[2] = arg1;
+    p = D_01B76F80;
+    q = (u8 *)&p[3];
+    for (i = 0; i < 6; i++) {
+        q[i] = arg2[i];
+    }
+    if (func_001D23A8(&D_01B76900[0], 1, 0, p, 0x80, p, 0x80, 0, 0) < 0) {
+        return 0;
+    }
+    if (p[5] == 1) {
+        func_001D6900(arg0, arg1, 2);
+    }
+    return p[5];
+}
 
 s32 func_001D6F10(s32 arg0, s32 arg1) {
     D_01B76F80[0] = 9;

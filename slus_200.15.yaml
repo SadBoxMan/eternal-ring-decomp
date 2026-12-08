@@ -101,6 +101,9 @@ segments:
       - [0x0CA8D8, c, text_001CA8D8]     # S22 (ER-051; .bss decides, docs/game_seams.md 9.5, 9.10)
       - [0x0CB528, c, text_001CB528]     # ER-051; .bss decides (docs/game_seams.md 9.9, 9.10)
       - [0x0CE130, c, sdk/libgraph]      # SCE libraries from here, in link order
+      # ER-401: its own object: the .rodata before func_001CF440's strings is padded to 16 bytes, and func_001CF2C0 right before
+      # it uses the run before the pad (recipes 2.115). The file name is Unofficial.
+      - [0x0CF440, c, sdk/libgraph_001CF440]
       # ER-398: hand-written assembly kept as assembly, as crt0 is (ruling 3.3; docs/decomp_recipes.md 2.114): the split
       # writes it, so none of it is in git. The 137 syscall stubs, and the cache routine at libkernl's end
       - [0x0CFD40, asm, sdk/libkernl_stubs]   # 20-byte pad to a 64-byte boundary before it
@@ -122,6 +125,9 @@ segments:
       - [0x0DECF8, c, sdk/libmpeg_001DECF8]
       - [0x0E2128, c, sdk/libipu]        # Unconfirmed
       - [0x0E2788, c, sdk/libsdr]        # Unconfirmed (position only)
+      # ER-401: its own object, for the same reason (.rodata at 0x00357CE0). That the seam is here and not at func_001E2850,
+      # func_001E28C0 or func_001E28D0 is Unconfirmed; the file name is Unofficial.
+      - [0x0E2AE0, c, sdk/libsdr_001E2AE0]
       - [0x0E2D00, c, sdk/libmc]
       # ER-394: the C runtime, one object each as the original link had it (newlib libm / libc and libgcc, public source:
       # docs/decomp_recipes.md 2.109). Type `o`: splat leaves the range alone, the object comes from src/.
@@ -229,6 +235,7 @@ segments:
       - [0x254A30, .rodata, text_0014E2E8]
       - [0x254A90, .rodata, text_00150878]
       - [0x256AF0, .rodata, sdk/libgraph]     # ER-395: SDK .rodata; the runs below without a dot are still shared asm
+      - [0x256E50, .rodata, sdk/libgraph_001CF440]   # ER-401
       - [0x257020, .rodata, sdk/libkernl]     # ER-398
       - [0x257230, .rodata, sdk/libdma]       # ER-395
       - [0x2572F0, .rodata, sdk/vudev]        # ER-397: its two jump tables
@@ -238,6 +245,7 @@ segments:
       - [0x257830, .rodata, sdk/libmpeg_001DB848]   # ER-396
       - [0x257AC0, .rodata, sdk/libmpeg_001DECF8]   # ER-396
       - [0x257CD0, .rodata, sdk/libsdr]       # ER-395
+      - [0x257CE0, .rodata, sdk/libsdr_001E2AE0]   # ER-401
       - [0x257D48, .rodata, sdk/libmc]        # ER-395
       # ER-394: the C runtime objects' own .rodata (dotted with no `c` sibling: linked, not split)
       - [0x257DB0, .rodata, sdk/newlib/libm/math/sf_cos]

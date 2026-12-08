@@ -90,6 +90,15 @@ extern T001D33F0 D_01B76280;
 extern T001D3790 D_01B76380;
 extern s32 func_001D34D0(void);
 extern s8 *strncpy(s8 *, s8 *, u32);
+typedef struct { void *x0; void *x4; s32 x8; s32 xC; } T001D0520;
+typedef struct { u8 x0[0xFC]; } T001D3590;
+typedef struct { u64 x0 : 8; u64 x1 : 24; u64 x4 : 32; u32 x8; s32 xC; s32 x10; s32 x14; s8 x18[0x50]; } T001D3A98;
+extern T001D3A98 D_01B765C0;
+extern s32 func_001D0430(void);
+extern s32 func_001D0520(T001D0520 *, s32);
+extern void func_001D1BC0(s32);
+extern void *memcpy(void *, void *, unsigned long);
+extern s32 printf(s8 *, ...);
 /* end of declarations */
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D05D0);
@@ -252,7 +261,12 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D1000);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D10D8);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D1198);
+s32 func_001D1198(s32 arg0) {
+    while (*(volatile s32 *)0x1000F130 & 0x8000) { /* ruling 3.16 */
+    }
+    *(volatile u8 *)0x1000F180 = arg0; /* ruling 3.16 */
+    return arg0;
+}
 
 void func_001D11D0(s32 arg0) {
     if (D_00351278 >= 0x7E) {
@@ -305,7 +319,30 @@ s32 func_001D12B8(u64 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D1348);
+double func_001D1348(s64 arg0) {
+    s64 n = 0;
+    s64 sign = 0;
+    s64 t;
+
+    if (arg0 == 0) {
+        return 0;
+    }
+    t = arg0;
+    if (arg0 < 0) {
+        t = -arg0;
+        sign = 0x8000000000000000;
+    }
+    while (t != 1) {
+        t >>= 1;
+        n++;
+    }
+    t = n + 0x3FF;
+    if (n < 0x35) {
+        arg0 <<= 0x40 - n;
+        arg0 >>= 12;
+    }
+    return (u64)(sign | (t << 52) | arg0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D1410);
 
@@ -607,7 +644,29 @@ T01B76050* func_001D2A90(u32 arg0) {
     return &D_01B76050[arg0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D2AB8);
+s32 func_001D2AB8(void) {
+    T01B76050 *f;
+    s32 i;
+
+    func_001D1BC0(0);
+    while (1) {
+        if (func_001D21F8(&D_01B76150, 0x80000001, 0) < 0) {
+            return -1;
+        }
+        if (D_01B76150.x24 != 0) {
+            break;
+        }
+        i = 0x100000;
+        while (--i != -1) {
+        }
+    }
+    for (f = D_01B76050; f < &D_01B76050[16]; f++) {
+        f->x4 = 0;
+    }
+    func_001D4630(D_01B75FC0, 0x40);
+    D_00351284 = 1;
+    return 0;
+}
 
 s32 func_001D2BA0(void) {
     D_00351284 = 0;
@@ -773,7 +832,23 @@ s32 func_001D31E0(s32 arg0, s32 arg1, s32 *arg2) {
     return D_01B75F80[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D3278);
+s32 func_001D3278(void) {
+    s32 i;
+
+    while (1) {
+        if (func_001D21F8(&D_01B76180, 0x80000003, 0) < 0) {
+            return -1;
+        }
+        if (D_01B76180.x24 != 0) {
+            D_00351288 = 0;
+            break;
+        }
+        i = 0x100000;
+        while (--i != -1) {
+        }
+    }
+    return 0;
+}
 
 s32 func_001D3308(s32 arg0) {
     if (D_00351288 < 0) {
@@ -820,14 +895,54 @@ s32 func_001D33F0(s8 *arg0, s32 arg1) {
     return D_01B761C0[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D34D0);
+s32 func_001D34D0(void) {
+    s32 i;
+
+    if (D_0035128C < 0) {
+        while (1) {
+            if (func_001D21F8(&D_01B76580, 0x80000006, 0) < 0) {
+                return -1;
+            }
+            if (D_01B76580.x24 != 0) {
+                D_0035128C = 0;
+                return 0;
+            }
+            i = 0x100000;
+            while (--i != -1) {
+            }
+        }
+    }
+    return 0;
+}
 
 s32 func_001D3578(void) {
     D_0035128C = -1;
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D3590);
+s32 func_001D3590(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
+    if (func_001D34D0() < 0) {
+        return -0x10000;
+    }
+    strncpy(D_01B76380.x8, (s8 *)arg0, 0xFC);
+    D_01B76380.x8[0xFB] = 0;
+    if (arg2 != 0) {
+        if (arg1 >= 0xFD) {
+            *(T001D3590 *)D_01B76380.x104 = *(T001D3590 *)arg2;
+            D_01B76380.x0 = 0xFC;
+        } else {
+            memcpy(D_01B76380.x104, arg2, arg1);
+            D_01B76380.x0 = arg1;
+        }
+    } else {
+        D_01B76380.x104[0] = 0;
+        D_01B76380.x0 = 0;
+    }
+    if (func_001D23A8(&D_01B76580, arg3, 0, &D_01B76380, 0x200, &D_01B76380, 4, 0, 0) < 0) {
+        return -0x10001;
+    }
+    return D_01B76380.x0;
+}
 
 s32 func_001D3770(u8 *arg0, s32 arg1, u8 *arg2) {
     return func_001D3590(arg0, arg1, arg2, 0);
@@ -909,7 +1024,36 @@ s32 func_001D39B8(s32 arg0, void *arg1, u32 arg2) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D3A98);
+s32 func_001D3A98(s8 *arg0, s32 arg1) {
+    T001D0520 d;
+    s32 v;
+    s32 i;
+
+    func_001D0430();
+    v = func_001D0570(0x80000000);
+    D_01B765C0.x14 = arg1;
+    for (i = 0; arg0[i] != 0; i++) {
+        D_01B765C0.x18[i] = arg0[i];
+    }
+    D_01B765C0.x4 = 0;
+    D_01B765C0.x1 = 0;
+    D_01B765C0.x0 = 0x68;
+    D_01B765C0.x10 = i;
+    D_01B765C0.x8 = 0x80000003;
+    d.x0 = &D_01B765C0;
+    d.x4 = (void *)v;
+    d.x8 = 0x68;
+    d.xC = 0x44;
+    func_001D4630(&D_01B765C0, 0x68);
+    if (func_001D0520(&d, 1) != 0) {
+        func_001D0560(4, 0x10000);
+        func_001D0560(4, 0x20000);
+        func_001D0560(0x80000002, 0);
+        func_001D0560(0x80000000, 0);
+        return 1;
+    }
+    return 0;
+}
 
 s32 func_001D3BC8(void) {
     s32 r = func_001D0570(4) & 0x10000;
@@ -926,7 +1070,29 @@ s32 func_001D3BF0(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D3C38);
+s32 func_001D3C38(s8 *arg0) {
+    s8 buf[0x50];
+    s8 *s = "rom0:UDNL ";
+    s8 *p;
+
+    for (p = arg0; *p != 0; p++) {
+    }
+    if ((u32)((s8 *)((u32)p + 0xB) - arg0) > 0x50) {
+        printf("too long parameter '%s'\n", arg0);
+        return 0;
+    }
+    func_001D1BC0(0);
+    ((s32 (*)(void))func_001D1D50)(); /* ruling 3.22 */
+    p = buf;
+    while (*s != 0) {
+        *p++ = *s++;
+    }
+    while (*arg0 != 0) {
+        *p++ = *arg0++;
+    }
+    *p = 0;
+    return func_001D3A98(buf, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D3D30);
 

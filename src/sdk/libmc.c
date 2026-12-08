@@ -65,9 +65,45 @@ typedef struct {
     char x20[0x20];
 } T01B7A300;
 extern T01B7A300 D_01B7A300;
+extern void func_001D1BC0(s32);
+extern s32 func_001D21F8(T01B7A2C0 *, u32, s32);
+extern s32 func_001E9C10();
+extern s32 func_001D2560(T01B7A2C0 *);
 /* end of declarations */
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmc", func_001E2D00);
+s32 func_001E2D00(void) {
+    s32 r;
+    s32 i;
+
+    func_001D1BC0(0);
+    while (1) {
+        if (func_001D21F8(&D_01B7A2C0, 0x80000400, 0) < 0) {
+            func_001E9C10("bind error libmc \n");
+            while (1);
+        }
+        if (D_01B7A2C0.x24 != 0) {
+            break;
+        }
+        i = 0x100000;
+        while (--i != 0);
+    }
+    r = func_001D23A8(&D_01B7A2C0, 0xFE, 0, &D_01B7A340, 0x30, &D_01B7B880, 0xC, 0, 0);
+    if (r < 0) {
+        D_01B7A2C0.x24 = 0;
+        return r - 0x64;
+    }
+    if (D_01B7B880.x4 < 0x205) {
+        func_001E9C10("libmc: too old release of mcserv.irx\n");
+        D_01B7A2C0.x24 = 0;
+        return -0x78;
+    }
+    if (D_01B7B880.x8 < 0x206) {
+        func_001E9C10("libmc: too old release of mcman.irx\n");
+        D_01B7A2C0.x24 = 0;
+        return -0x79;
+    }
+    return D_01B7B880.x0;
+}
 
 T01B7A2C0* func_001E2E58(s32 *arg0, s32 *arg1) {
     *arg0 = (s32)&D_01B7B880;
@@ -219,7 +255,33 @@ s32 func_001E3228(s32 arg0, u8 *arg1, s32 arg2) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmc", func_001E3360);
+s32 func_001E3360(s32 arg0, s32 *arg1, s32 *arg2) {
+    s32 r;
+    s32 i;
+
+    if (D_00352008 == 0) {
+        return -1;
+    }
+    r = func_001D2560(&D_01B7A2C0);
+    if (arg0 == 0 && r != 0) {
+        while (func_001D2560(&D_01B7A2C0) != 0) {
+            i = 0x186A0;
+            while (--i != 0);
+        }
+        r = 0;
+    }
+    r = r == 0;
+    if (arg1 != 0) {
+        *arg1 = D_00352008;
+    }
+    if (r != 0) {
+        D_00352008 = 0;
+        if (arg2 != 0) {
+            *arg2 = D_01B7B880.x0;
+        }
+    }
+    return r;
+}
 
 void func_001E3450(T01B7A7C0 *arg0) {
     T01B7A7C0 *q;
