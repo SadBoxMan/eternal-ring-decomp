@@ -5,13 +5,13 @@
     {
       "id": "decomp",
       "name": "Decomp",
-      "summary": "Matching decompilation of the EE ELF (SLUS_200.15, 2,485,924 bytes) into C that rebuilds byte-identical. Totals come from the split (ER-003) and the census (ER-004). The matched count includes Sony's hand-written routines, which stay assembly by ruling (3.3, 3.59): 158 of them on 8 Dec 2026. IOP modules are mostly Sony's (identified, not decompiled).",
+      "summary": "Matching decompilation of the EE ELF (SLUS_200.15, 2,485,924 bytes) into C that rebuilds byte-identical. Totals come from the split (ER-003) and the census (ER-004). The matched count includes Sony's hand-written routines, which stay assembly by ruling (3.3, 3.59): 176 of them on 8 Dec 2026. IOP modules are mostly Sony's (identified, not decompiled).",
       "metrics": [
         {
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 3385,
+          "done": 3403,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 865932,
+          "done": 869408,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -31,7 +31,7 @@
           "id": "m-dec-sdk",
           "phase": "Phase 1: matching",
           "name": "SDK library functions identified",
-          "done": 627,
+          "done": 645,
           "total": 775,
           "unit": "functions",
           "source": "ER-004 census",
@@ -65,7 +65,7 @@
           "name": "Every game function in C that compiles byte-identical; SDK code matched or linked as library",
           "status": "In progress",
           "percent": 0,
-          "notes": "8 Dec 2026: 334 of 3,609 functions are still assembly: 78 in the game's own files, 256 in Sony's libraries (some of those are done on ER-396's branch). Counted from src/."
+          "notes": "8 Dec 2026: 206 of 3,609 functions are still assembly: 78 in the game's own files, 128 in Sony's libraries. Counted from src/."
         },
         {
           "id": "p2",
