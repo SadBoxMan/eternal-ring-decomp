@@ -17938,7 +17938,244 @@ void func_00179AE8(s32 arg0) {
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_003559D0);
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_003559E0);
 INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_003559F0);
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00179B30);
+
+typedef union { ER132Rgba c; s64 d[2]; } U179B30;
+extern const U179B30 D_003559F0;
+typedef struct { s32 x0; s32 x4; s16 x8; s16 xA; s16 xC; s16 xE; s32 x10; s32 x14; s16 x18; s16 x1A; s32 pad1C[9]; u32 x40[1]; } T179B30;
+extern s32 D_0034B6E0[];
+
+/* ER-409: by hand from the asm (recipes 2.120): the message window's text. U179B30: a colour the game copies as two 64-bit words (an
+   Unofficial type). Names, types and offsets are Unconfirmed readings. */
+void func_00179B30(s32 arg0) {
+    ER132Vtx v[2];
+    ER132Uv uv;
+    ER132Rgba col;
+    U179B30 sh;
+    ER132Uv uv2;
+    s32 pad[4]; /* ruling 3.13 */
+    u16 flag;
+    s32 x;
+    s32 y;
+    s32 mode;
+    s32 cnt;
+    s32 i;
+    s32 f;
+    s32 c;
+    s32 k;
+    u32 t;
+
+    sh = D_003559F0;
+    flag = arg0;
+    x = 0x7C;
+    y = 0x9F;
+    func_00110748(0, 1, 0, 1, 0, 1);
+    uv.u0 = 0.0f;
+    uv.v0 = 0.0f;
+    uv.u1 = 0.75f;
+    uv.v1 = 0.75f;
+    v[1].w = 0;
+    v[0].w = 0;
+    mode = 0xFF;
+    D_01ADEDA0[0] = 0x80;
+    D_01ADEDA0[1] = 0x80;
+    D_01ADEDA0[2] = 0x80;
+    D_01ADEDA0[3] = (flag & 0x100) ? ((T179B30 *)D_0034B6E0)->x18 : 0x80;
+    sh.c.a = (flag & 0x100) ? ((T179B30 *)D_0034B6E0)->x18 : 0x80;
+    cnt = (flag & 0x100) ? ((T179B30 *)D_0034B6E0)->x4 : ((T179B30 *)D_0034B6E0)->xC;
+    for (i = 0; i < cnt; i++) {
+        u32 w = ((T179B30 *)D_0034B6E0)->x40[i];
+        s32 lo = w & 0xFFFF;
+
+        switch (w >> 16) {
+        case 0:
+            if (lo & 0xFF00) {
+                s32 row = ((lo & 0xFF00) >> 8) - 1;
+
+                c = (lo & 0xFF) - 1;
+                if (mode == 0x10) {
+                    f = 0x10;
+                } else {
+                    f = 0x11;
+                }
+                func_00177350((void *)((char *)D_0035C540 + ((row * 0x2A + c) * 0x240 + 0x800)), (void *)D_0035C540, f);
+                func_001119B8();
+                if (flag & 0x100) {
+                    func_00110748(2, 0, 0, 1, 0, 1);
+                    v[0].z = 0x124F800;
+                    v[0].x = (x + 0x6C2) * 0x10;
+                    v[0].y = (y + 0x791) * 0x10;
+                    v[1].x = (x + 0x6DA) * 0x10;
+                    v[1].y = (y + 0x79D) * 0x10;
+                    v[1].z = 0x124F800;
+                    func_00178700(&sh, v, 0x4007FF8555307B20LL, &uv, 0x306B4000, 1);
+                    func_00110748(0, 2, 0, 1, 0, 1);
+                }
+            } else {
+                s32 ch = lo & 0xFF;
+
+                f = 0;
+                if (ch == ' ') {
+                    x += 0xC;
+                    break;
+                }
+                if (ch >= '0' && ch <= '9') {
+                    c = ch - 0x30;
+                    f = 1;
+                }
+                if (ch >= 'A' && ch <= 'Z') {
+                    c = ch - 0x37;
+                    f = 1;
+                }
+                if (ch >= 'a' && ch <= 'z') {
+                    c = ch - 0x3D;
+                    f = 1;
+                }
+                if (ch == '.') {
+                    c = 0x3E;
+                    f = 1;
+                }
+                if (ch == ',') {
+                    c = 0x3F;
+                    f = 1;
+                }
+                if (ch == '(') {
+                    c = 0x40;
+                    f = 1;
+                }
+                if (ch == ')') {
+                    c = 0x41;
+                    f = 1;
+                }
+                if (ch == '!') {
+                    c = 0x42;
+                    f = 1;
+                }
+                if (ch == '?') {
+                    c = 0x43;
+                    f = 1;
+                }
+                if (ch == '\'') {
+                    c = 0x44;
+                    f = 1;
+                }
+                if (ch == '"') {
+                    c = 0x45;
+                    f = 1;
+                }
+                if (ch == '^') {
+                    c = 0x45;
+                    f = 1;
+                }
+                if (ch == '-') {
+                    c = 0x46;
+                    f = 1;
+                }
+                if (ch == ':') {
+                    c = 0x47;
+                    f = 1;
+                }
+                if (ch == '&') {
+                    c = 0x48;
+                    f = 1;
+                }
+                if (ch == '%') {
+                    c = 0x49;
+                    f = 1;
+                }
+                if (ch == '[') {
+                    c = 0x4A;
+                    f = 1;
+                }
+                if (ch == ']') {
+                    c = 0x4B;
+                    f = 1;
+                }
+                if (ch == '/') {
+                    c = 0x4C;
+                    f = 1;
+                }
+                if (f == 1) {
+                    if (mode == 0x20) {
+                        f = 0x20;
+                    } else {
+                        f = 0x21;
+                    }
+                    func_00177350((void *)((char *)D_0035C540 + (c * 0x180 + 0xB1B00)), (void *)(D_0035C540 + 0x400), f);
+                    func_001119B8();
+                    v[0].x = (x + 0x6C0) * 0x10;
+                    v[0].y = (y + 0x790) * 0x10;
+                    v[0].z = 0x124F800;
+                    v[1].x = (x + 0x6CC) * 0x10;
+                    v[1].y = (y + 0x79C) * 0x10;
+                    v[1].z = 0x124F800;
+                    func_00178700(D_01ADEDA0, v, 0x4007FF8551307B20LL, &uv, 0x306B4000, 1);
+                    x += 0xC;
+                    mode = 0x20;
+                }
+                break;
+            }
+            v[0].x = (x + 0x6C0) * 0x10;
+            v[0].y = (y + 0x790) * 0x10;
+            v[0].z = 0x124F800;
+            v[1].x = (x + 0x6D8) * 0x10;
+            v[1].y = (y + 0x79C) * 0x10;
+            v[1].z = 0x124F800;
+            func_00178700(D_01ADEDA0, v, 0x4007FF8555307B20LL, &uv, 0x306B4000, 1);
+            /* ruling 3.16: GIF DMA / STAT hardware registers */
+            while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+            }
+            x += 0x18;
+            mode = 0x10;
+            break;
+        case 1:
+            D_01ADEDA0[0] = ((lo & 0xF00) >> 8) * 8;
+            D_01ADEDA0[1] = ((lo & 0xF0) >> 4) * 8;
+            D_01ADEDA0[2] = (lo & 0xF) * 8;
+            break;
+        case 2:
+            D_01ADEDA0[0] = 0x60;
+            D_01ADEDA0[1] = 0x60;
+            D_01ADEDA0[2] = 0x60;
+            break;
+        case 4:
+            x = 0x7C;
+            y += 0xC;
+            break;
+        case 6:
+            x = ((0x180 - lo * 0xC) >> 1) + 0x7C;
+            break;
+        }
+    }
+    if (((T179B30 *)D_0034B6E0)->x4 == ((T179B30 *)D_0034B6E0)->xC && ((T179B30 *)D_0034B6E0)->x0 == 1 && !(flag & 0x10)) {
+        func_00110748(0, 1, 0, 1, 0, 1);
+        t = (u32)D_0035B810 & 0x3F;
+        if (t < 0x20) {
+            k = t;
+        } else {
+            k = 0x40 - t;
+        }
+        col.r = k + 0x30;
+        col.g = k + 0x50;
+        col.b = k + 0x60;
+        col.a = 0x80;
+        uv2.u0 = 0.75f;
+        uv2.v0 = 0.5f;
+        uv2.u1 = 0.999f;
+        uv2.v1 = 0.999f;
+        v[0].x = 0x8C00;
+        v[0].y = 0x8500;
+        v[0].z = 0x124F830;
+        v[0].w = 0;
+        v[1].x = 0x8E00;
+        v[1].y = 0x8600;
+        v[1].z = 0x124F830;
+        v[1].w = 0;
+        func_00178700(&col, v, 0x4007F9059D30BA00LL, &uv2, 0x302B4000, 1);
+    }
+    /* ruling 3.16: GIF DMA / STAT hardware registers */
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+}
 
 extern s32 D_003496C0[];
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the store written in each branch (the game
