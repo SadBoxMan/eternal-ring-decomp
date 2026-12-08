@@ -70,6 +70,7 @@ s32 func_001D3DD0(u16, void *, void *);
 s32 func_001D3E98(s32, s32, u16);
 s32 func_001D3ED0(s32, s32, u16);
 extern void (*D_0035127C)(s32);
+/* ruling 3.25: the packet words from 0x20 on are pointers in some packets and ints in others */
 typedef struct { s32 x0[4]; s32 x10; T001D1E20 *x14; s32 x18; void *x1C;
     union {
         struct { void *x20; void *x24; s32 x28; } a;
@@ -78,11 +79,10 @@ typedef struct { s32 x0[4]; s32 x10; T001D1E20 *x14; s32 x18; void *x1C;
     } x20; } T001D2148a;
 typedef struct { s32 x0; s32 x4; T001D2618 *x8; T001D2618 *xC; void *x10; struct T001D25A0 *x14; } T001D2318;
 extern T001D1EB0 D_01B76580;
-typedef struct { u32 x0; u32 x4; u32 x8; u32 xC; } T001D4350d;
 typedef struct { s32 x0; s8 x4[0x400]; } T001D2BB0;
 typedef struct { s32 x0; s32 x4; u8 *x8; u8 *xC; u8 x10[0x40]; u8 x50[0x40]; } T001D2EA0;
 typedef struct { s32 x0; s8 x4[0xFC]; } T001D33F0;
-typedef union { u8 b; u16 h; s32 w; } T001D38C8U;
+typedef union { u8 b; u16 h; s32 w; } T001D38C8U; /* ruling 3.25: one word used as 8, 16 or 32 bits */
 typedef struct { s32 x0; s32 x4; s8 x8[0xFC]; s8 x104[0xFC]; } T001D3790;
 typedef struct { T001D38C8U x0; s32 x4; s32 x8[6]; } T001D38C8;
 typedef struct { s32 x0; s32 x4; T001D38C8U x8; } T001D39B8;

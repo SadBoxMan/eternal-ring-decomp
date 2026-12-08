@@ -157,9 +157,10 @@ SDK runtime 1.6.x versions, consistent with ER-002.
 **ER-394 (Tue 8 Dec 2026): libm, libgcc and libc are Confirmed, every function named.** All 138 units are compiled from the
 public newlib / libgcc source and the ELF is identical (`docs/decomp_recipes.md` 2.109). Corrections to the rows above: the two float
 functions before the libm wrappers are `cosf` and `sinf`; func_001E6508 is libgcc's (`__do_global_dtors`, `libgcc2.c` L__main), so that seam
-is Confirmed; libc links no `strtod` (the `Infinity` / `NaN` strings are `vfprintf`'s and `dtoa`'s). The "handwritten" column is
-spimdisasm's mark and is wrong for some units: libkernl has 137 true syscall stubs, and func_001D0798, for one, is compiled C
-with `di` / `ei` inlined.
+is Confirmed; libc links no `strtod` (the `Infinity` / `NaN` strings are `vfprintf`'s and `dtoa`'s). The "Handwritten" column of 4.1 is
+spimdisasm's mark. **Corrected by ER-398** (Tue 8 Dec 2026, each unit read; `docs/decomp_recipes.md` 2.114): libkernl **138** (not 158), libvu0 **6**,
+libmpeg **17** (not 18), libkernl-tail **0** (not 4), crt0 **4** (not 2): 165 of the 190 units ruling 3.3 names; the other 25 are compiled C
+with `di` / `ei` / `sync` / `cache` / `syscall` inlined.
 
 ### 4.3 File / object boundaries for ER-013
 

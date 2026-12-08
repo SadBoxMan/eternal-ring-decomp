@@ -1,0 +1,93 @@
+Ringsmith ER-399 (PROPOSED, not adopted: waits for LuciDin's ruling; docs/toolchain.md 4.6). From ER-396's
+looppad.patch; ER-395's separate patch gives the same assembly for all 2,819 C functions in src/.
+
+ee-gcc for Sony's own libraries (src/sdk) only: pad short loops after the branch delay slots are filled. The
+r5900 needs loops of at least 7 instructions; gcc's mips_r5900_lengthen_loops adds the nops before delay-slot
+filling, so a nop ends up in the slot. That is what the game's own code shows, and newlib's and libgcc's. In
+Sony's libraries the slot is filled normally and the nops stand before the branch, 7 words in all. The patch
+moves the machine-dependent pass after dbr_schedule, looks inside a filled branch's SEQUENCE, and counts 5
+instructions before the branch (branch and slot make 7). No stock flag or configure choice does this.
+
+The game must NOT be built with it: its short loops go the other way. The name does not start with ee-gcc_ on
+purpose: build_ee_gcc.sh applies every ee-gcc_*.patch.
+Applies to SSXModding/ps2-ee-toolchain b595ded, directory ee/ (patch -p1 -d <src>/ee), after
+ee-gcc_r5900_fdiv_nops.patch. Built in C:\rs\toolchain\ee-gcc-2.9-991111-sdk.
+
+--- a/gcc/toplev.c
++++ b/gcc/toplev.c
+@@ -4346,18 +4346,6 @@
+ 	}
+     }
+ 
+-  /* If a machine dependent reorganization is needed, call it.  */
+-#ifdef MACHINE_DEPENDENT_REORG
+-   MACHINE_DEPENDENT_REORG (insns);
+-
+-   if (mach_dep_reorg_dump)
+-     {
+-       dump_rtl (".mach", decl, print_rtl_with_bb, insns);
+-       if (graph_dump_format != no_graph)
+-	 print_rtl_graph_with_bb (dump_base_name, ".mach", insns);
+-     }
+-#endif
+-
+   /* If a scheduling pass for delayed branches is to be done,
+      call the scheduling code.  */
+ 
+@@ -4375,6 +4363,18 @@
+     }
+ #endif
+ 
++  /* If a machine dependent reorganization is needed, call it.  */
++#ifdef MACHINE_DEPENDENT_REORG
++   MACHINE_DEPENDENT_REORG (get_insns ());
++
++   if (mach_dep_reorg_dump)
++     {
++       dump_rtl (".mach", decl, print_rtl_with_bb, insns);
++       if (graph_dump_format != no_graph)
++	 print_rtl_graph_with_bb (dump_base_name, ".mach", insns);
++     }
++#endif
++
+   /* Shorten branches.  */
+   TIMEVAR (shorten_branch_time,
+ 	   {
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8726,7 +8726,14 @@
+       
+   for (insn = first; insn; insn = NEXT_INSN (insn))
+     {
+-      switch (GET_CODE (insn))
++      rtx jump = insn;
++
++      /* Ringsmith ER-399: run after delayed-branch scheduling: a filled branch is the
++	 first element of a SEQUENCE.  */
++      if (GET_CODE (insn) == INSN && GET_CODE (PATTERN (insn)) == SEQUENCE)
++	jump = XVECEXP (PATTERN (insn), 0, 0);
++
++      switch (GET_CODE (jump))
+ 	{
+ 	case CODE_LABEL:
+ 	  seen_before [INSN_UID (insn)] = n;
+@@ -8737,16 +8744,16 @@
+ 	  break;
+ 
+ 	case JUMP_INSN:
+-	  if (condjump_p (insn))
++	  if (condjump_p (jump))
+ 	    {
+-	      rtx target = condjump_label (insn);
++	      rtx target = condjump_label (jump);
+ 
+ 	      if (seen_before [INSN_UID (XEXP (target, 0))])
+ 		{
+ 		  int distance 
+ 		    = n - seen_before [INSN_UID (XEXP (target, 0))];
+ 
+-		  for (; distance <= 6; distance++)
++		  for (; distance <= 4; distance++)
+ 		    {
+ 		      emit_insn_before (gen_nop (), insn);
+ 		    }
