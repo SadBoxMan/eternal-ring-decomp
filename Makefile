@@ -106,6 +106,11 @@ $(BUILD)/src/text_001CB528.s: CFLAGS += -fedge-lcm
 # the file before it matches either way. The later flag wins over CFLAGS' -fno-edge-lcm.
 $(BUILD)/src/text_001CA0F0.s: CFLAGS += -fedge-lcm
 
+# ER-396: Sony's libmpeg and libipu are built without small data (ruling docs/decomp_recipes.md 3.49, LuciDin, Tue 8 Dec
+# 2026; evidence recipes 2.111): neither has a $gp access, and their small globals are read through lui. The later flag
+# wins over CFLAGS' -G8; -fno-edge-lcm stays (func_001E2180 needs it).
+$(BUILD)/src/sdk/libmpeg.s $(BUILD)/src/sdk/libipu.s: CFLAGS += -G0
+
 $(BUILD)/src/%.o: $(BUILD)/src/%.s $(GP_INC) include/macro.inc include/labels.inc
 	$(AS) $(ASFLAGS) -o $@ $<
 
