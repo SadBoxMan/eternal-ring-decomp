@@ -59,3 +59,13 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libpad", func_001D71D0);
 INCLUDE_ASM("asm/nonmatchings/sdk/libpad", func_001D7238);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libpad", func_001D72A8);
+
+INCLUDE_RODATA("asm/nonmatchings/sdk/libpad", D_003573C8);
+INCLUDE_RODATA("asm/nonmatchings/sdk/libpad", D_003573D0);
+INCLUDE_RODATA("asm/nonmatchings/sdk/libpad", D_003573D8);
+INCLUDE_RODATA("asm/nonmatchings/sdk/libpad", D_003573E0);
+INCLUDE_RODATA("asm/nonmatchings/sdk/libpad", D_003573F0);
+INCLUDE_RODATA("asm/nonmatchings/sdk/libpad", D_003573F8);
+INCLUDE_RODATA("asm/nonmatchings/sdk/libpad", D_00357408);
+INCLUDE_RODATA("asm/nonmatchings/sdk/libpad", D_00357410);
+INCLUDE_RODATA("asm/nonmatchings/sdk/libpad", D_00357418);

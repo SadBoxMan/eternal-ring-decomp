@@ -26,6 +26,7 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4DD8);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4EC8);
 
+INCLUDE_RODATA("asm/nonmatchings/sdk/libdma", D_00357230);
 INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4FB8);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4FC8);
