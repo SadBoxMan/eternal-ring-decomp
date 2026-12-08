@@ -1,12 +1,52 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7310);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+void func_001D7310(void *arg0, void *arg1, void *arg2) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%1)\n"
+        "lqc2 $vf5, 0x10(%1)\n"
+        "lqc2 $vf6, 0x20(%1)\n"
+        "lqc2 $vf7, 0x30(%1)\n"
+        "lqc2 $vf8, 0x0(%2)\n"
+        "vmulax.xyzw ACC, $vf4, $vf8x\n"
+        "vmadday.xyzw ACC, $vf5, $vf8y\n"
+        "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
+        "vmaddw.xyzw $vf9, $vf7, $vf8w\n"
+        "sqc2 $vf9, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1), "r"(arg2));
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7340);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7388);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+void func_001D7388(void *arg0, void *arg1, void *arg2) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%1)\n"
+        "lqc2 $vf5, 0x0(%2)\n"
+        "vopmula.xyz ACC, $vf4, $vf5\n"
+        "vopmsub.xyz $vf6, $vf5, $vf4\n"
+        "vsub.w $vf6, $vf6, $vf6\n"
+        "sqc2 $vf6, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1), "r"(arg2));
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D73A8);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+f32 func_001D73A8(void *arg0, void *arg1) {
+    f32 r;
+
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%1)\n"
+        "lqc2 $vf5, 0x0(%2)\n"
+        "vmul.xyz $vf5, $vf4, $vf5\n"
+        "vaddy.x $vf5, $vf5, $vf5y\n"
+        "vaddz.x $vf5, $vf5, $vf5z\n"
+        "qmfc2.ni %0, $vf5\n"
+        : "=r"(r) : "r"(arg0), "r"(arg1));
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D73D0);
 
@@ -20,11 +60,38 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D74E0);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7500);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7528);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+void func_001D7528(void *arg0, void *arg1, void *arg2) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%1)\n"
+        "lqc2 $vf5, 0x0(%2)\n"
+        "vadd.xyzw $vf6, $vf4, $vf5\n"
+        "sqc2 $vf6, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1), "r"(arg2));
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7540);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+void func_001D7540(void *arg0, void *arg1, void *arg2) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%1)\n"
+        "lqc2 $vf5, 0x0(%2)\n"
+        "vsub.xyzw $vf6, $vf4, $vf5\n"
+        "sqc2 $vf6, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1), "r"(arg2));
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7558);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+void func_001D7558(void *arg0, void *arg1, void *arg2) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%1)\n"
+        "lqc2 $vf5, 0x0(%2)\n"
+        "vmul.xyzw $vf6, $vf4, $vf5\n"
+        "sqc2 $vf6, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1), "r"(arg2));
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7570);
 
@@ -34,15 +101,61 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D75B8);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D75C8);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D75F0);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+void func_001D75F0(void *arg0, void *arg1) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%1)\n"
+        "vftoi4.xyzw $vf5, $vf4\n"
+        "sqc2 $vf5, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1));
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7600);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+void func_001D7600(void *arg0, void *arg1) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%1)\n"
+        "vftoi0.xyzw $vf5, $vf4\n"
+        "sqc2 $vf5, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1));
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7610);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+void func_001D7610(void *arg0, void *arg1) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%1)\n"
+        "vitof4.xyzw $vf5, $vf4\n"
+        "sqc2 $vf5, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1));
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7620);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+void func_001D7620(void *arg0, void *arg1) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%1)\n"
+        "vitof0.xyzw $vf5, $vf4\n"
+        "sqc2 $vf5, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1));
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7630);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+void func_001D7630(void *arg0) {
+    __asm__ __volatile__(
+        "vsub.xyzw $vf4, $vf0, $vf0\n"
+        "vadd.w $vf4, $vf4, $vf0\n"
+        "vmr32.xyzw $vf5, $vf4\n"
+        "vmr32.xyzw $vf6, $vf5\n"
+        "vmr32.xyzw $vf7, $vf6\n"
+        "sqc2 $vf4, 0x30(%0)\n"
+        "sqc2 $vf5, 0x20(%0)\n"
+        "sqc2 $vf6, 0x10(%0)\n"
+        "sqc2 $vf7, 0x0(%0)\n"
+        : : "r"(arg0));
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7658);
 
@@ -52,33 +165,246 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7778);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7820);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D78C8);
+extern void func_001D76D0(f32 *, f32 *, f32);
+extern void func_001D7778(f32 *, f32 *, f32);
+extern void func_001D7820(f32 *, f32 *, f32);
+
+/* ER-397: from the asm. Names and types are Unconfirmed readings. */
+void func_001D78C8(f32 *arg0, f32 *arg1, f32 *arg2) {
+    func_001D76D0(arg0, arg1, arg2[2]);
+    func_001D7820(arg0, arg0, arg2[1]);
+    func_001D7778(arg0, arg0, arg2[0]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7918);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7940);
+extern void func_001D73D0(void *, void *);
+extern void func_001D7588(void *, void *, void *);
+extern void func_001D7450(void *, void *);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D79F0);
+/* ER-397: from the asm. Names and types are Unconfirmed readings. */
+void func_001D7940(void *arg0, void *arg1, void *arg2, void *arg3) {
+    f32 m[4][4];
+    f32 v[4];
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7AB0);
+    func_001D7630(m);
+    func_001D7388(v, arg3, arg2);
+    func_001D73D0(m[0], v);
+    func_001D73D0(m[2], arg2);
+    func_001D7388(m[1], m[2], m[0]);
+    func_001D7588(m, m, arg1);
+    func_001D7450(arg0, m);
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7B18);
+extern void func_001D7570(f32 *, f32 *, f32);
+extern void func_001D7408(void *, void *);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7C20);
+/* ER-397: from the asm. Names and types are Unconfirmed readings. */
+void func_001D79F0(f32 (*arg0)[4], f32 *arg1, f32 *arg2, f32 *arg3) {
+    f32 v[4];
+
+    func_001D7570(v, arg1, -1.0f);
+    func_001D73D0(arg0[0], v);
+    func_001D7570(v, arg2, -1.0f);
+    func_001D73D0(arg0[1], v);
+    func_001D7570(v, arg3, -1.0f);
+    func_001D73D0(arg0[2], v);
+    arg0[3][0] = arg0[3][1] = arg0[3][2] = 0.0f;
+    arg0[3][3] = 1.0f;
+    func_001D7408(arg0, arg0);
+}
+
+extern void func_001D75B8(void *, void *);
+
+/* ER-397: from the asm. Names and types are Unconfirmed readings. */
+void func_001D7AB0(char *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
+    func_001D75B8(arg0, arg1);
+    func_001D75B8(arg0 + 0x10, arg2);
+    func_001D75B8(arg0 + 0x20, arg3);
+    func_001D75B8(arg0 + 0x30, arg4);
+}
+
+extern void func_001D7340(void *, void *, void *);
+
+/* ER-397: from the asm. Names and types are Unconfirmed readings. */
+void func_001D7B18(f32 (*arg0)[4], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
+    f32 m[4][4];
+    f32 t0;
+    f32 t1;
+
+    t1 = (-arg7 * arg8 + arg6 * arg9) / (-arg8 + arg9);
+    t0 = arg9 * arg8 * (-arg6 + arg7) / (-arg8 + arg9);
+    func_001D7630(arg0);
+    arg0[1][1] = arg0[0][0] = arg1;
+    arg0[2][2] = 0.0f;
+    arg0[3][3] = 0.0f;
+    arg0[3][2] = 1.0f;
+    arg0[2][3] = 1.0f;
+    func_001D7630(m);
+    m[0][0] = arg2;
+    m[1][1] = arg3;
+    m[2][2] = t0;
+    m[3][0] = arg4;
+    m[3][1] = arg5;
+    m[3][2] = t1;
+    func_001D7340(arg0, m, arg0);
+}
+
+/* ER-397: from the asm. Names and types are Unconfirmed readings. */
+void func_001D7C20(f32 (*arg0)[4], f32 *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+    if (arg2 != 0) {
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 d;
+
+        x = arg1[0];
+        y = arg1[1];
+        z = arg1[2];
+        d = 1.0f - (arg3 * x + arg4 * y + arg5 * z);
+        arg0[0][0] = arg3 * x + d;
+        arg0[1][0] = arg4 * x;
+        arg0[2][0] = arg5 * x;
+        arg0[3][0] = -x;
+        arg0[0][1] = arg3 * y;
+        arg0[1][1] = arg4 * y + d;
+        arg0[2][1] = arg5 * y;
+        arg0[3][1] = -y;
+        arg0[0][2] = arg3 * z;
+        arg0[1][2] = arg4 * z;
+        arg0[2][2] = arg5 * z + d;
+        arg0[3][2] = -z;
+        arg0[0][3] = arg3;
+        arg0[1][3] = arg4;
+        arg0[2][3] = arg5;
+        arg0[3][3] = d - 1.0f;
+    } else {
+        f32 x;
+        f32 y;
+        f32 z;
+        f32 d;
+        f32 k;
+
+        x = arg1[0];
+        y = arg1[1];
+        z = arg1[2];
+        d = arg3 * x + arg4 * y + arg5 * z;
+        k = -1.0f / d;
+        arg0[0][0] = k * (arg3 * x - d);
+        arg0[1][0] = k * (arg4 * x);
+        arg0[2][0] = k * (arg5 * x);
+        arg0[3][0] = k * -x;
+        arg0[0][1] = k * (arg3 * y);
+        arg0[1][1] = k * (arg4 * y - d);
+        arg0[2][1] = k * (arg5 * y);
+        arg0[3][1] = k * -y;
+        arg0[0][2] = k * (arg3 * z);
+        arg0[1][2] = k * (arg4 * z);
+        arg0[2][2] = k * (arg5 * z - d);
+        arg0[3][2] = k * -z;
+        arg0[0][3] = 0.0f;
+        arg0[1][3] = 0.0f;
+        arg0[2][3] = 0.0f;
+        arg0[3][3] = k * -d;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7DB0);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7E08);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+void func_001D7E08(void *arg0, void *arg1, void *arg2, s32 arg3) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%0)\n"
+        "lqc2 $vf5, 0x10(%0)\n"
+        "lqc2 $vf6, 0x20(%0)\n"
+        "lqc2 $vf7, 0x30(%0)\n"
+        "lqc2 $vf8, 0x0(%1)\n"
+        "vmulax.xyzw ACC, $vf4, $vf8x\n"
+        "vmadday.xyzw ACC, $vf5, $vf8y\n"
+        "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
+        "vmaddw.xyzw $vf9, $vf7, $vf8w\n"
+        "vdiv Q, $vf0w, $vf9w\n"
+        "vwaitq\n"
+        "vmulq.xyz $vf9, $vf9, Q\n"
+        "vftoi4.xyzw $vf10, $vf9\n"
+        : : "r"(arg1), "r"(arg2));
+    if (arg3 != 0) {
+        __asm__ __volatile__(
+            "vftoi0.zw $vf10, $vf9\n"
+            );
+    }
+    __asm__ __volatile__(
+        "sqc2 $vf10, 0x0(%0)\n"
+        : : "r"(arg0));
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7E50);
+/* ER-397: from the asm. Names and types are Unconfirmed readings. */
+void func_001D7E50(f32 *arg0, f32 *arg1) {
+    arg0[0] = arg1[0];
+    arg0[1] = arg1[1];
+    arg0[2] = arg1[2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7E70);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7EA0);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7EB8);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+s32 func_001D7EB8(void *arg0) {
+    s32 r;
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7F00);
+    __asm__ __volatile__(
+        "vsub.xyzw $vf4, $vf0, $vf0\n");
+    __asm__ __volatile__(
+        "lqc2 $vf7, 0x0(%0)\n"
+        "qmtc2.ni %1, $vf6\n"
+        : : "r"(arg0), "r"(0x4580000045800000LL));
+    __asm__ __volatile__(
+        "ctc2.ni $0, $vi16\n"
+        "vsub.xyw $vf5, $vf7, $vf4\n"
+        "vsub.xy $vf5, $vf6, $vf7\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "cfc2.ni %0, $vi16\n"
+        : "=r"(r));
+    return r & 0xC0;
+}
+
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
+   readings. */
+s32 func_001D7F00(void *arg0, void *arg1, void *arg2) {
+    s32 r;
+
+    __asm__ __volatile__(
+        "vsub.xyzw $vf4, $vf0, $vf0\n");
+    __asm__ __volatile__(
+        "lqc2 $vf6, 0x0(%0)\n"
+        "lqc2 $vf8, 0x0(%1)\n"
+        "lqc2 $vf9, 0x0(%2)\n"
+        "qmtc2.ni %3, $vf7\n"
+        : : "r"(arg0), "r"(arg1), "r"(arg2), "r"(0x4580000045800000LL));
+    __asm__ __volatile__(
+        "ctc2.ni $0, $vi16\n"
+        "vsub.xyw $vf5, $vf6, $vf4\n"
+        "vsub.xy $vf5, $vf7, $vf6\n"
+        "vsub.xyw $vf5, $vf8, $vf4\n"
+        "vsub.xy $vf5, $vf7, $vf8\n"
+        "vsub.xyw $vf5, $vf9, $vf4\n"
+        "vsub.xy $vf5, $vf7, $vf9\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "vnop\n"
+        "cfc2.ni %0, $vi16\n"
+        : "=r"(r));
+    return r & 0xC0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7F60);
 
