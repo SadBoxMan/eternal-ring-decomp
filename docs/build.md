@@ -130,6 +130,12 @@ ER-024 the game files own their data where the references pin it (3.2).
 | `src/text_001CB528.c` | 0x001CB528 | 49 | game-unk, seam `0x001CB528` (ER-051; `.bss` decides) |
 | `src/sdk/libgraph.c`, `libkernl.c`, `libdma.c`, `vudev.c`, `libpad.c`, `libvu0.c`, `libcdvd.c`, `libmpeg.c`, `libipu.c`, `libsdr.c`, `libmc.c`, `libm.c`, `libgcc.c`, `libc.c` (2 C), `libkernl_tail.c` | 0x001CE130 on | 775 | SDK libraries in link order |
 
+**ER-394 (Tue 8 Dec 2026):** `sdk/libm.c`, `libgcc.c` and `libc.c` are gone: the C runtime is built from public source, one object
+each, in `src/sdk/newlib` (libm, libc) and `src/sdk/gcc` (libgcc), with its own compiler and assembler settings in the Makefile
+(rulings 3.49, 3.57) and headers from `$(TOOLCHAIN)/src-lf/ee/gcc`. The yaml lists them as `o` subsegments (splat leaves the range alone)
+with dotted `.rodata` / `.data` / `.bss` lines; `aliases.ld` keeps their address names for C callers. How and why: `docs/decomp_recipes.md`
+2.109. The build therefore needs the toolchain's source tree and `ee-binutils-2.9-991111-r3` as well as `-r4`.
+
 A new game file is cut by adding a `c` line to the yaml and moving its INCLUDE_ASM lines (with the folder renamed)
 into a new `src/` file; splat never overwrites an existing `.c`. `make regress` re-splits from clean, so stale
 `asm/nonmatchings` folders do no harm.
