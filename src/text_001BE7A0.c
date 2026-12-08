@@ -6,7 +6,7 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec4A; /* ruling 3.15 
 
 /* Functions of other files, declared as their definitions are unless a comment says otherwise (those still asm or the SDK's:
    as their callers read them), and forward declarations. */
-extern void func_00101200(int *, u32);
+extern s32 func_00101200(int *, u32); /* ruling 3.19 (func_001C4B40): void in its definition */
 extern float func_001114E8(char *, float *);
 extern float func_00111548(float *, float *);
 extern s32 func_00113238(char *, s32); /* ruling 3.19 (func_001BE7A8): void in its definition */
@@ -37,6 +37,7 @@ extern void *func_001E9B0C(void *, s32, s32);
 extern s32 func_001E9C10(s32 *, ...);
 extern s32 func_001E9C70();
 extern s32 func_001E9D08();
+extern char *func_001E9D78(char *, char *); /* strcpy (aliases.ld) */
 extern float sqrtf(float);
 
 extern float D_001F0380[];
@@ -3472,7 +3473,64 @@ s32 func_001C49D0(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001BE7A0", func_001C4B40);
+typedef struct { char *v[3]; } T1C4B40;
+typedef struct { Vec4A v[3]; } T1C4B40b;
+extern const T1C4B40 D_003568C0;
+extern const T1C4B40b D_003568D0;
+extern const T1C4B40b D_00356900;
+extern const Vec4A D_00356930;
+extern char D_0035C3C0[];
+extern char D_0034CFC0[];
+extern void func_001C9B28(s32, void *);
+
+/* ER-312: by hand from the m2c draft. Placed by ER-403: func_00101200 declared as returning int (ruling 3.19; 6 words as
+   void), which text_00150878's func_0017D968 forbade while both were in one file. Vec4A: ruling 3.15. Names, types and
+   offsets are Unconfirmed readings; T1C4B40 and T1C4B40b are Unofficial. */
+void func_001C4B40(void) {
+    T1C4B40 x;
+    s32 m[4][4];
+    T1C4B40b a;
+    T1C4B40b b;
+    Vec4A c;
+    char *p;
+    s32 i;
+
+    x = D_003568C0;
+    func_001E9B0C(m, 0, 0x40);
+    m[0][0] = 0x80;
+    m[1][1] = 0x80;
+    m[2][2] = 0x80;
+    m[3][0] = 0x80;
+    m[3][1] = 0x80;
+    m[3][2] = 0x80;
+    a = D_003568D0;
+    b = D_00356900;
+    c = D_00356930;
+    p = (char *)D_0035B884;
+    func_00101200((int *)p, 0xF4);
+    *(s32 *)p = *(s32 *)D_0035C3C0;
+    p[4] = D_0035C3C0[4];
+    D_0034CFC0[0x1F] = ((u8 *)&D_001FEC00[D_001FEC00[14]])[0x460] + 0x50;
+    D_0034CFC0[0x27] = *(s16 *)D_001FF890 / 10 + 0x4F;
+    D_0034CFC0[0x29] = *(s16 *)D_001FF890 % 10 + 0x4F;
+    D_0034CFC0[0x3F] = ((u8 *)D_001FF890)[0x28E];
+    func_00101238((s32 *)(p + 0xC0), (s32 *)D_0034CFC0, 0x11);
+    *(s16 *)(p + 6) = 0x20;
+    *(s32 *)(p + 0xC) = 0x60;
+    for (i = 0; i < 4; i++) {
+        func_001C9B28((s32)(p + 0x10 + i * 0x10), m[i]);
+    }
+    for (i = 0; i < 3; i++) {
+        func_001C9B18((s32)(p + 0x50 + i * 0x10), &a.v[i]);
+    }
+    for (i = 0; i < 3; i++) {
+        func_001C9B18((s32)(p + 0x80 + i * 0x10), &b.v[i]);
+    }
+    func_001C9B18((s32)(p + 0xB0), &c);
+    func_001E9D78(p + 0x104, x.v[0]);
+    func_001E9D78(p + 0x144, x.v[1]);
+    func_001E9D78(p + 0x184, x.v[2]);
+}
 
 void func_001C4DF0(void) {
 }
@@ -3538,7 +3596,7 @@ s32 func_001C4EB0(void) {
 
 /* ER-390: three pointers to func_001C3118's string (func_001C4B40 copies them; type Unconfirmed). A function must
    follow before the next INCLUDE_RODATA: that macro ends in .text, and gcc would think it is still in .rodata. */
-char *const D_003568C0[] = { "ETERNAL.ICO", "ETERNAL.ICO", "ETERNAL.ICO" };
+const T1C4B40 D_003568C0 = { { "ETERNAL.ICO", "ETERNAL.ICO", "ETERNAL.ICO" } };
 
 extern s32 D_0034D178[];
 
