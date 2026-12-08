@@ -3985,6 +3985,62 @@ Declarations changed (regress PASS): func_00123C28 (above); T1082A0 and D_001FF3
 Readings (Unconfirmed): every name, type, offset and parameter of the placed C, and the compiler reasons above, which come from the
 helpers' reports (only the matches were checked). Unofficial: every `T<address>` name and field and the local names.
 
+### 2.110 Sony's smaller libraries (libcdvd, libpad, libmc, libdma, libgraph, libsdr): 95 of 142 placed, C found for the other 47 (ER-395, Tue 8 Dec 2026; Confirmed by `make regress`)
+
+Branch `er-395` (worktree `C:\rs\wt\er395`; scoring worktree `C:\rs\wt\er395s`): **95 functions, 15,188 bytes** (libpad 27 of 30, libmc 20 of 22,
+libcdvd 19 of 44, libdma 12 of 21, libgraph 12 of 18, libsdr 5 of 7). Model: Opus 5.5, medium; five helper batches (138k to 335k tokens each).
+Written from the game's asm only. Scratch: `C:\rs\wt\er395_runs\` (`AGENT395.md` the method, `h\` the drafts, `RULING\` the 47 that wait, `tools\sc.py`
+the scorer, `tools\place395.py` the placer).
+
+**Flags (ruling 3.49).**
+
+| File | Flag | Evidence |
+|---|---|---|
+| libdma, libpad, libcdvd, libsdr, libmc | `-G0` for `-G8` | their 4-byte variables lie in `.data` and are reached through `%hi` / `%lo`, never `$gp`: D_003512B8 (func_001D4820: 4 words off with -G8), D_00351350 (libpad), D_003513D0 to D_00351424 (libcdvd), D_00351FA0 to D_00351FF0 (libsdr), D_00352008 (libmc) |
+| libgraph | `-fno-gcse` | func_001CE130 and func_001CE8D8 match only with it (77 and 165 words off without); every other function of the file matches either way. No `-G0`: nothing in the file tells it from `-G8` |
+
+`-fno-gcse` is libgraph's alone: functions of libpad, libcdvd, libmc and libdma stop matching with it.
+
+Data: the six files own their `.rodata` (libgraph 0x00356AF0, libdma 0x00357230, libpad 0x00357328, libcdvd 0x00357428, libsdr 0x00357CD0, libmc 0x00357D48).
+
+| Lesson | Proved by |
+|---|---|
+| **A field's type decides whether its load may cross a register store**: `void *` where `u32` had cost 16 words (144 statement orders had found nothing) | func_001D4830 |
+| **A library function called only for effect is `void`**: declared `s32`, func_001D4630 pushed the next `lui` to `$3` | func_001DA350 and others |
+| **Index local plus a struct that wraps the two buffers** (`p->x0[i]`) gives `sll 7; addu base, idx`; `p[cond]` becomes `movz` | func_001D6700 |
+| **A 128-bit field as a plain struct member, not a union**, lets the `sq` schedule among the other stores | func_001D6530 |
+| **An out-parameter that receives an address: `s32 *`, storing `(s32)&D_X`**; pointer-typed stores gave 8 wrong words | func_001E2E58 |
+| **Two calls in if / else that stay two `jal`**: `if (..) r = f(a); else r = f(b); return r;` | func_001CEB88 |
+| **`split.py` reads a definition returning a pointer only as `T* func_X(`** | func_001D4718, func_001D6700 |
+| **A string two functions share stays an `INCLUDE_RODATA` symbol until every user is C** (a literal adds a second copy: 16 bytes) | func_001DA928 (D_00357598) |
+
+Rulings used: **3.3** func_001CEC80 (`cfc2`); **3.13** func_001D6280; **3.16** func_001D4740, func_001D4830, func_001D4A40, func_001CE130, func_001CE548,
+func_001CE7F0, func_001CEBE8, func_001CEC80, func_001CF2C0; **3.28** func_001D6530, func_001CE8D8; **3.37** func_001D6280 (the string
+"libpad : tPadDma Structure Invalid", which no code reads; the statement round it is Unofficial); **3.49** as above.
+
+**Questions for LuciDin.** Nothing of these is placed. All 47 match in scratch; the C is in `RULING\`.
+
+| # | Question | Functions | Bytes |
+|---|---|---|---|
+| 1 | The SDK-only compiler (ER-399, `docs/toolchain.md` 4.6) | 17: libdma func_001D46E0, func_001D4A68, func_001D4B40, func_001D4C28, func_001D4D10, func_001D4DD8, func_001D4EC8, func_001D4FC8, func_001D5090; libpad func_001D6308, func_001D6DA8, func_001D6E40; libmc func_001E2D00, func_001E3360; libsdr func_001E2788; libgraph func_001CF440; libcdvd func_001D85A0 | 5,244 |
+| 2 | `volatile` on seven libcdvd variables: D_003513E0, D_003513E4, D_003513E8, D_003513EC, D_003513F0, D_00351420, D_00351424 (the last for func_001D8090 and func_001D8148 only). Read (Unconfirmed) as semaphore numbers and command flags shared with the end-of-command callbacks; the functions placed that use them still match | 9 on this alone: func_001D8148 (splat's block holds two functions, the second at 0x001D8220), func_001D8390, func_001D8418, func_001D8C38, func_001D8F10, func_001D90E0, func_001D97C8, func_001D9EF0, func_001DA508 | 2,752 |
+| 1 + 2 | both | 6: func_001D8700, func_001D89F0, func_001D9228, func_001D98D8, func_001D9A58, func_001D9CF8 | 3,304 |
+| 2 + ER-215 | `volatile`, and `.p2align` for `.align` (`docs/toolchain.md` 4.5) | 8: func_001D8090, func_001D8B70, func_001D9498, func_001D9580, func_001D9640, func_001D9708, func_001D9FA8, func_001DA0F8 | 1,444 |
+| 3 | `sync` (a plain MIPS instruction C cannot give) as one line of marked inline asm, as 3.47 for `pref`; func_001CE280 as one block `sync`, `cfc2`, `ori`, `ctc2`, `sync.p` (2.112's question 4) whose register is an input the block writes | 5: func_001CE280, func_001CE608, func_001CEF98, func_001CF180, func_001CFC28 | 1,652 |
+| 4 | a loop whose whole body is a comma expression in its `while` condition (the ordinary `while (1)` / `break` is 71 words off) | func_001DA6C0 | 376 |
+| 5 | func_001E28D0 (variable arguments): gcc's `<stdarg.h>` (ER-199 / ER-245), a compiler that saves `$f12` to `$f18` in a varargs prologue (our gcc leaves them out for the R5900; libc's func_001E9C10 follows our rule), and 3.13 + 3.30 | func_001E28D0 | 528 |
+
+Two notes for the toolchain cards:
+
+- **func_001D9228 needs one thing more than ER-396's patch**: the loop's length counted by `get_attr_length`, because a block move is several
+  instructions (`C:\rs\wt\er395_runs\gcc\ee-gcc_sdk_looppad.patch`).
+- **The eight of "2 + ER-215" are a second, independent symptom of 4.5's cause**: after `b; slot; .align 2; label:` our gas moves a volatile `lw $4` into the
+  next `jal`'s slot, where the game has `lw; jal; nop`. With `.p2align` in the `.s` all eight match. 4.5's other fix was not tried on them.
+
+Readings (Unconfirmed): every type, prototype and parameter; that `volatile` marks callback-shared variables; why libgraph lacks GCSE.
+Unofficial: every `T...` name, field and local name.
+Not verified: the 47 in `RULING\` only by per-function compares, not linked; the helpers' compiler reasons beyond the matches themselves.
+
 ### 2.112 The SDK's VU / VIF block and libvu0: 41 of `vudev`, 21 of `libvu0` (ER-397, Tue 8 Dec 2026; Confirmed by `make regress`)
 
 Branch `er-397` (worktree `C:\rs\wt\er391`), commit `bb7dd54` and the next one, which took four out again: **62 functions, 5,192 bytes** (`vudev` 41, 3,444 bytes; `libvu0` 21, 1,748 bytes).
@@ -4473,7 +4529,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin: "Yes, on clear evidence") | A file in `src/sdk` may be given its own stock compiler flags in the Makefile (as 3.21 / 3.23 / 3.34 did for three game files) without asking each time, when the evidence is clear and the whole ELF still builds byte-identical. Only the compiler's own flags, only SDK files. Each one is listed here and to LuciDin. Used so far: `src/sdk/newlib` (`-O2 -G0 -fno-builtin`) and `src/sdk/gcc` (`-O2 -G0`) (ER-394, 2.109; asked as 3.57) |
+| **Accepted** (LuciDin: "Yes, on clear evidence") | A file in `src/sdk` may be given its own stock compiler flags in the Makefile (as 3.21 / 3.23 / 3.34 did for three game files) without asking each time, when the evidence is clear and the whole ELF still builds byte-identical. Only the compiler's own flags, only SDK files. Each one is listed here and to LuciDin. Used so far: `src/sdk/newlib` (`-O2 -G0 -fno-builtin`) and `src/sdk/gcc` (`-O2 -G0`) (ER-394, 2.109; asked as 3.57); `libdma`, `libpad`, `libcdvd`, `libsdr`, `libmc` (`-G0`) and `libgraph` (`-fno-gcse`) (ER-395, 2.110) |
 
 ### 3.50 to 3.53 ER-390: four rulings for `text_00150878` (asked together Mon 7 Dec 2026, after 20:45; answered before Tue 8 Dec 2026, 00:54 Eastern, LuciDin in the ER-390 session)
 
