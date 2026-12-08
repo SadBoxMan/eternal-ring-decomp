@@ -1310,7 +1310,39 @@ void func_0013FCF8(char *arg0, char *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_0013DBC0", func_0013FF70);
+extern void func_001D7820(float *, float *, float);
+extern float D_001F5780[];
+extern void func_0012EEB0(float *out, float *src);
+extern void func_0012EBB0(float *, float *);
+extern void func_001D7778(float *, float *, float);
+extern void func_0010CAF0(void *, char *, void *);
+extern float func_0012E908(float *, float, float);
+
+/* ER-215: by hand, ER-202 (C); placed with ee-gcc r2 (ruling 3.60).
+   Names, types and offsets are Unconfirmed readings. */
+s32 func_0013FF70(void *arg0, void *arg1, f32 fparg0) {
+    f32 m[20];
+    f32 v[16];
+    s32 i;
+
+    for (i = 0x11; i < 0x17; i++) {
+        func_0010CAF0(arg1, *(char **)((char *)arg1 + 0xE0) + i * 0xA0, v);
+        func_0012EBB0(m, v);
+        if (m[0] == 0.0f) {
+            continue;
+        }
+        if (func_0012E908(m, 0.0f, fparg0) == 0.0f) {
+            m[0] = 0.0f;
+        }
+        func_001D7778(v, D_001F5780, m[0]);
+        func_001D7820(v, v, m[1]);
+        func_0012EEB0((float *)(*(char **)((char *)arg1 + 0xE0) + i * 0xA0 + 0x50), v);
+        if (m[0] != 0.0f) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 extern f32 D_0035BB44;
 
