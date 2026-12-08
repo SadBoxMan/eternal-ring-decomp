@@ -63,7 +63,7 @@ SRC_S     := $(shell find src -name '*.s' 2>/dev/null | sort)
 ASM_O     := $(ASM_S:%.s=$(BUILD)/%.o)
 C_O       := $(C_SRC:%.c=$(BUILD)/%.o)
 SRC_S_O   := $(SRC_S:%.s=$(BUILD)/%.o)
-# ER-394: newlib's hand-written routines (.S goes through cpp; ruling docs/decomp_recipes.md 3.51)
+# ER-394: newlib's hand-written routines (.S goes through cpp; ruling docs/decomp_recipes.md 3.59)
 SRC_CS    := $(shell find src -name '*.S' 2>/dev/null | sort)
 SRC_CS_O  := $(SRC_CS:%.S=$(BUILD)/%.o)
 # crt0 first, and the objects before -T: ld keeps only the first .reginfo it opens (link-once), and it
@@ -111,7 +111,7 @@ $(BUILD)/src/text_001CB528.s: CFLAGS += -fedge-lcm
 $(BUILD)/src/text_001CA0F0.s: CFLAGS += -fedge-lcm
 
 # ER-394: the C runtime (newlib's libm and libc in src/sdk/newlib, libgcc in src/sdk/gcc; public source) has its own
-# settings (ruling docs/decomp_recipes.md 3.49, LuciDin, Tue 8 Dec 2026; evidence recipes 2.109): -O2 -G0 with this gcc's
+# settings (rulings docs/decomp_recipes.md 3.49 and 3.57, LuciDin, Tue 8 Dec 2026; evidence recipes 2.109): -O2 -G0 with this gcc's
 # defaults (edge-based LCM on), newlib also -fno-builtin; assembled with -G0 by ee-as r3 (without r4's delay-slot swap,
 # ruling 3.12: _dtoa_r and _calloc_r keep the nop). -DMALLOC_ALIGNMENT=16: newlib's configure.host for mips64r5900.
 EE_SRC    := $(TOOLCHAIN)/src-lf/ee

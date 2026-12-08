@@ -380,7 +380,7 @@ def main() -> int:
         elif nm in asm_set:
             kind = "asm"
         elif nm in s_set:
-            kind = "S"   # ER-394: a hand-written routine kept as assembly source (src/**/*.S; ruling 3.51)
+            kind = "S"   # ER-394: a hand-written routine kept as assembly source (src/**/*.S; ruling 3.59)
         else:
             kind = "C"   # ER-394: in the link, not INCLUDE_ASM, not src/**/*.S: compiled C (old-style definitions, macros)
         r = analyse(nm, a, sz, img, fstarts, kind)
