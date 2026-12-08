@@ -3984,6 +3984,55 @@ Declarations changed (regress PASS): func_00123C28 (above); T1082A0 and D_001FF3
 Readings (Unconfirmed): every name, type, offset and parameter of the placed C, and the compiler reasons above, which come from the
 helpers' reports (only the matches were checked). Unofficial: every `T<address>` name and field and the local names.
 
+### 2.112 The SDK's VU / VIF block and libvu0: all 45 of `vudev`, 21 of `libvu0` (ER-397, Tue 8 Dec 2026; Confirmed by `make regress`)
+
+Branch `er-397` (worktree `C:\rs\wt\er391`), commit `bb7dd54`: **66 functions, 5,912 bytes** (`vudev` 45, 4,164 bytes: no asm left; `libvu0` 21, 1,748 bytes).
+Model: Opus 5.5, medium, no helpers. Written from the game's asm only. Scratch: `C:\rs\wt\er397_runs\` (`h\a\` the drafts, `RULING\` what waits).
+
+**Flags: none changed.** Nothing in either file tells -G8 from -G0: no `$gp` access, and the one datum used (D_003513A0) is 32 bytes. So
+3.49 is not used here. No function has a padded short loop, so the patched SDK compiler does not come into it.
+
+| Lesson | Proved by |
+|---|---|
+| **A 16-byte union by value**: a `ld` / `sd` copy of `*$5` to the stack at entry is gcc's own copy of a struct argument (EABI passes it by reference); `$4` copied to `$2` is a struct return. The register type is a union of the 3.28 type and 64 / 32 / 16-bit views | func_001D5640, func_001D5680, func_001D5868, func_001D5890, func_001D5A20 |
+| **`__asm__` without `__volatile__` for reads** (`cfc2` / `qmfc2` with an output): gcc schedules other code between them, as the game has it; with `__volatile__` 5 to 45 words off | func_001D53C0, func_001D5640, func_001D5680 |
+| **One asm per `sqc2`** where the pointer needs the weight of 32 uses to take `$s0` (one block: 58 words) | func_001D54A0 |
+| **Two blocks round a constant**: the block that takes a constant as input apart from the one that gives the result, or both cannot share `$2` | func_001D7EB8, func_001D7F00 |
+| **A float returned out of VU0**: `"=r"` on an `f32` gives `qmfc2.ni $2`, then `mtc1 $2, $f0` | func_001D73A8 |
+| **A branch over one VU0 instruction** in plain C: `if (arg3 != 0)` round a block of its own; ee-as fills the slot | func_001D7E08 |
+| **Locals declared in each arm** keep the arguments in their registers (99 words to MATCH), and the matrix filled column by column | func_001D7C20 |
+| **`while (--n != -1)`** for a count tested with `beqz` first and -1 in the loop | func_001D5E38, func_001D61C0, func_001D6220 |
+
+Inline asm (3.3), `vudev`: func_001D5200, func_001D5218, func_001D5230, func_001D52E0, func_001D5310, func_001D5340, func_001D5350, func_001D5360, func_001D53A0, func_001D53B0, func_001D53C0, func_001D54A0, func_001D5610, func_001D5640, func_001D5680, func_001D56C8, func_001D56E0, func_001D5790, func_001D57C0, func_001D57F0, func_001D5800, func_001D5810, func_001D5858. `libvu0`: func_001D7310, func_001D7388, func_001D73A8, func_001D7528, func_001D7540, func_001D7558, func_001D75F0, func_001D7600, func_001D7610, func_001D7620, func_001D7630, func_001D7E08, func_001D7EB8, func_001D7F00.
+
+| Ruling | Functions |
+|---|---|
+| 3.9 | func_001D5230, func_001D56E0 (empty cases 1 and 2 in the jump table) |
+| 3.16 | func_001D5B68 to func_001D6220 except the calls-only code: the VIF0 / VIF1 registers at 0x100038xx / 0x10003Cxx, the FIFOs 0x10004000 / 0x10005000 |
+| 3.28 | func_001D53C0, func_001D54A0, func_001D5640, func_001D5680, func_001D5868, func_001D5890, func_001D5A20, func_001D5E38, func_001D61C0, func_001D6220 |
+
+Data: `vudev` owns its two jump tables (`.rodata` 0x003572F0 to 0x00357328).
+
+**Not placed in `libvu0` (21).** Each with a body in `RULING\` matches in scratch; nothing of these is placed.
+
+| Functions | Cause |
+|---|---|
+| func_001D7340, func_001D76D0, func_001D7778, func_001D7820, func_001D7DB0, func_001D7F60 | hand-written: ER-398 |
+| func_001D7658 (splat's data block) | hand-written too: it takes its arguments in `$7` and VU0 registers from the trio above. ER-398 |
+| func_001D75B8, func_001D75C8 | plain `lq` / `sq` copies (ER-243, "not now") |
+| func_001D7408, func_001D7450, func_001D7588 | plain `lq` / `sq` in `$7` to `$11` inside an MMI / VU0 run: **question 1** |
+| func_001D74C0, func_001D74E0, func_001D7500, func_001D7570, func_001D7918, func_001D7E70, func_001D7EA0 | a plain `mfc1 $8, $f12` inside the VU0 run (gcc's own `mfc1` goes before the block and not to `$8`; that it cannot give `$8` was not tested): **question 2** |
+| func_001D73D0 (splat's data block) | no tool change needed: placed as C, func_check counts it (3,607) and regress passes. But its `vsqrt` has a field bit set (0x4A2503BD) that our ee-as cannot write, so the block holds that one instruction as `.word`: **question 3** |
+| func_001D7FF0 | `sync.p`, and an `ori $8` between its `cfc2` and `ctc2` (5 words off with a C variable): **question 4** |
+
+Questions for LuciDin (all "may a plain instruction the game has inside a VU0 / MMI run stand in that run's 3.3 block?", as 3.54 allowed
+for four named functions): (1) `lq` / `sq`; (2) `mfc1`; (3) a VU0 instruction as `.word`; (4) `sync.p` and one `ori`.
+
+As-shipped oddity (a reading, nothing run): func_001D54A0 reloads the VU0 control registers from its record but **stores** the 32 vector
+registers into it, where func_001D53C0 saves only the control registers.
+
+Readings (Unconfirmed): every name, type and parameter. Unofficial: every `T...` name and field.
+
 ### 2.113 Three parked functions of `text_001000C0` placed on rulings already given: func_00104D48, func_0010EC20, func_00125330 (ER-375, Tue 8 Dec 2026; Confirmed by `make regress`)
 
 Branch `er-375` (worktree `C:\rs\wt\er391`), commit `a0e4c28`: **3 functions, 7,192 bytes**, from scratch MATCHes of earlier cards; no new ruling.
@@ -4029,7 +4078,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted** | SDK units that were hand-written assembly in Sony's SDK (158 syscall stubs and 28 other routines, `docs/census.md`) and the 4 crt0 routines stay as faithful `.s` files and count as matched, listed apart from C (their original source was assembly) |
-| **Accepted** | Inline `__asm__` only for VU0 macro / MMI instructions that C cannot express (Sony's libvu0 used it), in SDK and game code alike; each use marked with a comment and listed here; everything else in such functions stays plain C. **Convention: recipes 2.74** (ER-299, confirmed by LuciDin Tue 1 Dec 2026). Used so far: `text_001C9B18`'s 26 VU0 helpers, func_001C9B38 to func_001CA0C0 except func_001C9B18 / func_001C9B28 (ER-299, 2.74). Inside C functions (ER-308, 2.77; LuciDin's two additions, Wed 2 Dec 2026: C-expression operands written destination first, no clobbers; a run inside a loop split by operation where the game's short-loop padding shows more statements): func_0010DFD0, func_0010FE20, func_0010FEB0, func_00107A60 (split, 6 statements), func_0010FB18, func_00122B68, func_00122FD8, func_00123708, func_001239B0; func_0010AAA0 (ER-314, 2.78: one 6-instruction block in the packet loop), func_001245A8 (ER-314, 2.78: ER-308's one-block vertex loop).; func_00177098 (ER-312, 2.79: ER-314's draft, one block per record). Not covered: the `lq` / `sq` copies func_001C9B18 / func_001C9B28 (ER-243: "not now, park them", LuciDin, Tue 1 Dec 2026); func_001145F8 (ER-314's draft, two blocks in the vertex loop; placed by ER-328, 2.93) |
+| **Accepted** | Inline `__asm__` only for VU0 macro / MMI instructions that C cannot express (Sony's libvu0 used it), in SDK and game code alike; each use marked with a comment and listed here; everything else in such functions stays plain C. **Convention: recipes 2.74** (ER-299, confirmed by LuciDin Tue 1 Dec 2026). Used so far: `text_001C9B18`'s 26 VU0 helpers, func_001C9B38 to func_001CA0C0 except func_001C9B18 / func_001C9B28 (ER-299, 2.74). Inside C functions (ER-308, 2.77; LuciDin's two additions, Wed 2 Dec 2026: C-expression operands written destination first, no clobbers; a run inside a loop split by operation where the game's short-loop padding shows more statements): func_0010DFD0, func_0010FE20, func_0010FEB0, func_00107A60 (split, 6 statements), func_0010FB18, func_00122B68, func_00122FD8, func_00123708, func_001239B0; func_0010AAA0 (ER-314, 2.78: one 6-instruction block in the packet loop), func_001245A8 (ER-314, 2.78: ER-308's one-block vertex loop).; func_00177098 (ER-312, 2.79: ER-314's draft, one block per record). Not covered: the `lq` / `sq` copies func_001C9B18 / func_001C9B28 (ER-243: "not now, park them", LuciDin, Tue 1 Dec 2026); func_001145F8 (ER-314's draft, two blocks in the vertex loop; placed by ER-328, 2.93); `src/sdk/vudev.c` (23 functions) and `src/sdk/libvu0.c` (14), listed in 2.112 (ER-397) |
 | **Scope** | The SDK libraries (775 units) are in the matching scope (true 100%), matched after the 2,830 game functions (the order is lifted by 3.48) |
 
 ### 3.4 ER-014 rulings (Wed 18 Nov 2026, about 16:20 Eastern, via DISP-01)
