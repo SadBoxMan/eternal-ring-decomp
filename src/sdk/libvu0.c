@@ -48,7 +48,24 @@ f32 func_001D73A8(void *arg0, void *arg1) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D73D0);
+/* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74); ruling 3.78: the .word is a vsqrt our assembler cannot spell.
+   Names and types are Unconfirmed readings. */
+void func_001D73D0(void *arg0, void *arg1) {
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%1)\n"
+        "vmul.xyz $vf5, $vf4, $vf4\n"
+        "vaddy.x $vf5, $vf5, $vf5y\n"
+        "vaddz.x $vf5, $vf5, $vf5z\n"
+        ".word 0x4A2503BD\n"
+        "vwaitq\n"
+        "vaddq.x $vf5, $vf0, Q\n"
+        "vdiv Q, $vf0w, $vf5x\n"
+        "vsub.xyzw $vf6, $vf0, $vf0\n"
+        "vwaitq\n"
+        "vmulq.xyz $vf6, $vf4, Q\n"
+        "sqc2 $vf6, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1));
+}
 
 /* ER-397: VU0 / MMI inline asm, ruling 3.3 (recipes 2.74); its plain lq / sq: ruling 3.65. Names and types are Unconfirmed
    readings. */
@@ -212,9 +229,27 @@ void func_001D7588(void *arg0, void *arg1, void *arg2) {
         : : "r"(arg0), "r"(arg1), "r"(arg2));
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D75B8);
+/* ER-407: plain lq / sq as inline asm, ruling 3.78. Names and types are Unconfirmed readings. */
+void func_001D75B8(void *arg0, void *arg1) {
+    __asm__ __volatile__(
+        "lq $6, 0x0(%1)\n"
+        "sq $6, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1) : "$6");
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D75C8);
+/* ER-407: plain lq / sq as inline asm, ruling 3.78. Names and types are Unconfirmed readings. */
+void func_001D75C8(void *arg0, void *arg1) {
+    __asm__ __volatile__(
+        "lq $6, 0x0(%1)\n"
+        "lq $7, 0x10(%1)\n"
+        "lq $8, 0x20(%1)\n"
+        "lq $9, 0x30(%1)\n"
+        "sq $6, 0x0(%0)\n"
+        "sq $7, 0x10(%0)\n"
+        "sq $8, 0x20(%0)\n"
+        "sq $9, 0x30(%0)\n"
+        : : "r"(arg0), "r"(arg1) : "$6", "$7", "$8", "$9");
+}
 
 /* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
    readings. */

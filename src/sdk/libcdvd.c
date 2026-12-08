@@ -1083,7 +1083,49 @@ s32 func_001DA688(void) {
     return func_001DA928(0, 0, 0, 3, &D_00351428);
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libcdvd", func_001DA6C0);
+/* ER-395's C, its loop rewritten by ER-407 (recipes 2.119); names, types and prototypes are Unconfirmed readings. */
+s32 func_001DA6C0(u32 arg0, s32 arg1, u32 arg2, u32 *arg3) {
+    u32 n;
+    u32 size;
+    u32 cur;
+    u32 err;
+    u32 r;
+
+    n = arg0;
+    if (D_003513D0 > 0) {
+        func_001E9C10("sceCdStRead call read size= %d mode= %d\n", arg0, arg2);
+    }
+    if (D_00351418 == 0) {
+        return 0;
+    }
+    err = 0;
+    cur = 0;
+    func_001D4630((void *)arg1, arg0 << 11);
+    if (arg2 != 0) {
+        do {
+            r = func_001DA928(0, n - cur, arg1 + (cur << 11), 2, &D_00351428);
+            size = r & 0xFFFF;
+            arg0 = r >> 16;
+            cur += size;
+            if (arg0 != 0) {
+                err = arg0;
+                if (D_003513D0 > 0) {
+                    func_001E9C10("sceCdStRead BLK Read cur_size= %d read_size= %d req_size= %d err 0x%x\n", cur, size, n, arg0);
+                }
+            }
+        } while (cur != n && !(arg0 != 0 && size == 0));
+        if (D_003513D0 > 0) {
+            func_001E9C10("sceCdStRead BLK Read Ended\n");
+        }
+        *arg3 = err;
+    } else {
+        r = func_001DA928(0, arg0, arg1, 2, &D_00351428);
+        arg0 = r >> 16;
+        cur = r & 0xFFFF;
+        *arg3 = arg0;
+    }
+    return cur;
+}
 
 s32 func_001DA838(void) {
     D_00351418 = 0;

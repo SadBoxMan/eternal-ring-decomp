@@ -2334,7 +2334,37 @@ void func_001BE018(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001BA038", func_001BE0B0);
+extern s8 D_001FF994[];
+
+/* ER-301: from the m2c draft: func_001BE018 with a float, stored as its bits. Ruling 3.67: its callers' extern
+   (text_001BE7A0) keeps `double`. PORT NOTE: they pass a double, in $5, and the value is read from $f12 here: the game gets the
+   right float because the float-to-double routine leaves $f12 as it was. A PC build passes that float. Names, types and
+   offsets are Unconfirmed readings. */
+void func_001BE0B0(void *arg0, f32 arg1) {
+    s32 sp[4];
+    s32 temp_2;
+    s32 temp_5;
+    s32 temp_6;
+
+    sp[1] = *(s32 *)&arg1;
+    temp_2 = *(s32 *)((char *)arg0 + 0);
+    temp_6 = *(s32 *)((char *)arg0 + 4);
+    temp_5 = temp_2 >> 8;
+    switch (temp_2 & 0xFF) {
+    case 17:
+        func_001BDD08(sp, temp_5, temp_6);
+        return;
+    case 18:
+        func_001BDDF8(sp, temp_5, temp_6);
+        return;
+    case 19:
+        func_001BDD80(sp, temp_5, temp_6);
+        return;
+    default:
+        D_001FF994[0] = 1;
+        return;
+    }
+}
 
 void func_001BE150(void) {
 }
@@ -2591,7 +2621,26 @@ void func_001BE6D8(s32 *arg0) {
     *arg0 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001BA038", func_001BE700);
+extern char *D_0035B8A0;
+extern char *D_0035B8A4;
+extern char *D_0035B8AC;
+
+/* ER-390's C, placed by ER-407 (recipes 2.119). Ruling 3.76: it falls off the end for any other arg0. PORT NOTE: the caller
+   then gets what is left in $v0; a PC build returns that as-shipped value explicitly. Names, types and offsets are Unconfirmed readings. */
+s32 func_001BE700(s32 arg0, s32 arg1) {
+    switch (arg0) {
+    case 0:
+        return (s32)(D_0035B8A0 + arg1 * 0x180);
+    case 1:
+        return (s32)(D_0035B8A4 + arg1 * 0x180);
+    case 2:
+        return (s32)(D_0035B8A8 + arg1 * 0x180);
+    case 3:
+        return (s32)(D_0035B8AC + arg1 * 0x180);
+    case -1:
+        return *(s32 *)(D_0035C380 + 8);
+    }
+}
 
 extern char *D_0035B8A4;
 extern char *D_0035B8AC;

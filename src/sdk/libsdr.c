@@ -1,4 +1,5 @@
 #include "common.h"
+#include <stdarg.h> /* ruling 3.70: gcc's own, from the compiler's source folder (Makefile) */
 
 /* ER-395: C by hand from the asm (recipes 2.110). Every T<address> / x<offset> name is Unofficial; types, prototypes and
    parameters are Unconfirmed readings. */
@@ -64,4 +65,71 @@ void func_001E28C0(void *arg0) {
     D_00351FA0 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libsdr", func_001E28D0);
+extern void (*D_00351FD0)();
+extern void (*D_00351FD4)();
+extern void (*D_00351FD8)();
+extern void (*D_00351FDC)();
+extern void (*D_00351FE0)();
+extern void (*D_00351FE4)();
+extern s32 D_00351FE8;
+extern s32 D_00351FEC;
+extern s32 D_00351FF0;
+extern s32 D_01B79140[16];
+extern s32 func_001D23A8(T01B7A2C0 *, s32, s32, void *, s32, void *, s32, void *, void *);
+
+/* ER-395's C, placed by ER-407 (recipes 2.119). Ruling 3.70: gcc's <stdarg.h>; names, types and prototypes are Unconfirmed readings. */
+s32 func_001E28D0(s32 arg0, ...) {
+    va_list ap;
+    s32 ret; /* ruling 3.30: not set for 0x8140. PORT NOTE: the caller then gets what was in $s1 */
+    s32 no;
+    s32 i;
+    s32 *p;
+    void *end;
+    s32 pad[2]; /* ruling 3.13: sizes the frame only */
+
+    end = 0;
+    D_01B79140[0] = (s32)D_01B79140;
+    va_start(ap, arg0);
+    no = va_arg(ap, s32);
+    p = &D_01B79140[1];
+    for (i = 0; i < 6; i++) {
+        *p++ = va_arg(ap, s32);
+    }
+    va_end(ap);
+    if (arg0 == 0) {
+        arg0 = 1;
+        end = D_00351FA0;
+    } else {
+        arg0 = 0;
+    }
+    if (no == 0x8110) {
+        if (D_01B79140[1] == 0) {
+            D_00351FD0 = (void (*)())D_01B79140[2];
+        } else {
+            D_00351FD4 = (void (*)())D_01B79140[2];
+        }
+    } else if (no == 0x8120) {
+        D_00351FD8 = (void (*)())D_01B79140[1];
+    } else if (no == 0x8160) {
+        if (D_01B79140[1] == 0) {
+            D_00351FDC = (void (*)())D_01B79140[2];
+            D_00351FE8 = D_01B79140[3];
+        } else {
+            D_00351FE0 = (void (*)())D_01B79140[2];
+            D_00351FEC = D_01B79140[3];
+        }
+    } else if (no == 0x8170) {
+        D_00351FE4 = (void (*)())D_01B79140[1];
+        D_00351FF0 = D_01B79140[2];
+    }
+    if (no == 0x8130) {
+        func_001D23A8(&D_00351FA8, D_01B79140[1] | 0x8130, arg0, (void *)D_01B79140[2], 0x40, 0, 0, end, (void *)D_01B79140[0]);
+        ret = D_01B79140[0];
+    } else if (no == 0x8140) {
+        func_001D23A8(&D_00351FA8, D_01B79140[1] | 0x8140, arg0, D_01B79140, 0x40, (void *)D_01B79140[2], 0x40, end, (void *)D_01B79140[2]);
+    } else {
+        func_001D23A8(&D_00351FA8, no, arg0, D_01B79140, 0x40, D_01B79140, 0x10, end, D_01B79140);
+        ret = D_01B79140[0];
+    }
+    return ret;
+}

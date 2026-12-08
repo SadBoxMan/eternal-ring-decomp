@@ -502,7 +502,36 @@ void func_001E0370(s32 arg0) {
     D_00351DDC = 0x20;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DECF8", func_001E0478);
+/* ruling 3.73: the wait test as an inline helper (Unofficial name) */
+static inline s32 inline_001E0478(void) {
+    return (*(volatile u32 *)0x10002010 & 0x80004000) == 0x80000000;
+}
+
+/* ruling 3.16: hardware registers (IPU) */
+u32 func_001E0478(s32 arg0) {
+    s32 n = 0;
+    u32 c;
+    u32 r;
+
+    while (inline_001E0478()) {
+        if (n++ > 5000) {
+            func_001DBD70(D_003514FC);
+            n = 0;
+        }
+    }
+    if (D_00351564 != 0 || D_00351DDC < arg0) {
+        *(volatile u32 *)0x10002000 = 0x40000000;
+        D_00351564 = D_00351E48[4];
+        D_00351DD8 = func_001DFFF0();
+    }
+    D_00351DDC = 0x20;
+    r = (u32)D_00351DD8 >> (D_00351DDC - arg0);
+    c = arg0 | 0x40000000;
+    *(volatile u32 *)0x10002000 = c;
+    D_00351564 = D_00351E48[c >> 28];
+    D_00351DD8 = func_001DFFF0();
+    return r;
+}
 
 /* ruling 3.16: hardware registers (IPU, DMA) */
 void func_001E05F0(void) {

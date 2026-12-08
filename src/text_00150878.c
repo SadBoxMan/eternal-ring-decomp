@@ -5515,7 +5515,26 @@ void func_0015B8D8(void *arg0) {
     *(s8 *)(p + 2) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015BA28);
+extern f32 func_00162E28(char *);
+extern f32 func_00163158(void *);
+
+/* ER-350's C, placed by ER-407 (recipes 2.119). Ruling 3.76: it returns a float, with one bare return. PORT NOTE: the caller
+   then gets what is left in $f0; a PC build returns that as-shipped value explicitly. Names, types and offsets are Unconfirmed readings. */
+f32 func_0015BA28(void *arg0) {
+    f32 v;
+
+    if ((*(s32 *)((char *)arg0 + 0x58))-- > 0) {
+        v = *(f32 *)((char *)arg0 + 0x38) + (*(f32 *)((char *)arg0 + 0x80) - *(f32 *)((char *)arg0 + 0x30)) * 0.5f;
+        *(f32 *)((char *)arg0 + 0x38) = v;
+        *(f32 *)((char *)arg0 + 0x34) = v;
+        *(f32 *)((char *)arg0 + 0x30) = v;
+        return; /* ruling 3.76 */
+    }
+    if (*(u8 *)((char *)arg0 + 0x6F) != 0) {
+        return func_00162E28(arg0);
+    }
+    return func_00163158(arg0);
+}
 
 extern s32 D_00248884[];
 
@@ -8290,8 +8309,9 @@ void func_00162D80(void *arg0) {
     }
 }
 
-/* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
-void func_00162E28(char *arg0) {
+/* ER-350: by hand from the asm (recipes 2.105). Ruling 3.76: it returns a float, which func_0015BA28 passes on, and falls off
+   the end. PORT NOTE: a PC build returns what is left in $f0 explicitly. Names, types and offsets are Unconfirmed readings. */
+f32 func_00162E28(char *arg0) {
     Vec4A v[4];
     f32 d;
     f32 s;
@@ -10455,7 +10475,32 @@ void func_00166900(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) { }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00166A60);
+/* ER-390's C, placed by ER-407 (recipes 2.119). Names, types and offsets are Unconfirmed readings. */
+s32 func_00166A60(s32 arg0) {
+    if ((u32)(arg0 - 1) < 0x14) {
+        return 0;
+    }
+    if ((u32)(arg0 - 0x15) < 0x14) {
+        return 3;
+    }
+    if ((u32)(arg0 - 0x29) < 0x14) {
+        return 2;
+    }
+    if ((u32)(arg0 - 0x3D) < 0x14) {
+        return 1;
+    }
+    if ((u32)(arg0 - 0x51) < 0xA) {
+        return 4;
+    }
+    if ((u32)(arg0 - 0x5B) < 0xA) {
+        return 5;
+    }
+    if (arg0 == 0x7F) {
+        return 6;
+    }
+    arg0 = 6; /* ruling 3.77: the same answer both ways (the game loads the 0x7F) */
+    return arg0;
+}
 
 /* ER-301: from an m2c draft (ER-265 / ER-286 / ER-289 rescores) by hand; the remainders written in every test (the
    game repeats the divides). Names, types and offsets are Unconfirmed readings. */
@@ -35969,7 +36014,37 @@ void func_001B4BE8(char *arg0) {
     func_0017D900(arg0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001B4C38);
+extern void func_001B9A38(void *);
+extern void func_001B9AF8(char *);
+
+/* ER-342's C, placed by ER-407 (recipes 2.119). Names, types and offsets are Unconfirmed readings. */
+void func_001B4C38(void *arg0) {
+    Vec4A v[4]; /* filled and never read: the game makes these stores (ruling 3.18) */
+    void *p;
+    u32 t;
+    f32 f; /* ruling 3.74: set and never read; the game works it out and drops it */
+
+    p = *(void **)((char *)arg0 + 0x18);
+    func_001E9B0C(&v[0], 0, 0x10);
+    v[0].v[3] = 1.0f;
+    func_001E9B0C(&v[1], 0, 0x10);
+    v[1].v[3] = 1.0f;
+    v[2] = D_00356020;
+    v[3] = D_003560D0;
+    t = *(u32 *)((char *)arg0 + 4) % 60;
+    f = func_001E3EC8(3.1415927f - ((f32)t / 60.0f) * 6.2831855f) + 1.0; /* ruling 3.74 */
+    if (*(s32 *)((char *)arg0 + 0x10) != 0) {
+        *(s16 *)p = 0;
+        *(u32 *)((char *)arg0 + 4) = 1;
+    } else {
+        *(u32 *)((char *)arg0 + 4) = 2;
+        *(s32 *)((char *)p + 0xC) = 2;
+        func_001B9A38(arg0);
+        if ((u32)D_0035B810 % 10 == 0) {
+            func_001B9AF8(arg0);
+        }
+    }
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_001B4DA8(void *arg0) {

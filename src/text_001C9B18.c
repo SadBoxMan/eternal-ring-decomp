@@ -1,8 +1,20 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/text_001C9B18", func_001C9B18);
+/* ER-407: plain lq / sq as inline asm, ruling 3.78. Names and types are Unconfirmed readings. */
+void func_001C9B18(void *arg0, void *arg1) {
+    __asm__ __volatile__(
+        "lq $6, 0x0(%1)\n"
+        "sq $6, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1) : "$6");
+}
 
-INCLUDE_ASM("asm/nonmatchings/text_001C9B18", func_001C9B28);
+/* ER-407: plain lq / sq as inline asm, ruling 3.78. Names and types are Unconfirmed readings. */
+void func_001C9B28(void *arg0, void *arg1) {
+    __asm__ __volatile__(
+        "lq $6, 0x0(%1)\n"
+        "sq $6, 0x0(%0)\n"
+        : : "r"(arg0), "r"(arg1) : "$6");
+}
 
 /* ER-299: VU0 macro inline asm, ruling 3.3 (recipes 2.74) */
 void func_001C9B38(void *arg0) {
