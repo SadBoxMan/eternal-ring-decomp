@@ -3877,6 +3877,15 @@
       "model": "Opus, high",
       "waits_on": "ER-394",
       "notes": ""
+    },
+    {
+      "code": "ER-399",
+      "title": "The SDK's compiler: short-loop padding (ER-395 + ER-396)",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "In ER-215's session (local_5981dd2a); ends in a ruling question for LuciDin"
     }
   ]
 }
