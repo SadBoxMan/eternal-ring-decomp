@@ -3931,6 +3931,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "Done Tue 8 Dec 2026 (Recomp spike 57): syms_to_csv.py gives the game's map (3,609 functions) from main's ELF and stops if it would differ."
+    },
+    {
+      "code": "ER-405",
+      "title": "func_001DCF60 (libmpeg), 3 words off (Fable batch)",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Fable",
+      "waits_on": "",
+      "notes": "ER-402 follow-up, filed Tue 8 Dec 2026 (DISP-12); Thursday 10 Dec with ER-366."
     }
   ]
 }
