@@ -57,14 +57,18 @@ LDFLAGS   := -G8 -T $(LD_SCRIPT)
 # --- objects (asm/ is splat output; nonmatchings are pulled in by INCLUDE_ASM, never assembled alone) ----
 # (pad_* subsegments are alignment fill that tools/gen_ld.py leaves out of the link: not assembled)
 ASM_S     := $(shell find asm -name '*.s' -not -path 'asm/nonmatchings/*' -not -name 'pad_*' 2>/dev/null | sort)
-C_SRC     := $(shell find src -name '*.c' 2>/dev/null | sort)
+# (src/sdk/gcc/src holds libgcc's source texts, which the one-object files beside it include: not compiled alone)
+C_SRC     := $(shell find src -name '*.c' -not -path 'src/sdk/gcc/src/*' 2>/dev/null | sort)
 SRC_S     := $(shell find src -name '*.s' 2>/dev/null | sort)
 ASM_O     := $(ASM_S:%.s=$(BUILD)/%.o)
 C_O       := $(C_SRC:%.c=$(BUILD)/%.o)
 SRC_S_O   := $(SRC_S:%.s=$(BUILD)/%.o)
+# ER-394: newlib's hand-written routines (.S goes through cpp; ruling docs/decomp_recipes.md 3.59)
+SRC_CS    := $(shell find src -name '*.S' 2>/dev/null | sort)
+SRC_CS_O  := $(SRC_CS:%.S=$(BUILD)/%.o)
 # crt0 first, and the objects before -T: ld keeps only the first .reginfo it opens (link-once), and it
 # opens files in command-line order (a -T script's own file names would come first). tools/gen_ld.py.
-ALL_O     := $(CRT0_O) $(filter-out $(CRT0_O),$(ASM_O) $(C_O) $(SRC_S_O))
+ALL_O     := $(CRT0_O) $(filter-out $(CRT0_O),$(ASM_O) $(C_O) $(SRC_S_O) $(SRC_CS_O))
 
 .PHONY: all split check regress clean distclean
 all: $(TARGET)
@@ -114,6 +118,26 @@ $(ER395_G0:%=$(BUILD)/src/sdk/%.s): CFLAGS += -G0
 # ER-395: libgraph is built without GCSE (ruling 3.49 too): func_001CE130 and func_001CE8D8 match only so (77 and 165 words
 # off without the flag); the rest of the file matches either way. libdma, libpad, libcdvd and libmc need GCSE.
 $(BUILD)/src/sdk/libgraph.s: CFLAGS += -fno-gcse
+
+# ER-394: the C runtime (newlib's libm and libc in src/sdk/newlib, libgcc in src/sdk/gcc; public source) has its own
+# settings (rulings docs/decomp_recipes.md 3.49 and 3.57, LuciDin, Tue 8 Dec 2026; evidence recipes 2.109): -O2 -G0 with this gcc's
+# defaults (edge-based LCM on), newlib also -fno-builtin; assembled with -G0 by ee-as r3 (without r4's delay-slot swap,
+# ruling 3.12: _dtoa_r and _calloc_r keep the nop). -DMALLOC_ALIGNMENT=16: newlib's configure.host for mips64r5900.
+EE_SRC    := $(TOOLCHAIN)/src-lf/ee
+BIN_R3    := $(TOOLCHAIN)/ee-binutils-2.9-991111-r3
+GCC_INC   := -Isrc/sdk/gcc/include -I$(EE_SRC)/gcc/ginclude -I$(EE_SRC)/gcc -I$(EE_SRC)/gcc/config
+$(BUILD)/src/sdk/newlib/%.s: CFLAGS := -O2 -G0 -fno-builtin -DMALLOC_ALIGNMENT=16
+$(BUILD)/src/sdk/newlib/%.s: CPPFLAGS := -nostdinc -Isrc/sdk/newlib/libc/include -Isrc/sdk/newlib/libm/common $(GCC_INC)
+$(BUILD)/src/sdk/newlib/libc/stdlib/mallocr.s: CFLAGS += -DINTERNAL_NEWLIB -DDEFINE_MALLOC
+$(BUILD)/src/sdk/newlib/libc/stdlib/freer.s $(BUILD)/src/sdk/newlib/libc/stdlib/callocr.s: CFLAGS += -DINTERNAL_NEWLIB
+$(BUILD)/src/sdk/gcc/%.s: CFLAGS := -O2 -G0 -DIN_GCC -DCROSS_COMPILE -DIN_LIBGCC2 -Dinhibit_libc
+$(BUILD)/src/sdk/gcc/%.s: CPPFLAGS := -nostdinc -Isrc/sdk/gcc/src $(GCC_INC) -I$(EE_SRC)/include
+$(BUILD)/src/sdk/newlib/%.o $(BUILD)/src/sdk/gcc/%.o: AS := $(BIN_R3)/ee-as.exe
+$(BUILD)/src/sdk/newlib/%.o $(BUILD)/src/sdk/gcc/%.o: ASFLAGS := -G0 -O2 -mabi=eabi -Iinclude -I$(BUILD)/include
+
+$(BUILD)/src/%.s: src/%.S
+	@mkdir -p $(@D)
+	$(CC) -B$(GCC_DIR)/ -E -x assembler-with-cpp $(CFLAGS) $(CPPFLAGS) $< -o $@
 
 $(BUILD)/src/%.o: $(BUILD)/src/%.s $(GP_INC) include/macro.inc include/labels.inc
 	$(AS) $(ASFLAGS) -o $@ $<

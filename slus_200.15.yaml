@@ -17,6 +17,7 @@ options:
 
   asm_path: asm
   src_path: src
+  o_path: src   # ER-394: the `o` subsegments are objects built from src/ with no split (sdk/newlib, sdk/gcc)
   build_path: build
 
   ld_script_path: linker/SLUS_200.15.splat.ld
@@ -110,9 +111,77 @@ segments:
       - [0x0E2128, c, sdk/libipu]        # Unconfirmed
       - [0x0E2788, c, sdk/libsdr]        # Unconfirmed (position only)
       - [0x0E2D00, c, sdk/libmc]
-      - [0x0E3DE0, c, sdk/libm]          # newlib libm
-      - [0x0E6508, c, sdk/libgcc]        # Unconfirmed (call structure only)
-      - [0x0E9A50, c, sdk/libc]          # newlib libc
+      # ER-394: the C runtime, one object each as the original link had it (newlib libm / libc and libgcc, public source:
+      # docs/decomp_recipes.md 2.109). Type `o`: splat leaves the range alone, the object comes from src/.
+      - [0x0E3DE0, o, sdk/newlib/libm/math/sf_cos]
+      - [0x0E3EC8, o, sdk/newlib/libm/math/sf_sin]
+      - [0x0E3FB8, o, sdk/newlib/libm/math/wf_acos]
+      - [0x0E40B8, o, sdk/newlib/libm/math/wf_asin]
+      - [0x0E41B8, o, sdk/newlib/libm/math/wf_atan2]
+      - [0x0E42E0, o, sdk/newlib/libm/math/wf_sqrt]
+      - [0x0E43F8, o, sdk/newlib/libm/math/ef_acos]
+      - [0x0E4828, o, sdk/newlib/libm/math/ef_asin]
+      - [0x0E4BC8, o, sdk/newlib/libm/math/ef_atan2]
+      - [0x0E4EB0, o, sdk/newlib/libm/math/ef_rem_pio2]
+      - [0x0E5290, o, sdk/newlib/libm/math/ef_sqrt]
+      - [0x0E53C8, o, sdk/newlib/libm/math/kf_cos]
+      - [0x0E5520, o, sdk/newlib/libm/math/kf_rem_pio2]
+      - [0x0E5E70, o, sdk/newlib/libm/math/kf_sin]
+      - [0x0E5F78, o, sdk/newlib/libm/common/s_matherr]
+      - [0x0E5FA0, o, sdk/newlib/libm/math/sf_atan]
+      - [0x0E6248, o, sdk/newlib/libm/math/sf_fabs]
+      - [0x0E6268, o, sdk/newlib/libm/math/sf_floor]
+      - [0x0E6350, o, sdk/newlib/libm/math/sf_isnan]
+      - [0x0E6378, o, sdk/newlib/libm/common/sf_scalbn]
+      - [0x0E64D8, o, sdk/newlib/libm/common/sf_copysign]
+      - [0x0E6508, o, sdk/gcc/__main]
+      - [0x0E6630, o, sdk/gcc/_divdi3]
+      - [0x0E6D20, o, sdk/gcc/_fixunsdfdi]
+      - [0x0E6E10, o, sdk/gcc/_fixunssfdi]
+      - [0x0E6F08, o, sdk/gcc/_floatdidf]
+      - [0x0E6FA0, o, sdk/gcc/_moddi3]
+      - [0x0E7608, o, sdk/gcc/_muldi3]
+      - [0x0E7668, o, sdk/gcc/_udivdi3]
+      - [0x0E7C38, o, sdk/gcc/_umoddi3]
+      - [0x0E8178, o, sdk/gcc/dp-bit]
+      - [0x0E8E70, o, sdk/gcc/fp-bit]
+      - [0x0E9A50, o, sdk/newlib/libc/errno/errno]
+      - [0x0E9A5C, o, sdk/newlib/libc/machine/r5900/memcpy]
+      - [0x0E9B0C, o, sdk/newlib/libc/machine/r5900/memset]
+      - [0x0E9BD0, o, sdk/newlib/libc/stdio/printf]
+      - [0x0E9C60, o, sdk/newlib/libc/stdlib/rand]
+      - [0x0E9CA0, o, sdk/newlib/libc/stdio/sprintf]
+      - [0x0E9D78, o, sdk/newlib/libc/machine/r5900/strcpy]
+      - [0x0E9E8C, o, sdk/newlib/libc/machine/r5900/strlen]
+      - [0x0E9FC8, o, sdk/newlib/libc/machine/r5900/strncpy]
+      - [0x0EA188, o, sdk/newlib/libc/stdio/vfprintf]
+      - [0x0EBAA8, o, sdk/newlib/libc/stdio/vsprintf]
+      - [0x0EBB00, o, sdk/newlib/libc/stdio/wsetup]
+      - [0x0EBC10, o, sdk/newlib/libc/stdlib/dtoa]
+      - [0x0ECFF8, o, sdk/newlib/libc/stdio/fflush]
+      - [0x0ED100, o, sdk/newlib/libc/stdio/findfp]
+      - [0x0ED358, o, sdk/newlib/libc/stdlib/freer]
+      - [0x0ED7E8, o, sdk/newlib/libc/stdio/fvwrite]
+      - [0x0EDBC0, o, sdk/newlib/libc/stdio/fwalk]
+      - [0x0EDC58, o, sdk/newlib/libc/locale/locale]
+      - [0x0EDD48, o, sdk/newlib/libc/stdio/makebuf]
+      - [0x0EDE98, o, sdk/newlib/libc/stdlib/mallocr]
+      - [0x0EE868, o, sdk/newlib/libc/stdlib/mbtowc_r]
+      - [0x0EE8A4, o, sdk/newlib/libc/machine/r5900/memchr]
+      - [0x0EE984, o, sdk/newlib/libc/machine/r5900/memmove]
+      - [0x0EEA88, o, sdk/newlib/libc/stdlib/mlock]
+      - [0x0EEA98, o, sdk/newlib/libc/stdlib/mprec]
+      - [0x0EFAB8, o, sdk/newlib/libm/math/s_isinf]
+      - [0x0EFB00, o, sdk/newlib/libm/math/s_isnan]
+      - [0x0EFB38, o, sdk/newlib/libc/reent/sbrkr]
+      - [0x0EFB98, o, sdk/newlib/libc/stdio/stdio]
+      - [0x0EFD08, o, sdk/newlib/libc/machine/r5900/strcmp]
+      - [0x0EFE50, o, sdk/newlib/libc/reent/writer]
+      - [0x0EFEB0, o, sdk/newlib/libc/stdlib/callocr]
+      - [0x0EFF70, o, sdk/newlib/libc/reent/closer]
+      - [0x0EFFC8, o, sdk/newlib/libc/reent/fstatr]
+      - [0x0F0028, o, sdk/newlib/libc/reent/lseekr]
+      - [0x0F0088, o, sdk/newlib/libc/reent/readr]
       - [0x0F00E8, c, sdk/libkernl_tail] # libkernl objects linked after libc (Unconfirmed)
       - [0x0F0354, pad]                  # zero fill: .data is 128-aligned (outside the .text section)
       - [0x0F0380, data, data_001F0380]  # .data
@@ -125,6 +194,10 @@ segments:
       - [0x22FFB0, .data, text_0014C840]
       - [0x22FFE0, .data, text_0014E2E8]
       - [0x230208, data, data_00330208]  # text_00150878 on, still shared asm
+      - [0x25200C, .data, sdk/gcc/__main]   # ER-394
+      - [0x252010, data, data_00352010]   # newlib impure.c's data (no function: left as asm)
+      - [0x252300, .data, sdk/newlib/libc/locale/locale]   # ER-394
+      - [0x252318, .data, sdk/newlib/libc/stdlib/mallocr]   # ER-394
       # .vudata: VU microcode load copies, kept as data words (ee-as 2.9 has no .incbin)
       - { start: 0x252770, type: data, name: vudata_00352770, linker_section: .vudata, linker_section_order: .vudata }
       - [0x253DA0, pad]                  # zero fill before the 128-aligned .rodata
@@ -146,13 +219,39 @@ segments:
       - [0x256AF0, .rodata, sdk/libgraph]     # ER-395: SDK .rodata; the runs below without a dot are still shared asm
       - [0x257020, rodata, rodata_00357020]
       - [0x257230, .rodata, sdk/libdma]       # ER-395
-      - [0x2572F0, rodata, rodata_003572F0]
+      - [0x2572F0, .rodata, sdk/vudev]        # ER-397: its two jump tables
       - [0x257328, .rodata, sdk/libpad]       # ER-395
       - [0x257428, .rodata, sdk/libcdvd]      # ER-395
       - [0x2577F8, rodata, rodata_003577F8]
       - [0x257CD0, .rodata, sdk/libsdr]       # ER-395
       - [0x257D48, .rodata, sdk/libmc]        # ER-395
-      - [0x257DB0, rodata, rodata_00357DB0]
+      # ER-394: the C runtime objects' own .rodata (dotted with no `c` sibling: linked, not split)
+      - [0x257DB0, .rodata, sdk/newlib/libm/math/sf_cos]
+      - [0x257DB8, .rodata, sdk/newlib/libm/math/wf_acos]
+      - [0x257DC0, .rodata, sdk/newlib/libm/math/wf_asin]
+      - [0x257DC8, .rodata, sdk/newlib/libm/math/wf_atan2]
+      - [0x257DD0, .rodata, sdk/newlib/libm/math/wf_sqrt]
+      - [0x257DE0, .rodata, sdk/newlib/libm/math/ef_acos]
+      - [0x257E18, .rodata, sdk/newlib/libm/math/ef_asin]
+      - [0x257E54, .rodata, sdk/newlib/libm/math/ef_atan2]
+      - [0x257E70, .rodata, sdk/newlib/libm/math/ef_rem_pio2]
+      - [0x258230, .rodata, sdk/newlib/libm/math/ef_sqrt]
+      - [0x258238, .rodata, sdk/newlib/libm/math/kf_cos]
+      - [0x258258, .rodata, sdk/newlib/libm/math/kf_rem_pio2]
+      - [0x2582A4, .rodata, sdk/newlib/libm/math/kf_sin]
+      - [0x2582C0, rodata, rodata_003582C0]   # newlib s_lib_ver.c's __fdlib_version (no function: left as asm)
+      - [0x2582C8, .rodata, sdk/newlib/libm/math/sf_atan]
+      - [0x25831C, .rodata, sdk/newlib/libm/math/sf_floor]
+      - [0x258320, .rodata, sdk/newlib/libm/common/sf_scalbn]
+      - [0x258330, .rodata, sdk/gcc/_divdi3]
+      - [0x258430, .rodata, sdk/gcc/_moddi3]
+      - [0x258530, .rodata, sdk/gcc/_udivdi3]
+      - [0x258630, .rodata, sdk/gcc/_umoddi3]
+      - [0x258730, rodata, rodata_00358730]   # between libgcc's and vfprintf's .rodata (no placed function uses it)
+      - [0x258740, .rodata, sdk/newlib/libc/stdio/vfprintf]
+      - [0x258950, .rodata, sdk/newlib/libc/stdlib/dtoa]
+      - [0x2589A8, .rodata, sdk/newlib/libc/locale/locale]
+      - [0x2589F0, .rodata, sdk/newlib/libc/stdlib/mprec]
       - [0x258B18, pad]
       - [0x258B80, .lit4, text_001000C0]      # .lit4 is all game code; no SDK file uses it
       - [0x2592C4, .lit4, text_001343E8]
@@ -180,9 +279,13 @@ segments:
       - [0x25BE90, .sdata, text_0014D930]
       - [0x25BEC8, .sdata, text_0014E2E8]
       - [0x25BF2C, sdata, sdata_0035BF2C]  # text_00150878 on, still shared asm
-      - { type: sbss, vram: 0x0035C480, name: sbss_0035C480 }   # .sbss is 0xEC bytes
+      - { type: sbss, vram: 0x0035C480, name: sbss_0035C480 }   # .sbss is 0xEC bytes: ER-394: the last 4 are newlib sbrkr.c's COMMON `errno`
       # gap before the 128-aligned .bss: splat's `pad` type takes no vram, so it is a bss subsegment named
       # pad_*, which tools/gen_ld.py leaves out of the link (the section alignment makes the same gap)
-      - { type: bss, vram: 0x0035C56C, name: pad_0035C56C }
+      - { type: bss, vram: 0x0035C568, name: pad_0035C568 }
       - { type: bss, vram: 0x0035C580, name: bss_0035C580 }
+      - { type: .bss, vram: 0x01B7B8C0, name: sdk/gcc/__main }   # ER-394
+      - { type: .bss, vram: 0x01B7B8C8, name: sdk/gcc/dp-bit }   # ER-394
+      - { type: .bss, vram: 0x01B7B8E0, name: sdk/gcc/fp-bit }   # ER-394
+      - { type: bss, vram: 0x01B7B8F0, name: bss_01B7B8F0 }
   - [0x25C410]

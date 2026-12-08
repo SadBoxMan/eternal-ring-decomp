@@ -399,6 +399,175 @@ robots.txt, 404), `api.github.com` and `sourceware.org/pipermail` were fetched; 
 tree pages were not used). Skipped as already known to forbid: gamefaqs, mobygames, pcsx2.net, codeberg.org,
 decomp.me site, psdevwiki.com, tcrf.net.
 
+### 4.5 The loop alignment's hazard nops: how our gcc was configured (ER-215, Tue 8 Dec 2026; waits for LuciDin's ruling)
+
+**Nothing is adopted: the build still uses ee-gcc r1 and ee-as r4.** Nine functions match except for extra `nop`s
+that our toolchain puts before a loop. Two separate fixes were built and proven; either one is enough.
+
+**Cause (Confirmed in the source and by test).** Two things meet:
+
+1. Our ee-gcc writes `.align 3` before a loop label. gas's MIPS `.align` (`s_align`, `mips_align` in
+   `gas/config/tc-mips.c`) calls `mips_emit_delays (false)`, which after an `mtc1` / `li.s` or `mfc1` emits one hazard
+   `nop` (a `c.cond.s`: two) without looking at the next instruction. Rulings 3.4, 3.5 and 3.8 patched `append_insn`
+   only. When the `mtc1` ends on an 8-byte boundary, the hazard `nop` breaks it and the alignment adds a second one:
+   two `nop`s the game lacks. When it does not, the hazard `nop` sits where the pad would go: same bytes.
+2. `.align` is there only because **ee-gcc was configured without seeing an assembler**. `build_ee_gcc.sh` configures
+   `gcc/` alone, so configure's "assembler alignment features" test came out empty (`build_ee_gcc-r1.log`, line 107)
+   and `HAVE_GAS_MAX_SKIP_P2ALIGN` is undefined. With it defined, `gcc/config/mips/mips.h` writes `.p2align 3`
+   instead, which goes to gas's generic code (`gas/read.c`, `do_align`): alignment only, no hazard `nop`s. Configured
+   as part of the whole tree, this same gcc defines it (configure reads the tree's gas version, 2.9; run and checked).
+
+That Sony's gcc was configured with its assembler, so wrote `.p2align`, is **Unconfirmed** (likely: the two come from
+one source tree). The row's reading (ER-202: `s_align` calls `mips_emit_delays`) was right about step 1 and did not
+have step 2. Recipes 2.69's loop `nop` (func_001CB918, func_001CBA08) is **not** this: no coprocessor instruction
+comes before those loops.
+
+**Game sites** (`C:\rs\wt\er215_runs\scan.py`: every backward-branch target inside a function in the original `.text`,
+1,908 of them, whose previous instruction is a coprocessor move or compare):
+
+| Sites | Game | SDK |
+|---|---:|---:|
+| The two behaviours differ, the game has **no** hazard `nop`s (for) | **10** | 0 |
+| The two behaviours differ, the game **has** them (against) | **0** | 0 |
+| Same bytes either way (no evidence) | 17 | 0 |
+
+All are `mtc1`; there is no `mfc1` or `c.cond.s` site. The scan's eleventh hit, 0x00114E60 in func_00114E30, is left
+out: it is a shared label and not a loop, and gcc puts no alignment there. The ten: func_0012DF90 (0x0012DFF0),
+func_0013FF70 (0x0013FFB8), func_00184C18 (0x00184CE8), func_00184E68 (0x00185058 and 0x00185580), func_001856F0
+(0x00185A28), func_001866F8 (0x00186818), func_0018C550 (0x0018C628), func_0018D300 (0x0018D3B8), func_001B7D70
+(0x001B7E98). These are the nine waiting functions and no others.
+
+| | Option 1: ee-gcc r2 (recommended) | Option 2: ee-as r5 |
+|---|---|---|
+| What changes | no source: the same ee-gcc r1 source, configured with an assembler in sight | one condition in `mips_emit_delays`: for the r5900, no hazard `nop`s when called for an alignment or a section change (`tools/toolchain/patches/proposed_ee-as_r5900_align_delays.patch`) |
+| Standing | a fault in our own build put right | a fifth reconstruction patch, as 3.4 / 3.5 / 3.8 / 3.12 |
+| Built in | `C:\rs\wt\er215_runs\ee-gcc-r2test\` (test build: `AS` = ee-as r4 given to configure) | `C:\rs\toolchain\ee-binutils-2.9-991111-r5\`, from its own source copy; `src-lf` and r4 untouched |
+| SHA-1 | `cc1.exe` `E7C040EADF71392180E41519D79C1F9802516DBE` | `ee-as.exe` `AFE059D238E9BE5A84671F9ECC13031079FB00A8` |
+| To adopt | `C:\rs\wt\er215_runs\PLACE\adopt_option1.diff` (Makefile `GCC_DIR`, `build_ee_gcc.sh`; the changed script has not been run) | rename the patch to `ee-as_...`, point `BIN_DIR` at r5, update `build_ee_binutils.sh` |
+
+The patch file's name does not start with `ee-as_` on purpose: `build_ee_binutils.sh` applies every `ee-as_*.patch`.
+
+**Proof** (worktree `C:\rs\wt\er215`, main at `53b13a7`, `tools/regress.py` each time):
+
+| Sources | ee-gcc | ee-as | Result |
+|---|---|---|---|
+| main's | r1 | r4 | PASS (baseline) |
+| main's | r2 test | r4 | PASS |
+| main's | r1 | r5 | PASS |
+| main's + the nine in C | r1 | r4 | **FAIL** (control: 80 bytes too long, ten sites of two `nop`s) |
+| main's + the nine in C | r2 test | r4 | PASS |
+| main's + the nine in C | r1 | r5 | PASS |
+| main's + the nine in C | r2 test | r5 | PASS |
+
+Every `src/` file's assembly from the r2 test compiler is identical to r1's except the alignment lines. The game's
+bytes cannot tell the two options apart.
+
+**What it unlocks:** nine functions, 8,452 bytes, ready in `C:\rs\wt\er215_runs\PLACE\` (`place_all.py <worktree>`
+puts them in). func_0018C550's leftover load order is solved too (its 160.0 in a local set between the two halves of
+the angle).
+
+**Risk:** low. Nothing placed changes under either option, and the game has no site against. A draft scored with
+today's toolchain stays valid unless it has a coprocessor move right before a loop.
+
+**Question for LuciDin:** nine finished functions (8,452 bytes) are held up by extra `nop`s before loops. The cause is
+how we built the compiler: on its own, so it did not know which assembler it had. Which fix?
+
+1. **Rebuild the compiler the normal way (recommended).** No patch; the source stays the same.
+2. **Patch the assembler** (a fifth patch, like 3.5).
+3. **Neither:** the nine functions stay in assembly.
+
+### 4.6 Sony's libraries pad short loops differently: an SDK-only compiler (ER-399, Tue 8 Dec 2026; waits for LuciDin's ruling)
+
+**Nothing is adopted: everything is still built with ee-gcc r1.** Found by ER-395 and ER-396; this section has the
+counts, one patch out of their two, the proof and the question.
+
+**The difference.** A chip bug in the r5900 needs loops of at least 7 instructions, so gcc fills short ones with `nop`s
+(`mips_r5900_lengthen_loops`). Our ee-gcc does it **before** it fills branch delay slots, so a `nop` takes the slot: the
+game's form. In Sony's libraries the slot holds a real instruction and the `nop`s stand before the branch, so there
+the padding came **after**.
+
+**No stock build choice explains it.** The order of the two passes in `gcc/toplev.c` is fixed; ER-215's configure
+difference (4.5) changes alignment lines only; and some 220 option settings (every `-f` flag both ways, every `-m` switch,
+some `-O` and CPU settings) tried on two test loops gave no padded loop with a filled slot.
+
+**Counts** (`C:\rs\wt\er399_runs\census.py`: backward branches in the original `.text` with no other branch or call in
+the loop):
+
+| Where | Padded, slot filled | Padded, slot `nop` | 7 words without padding: filled / `nop` | Under 7 words | Follows |
+|---|---:|---:|---:|---:|---|
+| Game | 0 | 282 | 0 / 42 | 6 | r1 |
+| Game files with `-fedge-lcm` | 0 | 17 | 0 / 2 | 0 | r1 |
+| libm, libgcc, libc: C | 0 | 17 | 0 / 9 | 0 | r1 |
+| libc: the hand-written routines | 8 | 0 | 4 / 0 | 0 | not gcc |
+| crt0 (hand-written) | 1 | 0 | 0 / 0 | 0 | not gcc |
+| libkernl | 25 | 12 | 3 / 0 | 0 | SDK rule |
+| libdma | 9 | 0 | 0 / 0 | 0 | SDK rule |
+| libpad | 2 | 0 | 2 / 0 | 0 | SDK rule |
+| libcdvd | 12 | 1 | 0 / 0 | 0 | SDK rule |
+| libmpeg | 8 | 6 | 0 / 0 | 0 | SDK rule |
+| libipu | 9 | 3 | 0 / 0 | 0 | SDK rule |
+| libsdr | 2 | 1 | 0 / 0 | 0 | SDK rule |
+| libmc | 2 | 1 | 0 / 0 | 0 | SDK rule |
+| libgraph | 0 | 0 | 1 / 0 | 0 | SDK rule (one loop) |
+| libkernl_tail | 0 | 2 | 0 / 0 | 0 | no evidence |
+| vudev, libvu0 | 0 | 0 | 0 / 0 | 0 | no evidence |
+
+A filled slot is the sign: 69 padded and 6 unpadded loops in Sony's libraries, none in the game. Every padded loop
+is exactly 7 words. The sites that need a word:
+
+- **Sony's 26 `nop` slots** fit both rules: the SDK rule leaves a `nop` where nothing could fill the slot. The ones in the
+  functions matched below come out right; the others (libkernl's 12 among them) were not tested one by one.
+- **The game's 6 loops of 6 words** are all in func_00140250 (still asm). Reading (Unconfirmed): the loop was longer when it
+  was padded, and delay-slot filling then skipped repeated instructions at its top, as it does in our draft of
+  func_001CB918. A padding assembler would not have left them, so the game's assembler did not pad.
+- **The hand-written routines** have the SDK's form without gcc. So the padding may be the work of the SDK's assembler
+  (ER-394's idea) and not its gcc; for C the bytes are the same, so this is open (Unconfirmed).
+- A `nop` before the branch of two longer loops (func_001C0A10, 10 words; one in libm, 9 words) is not padding.
+- `while (1);` is padded under both rules (func_001CB528 in the game); ER-395's note says r1 does not.
+
+**The patch:** `tools/toolchain/patches/proposed_ee-gcc_r5900_sdk_looppad.patch`, ER-396's, the smaller of the two. ER-395's gives the same
+assembly on all 2,819 C functions in `src/` at the time. Built in **`C:\rs\toolchain\ee-gcc-2.9-991111-sdk\`** (`cc1.exe` SHA-1
+`0428349BF3C374806A7E6672CEDAD671B6683DCF`) by `C:\rs\wt\er399_runs\build_sdk.sh` from its own source copy; r1 and `src-lf` are
+untouched. The file name does not start with `ee-gcc_` on purpose: `build_ee_gcc.sh` applies every `ee-gcc_*.patch`.
+
+**Proof:**
+
+| Test | Result |
+|---|---|
+| main's sources, the SDK compiler for Sony's libraries | regress PASS |
+| the same + 19 functions in C that need it (libdma 9, libipu 3, libmpeg 3, libpad 3, libmc 1; 4,660 bytes) | **regress PASS** |
+| control: those 19 with r1 | FAIL |
+| ER-395's and ER-396's drafts with both compilers, 317 functions (scratch compare) | 269 match with both; **27 only with the SDK compiler; 0 only with r1** |
+| control: the game's placed C with the SDK compiler | 139 of 2,681 functions change, and 12 of 73 in the `-fedge-lcm` files |
+| control: newlib and libgcc (ER-394) with the SDK compiler | 16 of 130 functions change |
+
+For the proof the 19 drafts' types and externs were renamed by script (`place_iso.py`) so that they could share files; that text is
+not fit to place. libipu and libmpeg were given `-G0` (ruling 3.49, ER-396). The other 8 of the 27 were left out: their strings or declarations first need their own cards' work.
+
+**func_001CB918 and func_001CBA08** (recipes 2.69) do not match with it (38 and 7 words), and the `-fedge-lcm` game files follow r1. Those
+two loops are padded the game's way: r1 gives their shape to a 4-instruction loop, and our drafts' loop has 5.
+
+**What it unlocks:** 27 functions (8,232 bytes) match in scratch today, some of which also wait for other rulings. The
+loops point to 51 functions (17,752 bytes) in all that need it, 20 of them in libkernl.
+
+**Risk:** low. It would build only Sony's libraries, whose placed C does not change. Scratch tools that read `GCC_DIR` from the
+Makefile (`tools/eematch.py`, so `cmpfunc.py`) would still use r1 for a scratch file, so they need a small change.
+
+**To adopt** (in the Makefile, beside ER-395's `-G0` line):
+
+```
+ER399_SDK := libgraph libkernl libdma libpad libcdvd libmpeg libipu libsdr libmc
+$(ER399_SDK:%=$(BUILD)/src/sdk/%.s): GCC_DIR := $(TOOLCHAIN)/ee-gcc-2.9-991111-sdk
+```
+
+If 4.5's option 1 is chosen too, rebuild this compiler the same way (it changes alignment lines only).
+
+**Question for LuciDin:** Sony's own libraries were built by a toolchain that pads short loops a little differently from
+the game's. May we use a second, patched compiler for nine of Sony's libraries only?
+
+1. **Yes (recommended).** A documented reconstruction, as ruling 3.7 was; the game and the C runtime keep today's compiler.
+2. **No:** the functions that need it (27 ready, about 51 in all) stay in assembly.
+
 ## 5. Flags
 
 | Flag | Status | Evidence |
