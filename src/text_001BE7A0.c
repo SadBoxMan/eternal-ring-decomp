@@ -2167,7 +2167,276 @@ extern s32 func_001C3060(s32 arg0);
 extern s32 func_001C30C0(s32 arg0, s32 arg1);
 extern s32 func_001C30F0(void);
 
-INCLUDE_ASM("asm/nonmatchings/text_001BE7A0", func_001C2448);
+typedef struct { char x0[0x2D]; u8 x2D; char pad2E[0x40 - 0x2E]; } T1C2448a;
+typedef struct { char x0[0x1F]; s8 x1F; char pad20[7]; s8 x27; s8 x28; s8 x29; char pad2A[0x3F - 0x2A]; s8 x3F; char pad40[4]; } T1C2448b;
+typedef struct {
+    s32 x0, x4, x8, xC, x10, x14, x18, x1C, x20, x24, x28, x2C, x30, x34, x38, x3C;
+    T1C2448a x40[8];
+    T1C2448b x240[8];
+    s32 x460[8];
+    s32 x480[8];
+    s32 x4A0, x4A4, x4A8, x4AC, x4B0;
+} T1C2448;
+#define G1C2448 ((T1C2448 *)D_001FEC00)
+
+/* ER-350: by hand from the asm (recipes 2.105). Placed by ER-406: the second format is a 32-byte array (its 16 spare zero
+   bytes are in the game's data). Names, types and offsets are Unconfirmed readings. */
+s32 func_001C2448(void) {
+    char buf[0x80];
+    char buf2[0x80];
+    s32 ret;
+    s32 i;
+    s32 j;
+    s32 v;
+    s32 n;
+
+    ret = 1;
+    func_001C4750(D_00356530, 0x64, 0x12);
+    switch (G1C2448->x14) {
+    case 0:
+        return 0x2710;
+    case 1:
+    case 3:
+        return 0x4E20;
+    }
+    if (G1C2448->x34 == 0) {
+        for (i = 0; i < 8; i++) {
+            func_00175DA8(i, (s32)D_0035C390);
+        }
+        if (G1C2448->x4 == 0 && func_001C2400() == 0) {
+            G1C2448->x4 = 0xD;
+            G1C2448->x28 = 0;
+            G1C2448->x30 = 0;
+            G1C2448->x34 = 0;
+        }
+        if (G1C2448->x4 == 0xD && G1C2448->x28 != 0) {
+            v = G1C2448->x8;
+            if (v >= 0) {
+                G1C2448->x30 = v;
+                if (G1C2448->x4A8 != 0 && G1C2448->x30 == 0) {
+                    G1C2448->x38 = 0;
+                    G1C2448->x28 = 0;
+                    G1C2448->x4 = 0;
+                    return 0x64;
+                }
+                G1C2448->x38 = 0;
+                G1C2448->x28 = 0;
+                G1C2448->x4 = 0;
+                for (j = 0; j < G1C2448->x30; j++) {
+                    G1C2448->x480[j] = -1;
+                }
+                for (i = 0; i < 8; i++) {
+                    G1C2448->x460[i] = -1;
+                    for (j = 0; j < G1C2448->x30; j++) {
+                        if (i == G1C2448->x40[j].x2D - 0x30) {
+                            break;
+                        }
+                    }
+                    if (j != G1C2448->x30) {
+                        G1C2448->x460[i] = i;
+                        G1C2448->x480[j] = i;
+                    }
+                }
+                G1C2448->x34 = 1;
+                G1C2448->x3C = 0;
+                G1C2448->x4AC = 0;
+                G1C2448->x4B0 = 0;
+                ret = 1;
+            } else {
+                switch (v) {
+                case -1:
+                    ret = 0x3E8;
+                    break;
+                case -2:
+                    G1C2448->x2C = 1;
+                    ret = 0x64;
+                    break;
+                case -3:
+                    ret = 0x7D0;
+                    break;
+                default:
+                    if (v < -10) {
+                        ret = 0x7D0;
+                    }
+                    break;
+                }
+            }
+        }
+        return ret;
+    }
+    for (i = 0; i < 8; i++) {
+        if (G1C2448->x460[i] == -1 || G1C2448->x480[G1C2448->x4AC] != i) {
+            continue;
+        }
+        if (G1C2448->x34 == 1) {
+            if (G1C2448->x3C == 0) {
+                G1C2448->xC = 0;
+                n = func_001C2258();
+                if (n == 0) {
+                    G1C2448->x3C = 1;
+                } else if (n != -1) {
+                    G1C2448->x4 = 0;
+                    G1C2448->x28 = 0;
+                    return n;
+                }
+                return ret;
+            }
+            if (G1C2448->x4 == 0) {
+                func_001E9D08(buf, D_00356560, D_00356570, G1C2448->x460[i]);
+                if (func_001C3060((s32)buf) == 0) {
+                    G1C2448->x28 = 0;
+                    G1C2448->x4 = 2;
+                }
+            }
+            if (G1C2448->x4 == 2 && G1C2448->x28 != 0) {
+                v = G1C2448->x8;
+                if (v >= 0) {
+                    G1C2448->x4A0 = v;
+                    G1C2448->x4 = 0;
+                    G1C2448->x28 = 0;
+                    G1C2448->x34 = 2;
+                } else {
+                    switch (v) {
+                    case -2:
+                        G1C2448->x2C = 1;
+                        ret = 0x64;
+                        break;
+                    case -3:
+                        ret = 0x7530;
+                        break;
+                    case -4:
+                        G1C2448->x4AC++;
+                        G1C2448->x4B0++;
+                        G1C2448->x34 = 1;
+                        G1C2448->x4 = 0;
+                        G1C2448->x28 = 0;
+                        G1C2448->x3C = 0;
+                        func_00175DA8(i, (s32)"Data Damaged.");
+                        break;
+                    case -7:
+                        ret = 0x9C40;
+                        break;
+                    case -5:
+                        func_00175DA8(i, (s32)"Data Damaged.");
+                        break;
+                    default:
+                        if (v < -10) {
+                            ret = 0x7D0;
+                        }
+                        break;
+                    }
+                }
+            }
+        } else if (G1C2448->x34 == 2) {
+            if (G1C2448->x3C == 1) {
+                G1C2448->xC = 0;
+                n = func_001C2258();
+                if (n == 0) {
+                    G1C2448->x3C = 2;
+                } else if (n != -1) {
+                    G1C2448->x4 = 0;
+                    G1C2448->x28 = 0;
+                    return n;
+                }
+                return ret;
+            }
+            if (G1C2448->x4 == 0) {
+                if (func_001C30C0(D_0035B884, 0x104) == 0) {
+                    G1C2448->x28 = 0;
+                    G1C2448->x4 = 5;
+                }
+            }
+            if (G1C2448->x4 == 5 && G1C2448->x28 != 0) {
+                v = G1C2448->x8;
+                if (v >= 0) {
+                    static const char fmt[32] = "No%1d LV%02d/%s"; /* the game's 32 bytes; the name is Unofficial */
+
+                    G1C2448->x34 = 3;
+                    G1C2448->x4 = 0;
+                    G1C2448->x28 = 0;
+                    func_00101200((int *)&G1C2448->x240[i], 0x11);
+                    func_00101238((int *)&G1C2448->x240[i], (int *)(D_0035B884 + 0xC0), 0x11);
+                    func_00101200((int *)buf2, 0x20);
+                    func_001E9D08(buf2, fmt, G1C2448->x240[i].x1F - 0x4F, (G1C2448->x240[i].x27 - 0x4F) * 10 + (G1C2448->x240[i].x29 - 0x4F), D_00349240 + G1C2448->x240[i].x3F * 32);
+                    func_00175DA8(i, (s32)buf2);
+                } else {
+                    switch (v) {
+                    case -1:
+                        ret = 0x3E8;
+                        break;
+                    case -2:
+                        G1C2448->x2C = 1;
+                        ret = 0x64;
+                        break;
+                    case -4:
+                        func_00175DA8(i, (s32)"Data Damaged.");
+                        break;
+                    default:
+                        if (v < -10) {
+                            ret = 0x7D0;
+                        }
+                        break;
+                    }
+                }
+            }
+        } else if (G1C2448->x34 == 3) {
+            if (G1C2448->x3C == 2) {
+                G1C2448->xC = 0;
+                n = func_001C2258();
+                if (n == 0) {
+                    G1C2448->x3C = 3;
+                } else if (n != -1) {
+                    G1C2448->x4 = 0;
+                    G1C2448->x28 = 0;
+                    return n;
+                }
+                return ret;
+            }
+            if (G1C2448->x4 == 0) {
+                if (func_001C30F0() == 0) {
+                    G1C2448->x28 = 0;
+                    G1C2448->x4 = 3;
+                }
+            }
+            if (G1C2448->x4 == 3 && G1C2448->x28 != 0) {
+                v = G1C2448->x8;
+                switch (v) {
+                case 0:
+                    G1C2448->x4AC++;
+                    G1C2448->x4B0++;
+                    G1C2448->x34 = 1;
+                    G1C2448->x4 = 0;
+                    G1C2448->x28 = 0;
+                    G1C2448->x3C = 0;
+                    break;
+                case -1:
+                    ret = 0x3E8;
+                    break;
+                case -2:
+                    G1C2448->x2C = 1;
+                    ret = 0x64;
+                    break;
+                case -4:
+                    func_00175DA8(i, (s32)"Data Damaged.");
+                    break;
+                default:
+                    if (v < -10) {
+                        ret = 0x7D0;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    if (G1C2448->x4B0 == G1C2448->x30) {
+        ret = 2;
+        G1C2448->x4 = 0;
+        G1C2448->x28 = 0;
+        G1C2448->x3C = 0;
+        G1C2448->x34 = 0;
+    }
+    return ret;
+}
 
 typedef struct {
     s32 pad0[11];

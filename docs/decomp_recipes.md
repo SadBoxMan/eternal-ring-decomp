@@ -4500,6 +4500,27 @@ Rulings used: **3.3**, **3.47**, **3.64** func_00104D48, func_00106A38; **3.54**
 seven externs its row lists. Unconfirmed: every name, type and offset of the placed C; the exact starts of the files (3.66). Unofficial: the `T<address>` names, the `ER356_*` macros.
 Not verified: nothing was run. `.sdata` and `.data` of the three files are still shared asm. `tools/split.py`'s comments still name `text_001343E8` (not touched).
 
+### 2.118 Three more functions, found by re-measuring the last 82 (ER-406, Tue 8 Dec 2026; Confirmed by `make regress`)
+
+Branch `er-406` (worktree `C:\rs\wt\er403`, scratch `C:\rs\wt\er403_runs\e406`). **3 functions, 4,032 bytes**; Opus 5.5, high; no helpers. What is left, with
+its causes and the questions for LuciDin: `docs/last_functions.md`.
+
+| Function | Bytes | What was in the way | What placed it |
+|---|---|---|---|
+| func_001694A0 (ER-350's C) | 2,180 | it reads the string D_0035C230 through `$gp`, and func_00169020 above it through `%hi` | `text_00150878` owns that one string (`.sdata` 0x0035C230, a dotted line in the yaml and one `INCLUDE_SDATA`) |
+| func_001C2448 (ER-350's C) | 1,732 | 16 zero bytes after its format string, which no code reads | the format is a 32-byte array, `static const char fmt[32] = "No%1d LV%02d/%s";` in the block that uses it |
+| func_00111CB0 (ER-308's C) | 120 | its caller's `s32` extern (ER-307 d) | `void`, and plain calls: its caller func_00119458 matches without the `s32` now that func_00111F50's two calls have 3.22's cast (each still needed: 2 words). The inline helper LuciDin allowed (3.29); 30 words off without it |
+
+| Lesson | Proved by |
+|---|---|
+| **One string can be reached both ways in one file.** Where gcc loads an address with the `la` macro, the assembler picks `$gp` if it knows the symbol is small, which it does once the file itself defines it; addresses gcc splits into `%hi` / `%lo` stay so. ER-349's reading (`docs/game_seams.md` 10.2) is right | func_001694A0 |
+| **Why the scorer said MATCH and the build did not**: as long as the function is assembly, `gp_externs.inc` lists the symbol because of it; once it is C the line is gone | func_001694A0 |
+| **Spare zero bytes after a string may be a char array with a size**, before anything rarer. A block-scope `static const` array lands in `.rodata` where its block stands, between the function's literals | func_001C2448 |
+| **Rescore old drafts after every compiler change**: func_00166A60 went from 3 words to MATCH with 3.60's gcc (not placed: a question) | func_00166A60 |
+
+Rulings used: **3.18** func_001694A0 (ER-350's note); **3.29** func_00111CB0. Unconfirmed: every name, type and offset; that the format was such an array. Unofficial: `fmt`, `inline_00111C10`, the `T<address>` names.
+Not verified: nothing was run. ER-350's and ER-308's C was moved over, its readings not checked again.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -4624,7 +4645,7 @@ Standing rulings; each applies until LuciDin changes it.
 | Ruling | Item |
 |---|---|
 | **Accepted, narrowly** | A local that the code fills and never reads, where the game's binary really contains those stores (func_001486F0: four stores `-x70, 1.0, -x78, 0` to a 16-byte local at `sp+0` before `func_0012C578`, which reads only `$a0`-`$a3`): gcc keeps dead stores to stack memory, so the C reproduces stores the original made. Reading (Unconfirmed): a leftover, or an argument dropped from the call. Not for stores the game does not have, nor for code that only steers registers or scheduling. Each use carries a comment naming this ruling. Used so far: func_001486F0 (ER-148, 2.32: `f32 s[4];`); func_00196F40 (ER-225, matching_tools 6.25: `f32 sp[4];` cleared by func_001E9B0C and `sp[3] = 1.0f`, never read); func_001037F8 (ER-229, 2.56: `Vec4 v;` filled from `.rodata` D_003540D0, never read; the second row below); func_00189360, func_00191E10 (ER-239, 2.57: `Vec4A v[4];` two vectors cleared by func_001E9B0C with `v[i].v[3] = 1.0f`, two copied from `.rodata`, never read); func_001300B0 (ER-290, 2.71: `f32 a[4];` a[0], a[2], a[3] stored and never read, a[1] read back); func_00182358 (ER-289, 2.72: `Vec4A v[4];` as func_00189360); func_0015DE00, func_00160518 (ER-312, 2.79: `Vec4A v[4]`, v[3] copied from `.rodata` and never read), func_001ADA10, func_00194520, func_001B1BC0 (ER-312, 2.79: vectors filled and never read); func_001621E0 (ER-322, 2.82: v[3] copied from D_00354DA0, never read); func_001145F8 (ER-314's draft placed by ER-328, 2.93: `Vec4 v` filled from D_003541E0, never read) |
-| **Accepted** (applies 3.18, Tue 24 Nov 2026, 15:55 Eastern, LuciDin in the DISP-05 session) | The same for a local filled by a struct copy from `.rodata` and never read, where the game's binary has that copy's `ld` / `sd` to the stack: func_001037F8 (`text_001000C0`, ER-224 / ER-229: `Vec4 v; v = D_003540D0;`, copied to `0($sp)`, never loaded). Each use carries the comment `ruling 3.18`.; func_00195AD8 (ER-301 part 2, 2.76: `Vec4A v; v = D_00355BE0;`, never read); func_001B3590 (Vec4A v[4], v[0] / v[1] filled and never read) |
+| **Accepted** (applies 3.18, Tue 24 Nov 2026, 15:55 Eastern, LuciDin in the DISP-05 session) | The same for a local filled by a struct copy from `.rodata` and never read, where the game's binary has that copy's `ld` / `sd` to the stack: func_001037F8 (`text_001000C0`, ER-224 / ER-229: `Vec4 v; v = D_003540D0;`, copied to `0($sp)`, never loaded). Each use carries the comment `ruling 3.18`.; func_00195AD8 (ER-301 part 2, 2.76: `Vec4A v; v = D_00355BE0;`, never read); func_001B3590 (Vec4A v[4], v[0] / v[1] filled and never read); func_001694A0 (ER-406, 2.118: a 128-byte table copied from D_00354ED0) |
 
 
 ### 3.19 ER-164: a cross-file prototype declared as the caller saw it (Mon 23 Nov 2026, 16:41 Eastern, LuciDin in the ER-164 session)
@@ -4693,7 +4714,7 @@ Standing rulings; each applies until LuciDin changes it.
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (LuciDin allowed a static inline helper for the func_00111AB0 family in the ER-308 session, Wed 2 Dec 2026; in the ER-314 session, Thu 3 Dec 2026, "Both" for func_0012DDA0 / func_0012DF90 and "Place it" for func_001245A8) | A `static inline` helper function with an Unofficial name, where the game's code reads as an inlined helper (two copies of a base pointer; an inlined function's frame as a stack temp addressed through one pseudo, recipes 2.78; a loop-C angle wrap) and the rest of the function matches; each use carries a comment naming the helper as Unofficial. Used: func_0012DDA0 (`inline_0012DDA0`), func_001245A8 (`inline_001245A8`) (ER-314, recipes 2.78); func_001DCB50 (`inline_001DCB50`) (ER-396, 2.111); func_0012DF90 (`inline_0012DF30` + `inline_0012DDA0`) (ER-401, 2.115). Waiting: func_00111CB0 (`inline_00111C10`, after ER-307 (d)). Not a licence for helpers that only steer the compiler without the inlined-code reading |
+| **Accepted** (LuciDin allowed a static inline helper for the func_00111AB0 family in the ER-308 session, Wed 2 Dec 2026; in the ER-314 session, Thu 3 Dec 2026, "Both" for func_0012DDA0 / func_0012DF90 and "Place it" for func_001245A8) | A `static inline` helper function with an Unofficial name, where the game's code reads as an inlined helper (two copies of a base pointer; an inlined function's frame as a stack temp addressed through one pseudo, recipes 2.78; a loop-C angle wrap) and the rest of the function matches; each use carries a comment naming the helper as Unofficial. Used: func_0012DDA0 (`inline_0012DDA0`), func_001245A8 (`inline_001245A8`) (ER-314, recipes 2.78); func_001DCB50 (`inline_001DCB50`) (ER-396, 2.111); func_0012DF90 (`inline_0012DF30` + `inline_0012DDA0`) (ER-401, 2.115). func_00111CB0 (`inline_00111C10`) (ER-406, 2.118). Not a licence for helpers that only steer the compiler without the inlined-code reading |
 
 ### 3.30 ER-322: a local read uninitialised where the game reads it (Thu 3 Dec 2026, about 10:17 Eastern, LuciDin in the ER-322 session; numbered by DISP-08)
 

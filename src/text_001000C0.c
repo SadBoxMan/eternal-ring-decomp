@@ -8169,7 +8169,26 @@ s32 func_00111C10(s32 arg0, s32 arg1) {
     return (s32)p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00111CB0);
+/* Unofficial name: func_00111C10's body, as func_00111CB0 has it inlined (ruling 3.29) */
+static inline s32 inline_00111C10(char *base, s32 arg1) {
+    char *p = base;
+    TblHdr *h = (TblHdr *)p;
+    TblEnt *e;
+    u32 i;
+
+    p += 0x10;
+    e = (TblEnt *)p;
+    p += h->count * 0x10;
+    for (i = 0; i < h->count; i++) {
+        p = (char *)func_00111740((s32 *)(e[i].off + (s32)base), arg1);
+    }
+    return (s32)p;
+}
+
+/* ER-308: by hand, through the inline helper above. Placed by ER-406. Names, types and offsets are Unconfirmed readings. */
+void func_00111CB0(char *arg0) {
+    inline_00111C10(arg0, 1);
+}
 
 extern void *D_0035B848;
 
@@ -10935,17 +10954,15 @@ void* func_00119318(char *arg0) {
     return p;
 }
 
-extern s32 func_00111CB0(s32);
-
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00119458(s32 arg0) {
     if (arg0 == 1) {
-        func_00111CB0(*(s32 *)((char *)D_0035B848 + 0x18));
+        func_00111CB0(*(char **)((char *)D_0035B848 + 0x18));
         ((s32 (*)(s32))func_00111F50)(0); /* ruling 3.22 */
         D_001FFAA9[0] = 0;
         return;
     }
-    func_00111CB0(*(s32 *)((char *)D_0035B848 + 0x1C));
+    func_00111CB0(*(char **)((char *)D_0035B848 + 0x1C));
     ((s32 (*)(s32))func_00111F50)(0); /* ruling 3.22 */
     D_001FFAA9[0] = 1;
 }

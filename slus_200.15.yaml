@@ -312,6 +312,8 @@ segments:
       - [0x25BE90, .sdata, text_0014D930]
       - [0x25BEC8, .sdata, text_0014E2E8]
       - [0x25BF2C, sdata, sdata_0035BF2C]  # text_00150878 on, still shared asm
+      - [0x25C230, .sdata, text_00150878]   # ER-406: one string, read through %hi and $gp in this file (func_001694A0)
+      - [0x25C238, sdata, sdata_0035C238]
       - { type: sbss, vram: 0x0035C480, name: sbss_0035C480 }   # .sbss is 0xEC bytes: ER-394: the last 4 are newlib sbrkr.c's COMMON `errno`
       # gap before the 128-aligned .bss: splat's `pad` type takes no vram, so it is a bss subsegment named
       # pad_*, which tools/gen_ld.py leaves out of the link (the section alignment makes the same gap)
