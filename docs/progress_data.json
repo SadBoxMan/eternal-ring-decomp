@@ -2444,8 +2444,8 @@
       "status": "Waiting",
       "track": "decomp",
       "model": "Opus, medium",
-      "waits_on": "LuciDin's ruling on the S3 start",
-      "notes": " + func_00135DC0 / func_00137028 MATCH after the cut (ER-301 part 2, 2 Dec 2026)."
+      "waits_on": "LuciDin's ruling (ER-349's question)",
+      "notes": "+ func_00135DC0 / func_00137028 MATCH after the cut (ER-301 part 2, 2 Dec 2026). ER-349 (8 Dec 2026): S3 is ruled out; cut at 0x00132200 instead of S1, and all five build byte-identical (docs/game_seams.md 10)"
     },
     {
       "code": "ER-239",
@@ -3431,11 +3431,11 @@
     {
       "code": "ER-349",
       "title": "Is text_00150878 one original TU? (ER-342 f1)",
-      "status": "In progress",
+      "status": "Waiting",
       "track": "decomp",
       "model": "Opus, high",
-      "waits_on": "",
-      "notes": "Optional, read-only. Filed by DISP-09, Fri 4 Dec 2026."
+      "waits_on": "LuciDin's ruling",
+      "notes": "Tue 8 Dec 2026: no, at least five files (docs/game_seams.md 10). Boundaries proven from constants gcc would have merged, string alignment and a wrong-type call. Three cuts unlock eight functions (4,660 bytes), proven in scratch builds; waits on LuciDin"
     },
     {
       "code": "ER-350",

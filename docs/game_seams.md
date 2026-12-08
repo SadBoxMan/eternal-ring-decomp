@@ -11,6 +11,8 @@ differs from sections 1-8.** On the 17 census SDK seams the scan now finds 15 (E
 tracker's references were 41% wrong against spimdisasm's (new: 97% agree). Game: **44 Strong, 17 Medium, 27 Weak**
 windows; S21 keeps Strong (the binding was a misread), S22 is decided by `.bss` at `0x001CA8D8` (not COMMON); ranked
 cut list in 9.7.
+**ER-349 (section 10, Tue 8 Dec 2026) proves several boundaries from duplicated constants and alignment, rules out S3
+and finds S1 very likely wrong; section 10 is current where it differs from sections 1-9.**
 
 ## 1. Summary
 
@@ -746,3 +748,92 @@ boundary at or before it). The seven new seams stay Strong (now "cut"); not Conf
 
 **Not verified:** that the reading of `func_0013D4D0` (states, names, types) is right; that cases 0 and 12 were in
 the original source; whether game-unk is one or three real files (the `.bss` caveat of 9.5 / 9.9 stands).
+
+## 10. File boundaries proven from the game's own constants (ER-349, Tue 8 Dec 2026)
+
+ER-349 (Opus 5.5, high; read-only, nothing cut). **`text_00150878` is not one source file: it holds at least five, and
+`text_001000C0` at least four. S3 is ruled out and S1, which is cut, is very likely wrong.** Three cuts would unlock eight functions
+(4,660 bytes); each was proven in a scratch build. The question for LuciDin is in 10.5. Scripts and listings:
+`C:\rs\wt\er349_runs\`.
+
+### 10.1 New evidence
+
+Most of the game is C now, so every data reference is known exactly, from the built objects' relocations (2,174 functions, 9,438
+references), not from a tracker.
+
+| Evidence | Why it works (checked) | Strength |
+|---|---|---|
+| **Copies**: the same string or constant vector held twice | gcc keeps one copy per source file (test compile). Two copies, each with its own run of users, are two files. Caveat: equal constants of different C types are kept apart in one file too, so a copy with a single user counts less | proof, when the copies have several users each |
+| **Sharing**: one unnamed string or vector used by several functions | the same fact the other way round: those functions are one file | rules a cut out |
+| **A string on a 16-byte boundary after 8 unused bytes** | strings are 8-aligned, so inside one file nothing leaves that gap; an object whose `.rodata` is 16-aligned (it holds a jump table or a vector) does. The C runtime's objects (ER-394) show the other half: a section's end is **not** padded, so most boundaries leave no trace. Four in the game | proof |
+| **State functions**: a function whose address another function takes (463 of them, mostly enemy AI handing over its next state) | they should be `static`, so both lie in one file. Of the 12 cuts between S1 and S20, 11 have no such pair near them crossing; only S1 does | strong, against a cut |
+| **A call that passes the wrong type** | func_001BE0B0 takes a `float`; its callers pass a `double`. With the definition in view the compiler would convert, so the callers are in another file | proof |
+
+### 10.2 `text_00150878`
+
+| Boundary (first function of the new file) | Evidence | Grade | Unlocks |
+|---|---|---|---|
+| **`0x001772D0`** | string gap at 0x003559D0 (between func_00176BA0 and func_00177788); the menu's function tables end with func_00177070, the text code's `.sbss` / `.sdata` start with func_001772D0 | Proven; start Strong | nothing alone (with it func_00158480 no longer clashes with func_0017D968; it still needs an ER-310 ruling) |
+| `0x0017DB98` | vector {2,2,2,1} used by func_0017D108 and held again for the effects after it; the effects' function tables start here | Likely | nothing |
+| **`0x001AB480`** | {1,1,1,1} and {128,128,128,128} held twice: 129 and 146 users up to func_001AB1C8, 45 and 42 users from func_001AB760; func_001AB410 is called only from before, func_001AB540's table points only after | Proven; start Strong | nothing |
+| **`0x001BA038`** | string gap at 0x003561D0 (func_001BBF40's); the functions before are called only from before, func_001BBEB8 only from func_001BA038 | Proven; start Strong | **func_001BBF40** |
+| **`0x001BE7A0`** | string gap at 0x00356500 (between func_001BE700 and func_001C1928) and func_001BE0B0's wrong-type calls (the first at func_001BEF18); func_001BE770 shares a table with func_001BDB88 | Proven; start Strong (it could be as late as func_001BEF18) | **func_001BE700** (also needs a yes on falling off the end after a `switch`), **func_001BE0B0** |
+| `0x00151800`, `0x00152970`, `0x00153FD0`, `0x00154A70`, `0x00155C98` | 9.7's windows after S20: state functions rule out every start but the first | Strong as before; **start now decided** | nothing |
+| `0x001635E0`-`0x001636A0`, `0x0017C0C8`, `0x0017C500`, `0x001C4DF8` / `0x001C4E00`, `0x001C4F68`, `0x001C8EE0` | 9.7 / 9.9 | unchanged | nothing |
+| **Ruled out**: any cut inside `0x00158CF0`-`0x00163368`, `0x0017DCC0`-`0x001AB1C8`, `0x001AB760`-`0x001B9C28` | one vector used all along each stretch | | drops 9.4's windows from `0x0019EFC0` to `0x001B2EC0` |
+| **Ruled out**: between func_00169020 and func_001694A0 | they share nine strings. The `$gp` / `%hi` difference (recipes 2.105) is not a boundary: gcc reloads the string's address there with a `la`, which gas makes `$gp`-relative for a small string of its own file (reading, Unconfirmed). func_001694A0 needs the file to own its short strings (`.sdata`), not a cut | | |
+| Not a boundary: func_001C2448's 16 zero bytes (0x003565A0) | the next item is 16-aligned without them | | |
+
+func_001C6FE0 (ER-342's first question) says nothing: it matches with the normal flags.
+
+### 10.3 `text_001000C0`
+
+| Boundary | Evidence | Grade |
+|---|---|---|
+| after func_001000C0, at or before func_00101F20 | five strings of func_001000C0 held again for func_00101F20 | Proven; start open |
+| after func_00106A38, at or before func_001254F8 (one or more) | {128,128,128,128} held twice, 3 and 6 users. Single-user copies point to `0x001037F8`-`0x001045E8`, `0x0010AAA0`-`0x001145F8` and `0x00124BE8`-`0x001254F8` | Proven; places Likely |
+| **`0x00132200`** (window `0x001313A8`-`0x00132200`) | string gap at 0x00354570; its strings belong to func_00132278's table, and func_00132200 starts that group of state functions | Proven; start Likely |
+| Ruled out: inside `0x001045E8`-`0x0010AAA0`, `0x0011CF80`-`0x001220A0`, `0x001254F8`-`0x0012A1A0` | shared vectors | |
+
+### 10.4 S3 and S1
+
+**S3 is not a boundary.** All four starts (`0x00134B60`, `0x00134BB0`, `0x00134DB0`, `0x00134F70`) are crossed by 9 to 16 state-function pairs:
+func_001348B8 to func_00135740 is one AI, and func_00134958 and func_001352B8 name each other's states.
+
+**So S1 (`0x001343E8`, cut by ER-022) is very likely not one either.** ER-024's alignment argument (8.6, 9.6) says a boundary lies between the
+users of the double at 0x003546D8 (func_00134958) and the jump table at 0x003546E0 (func_00134F70) **if S1 is real**: their file would start
+at 0x003546D8, which is not 16-aligned. They are one file, so S1 must go: then 0x003546C0 to 0x003546E0 is simply one file's `.rodata`. S1 is
+also the only cut that state functions cross (func_00134618 uses func_00134070 and func_00134090). It rested on the label scan alone.
+
+The five functions waiting for S3 need a file that starts on a 16-byte boundary: the proven one at 0x00354570, text from `0x00132200`.
+
+State functions also settle 4.1's and 9.4's windows elsewhere (not proof of a boundary, but of where it cannot be): the start can only be
+`0x001373E0`, `0x001379A0`, `0x00139CA8`, `0x0013F4C0`, `0x00140AC0`, `0x00142920`, `0x00143358`, `0x00144218`, `0x001464A8`, `0x00146FC0`,
+`0x0014B2C0` or `0x0014F680` in its window; S2, S11, S19, M5, M7 and M8 have no start left.
+
+### 10.5 The cuts that unlock functions, and the question
+
+| Cut | Data runs | Scratch build (whole ELF) |
+|---|---|---|
+| 1. `0x00132200` **instead of S1**: `text_00132200` takes func_00132200 to func_00134358 from `text_001000C0` and all of `text_001343E8` | `.rodata` 0x00354570, `.lit4` 0x00359230 | regress PASS; PASS with func_00134F70, func_00135DC0, func_00137028, func_00137A10, func_00137CE0 in C (3,412 bytes; one literal in func_00137A10's draft corrected to 0.08726647f) |
+| 2. `0x001BA038` | `.rodata` 0x003561D0, `.lit4` 0x0035B60C | regress PASS (with 3); PASS with func_001BBF40 (980) |
+| 3. `0x001BE7A0` | `.rodata` 0x00356500, `.lit4` 0x0035B618 | the same build, with func_001BE700 (112) and func_001BE0B0 (156) |
+
+The scratch files (`C:\rs\wt\er349_runs\cutA`, `cutB`) were made by script, every declaration copied; a real cut should carry over only what each file
+needs. Cut 1 brings together two files that declare some functions differently (39 names, kept apart by renaming in the scratch
+file): those declarations must be made to agree. `.data` and `.sdata` stay shared, as now.
+
+**Question for LuciDin:** the game's data now proves where some of the original source files begin. May we make these three cuts?
+
+1. **All three (recommended).** Unlocks eight functions (4,660 bytes). Cut 1 also undoes S1.
+2. **Only cuts 2 and 3:** three functions (1,248 bytes); S1 stays and the five functions keep waiting.
+3. **None for now.**
+
+The start of cut 1 is the least certain (any function from `0x001313A8` to `0x00132200` fits); the bytes are the same whichever is chosen.
+
+### 10.6 Not verified
+
+- That the state functions are `static` (a reading, though 463 of them fit it).
+- "Proven" means a boundary lies in the window; the exact first function is graded separately.
+- The boundaries graded Likely, and whether the long stretches left hold more files: most boundaries leave no trace.
+- The `la` reading for func_001694A0.
