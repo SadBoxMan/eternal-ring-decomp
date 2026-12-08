@@ -2,7 +2,9 @@
 
 /* ER-398: C by hand from the asm (recipes 2.114). Every T<address> / x<offset> name is Unofficial; types, prototypes and
    parameters are Unconfirmed readings. */
+extern void (*D_0035127C)(s32);
 /* end of declarations */
+
 INCLUDE_ASM("asm/nonmatchings/sdk/libkernl_tail", func_001F00E8);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libkernl_tail", func_001F0190);
