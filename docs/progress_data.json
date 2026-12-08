@@ -3841,6 +3841,42 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "Started on ruling 3.48 (Tue 8 Dec 2026): SDK functions before the game code is finished"
+    },
+    {
+      "code": "ER-395",
+      "title": "SDK wave, part 2: libcdvd, libpad, libmc, libdma, libgraph, libsdr",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-396",
+      "title": "SDK wave, part 3: libmpeg and libipu",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-397",
+      "title": "SDK wave, part 4: vudev and libvu0",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-398",
+      "title": "SDK wave, part 5: libkernl and the hand-written units",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "ER-394",
+      "notes": ""
     }
   ]
 }
