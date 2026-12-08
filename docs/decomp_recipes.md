@@ -4178,5 +4178,11 @@ Standing rulings; each applies until LuciDin changes it.
 |---|---|
 | **Accepted** (LuciDin: "Yes, start SDK") | Replaces the order in 3.3's Scope row: the SDK libraries in `src/sdk` may be matched now, beside the game functions still in asm. The rest of 3.3 is unchanged (hand-written units as faithful `.s` files, inline asm only for VU0 macro / MMI) |
 
+### 3.49 An SDK file may get its own stock compiler flags (Tue 8 Dec 2026, about 01:00 Eastern, LuciDin in the DISP-11 session)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Yes, on clear evidence") | A file in `src/sdk` may be given its own stock compiler flags in the Makefile (as 3.21 / 3.23 / 3.34 did for three game files) without asking each time, when the evidence is clear and the whole ELF still builds byte-identical. Only the compiler's own flags, only SDK files. Each one is listed here and to LuciDin. Used so far: none yet |
+
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
