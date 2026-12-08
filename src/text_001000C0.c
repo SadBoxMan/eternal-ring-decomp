@@ -3475,7 +3475,28 @@ void func_0010C630(void) {
     func_001CE7F0(&pk);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010C6C8);
+/* ER-391: by hand from the asm (recipes 2.108). Names, types and offsets are Unconfirmed readings. */
+void func_0010C6C8(char *arg0, char *arg1, s32 arg2) {
+    s32 i;
+    s32 n;
+
+    i = arg2 / 3;
+    do {
+        __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(arg1)); /* ruling 3.47 */
+        func_001C9C58(arg0, arg0 + 0x10, arg0 + 0x20, arg1, arg1 + 0x10, arg1 + 0x20);
+        arg0 += 0x30;
+        arg1 += 0x30;
+    } while (--i != 0);
+    n = arg2 % 3;
+    if (n != 0) {
+        i = n - 1;
+        do {
+            func_001C9B88(arg0, arg1);
+            arg0 += 0x10;
+            arg1 += 0x10;
+        } while (--i != -1);
+    }
+}
 
 extern s32 D_001F5840[];
 
