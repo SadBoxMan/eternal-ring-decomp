@@ -605,10 +605,10 @@ libraries be built with a second, patched pair?
    then also use that assembler, unedited.
 2. **No:** the functions that need it (31 ready, about 50 in all) stay in assembly.
 
-**One older gcc for everything? No (ER-399, Tue 8 Dec 2026, 02:25 Eastern; ER-398's question; scratch only).** The pair above explains the
-padding, the varargs saves and the block moves in every library, and every Sony file leaves the edge LCM off. But gcc's global constant
+**One older gcc for everything? No (ER-399, Tue 8 Dec 2026, 02:24 Eastern; ER-398's question; scratch only).** The pair above explains the
+padding, the varargs saves and the block moves in every library, and the edge LCM stays off in all of them. But gcc's global constant
 and copy propagation (`cprop`, in `gcse.c`) goes by library, so no single gcc fits them all. Test: the same gcc with the `cprop` table
-left empty (`C:s\wt\er349_runs\gccx1`), on the cards' drafts and the 252 Sony functions placed on main:
+left empty (`C:\rs\wt\er349_runs\gccx\v1`), on the cards' drafts and the 252 Sony functions placed on main:
 
 | Library | Functions that need `cprop` off | Functions that need it on | Placed functions that would change |
 |---|---|---|---|
@@ -616,7 +616,7 @@ left empty (`C:s\wt\er349_runs\gccx1`), on the cards' drafts and the 252 Sony 
 | libgraph | 2: func_001CE130, func_001CE8D8 (already placed with the stock `-fno-gcse`) | 0 | these 2 (`-fno-gcse` left out of the test) |
 | libdma | 0 | 1: func_001D4A40 | that 1 of 12 |
 | libpad | 0 | 2: func_001D6DA8, func_001D6E40 | 0 of 27 |
-| libmpeg | 0 | 3: func_001DED20, func_001DEF10, func_001E1FD0 | 0 of 7 |
+| libmpeg | 0 | 3: func_001DED20, func_001DEF10, func_001E1FD0 | 0 of 7 (`libmpeg.c`; its later files not tested) |
 | libcdvd, libipu, libsdr, libmc, vudev, libvu0 | 0 | 0 | 0 |
 
 Reading (Unconfirmed): libkernl and libgraph come from an older gcc than libdma, libpad and libmpeg. Leaving out only the propagation of constants
