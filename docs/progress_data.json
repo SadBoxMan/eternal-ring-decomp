@@ -3958,6 +3958,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "Done Tue 8 Dec 2026 (branch er-407; recipes 2.119): all 23 placed, 8,300 bytes; 56 functions left, 47,496 bytes"
+    },
+    {
+      "code": "ER-408",
+      "title": "The port's function map keeps func_001D73D0's end",
+      "status": "Done",
+      "track": "recomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Done Tue 8 Dec 2026 (Recomp 607d53c): the map is c53d8c32 again"
     }
   ]
 }

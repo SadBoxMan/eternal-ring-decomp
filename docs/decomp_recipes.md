@@ -4538,7 +4538,7 @@ Each other form was taken out again and measured, in words off: 3.67 func_001198
 3.73 10; 3.74 75; 3.75 18 without `m`, 14 with `v[1][4]`; 3.76 func_001BE700 7 (`return 0;`), func_0015BA28 12 with func_00162E28 left `void`, 17 with `return v;`; 3.77 8. Not measured again: 3.68 func_001D15B0, 3.70, 3.78.
 
 **func_001D73D0** is no longer data to splat: func_check counts 3,608. Its symbol is 52 bytes long now (56 with the pad word), so **the port's `syms_to_csv.py` refuses the map** (3,609 functions
-still, SHA-1 505d1801): that one row's end, 0x001D7404 for 0x001D7408, is the only difference.
+still, SHA-1 505d1801): that one row's end, 0x001D7404 for 0x001D7408, is the only difference. ER-408 has the script keep the old end.
 
 Rulings used: **3.67** func_001BE0B0, func_00127198, func_001198E8; **3.68** func_00124370, func_001D15B0; **3.69** func_001C92D0; **3.70** func_001D1B08, func_001D1B50, func_001E28D0, func_001CA6B0; **3.71** func_00108B40;
 **3.73** func_001E0478; **3.74** func_001B4C38; **3.75** func_00140698; **3.76** func_001BE700, func_0015BA28 (and func_00162E28); **3.77** func_00166A60; **3.78** func_001C9B18, func_001C9B28, func_001D75B8, func_001D75C8, func_001D73D0; **3.13**
