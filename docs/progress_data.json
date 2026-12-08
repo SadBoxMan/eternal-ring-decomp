@@ -3800,7 +3800,7 @@
     {
       "code": "ER-390",
       "title": "Near misses left in text_00150878 + func_001C3118 (ER-350 f5, f6)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
