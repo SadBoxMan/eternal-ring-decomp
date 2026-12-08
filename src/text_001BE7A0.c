@@ -323,8 +323,6 @@ void func_001BEF10(s32 *arg0) {
     *arg0 = 0;
 }
 
-/* ER-403: declared as these callers saw it (undeclared, or so: Unconfirmed); the definition (text_001BA038) takes an f32,
-   and has the PORT NOTE. */
 extern void func_001BE0B0(void *, double);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); the float-to-double conversion written as a cast (recipes

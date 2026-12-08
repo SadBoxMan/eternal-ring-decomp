@@ -815,7 +815,7 @@ State functions also settle 4.1's and 9.4's windows elsewhere (not proof of a bo
 ### 10.5 The cuts that unlock functions, and the question
 
 **Answered and landed (Tue 8 Dec 2026).** LuciDin, 02:38 Eastern: all three (ruling 3.66). ER-403 made them: `text_00132200`, `text_001BA038`, `text_001BE7A0`, regress PASS at each (recipes 2.117).
-Seven of the eight functions are placed (func_001BE700 waits for its other question), and func_001C4B40, which cut 3 freed too. Two facts fit the cuts and prove nothing more: func_001C4B40
+Six of the eight functions are placed (func_001BE700 and func_001BE0B0 wait for a question each, recipes 2.117), and func_001C4B40, which cut 3 freed too. Two facts fit the cuts and prove nothing more: func_001C4B40
 needs func_00101200 seen as `int` where func_0017D968 needs it `void`, so a boundary lies between those two; and every caller of func_00164240, func_00164378 and func_00164890 in
 `text_001BA038`, and of func_00176388 in `text_001BE7A0`, matches with the callee seen as `int`, though all four are defined `void` in `text_00150878`.
 

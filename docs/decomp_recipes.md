@@ -4450,19 +4450,19 @@ func_001D7FF0, func_001E2578, and vudev's 128-bit types; **3.49** the new libgra
 Unconfirmed: every type, prototype and parameter; that the variables of 3.63 are shared with handlers. Unofficial: every `T<address>` name, the macro names.
 Not verified: nothing was run; the earlier cards' readings were not checked again.
 
-### 2.117 ER-349's three file cuts, and the ten functions placed with them (ER-403, Tue 8 Dec 2026; Confirmed by `make regress`)
+### 2.117 ER-349's three file cuts, and the nine functions placed with them (ER-403, Tue 8 Dec 2026; Confirmed by `make regress`)
 
-Branch `er-403` (worktree `C:\rs\wt\er403`, scratch `C:\rs\wt\er403_runs`). **Three cuts (ruling 3.66) and 10 functions, 14,716 bytes**, `make regress` PASS at
+Branch `er-403` (worktree `C:\rs\wt\er403`, scratch `C:\rs\wt\er403_runs`). **Three cuts (ruling 3.66) and 9 functions, 14,560 bytes**, `make regress` PASS at
 each commit. Opus 5.5, high; no helpers.
 
 | Cut | New file | Placed there |
 |---|---|---|
 | 0x00132200 instead of S1 | `text_00132200` (120 functions; `text_001343E8` is gone) | func_00134F70, func_00135DC0, func_00137028, func_00137A10, func_00137CE0 (3,412 bytes) |
-| 0x001BA038 | `text_001BA038` (75) | func_001BBF40, func_001BE0B0 (1,136) |
+| 0x001BA038 | `text_001BA038` (75) | func_001BBF40 (980); func_001BE0B0 is parked (below) |
 | 0x001BE7A0 | `text_001BE7A0` (243) | func_001C4B40 (684): not on the list, freed by the cut (below) |
 | none | `text_001000C0` | func_00104D48, func_00106A38 (9,484; ruling 3.64) |
 
-Their C is ER-198's, ER-202's, ER-301's, ER-312's, ER-350's, ER-356's and ER-391's. func_001BE700 stays parked (its fall off the end after a `switch` is not ruled).
+Their C is ER-198's, ER-202's, ER-301's, ER-312's, ER-350's, ER-356's and ER-391's. func_001BE700 stays parked too (its fall off the end after a `switch` is not ruled).
 
 | Lesson | Proved by |
 |---|---|
@@ -4486,9 +4486,15 @@ Their C is ER-198's, ER-202's, ER-301's, ER-312's, ER-350's, ER-356's and ER-391
 Six more disagreed only with a definition elsewhere and agree now: func_0012B7C0, func_0012C578, func_0012E3B0, func_001300B0, func_001C9FE8 (undeclared), func_001CA048. No placed function
 needs its old, wrong declaration, so cut 1 raises no 3.19 / 3.22 question.
 
-**For LuciDin to look over: func_001BE0B0.** It takes an `f32`; its callers, now in `text_001BE7A0`, match only with the `extern void func_001BE0B0(void *, double);` they always had. 3.19 speaks
-of the return type, not of a parameter. It is the evidence for cut 3 (`docs/game_seams.md` 10.1) and the cut's list names the function, so it is placed. Why the game
-works (read in its code, not run): the caller puts the float in `$f12` for `fptodp`, which does not touch that register, and func_001BE0B0 reads it there. It has a `PORT NOTE`.
+**Parked: func_001BE0B0 (156 bytes), a question for LuciDin.** It matches (placed at first and taken out again the same night, as DISP-12 asked; the C with its `PORT NOTE` is
+`C:\rs\wt\er403_runs\func_001BE0B0_RULING.c`). Cause: it takes an `f32`, and its callers, now in `text_001BE7A0`, match only with a `double` parameter
+(`extern void func_001BE0B0(void *, double);`, on main before this card). 3.19 speaks of the return type, not of a parameter, 3.66 does not describe it, and on 4 Dec he
+answered the nearest form (a call with no prototype) "Not now". **May the callers' extern keep `double` when the definition takes `f32`?**
+
+Why the game still gets the right value (read in the built ELF, all 8 call sites in 6 functions; not run): the caller puts the float in `$f12` and calls `fptodp`, then calls func_001BE0B0
+at once with the double in `$5`. func_001BE0B0 never reads `$5`; it reads `$f12`, which still holds the float: between the two calls no site has an FPU instruction, and `fptodp` and all it
+calls (`__unpack_f`, `__make_dp`, `__pack_d`) have only one, the store of `$f12` to the stack. This is what C of the time does when a caller sees no prototype: the float is widened to a
+double. A PC build passes the float.
 
 Rulings used: **3.3**, **3.47**, **3.64** func_00104D48, func_00106A38; **3.54** and **3.22** (func_0010CE20) func_00104D48; **3.55** func_00106A38; **3.10** func_00137A10, func_00137CE0; **3.15** func_001C4B40; **3.19** the
 seven externs its row lists. Unconfirmed: every name, type and offset of the placed C; the exact starts of the files (3.66). Unofficial: the `T<address>` names, the `ER356_*` macros.

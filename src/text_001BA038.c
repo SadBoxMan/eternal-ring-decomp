@@ -2334,37 +2334,7 @@ void func_001BE018(void *arg0, s32 arg1) {
     }
 }
 
-extern s8 D_001FF994[];
-
-/* ER-301: from the m2c draft: func_001BE018 with a float, stored as its bits. Placed by ER-403.
-   PORT NOTE: the callers (text_001BE7A0) pass a double, in $5, and the value is read from $f12 here: the game gets the
-   right float because the float-to-double routine leaves $f12 as it was. A PC build passes that float. Names, types and
-   offsets are Unconfirmed readings. */
-void func_001BE0B0(void *arg0, f32 arg1) {
-    s32 sp[4];
-    s32 temp_2;
-    s32 temp_5;
-    s32 temp_6;
-
-    sp[1] = *(s32 *)&arg1;
-    temp_2 = *(s32 *)((char *)arg0 + 0);
-    temp_6 = *(s32 *)((char *)arg0 + 4);
-    temp_5 = temp_2 >> 8;
-    switch (temp_2 & 0xFF) {
-    case 17:
-        func_001BDD08(sp, temp_5, temp_6);
-        return;
-    case 18:
-        func_001BDDF8(sp, temp_5, temp_6);
-        return;
-    case 19:
-        func_001BDD80(sp, temp_5, temp_6);
-        return;
-    default:
-        D_001FF994[0] = 1;
-        return;
-    }
-}
+INCLUDE_ASM("asm/nonmatchings/text_001BA038", func_001BE0B0);
 
 void func_001BE150(void) {
 }
