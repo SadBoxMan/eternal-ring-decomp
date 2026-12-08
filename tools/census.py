@@ -366,7 +366,7 @@ def main() -> int:
     dsyms = sorted((s.value, s.size, s.name) for s in syms if s.type == 1 and s.name not in DATA_BLOCKS)
     asm_set, c_set = load_c_status()
     s_set = {m for p in glob.glob(os.path.join(SRC_DIR, "**", "*.S"), recursive=True)
-             for m in re.findall(r"^s*\.globls+(\w+)", open(p, encoding="latin-1").read(), re.M)}
+             for m in re.findall(r"^\s*\.globl\s+(\w+)", open(p, encoding="latin-1").read(), re.M)}
     marks = load_marks()
     fstarts = {a for a, _, _ in funcs}
     rows = []
