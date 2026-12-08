@@ -28,6 +28,7 @@ INCLUDE_ASM("asm/nonmatchings/sdk/libcdvd", func_001D8C08);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libcdvd", func_001D8C38);
 
+INCLUDE_RODATA("asm/nonmatchings/sdk/libcdvd", D_00357598);
 INCLUDE_ASM("asm/nonmatchings/sdk/libcdvd", func_001D8F10);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libcdvd", func_001D90E0);

@@ -106,6 +106,12 @@ $(BUILD)/src/text_001CB528.s: CFLAGS += -fedge-lcm
 # the file before it matches either way. The later flag wins over CFLAGS' -fno-edge-lcm.
 $(BUILD)/src/text_001CA0F0.s: CFLAGS += -fedge-lcm
 
+# ER-395: these Sony libraries are built with -G0 (ruling docs/decomp_recipes.md 3.49, LuciDin, Tue 8 Dec 2026; evidence
+# in recipes 2.110): their small variables lie in .data and are reached through %hi / %lo, never through $gp. The later
+# flag wins over CFLAGS' -G8. Only gcc gets it; ee-as keeps -G8 for the INCLUDE_ASM parts.
+ER395_G0  := libdma libpad libcdvd libsdr libmc
+$(ER395_G0:%=$(BUILD)/src/sdk/%.s): CFLAGS += -G0
+
 $(BUILD)/src/%.o: $(BUILD)/src/%.s $(GP_INC) include/macro.inc include/labels.inc
 	$(AS) $(ASFLAGS) -o $@ $<
 
