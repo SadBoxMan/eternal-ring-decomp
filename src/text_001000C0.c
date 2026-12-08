@@ -10957,12 +10957,12 @@ void* func_00119318(char *arg0) {
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_00119458(s32 arg0) {
     if (arg0 == 1) {
-        ((s32 (*)(s32))func_00111CB0)(*(s32 *)((char *)D_0035B848 + 0x18)); /* ruling 3.22 */
+        func_00111CB0(*(char **)((char *)D_0035B848 + 0x18));
         ((s32 (*)(s32))func_00111F50)(0); /* ruling 3.22 */
         D_001FFAA9[0] = 0;
         return;
     }
-    ((s32 (*)(s32))func_00111CB0)(*(s32 *)((char *)D_0035B848 + 0x1C)); /* ruling 3.22 */
+    func_00111CB0(*(char **)((char *)D_0035B848 + 0x1C));
     ((s32 (*)(s32))func_00111F50)(0); /* ruling 3.22 */
     D_001FFAA9[0] = 1;
 }
