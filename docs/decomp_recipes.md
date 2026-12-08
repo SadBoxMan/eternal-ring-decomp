@@ -4166,5 +4166,11 @@ Standing rulings; each applies until LuciDin changes it.
 |---|---|
 | **Accepted** (LuciDin: "Accept both") | `extern volatile s32` D_0035C3EC, D_0035C3F0 and D_0035C3F4 in `text_00150878` (beside 3.26's two flags; func_001C5F40 10 words without), every placed user still matching; and 3.44's xC for func_001C87C0, which the game loads twice. Used: func_001C5F40, func_001C6E30 (an ER-310 question), func_001C87C0 (ER-350) |
 
+### 3.47 ER-391: `pref` as one line of marked inline asm (Mon 7 Dec 2026, 19:44 Eastern, LuciDin in the DISP-11 session)
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (LuciDin: "Yes, allow pref"; answers ER-307 (c), parked on 6 Dec) | Where the game's code has a `pref` instruction, it is written as a one-line inline `__asm__`, one per `pref`, only that instruction in it, marked `/* ruling 3.47 */`; everything else stays plain C. Each function that uses it is listed here. Not covered: the plain `ld` / `sd` inside func_00104D48's VU0 block (ER-375, still parked). Used so far: none yet (ER-391) |
+
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
