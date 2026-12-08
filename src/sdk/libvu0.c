@@ -17,7 +17,7 @@ void func_001D7310(void *arg0, void *arg1, void *arg2) {
         : : "r"(arg0), "r"(arg1), "r"(arg2));
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7340);
+INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7340); /* ruling 3.3: hand-written */
 
 /* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
    readings. */
@@ -157,13 +157,13 @@ void func_001D7630(void *arg0) {
         : : "r"(arg0));
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7658);
+INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7658); /* ruling 3.3: hand-written */
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D76D0);
+INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D76D0); /* ruling 3.3: hand-written */
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7778);
+INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7778); /* ruling 3.3: hand-written */
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7820);
+INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7820); /* ruling 3.3: hand-written */
 
 extern void func_001D76D0(f32 *, f32 *, f32);
 extern void func_001D7778(f32 *, f32 *, f32);
@@ -309,7 +309,7 @@ void func_001D7C20(f32 (*arg0)[4], f32 *arg1, s32 arg2, f32 arg3, f32 arg4, f32 
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7DB0);
+INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7DB0); /* ruling 3.3: hand-written */
 
 /* ER-397: VU0 macro inline asm, ruling 3.3 (recipes 2.74). Names and types are Unconfirmed
    readings. */
@@ -404,6 +404,6 @@ s64 func_001D7F00(void *arg0, void *arg1, void *arg2) {
     return r & 0xC0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7F60);
+INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7F60); /* ruling 3.3: hand-written */
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libvu0", func_001D7FF0);

@@ -1,0 +1,34 @@
+Ringsmith ER-399 (PROPOSED, not adopted: waits for LuciDin's ruling; docs/toolchain.md 4.6)
+
+ee-gcc for Sony's own libraries only (never the game, newlib or libgcc): two of this gcc's r5900 special cases are
+left out, because the gcc that built those libraries did not have them.
+- mips_r5900_lengthen_loops (nops in short loops, before delay-slot filling) is not called: there the assembler padded
+  (proposed_sdk_ee-as_r5900_loop_padding.patch).
+- A varargs function saves $f12 to $f18 again (SETUP_INCOMING_VARARGS): func_001E28D0.
+A documented reconstruction, not Sony's code.
+
+The name does not start with ee-gcc_ on purpose: build_ee_gcc.sh applies every ee-gcc_*.patch.
+Applies to SSXModding/ps2-ee-toolchain b595ded, directory ee/ (patch -p1 -d <src>/ee), after ee-gcc_r5900_fdiv_nops.patch.
+
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -8779,8 +8779,7 @@
+   rtx insn;
+   struct constant *constants;
+ 
+-  if (TARGET_MIPS5900)
+-    mips_r5900_lengthen_loops (first);
++  /* Ringsmith ER-399: Sony's libraries: the assembler pads short loops.  */
+       
+   if (! TARGET_MIPS16)
+     return;
+--- a/gcc/config/mips/abi64.h
++++ b/gcc/config/mips/abi64.h
+@@ -147,7 +147,6 @@
+ 		 mips_save_gp_regs * UNITS_PER_WORD);			\
+ 	    }								\
+ 	  if (mips_abi == ABI_EABI					\
+-	      && ! TARGET_MIPS5900					\
+ 	      && ! TARGET_SOFT_FLOAT					\
+ 	      && (CUM).fp_arg_words < MAX_ARGS_IN_REGISTERS - mips_fp_off) \
+ 	    {								\
