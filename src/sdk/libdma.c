@@ -49,7 +49,13 @@ s32 func_001D4830(T001D4830 *);
 void func_001D46E0(u8 *, s32);
 /* end of declarations */
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D46E0);
+void func_001D46E0(u8 *p, s32 n) {
+    s32 i;
+
+    for (i = n - 1; i != -1; i--) {
+        *p++ = 0;
+    }
+}
 
 T001D4A68* func_001D4718(u32 arg0) {
     if (arg0 < 10) {
@@ -149,26 +155,170 @@ u32 func_001D4A40(u32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4A68);
+void func_001D4A68(T001D4A68 *d, u32 addr) {
+    s32 t = 0x1000000;
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4B40);
+    /* ruling 3.16: a DMA channel register */
+    while (*(volatile u32 *)&d->x0 & 0x100) {
+        if (--t < 0) {
+            func_001E9C10("libdma: sync timeout\n");
+            while (d->x0.b8) {
+                d->x0.b8 = 0;
+            }
+        }
+    }
+    if (d->x30 != 0xFFFFFFFF) {
+        d->x30 = addr;
+    }
+    d->x20 = 0;
+    d->x0.b2 = 1;
+    d->x0.b0 = 1;
+    d->x0.b8 = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4C28);
+void func_001D4B40(T001D4A68 *d, u32 addr, u32 size) {
+    s32 t = 0x1000000;
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4D10);
+    /* ruling 3.16: a DMA channel register */
+    while (*(volatile u32 *)&d->x0 & 0x100) {
+        if (--t < 0) {
+            func_001E9C10("libdma: sync timeout\n");
+            while (d->x0.b8) {
+                d->x0.b8 = 0;
+            }
+        }
+    }
+    if (d->x10 != 0xFFFFFFFF) {
+        d->x10 = addr;
+    }
+    d->x20 = size;
+    d->x0.b2 = 0;
+    d->x0.b0 = 1;
+    d->x0.b8 = 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4DD8);
+void func_001D4C28(T001D4A68 *d, u32 addr, u32 size) {
+    s32 t = 0x1000000;
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4EC8);
+    /* ruling 3.16: a DMA channel register */
+    while (*(volatile u32 *)&d->x0 & 0x100) {
+        if (--t < 0) {
+            func_001E9C10("libdma: sync timeout\n");
+            while (d->x0.b8) {
+                d->x0.b8 = 0;
+            }
+        }
+    }
+    if (d->x10 != 0xFFFFFFFF) {
+        d->x10 = addr;
+    }
+    d->x20 = size;
+    d->x0.b2 = 2;
+    d->x0.b0 = 1;
+    d->x0.b8 = 1;
+}
 
-INCLUDE_RODATA("asm/nonmatchings/sdk/libdma", D_00357230);
+void func_001D4D10(T001D4A68 *d) {
+    s32 t = 0x1000000;
+
+    /* ruling 3.16: a DMA channel register */
+    while (*(volatile u32 *)&d->x0 & 0x100) {
+        if (--t < 0) {
+            func_001E9C10("libdma: sync timeout\n");
+            while (d->x0.b8) {
+                d->x0.b8 = 0;
+            }
+        }
+    }
+    d->x20 = 0;
+    d->x0.b2 = 1;
+    d->x0.b0 = 0;
+    d->x0.b8 = 1;
+}
+
+void func_001D4DD8(T001D4A68 *d, u32 addr, u32 size) {
+    s32 t = 0x1000000;
+
+    /* ruling 3.16: a DMA channel register */
+    while (*(volatile u32 *)&d->x0 & 0x100) {
+        if (--t < 0) {
+            func_001E9C10("libdma: sync timeout\n");
+            while (d->x0.b8) {
+                d->x0.b8 = 0;
+            }
+        }
+    }
+    if (d->x10 != 0xFFFFFFFF) {
+        d->x10 = addr;
+    }
+    d->x20 = size;
+    d->x0.b2 = 0;
+    d->x0.b0 = 0;
+    d->x0.b8 = 1;
+}
+
+void func_001D4EC8(T001D4A68 *d, u32 addr, u32 size) {
+    s32 t = 0x1000000;
+
+    /* ruling 3.16: a DMA channel register */
+    while (*(volatile u32 *)&d->x0 & 0x100) {
+        if (--t < 0) {
+            func_001E9C10("libdma: sync timeout\n");
+            while (d->x0.b8) {
+                d->x0.b8 = 0;
+            }
+        }
+    }
+    if (d->x10 != 0xFFFFFFFF) {
+        d->x10 = addr;
+    }
+    d->x20 = size;
+    d->x0.b2 = 2;
+    d->x0.b0 = 0;
+    d->x0.b8 = 1;
+}
+
 void func_001D4FB8(void) {
     func_001E9C10("DSendM: not installed yet. sorry\n");
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D4FC8);
+s32 func_001D4FC8(T001D4A68 *d, s32 mode, s32 t) {
+    if (mode == 1) {
+        return d->x0.b8;
+    }
+    if (t == 0) {
+        t = 0x1000000;
+    }
+    /* ruling 3.16: a DMA channel register */
+    while (*(volatile u32 *)&d->x0 & 0x100) {
+        if (--t < 0) {
+            func_001E9C10("libdma: sync timeout\n");
+            while (d->x0.b8) {
+                d->x0.b8 = 0;
+            }
+        }
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libdma", func_001D5090);
+s32 func_001D5090(T001D4A68 *d, u32 addr, s32 mode, s32 t) {
+    if (mode == 1) {
+        return d->x10 < addr;
+    }
+    if (t == 0) {
+        t = 0x1000000;
+    }
+    /* ruling 3.16: a DMA channel register */
+    while (*(volatile u32 *)&d->x10 < addr) {
+        if (--t < 0) {
+            func_001E9C10("libdma: sync timeout\n");
+            while (d->x0.b8) {
+                d->x0.b8 = 0;
+            }
+        }
+    }
+    return 0;
+}
 
 s32 func_001D5160(void) {
     func_001E9C10("DSyncN: not installed yet. sorry\n");

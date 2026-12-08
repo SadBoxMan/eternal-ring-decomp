@@ -43,7 +43,6 @@ extern s32 func_001CE7F0(T1CE7F0 *);
 extern void func_001D05D0(void);
 extern s64 func_001D0608(void);
 typedef struct T1CEF98 { T1CE7F0 x0; u64 x10, x18, x20, x28, x30, x38, x40, x48; T1CE7F0 x50; } T1CEF98;
-typedef struct T1CFAD8 { u64 p0 : 16; u64 b16 : 11; u64 p27 : 21; u64 b48 : 11; u64 p59 : 5; } T1CFAD8;
 /* end of declarations */
 
 void func_001CE130(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
@@ -359,40 +358,3 @@ s32 func_001CF2C0(T1CEF98 *arg0, void *arg1) {
     *(volatile u32 *)0x1000A000 = 0x101; /* ruling 3.16 */
     return 0;
 }
-
-INCLUDE_ASM("asm/nonmatchings/sdk/libgraph", func_001CF440);
-
-void func_001CFAD8(T1CE608 *arg0, s16 arg1, s16 arg2, s16 arg3) {
-    u64 y;
-    u64 x;
-
-    y = (arg2 - ((u64)(((T1CFAD8 *)&arg0->x30)->b48 + 1) >> 1)) << 4;
-    x = (arg1 - ((u64)(((T1CFAD8 *)&arg0->x30)->b16 + 1) >> 1)) << 4;
-    if (arg3 != 0) {
-        arg0->x20 = x | ((y + 8) << 32);
-    } else {
-        arg0->x20 = x | (y << 32);
-    }
-}
-
-s16 func_001CFB60(s16 arg0, s16 arg1, s16 arg2) {
-    T351220 *p;
-    s32 a;
-    s32 b;
-    s32 h;
-
-    p = func_001CE270();
-    a = (arg1 + 63) / 64;
-    h = arg2;
-    if (arg0 & 2) {
-        b = (h + 63) / 64;
-    } else {
-        b = (h + 31) / 32;
-    }
-    if (p->s.x0 == 1 && p->s.x4 == 0) {
-        return a * b;
-    }
-    return a * b * 2;
-}
-
-INCLUDE_ASM("asm/nonmatchings/sdk/libgraph", func_001CFC28);
