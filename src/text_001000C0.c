@@ -10107,9 +10107,1179 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011CF80);
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011D9E0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011E488);
+extern char *D_01ADDE60[];
+extern char D_001FF710[];
+extern const Vec4 D_00354360;
+extern const Vec4 D_00354370;
+extern void func_00122FD8(float *arg0, float *arg1, float *arg2, float *arg3, float arg4, float arg5);
+extern void func_00123C28(void *, f32 fparg0, f32 fparg1, void *, f32 fparg2, f32 fparg3);
+extern void func_001239B0(float *arg0, float *arg1, float *arg2, float *arg3);
+extern int func_00123BA8(float *a0, float *a1, float r);
+extern void func_00120B30(char *arg0);
+extern void func_00120BE0(char *arg0);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0011F818);
+typedef struct {
+    u16 x0;
+    u16 b0 : 1;
+    u16 b1 : 1;
+    u16 b2 : 1;
+    u16 b3 : 13;
+    s32 x4;
+    s64 x8;
+} T11E488; /* Unofficial: flag bits of an object at 2 */
+typedef struct {
+    u8 x58;
+    u8 x59;
+    u8 b0 : 1;
+    u8 b1 : 1;
+    u8 b2 : 6;
+    u8 x5B;
+    s32 x5C;
+    s64 x60;
+} T11E488B; /* Unofficial: flag bits of a D_002488C0 record at 0x5A */
+
+/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47. Names, types and offsets are
+   Unconfirmed readings. */
+
+void func_0011E488(void) {
+    Vec4 p;
+    Vec4 d;
+    Vec4 a = D_00354370; /* ruling 3.18: filled, never read */
+    Vec4 b = D_00354360; /* ruling 3.18: filled, never read */
+    u8 hit[0x80];
+    u8 skip[0x80];
+    u8 kind[0x80];
+    f32 ys[0x80];
+    f32 rad[0x80];
+    s32 *sp = (s32 *)0x70000000;
+    s32 i;
+    char *mesh;
+    s32 j;
+    s32 n0;
+    s32 n2;
+    s32 n4;
+    char *src;
+    char *dst;
+    char *strip;
+    char *v;
+    s32 k;
+    s32 n;
+    s32 miss;
+    s32 pri;
+    char *t;
+    char *obj;
+    char *o;
+    char *e;
+    s32 cnt;
+    s32 side;
+    s32 id;
+    f32 best;
+    f32 r1;
+    f32 r2;
+
+    cnt = 0;
+    side = D_001FFAA9[0];
+    n0 = ((u16 *)D_0035B8F0)[0];
+    n2 = ((u16 *)D_0035B8F0)[1];
+    n4 = ((u16 *)D_0035B8F0)[2];
+    /* PORT NOTE: as shipped this clears 0x40 words of the 0x20 in hit[], running on into the next array on the stack. */
+    ((s32 (*)(int *, u32))func_00101200)((int *)hit, 0x40); /* ruling 3.22 */
+    e = (char *)D_002488C0;
+    for (j = 0; j < n4; j++, e += 0x180) {
+        o = *(char **)e;
+        if (*(u8 *)(e + 0x58) == 0) {
+            *(u16 *)(e + 0x5C) = 0;
+        }
+        if (*(u8 *)(e + 0x59) == 0) {
+            *(u16 *)(e + 0x5E) = 0;
+        }
+        *(u8 *)(e + 0x78) = 0;
+        if (((T11E488 *)o)->b2 || ((T11E488 *)o)->b1) {
+            continue;
+        }
+        if (*(u16 *)(o + 2) & 0x20) {
+            continue;
+        }
+        if (*(u8 *)(e + 0x5A) & 2) {
+            if (*(u8 *)(e + 0x5A) & 1) {
+                continue;
+            }
+        }
+        if ((*(u16 *)(*(char **)(o + 0xFC) + 0x34) & 1) != side) {
+            continue;
+        }
+        ys[cnt] = 65536.0f;
+        D_01ADDE60[cnt] = e;
+        rad[cnt] = *(f32 *)(o + 0x114) * 2.0f;
+        cnt++;
+    }
+    if (cnt == 0) {
+        return;
+    }
+    e = (char *)D_002488C0;
+    for (j = 0; j < n4; j++, e += 0x180) {
+        o = *(char **)e;
+        t = *(char **)(o + 0x11C);
+        if (*(u16 *)(o + 2) & 4) {
+            continue;
+        }
+        if (*(u16 *)(o + 2) & 2) {
+            continue;
+        }
+        if (*(u16 *)(o + 2) & 0x20) {
+            continue;
+        }
+        if ((*(u16 *)(*(char **)(o + 0xFC) + 0x34) & 1) != side) {
+            continue;
+        }
+        if (!(*(u8 *)(t + 8) & 4)) {
+            continue;
+        }
+        pri = *(s16 *)(t + 0x1E6);
+        r1 = *(f32 *)(o + 0x114);
+        r2 = *(f32 *)(o + 0x118);
+        for (i = 0; i < n4; i++) {
+            if (j == i) {
+                if (*(u16 *)(e + 4) == 0) {
+                    continue;
+                }
+                obj = D_001FF710;
+                sp[4] = 0;
+                func_00123C28(o + 0x90, r1, r2, obj + 0x90, *(f32 *)(obj + 0x114), *(f32 *)(obj + 0x118));
+                if (sp[4] != 0) {
+                    if (*(f32 *)(o + 0x94) < *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118) * 0.8f) {
+                        *(f32 *)(e + 0x54) = *(f32 *)(o + 0x94) = *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118);
+                        *(u8 *)(e + 0x78) |= 0xC;
+                    } else if (*(f32 *)(o + 0x94) - *(f32 *)(o + 0x118) * 0.8f < *(f32 *)(obj + 0x94)) {
+                        d.v[0] = *(f32 *)(o + 0x90) - *(f32 *)&sp[0];
+                        d.v[1] = 0;
+                        d.v[2] = *(f32 *)(o + 0x98) - *(f32 *)&sp[2];
+                        func_001D73D0(d.v, d.v);
+                        func_001CA048(d.v, d.v, r1);
+                        *(f32 *)(o + 0x90) = *(f32 *)&sp[0] + d.v[0];
+                        *(f32 *)(o + 0x98) = *(f32 *)&sp[2] + d.v[2];
+                        *(u8 *)(e + 0x78) |= 4;
+                    }
+                }
+            } else {
+                obj = *(char **)((char *)D_002488C0 + i * 0x180);
+                if (*(u16 *)(obj + 2) & 4) {
+                    continue;
+                }
+                if (*(u16 *)(obj + 2) & 2) {
+                    continue;
+                }
+                if (*(u16 *)(obj + 2) & 0x20) {
+                    continue;
+                }
+                if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != side) {
+                    continue;
+                }
+                sp[4] = 0;
+                func_00123C28(o + 0x90, r1, r2, obj + 0x90, *(f32 *)(obj + 0x114), *(f32 *)(obj + 0x118));
+                if (sp[4] != 0) {
+                    if (*(f32 *)(o + 0x94) < *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118) * 0.8f) {
+                        *(f32 *)(e + 0x54) = *(f32 *)(o + 0x94) = *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118);
+                        *(u8 *)(e + 0x78) |= 0xC;
+                    } else if (*(s16 *)(*(char **)(obj + 0x11C) + 0x1E6) >= pri &&
+                               *(f32 *)(o + 0x94) - *(f32 *)(o + 0x118) * 0.8f < *(f32 *)&sp[1]) {
+                        d.v[0] = *(f32 *)(o + 0x90) - *(f32 *)&sp[0];
+                        d.v[1] = 0;
+                        d.v[2] = *(f32 *)(o + 0x98) - *(f32 *)&sp[2];
+                        func_001D73D0(d.v, d.v);
+                        func_001CA048(d.v, d.v, *(f32 *)(o + 0x114));
+                        *(f32 *)(o + 0x90) = *(f32 *)&sp[0] + d.v[0];
+                        *(f32 *)(o + 0x98) = *(f32 *)&sp[2] + d.v[2];
+                        *(u8 *)(e + 0x78) |= 4;
+                    }
+                }
+            }
+        }
+    }
+    obj = D_0035B8A0;
+    for (i = 0; i < n0; i++, obj += 0x180) {
+        if (*(u16 *)(obj + 2) & 0x20) {
+            continue;
+        }
+        if (*(u16 *)(obj + 2) & 2) {
+            continue;
+        }
+        if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != side) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        best = *(f32 *)(mesh + 0x10);
+        miss = 0;
+        j = cnt - 1;
+        do {
+            e = D_01ADDE60[j];
+            o = *(char **)e;
+            skip[j] = func_00123BA8((float *)obj, (float *)(o + 0x90), rad[j] + best);
+            if (skip[j]) {
+                miss++;
+            }
+        } while (--j != -1);
+        if (miss == cnt) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(u32 *)(mesh + 0xC) / 3;
+        do {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        } while (--k != 0);
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        j = cnt - 1;
+        do {
+            if (skip[j]) {
+                continue;
+            }
+            e = D_01ADDE60[j];
+            o = *(char **)e;
+            r1 = rad[j];
+            best = ys[j];
+            r2 = *(f32 *)(o + 0x118);
+            p.v[0] = *(f32 *)(o + 0x90);
+            id = *(u16 *)(o + 0x158);
+            p.v[2] = *(f32 *)(o + 0x98);
+            strip = *(char **)(mesh + 4);
+            k = *(s32 *)mesh;
+            if (!((T11E488B *)(e + 0x58))->b0 && !((T11E488B *)(e + 0x58))->b1) {
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 4) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94);
+                        do {
+                            func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r1, r2);
+                            if (sp[4] != 0) {
+                                d.v[0] = p.v[0] - *(f32 *)&sp[0];
+                                d.v[1] = 0;
+                                d.v[2] = p.v[2] - *(f32 *)&sp[2];
+                                func_001D73D0(d.v, d.v);
+                                func_001CA048(d.v, d.v, r1);
+                                func_001C9B18(e + 0xA0, &sp[12]);
+                                p.v[0] = *(f32 *)&sp[0] + d.v[0];
+                                p.v[2] = *(f32 *)&sp[2] + d.v[2];
+                                *(u8 *)(e + 0x78) |= 1;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else if (*(s32 *)(v + 8) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94) - 80.0f;
+                        do {
+                            func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                            if (*(s32 *)0x70000010 != 0 && *(f32 *)0x70000004 < best) {
+                                best = *(f32 *)0x70000004;
+                                hit[j] = 1;
+                                id = i;
+                                kind[j] = *(s32 *)(v + 0xC);
+                                *(u8 *)(e + 0x78) |= 2;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            } else if (*(u8 *)(e + 0x5A) & 2) {
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 4) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94);
+                        do {
+                            func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r1, r2);
+                            if (sp[4] != 0) {
+                                d.v[0] = p.v[0] - *(f32 *)&sp[0];
+                                d.v[1] = 0;
+                                d.v[2] = p.v[2] - *(f32 *)&sp[2];
+                                func_001D73D0(d.v, d.v);
+                                func_001CA048(d.v, d.v, r1);
+                                func_001C9B18(e + 0xA0, &sp[12]);
+                                p.v[0] = *(f32 *)&sp[0] + d.v[0];
+                                p.v[2] = *(f32 *)&sp[2] + d.v[2];
+                                *(u8 *)(e + 0x78) |= 1;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            } else {
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 8) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94) - 80.0f;
+                        do {
+                            func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                            if (*(s32 *)0x70000010 != 0) {
+                                if (*(f32 *)0x70000004 < best) {
+                                    best = *(f32 *)0x70000004;
+                                }
+                                hit[j] = 1;
+                                id = i;
+                                *(u8 *)(e + 0x78) |= 2;
+                                kind[j] = *(s32 *)(v + 0xC);
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            }
+            *(f32 *)(o + 0x90) = p.v[0];
+            *(f32 *)(o + 0x98) = p.v[2];
+            if (*(u16 *)(o + 0x158) != 0xFFFF) {
+                *(u16 *)(o + 0x158) = id;
+            }
+            ys[j] = best;
+        } while (--j != -1);
+    }
+    obj = D_0035B8A4;
+    for (i = 0; i < n2; i++, obj += 0x180) {
+        if (*(u16 *)(obj + 2) & 2) {
+            continue;
+        }
+        if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != side) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        best = *(f32 *)(mesh + 0x10);
+        miss = 0;
+        j = cnt - 1;
+        do {
+            e = D_01ADDE60[j];
+            o = *(char **)e;
+            skip[j] = func_00123BA8((float *)obj, (float *)(o + 0x90), rad[j] + best);
+            if (skip[j]) {
+                miss++;
+            }
+        } while (--j != -1);
+        if (miss == cnt) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(u32 *)(mesh + 0xC) / 3;
+        do {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        } while (--k != 0);
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        j = cnt - 1;
+        do {
+            if (skip[j]) {
+                continue;
+            }
+            e = D_01ADDE60[j];
+            o = *(char **)e;
+            r1 = rad[j];
+            best = ys[j];
+            r2 = *(f32 *)(o + 0x118);
+            p.v[0] = *(f32 *)(o + 0x90);
+            p.v[2] = *(f32 *)(o + 0x98);
+            strip = *(char **)(mesh + 4);
+            k = *(s32 *)mesh;
+            if (!((T11E488B *)(e + 0x58))->b0 && !((T11E488B *)(e + 0x58))->b1) {
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 4) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94);
+                        do {
+                            func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r1, r2);
+                            if (sp[4] != 0) {
+                                d.v[0] = p.v[0] - *(f32 *)&sp[0];
+                                d.v[1] = 0;
+                                d.v[2] = p.v[2] - *(f32 *)&sp[2];
+                                func_001D73D0(d.v, d.v);
+                                func_001CA048(d.v, d.v, r1);
+                                func_001C9B18(e + 0xA0, &sp[12]);
+                                p.v[0] = *(f32 *)&sp[0] + d.v[0];
+                                p.v[2] = *(f32 *)&sp[2] + d.v[2];
+                                *(u8 *)(e + 0x78) |= 1;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else if (*(s32 *)(v + 8) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94) - 80.0f;
+                        do {
+                            func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                            if (sp[4] != 0 && *(f32 *)&sp[1] < best) {
+                                best = *(f32 *)&sp[1];
+                                hit[j] = 1;
+                                *(u8 *)(e + 0x78) |= 2;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            } else if (*(u8 *)(e + 0x5A) & 2) {
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 4) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94);
+                        do {
+                            func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r1, r2);
+                            if (sp[4] != 0) {
+                                d.v[0] = p.v[0] - *(f32 *)&sp[0];
+                                d.v[1] = 0;
+                                d.v[2] = p.v[2] - *(f32 *)&sp[2];
+                                func_001C9B18(e + 0xA0, &sp[12]);
+                                func_001D73D0(d.v, d.v);
+                                func_001CA048(d.v, d.v, r1);
+                                p.v[0] = *(f32 *)&sp[0] + d.v[0];
+                                p.v[2] = *(f32 *)&sp[2] + d.v[2];
+                                *(u8 *)(e + 0x78) |= 1;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            } else {
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 8) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94) - 80.0f;
+                        do {
+                            func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                            if (sp[4] != 0 && *(f32 *)&sp[1] < best) {
+                                best = *(f32 *)&sp[1];
+                                hit[j] = 1;
+                                *(u8 *)(e + 0x78) |= 2;
+                                kind[j] = *(s32 *)(v + 0xC);
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            }
+            *(f32 *)(o + 0x90) = p.v[0];
+            *(f32 *)(o + 0x98) = p.v[2];
+            ys[j] = best;
+        } while (--j != -1);
+    }
+    j = cnt - 1;
+    do {
+        e = D_01ADDE60[j];
+        o = *(char **)e;
+        if (hit[j]) {
+            /* ruling 3.30: a hit of the strip loop without the `kind` store leaves kind[j] unset.
+               PORT NOTE: give it a value. */
+            switch (kind[j]) {
+            case 1:
+                if (!(*(u8 *)(e + 0x5A) & 8) && -50.0f < *(f32 *)(o + 0x94) - *(f32 *)(e + 0x54)) {
+                    *(u16 *)(e + 0x64) = 0;
+                    *(u8 *)(o + 0x15A) = 1;
+                }
+                break;
+            case 2:
+                if (!(*(u8 *)(e + 0x5A) & 8) && -50.0f < *(f32 *)(o + 0x94) - *(f32 *)(e + 0x54)) {
+                    *(u16 *)(e + 0x64) = 0;
+                    *(u8 *)(o + 0x15A) = 2;
+                }
+                break;
+            }
+            if (*(u8 *)(o + 0x15A) != 1) {
+                if (*(f32 *)(o + 0x94) < ys[j]) {
+                    *(u8 *)(e + 0x59) = 0;
+                    *(u16 *)(e + 0x5E) = 0;
+                    if (!(*(u8 *)(e + 0x78) & 8)) {
+                        *(f32 *)(e + 0x54) = ys[j];
+                        if (!(*(u8 *)(e + 0x5A) & 8)) {
+                            func_00120B30(e);
+                        }
+                    }
+                } else if (ys[j] < *(f32 *)(o + 0x94)) {
+                    *(u8 *)(e + 0x58) = 0;
+                    *(u16 *)(e + 0x5C) = 0;
+                    *(f32 *)(e + 0x54) = ys[j];
+                    func_00120BE0(e);
+                } else {
+                    *(u8 *)(e + 0x59) = 0;
+                    *(u8 *)(e + 0x58) = 0;
+                    *(u16 *)(e + 0x5E) = 0;
+                    *(u16 *)(e + 0x5C) = 0;
+                }
+            }
+        }
+        if (*(u8 *)(o + 0x15A) == 1) {
+            *(f32 *)(e + 0x54) = 65536.0f;
+            func_00120B30(e);
+        }
+    } while (--j != -1);
+}
+
+/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47. Names, types and offsets are
+   Unconfirmed readings. */
+
+void func_0011F818(void) {
+    s32 i;
+    char *mesh;
+    s32 j;
+    s32 id;
+    s32 n0;
+    s32 n2;
+    Vec4 p;
+    Vec4 d;
+    Vec4 a = D_00354370; /* ruling 3.18: filled, never read */
+    Vec4 b = D_00354360; /* ruling 3.18: filled, never read */
+    u8 hit[0x80];
+    u8 kind[0x80];
+    u8 skip[0x80];
+    f32 ys[0x80];
+    f32 rad[0x80];
+    s32 *sp = (s32 *)0x70000000;
+    s32 n4;
+    char *src;
+    char *dst;
+    char *strip;
+    char *v;
+    s32 k;
+    s32 n;
+    s32 miss;
+    s32 pri;
+    char *t;
+    char *obj;
+    char *o;
+    char *e;
+    f32 best;
+    f32 r1;
+    f32 r2;
+    s32 cnt;
+
+    cnt = 0;
+    n0 = ((u16 *)D_0035B8F0)[0];
+    n2 = ((u16 *)D_0035B8F0)[1];
+    n4 = ((u16 *)D_0035B8F0)[2];
+    ((s32 (*)(int *, u32))func_00101200)((int *)hit, 0x20); /* ruling 3.22 */
+    e = (char *)D_002488C0;
+    for (j = 0; j < n4; j++, e += 0x180) {
+        o = *(char **)e;
+        if (*(u8 *)(e + 0x58) == 0) {
+            *(u16 *)(e + 0x5C) = 0;
+        }
+        if (*(u8 *)(e + 0x59) == 0) {
+            *(u16 *)(e + 0x5E) = 0;
+        }
+        *(u8 *)(e + 0x78) = 0;
+        if (((T11E488 *)o)->b2 || ((T11E488 *)o)->b1) {
+            continue;
+        }
+        if (*(u16 *)(o + 2) & 0x20) {
+            continue;
+        }
+        if (*(u8 *)(e + 0x5A) & 2) {
+            if (*(u8 *)(e + 0x5A) & 1) {
+                continue;
+            }
+        }
+        ys[cnt] = 65536.0f;
+        D_01ADDE60[cnt] = e;
+        rad[cnt] = *(f32 *)(o + 0x114) * 2.0f;
+        cnt++;
+    }
+    if (cnt == 0) {
+        return;
+    }
+    e = (char *)D_002488C0;
+    for (j = 0; j < n4; j++, e += 0x180) {
+        o = *(char **)e;
+        t = *(char **)(o + 0x11C);
+        if (*(u16 *)(o + 2) & 4) {
+            continue;
+        }
+        if (*(u16 *)(o + 2) & 2) {
+            continue;
+        }
+        if (*(u16 *)(o + 2) & 0x20) {
+            continue;
+        }
+        if (!(*(u8 *)(t + 8) & 4)) {
+            continue;
+        }
+        pri = *(s16 *)(t + 0x1E6);
+        r1 = *(f32 *)(o + 0x114);
+        r2 = *(f32 *)(o + 0x118);
+        for (i = 0; i < n4; i++) {
+            if (j == i) {
+                if (*(u16 *)(e + 4) == 0) {
+                    continue;
+                }
+                obj = D_001FF710;
+                sp[4] = 0;
+                func_00123C28(o + 0x90, r1, r2, obj + 0x90, *(f32 *)(obj + 0x114), *(f32 *)(obj + 0x118));
+                if (sp[4] != 0) {
+                    if (*(f32 *)(o + 0x94) < *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118) * 0.8f) {
+                        *(f32 *)(e + 0x54) = *(f32 *)(o + 0x94) = *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118);
+                        *(u8 *)(e + 0x78) |= 0xC;
+                    } else if (*(f32 *)(o + 0x94) - *(f32 *)(o + 0x118) * 0.8f < *(f32 *)(obj + 0x94)) {
+                        d.v[0] = *(f32 *)(o + 0x90) - *(f32 *)&sp[0];
+                        d.v[1] = 0;
+                        d.v[2] = *(f32 *)(o + 0x98) - *(f32 *)&sp[2];
+                        func_001D73D0(d.v, d.v);
+                        func_001CA048(d.v, d.v, r1);
+                        *(f32 *)(o + 0x90) = *(f32 *)&sp[0] + d.v[0];
+                        *(f32 *)(o + 0x98) = *(f32 *)&sp[2] + d.v[2];
+                        *(u8 *)(e + 0x78) |= 4;
+                    }
+                }
+            } else {
+                obj = *(char **)((char *)D_002488C0 + i * 0x180);
+                if (*(u16 *)(obj + 2) & 4) {
+                    continue;
+                }
+                if (*(u16 *)(obj + 2) & 2) {
+                    continue;
+                }
+                if (*(u16 *)(obj + 2) & 0x20) {
+                    continue;
+                }
+                sp[4] = 0;
+                func_00123C28(o + 0x90, r1, r2, obj + 0x90, *(f32 *)(obj + 0x114), *(f32 *)(obj + 0x118));
+                if (sp[4] != 0) {
+                    if (*(f32 *)(o + 0x94) < *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118) * 0.8f) {
+                        *(u8 *)(e + 0x78) |= 0xC;
+                        *(f32 *)(e + 0x54) = *(f32 *)(o + 0x94) = *(f32 *)(obj + 0x94) - *(f32 *)(obj + 0x118);
+                    } else if (*(s16 *)(*(char **)(obj + 0x11C) + 0x1E6) >= pri &&
+                               *(f32 *)(o + 0x94) - *(f32 *)(o + 0x118) * 0.8f < *(f32 *)&sp[1]) {
+                        d.v[0] = *(f32 *)(o + 0x90) - *(f32 *)&sp[0];
+                        d.v[1] = 0;
+                        d.v[2] = *(f32 *)(o + 0x98) - *(f32 *)&sp[2];
+                        func_001D73D0(d.v, d.v);
+                        func_001CA048(d.v, d.v, *(f32 *)(o + 0x114));
+                        *(f32 *)(o + 0x90) = *(f32 *)&sp[0] + d.v[0];
+                        *(f32 *)(o + 0x98) = *(f32 *)&sp[2] + d.v[2];
+                        *(u8 *)(e + 0x78) |= 4;
+                    }
+                }
+            }
+        }
+    }
+    obj = D_0035B8A0;
+    for (i = 0; i < n0; i++, obj += 0x180) {
+        if (*(u16 *)(obj + 2) & 0x20) {
+            continue;
+        }
+        if (*(u16 *)(obj + 2) & 2) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        best = *(f32 *)(mesh + 0x10);
+        miss = 0;
+        j = cnt - 1;
+        do {
+            e = D_01ADDE60[j];
+            o = *(char **)e;
+            skip[j] = func_00123BA8((float *)obj, (float *)(o + 0x90), rad[j] + best);
+            if (skip[j]) {
+                miss++;
+            }
+        } while (--j != -1);
+        if (miss == cnt) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(u32 *)(mesh + 0xC) / 3;
+        do {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        } while (--k != 0);
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        j = cnt - 1;
+        do {
+            if (skip[j]) {
+                continue;
+            }
+            e = D_01ADDE60[j];
+            o = *(char **)e;
+            r1 = rad[j];
+            best = ys[j];
+            r2 = *(f32 *)(o + 0x118);
+            p.v[0] = *(f32 *)(o + 0x90);
+            id = *(u16 *)(o + 0x158);
+            p.v[2] = *(f32 *)(o + 0x98);
+            strip = *(char **)(mesh + 4);
+            k = *(s32 *)mesh;
+            if (!((T11E488B *)(e + 0x58))->b0 && !((T11E488B *)(e + 0x58))->b1) {
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 4) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94);
+                        do {
+                            func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r1, r2);
+                            if (sp[4] != 0) {
+                                d.v[0] = p.v[0] - *(f32 *)&sp[0];
+                                d.v[1] = 0;
+                                d.v[2] = p.v[2] - *(f32 *)&sp[2];
+                                func_001D73D0(d.v, d.v);
+                                func_001CA048(d.v, d.v, r1);
+                                func_001C9B18(e + 0xA0, &sp[12]);
+                                p.v[0] = *(f32 *)&sp[0] + d.v[0];
+                                p.v[2] = *(f32 *)&sp[2] + d.v[2];
+                                *(u8 *)(e + 0x78) |= 1;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else if (*(s32 *)(v + 8) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94) - 80.0f;
+                        do {
+                            func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                            if (*(s32 *)0x70000010 != 0 && *(f32 *)0x70000004 < best) {
+                                best = *(f32 *)0x70000004;
+                                hit[j] = 1;
+                                id = i;
+                                kind[j] = *(s32 *)(v + 0xC);
+                                *(u8 *)(e + 0x78) |= 2;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            } else if (*(u8 *)(e + 0x5A) & 2) {
+                p.v[1] = *(f32 *)(o + 0x94);
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 4) == 0xFF) {
+                        do {
+                            func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r1, r2);
+                            if (sp[4] != 0) {
+                                d.v[0] = p.v[0] - *(f32 *)&sp[0];
+                                d.v[1] = 0;
+                                d.v[2] = p.v[2] - *(f32 *)&sp[2];
+                                func_001D73D0(d.v, d.v);
+                                func_001CA048(d.v, d.v, r1);
+                                func_001C9B18(e + 0xA0, &sp[12]);
+                                p.v[0] = *(f32 *)&sp[0] + d.v[0];
+                                p.v[2] = *(f32 *)&sp[2] + d.v[2];
+                                *(u8 *)(e + 0x78) |= 1;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            } else {
+                p.v[1] = *(f32 *)(o + 0x94) - 80.0f;
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 8) == 0xFF) {
+                        do {
+                            func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                            if (*(s32 *)0x70000010 != 0) {
+                                if (*(f32 *)0x70000004 < best) {
+                                    best = *(f32 *)0x70000004;
+                                }
+                                hit[j] = 1;
+                                id = i;
+                                kind[j] = *(s32 *)(v + 0xC);
+                                *(u8 *)(e + 0x78) |= 2;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            }
+            *(f32 *)(o + 0x90) = p.v[0];
+            *(f32 *)(o + 0x98) = p.v[2];
+            if (*(u16 *)(o + 0x158) != 0xFFFF) {
+                *(u16 *)(o + 0x158) = id;
+            }
+            ys[j] = best;
+        } while (--j != -1);
+    }
+    obj = D_0035B8A4;
+    for (i = 0; i < n2; i++, obj += 0x180) {
+        if (*(u16 *)(obj + 2) & 2) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        best = *(f32 *)(mesh + 0x10);
+        miss = 0;
+        j = cnt - 1;
+        do {
+            e = D_01ADDE60[j];
+            o = *(char **)e;
+            skip[j] = func_00123BA8((float *)obj, (float *)(o + 0x90), rad[j] + best);
+            if (skip[j]) {
+                miss++;
+            }
+        } while (--j != -1);
+        if (miss == cnt) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(u32 *)(mesh + 0xC) / 3;
+        do {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        } while (--k != 0);
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        j = cnt - 1;
+        do {
+            if (skip[j]) {
+                continue;
+            }
+            e = D_01ADDE60[j];
+            o = *(char **)e;
+            r1 = rad[j];
+            best = ys[j];
+            r2 = *(f32 *)(o + 0x118);
+            p.v[0] = *(f32 *)(o + 0x90);
+            p.v[2] = *(f32 *)(o + 0x98);
+            strip = *(char **)(mesh + 4);
+            k = *(s32 *)mesh;
+            if (!((T11E488B *)(e + 0x58))->b0 && !((T11E488B *)(e + 0x58))->b1) {
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 4) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94);
+                        do {
+                            func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r1, r2);
+                            if (sp[4] != 0) {
+                                d.v[0] = p.v[0] - *(f32 *)&sp[0];
+                                d.v[1] = 0;
+                                d.v[2] = p.v[2] - *(f32 *)&sp[2];
+                                func_001D73D0(d.v, d.v);
+                                func_001CA048(d.v, d.v, r1);
+                                func_001C9B18(e + 0xA0, &sp[12]);
+                                p.v[0] = *(f32 *)&sp[0] + d.v[0];
+                                p.v[2] = *(f32 *)&sp[2] + d.v[2];
+                                *(u8 *)(e + 0x78) |= 1;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else if (*(s32 *)(v + 8) == 0xFF) {
+                        p.v[1] = *(f32 *)(o + 0x94) - 80.0f;
+                        do {
+                            func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                            if (*(s32 *)0x70000010 != 0 && *(f32 *)0x70000004 < best) {
+                                best = *(f32 *)0x70000004;
+                                hit[j] = 1;
+                                kind[j] = *(s32 *)(v + 0xC);
+                                *(u8 *)(e + 0x78) |= 2;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            } else if (*(u8 *)(e + 0x5A) & 2) {
+                p.v[1] = *(f32 *)(o + 0x94);
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 4) == 0xFF) {
+                        do {
+                            func_00122FD8(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v, r1, r2);
+                            if (sp[4] != 0) {
+                                d.v[0] = p.v[0] - *(f32 *)&sp[0];
+                                d.v[1] = 0;
+                                d.v[2] = p.v[2] - *(f32 *)&sp[2];
+                                func_001C9B18(e + 0xA0, &sp[12]);
+                                func_001D73D0(d.v, d.v);
+                                func_001CA048(d.v, d.v, r1);
+                                p.v[0] = *(f32 *)&sp[0] + d.v[0];
+                                p.v[2] = *(f32 *)&sp[2] + d.v[2];
+                                *(u8 *)(e + 0x78) |= 1;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            } else {
+                p.v[1] = *(f32 *)(o + 0x94) - 80.0f;
+                do {
+                    v = strip + 0x20;
+                    n = *(u16 *)strip - 2;
+                    if (*(s32 *)(v + 8) == 0xFF) {
+                        do {
+                            func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                            if (sp[4] != 0 && *(f32 *)&sp[1] < best) {
+                                best = *(f32 *)&sp[1];
+                                hit[j] = 1;
+                                kind[j] = *(s32 *)(v + 0xC);
+                                *(u8 *)(e + 0x78) |= 2;
+                            }
+                            v += 0x10;
+                        } while (--n != 0);
+                    } else {
+                        v += n * 0x10;
+                    }
+                    strip = v + 0x20;
+                } while (--k != 0);
+            }
+            *(f32 *)(o + 0x90) = p.v[0];
+            *(f32 *)(o + 0x98) = p.v[2];
+            ys[j] = best;
+        } while (--j != -1);
+    }
+    j = cnt - 1;
+    do {
+        e = D_01ADDE60[j];
+        o = *(char **)e;
+        if (hit[j]) {
+            switch (kind[j]) {
+            case 1:
+                if (!(*(u8 *)(e + 0x5A) & 8) && -50.0f < *(f32 *)(o + 0x94) - *(f32 *)(e + 0x54)) {
+                    *(u16 *)(e + 0x64) = 0;
+                    *(u8 *)(o + 0x15A) = 1;
+                }
+                break;
+            case 2:
+                if (!(*(u8 *)(e + 0x5A) & 8) && -50.0f < *(f32 *)(o + 0x94) - *(f32 *)(e + 0x54)) {
+                    *(u16 *)(e + 0x64) = 0;
+                    *(u8 *)(o + 0x15A) = 2;
+                }
+                break;
+            }
+            if (*(u8 *)(o + 0x15A) != 1) {
+                if (*(f32 *)(o + 0x94) < ys[j]) {
+                    *(u8 *)(e + 0x59) = 0;
+                    *(u16 *)(e + 0x5E) = 0;
+                    if (!(*(u8 *)(e + 0x78) & 8)) {
+                        *(f32 *)(e + 0x54) = ys[j];
+                        if (!(*(u8 *)(e + 0x5A) & 8)) {
+                            func_00120B30(e);
+                        }
+                    }
+                } else if (ys[j] < *(f32 *)(o + 0x94)) {
+                    *(u8 *)(e + 0x58) = 0;
+                    *(u16 *)(e + 0x5C) = 0;
+                    *(f32 *)(e + 0x54) = ys[j];
+                    func_00120BE0(e);
+                } else {
+                    *(u8 *)(e + 0x59) = 0;
+                    *(u8 *)(e + 0x58) = 0;
+                    *(u16 *)(e + 0x5E) = 0;
+                    *(u16 *)(e + 0x5C) = 0;
+                }
+            }
+        }
+        if (*(u8 *)(o + 0x15A) == 1) {
+            *(f32 *)(e + 0x54) = 65536.0f;
+            func_00120B30(e);
+        }
+    } while (--j != -1);
+}
 
 /* ER-301: by hand from the m2c draft, the shape of func_00120BE0 (one float local v for t * t, the scale, both clamps
    and the difference). Names, types and offsets are Unconfirmed readings. */
@@ -10203,7 +11373,6 @@ s32 func_00120C80(char *arg0, s32 arg1, s32 arg2, f32 a, f32 b) {
     return p[0x10 / 4];
 }
 
-extern void func_00123C28(void *, void *, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3);
 extern void func_00124370(void *, void *, f32 fparg0, f32 fparg1, f32 fparg2);
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
@@ -10217,7 +11386,7 @@ s32 func_00120D08(void **arg0, void *arg1, s32 arg2) {
     if (arg2 == 0) {
         var_f14 = *(f32 *)((char *)temp_3 + 4);
         if (*(u8 *)((char *)temp_3 + 2) != 0) {
-            func_00123C28(temp_4 + 0x90, arg1 + 0x50, *(f32 *)((char *)temp_4 + 0x114), *(f32 *)((char *)temp_4 + 0x118), var_f14, *(f32 *)((char *)temp_3 + 8));
+            func_00123C28(temp_4 + 0x90, *(f32 *)((char *)temp_4 + 0x114), *(f32 *)((char *)temp_4 + 0x118), arg1 + 0x50, var_f14, *(f32 *)((char *)temp_3 + 8));
         } else {
             goto block_4;
         }
@@ -10227,7 +11396,7 @@ s32 func_00120D08(void **arg0, void *arg1, s32 arg2) {
 block_4:
             func_00124370(temp_4 + 0x90, arg1 + 0x50, *(f32 *)((char *)temp_4 + 0x114), *(f32 *)((char *)temp_4 + 0x118), var_f14);
         } else {
-            func_00123C28(temp_4 + 0x90, arg1 + 0x50, *(f32 *)((char *)temp_4 + 0x114), *(f32 *)((char *)temp_4 + 0x118), var_f14, *(f32 *)((char *)temp_3 + 0x10));
+            func_00123C28(temp_4 + 0x90, *(f32 *)((char *)temp_4 + 0x114), *(f32 *)((char *)temp_4 + 0x118), arg1 + 0x50, var_f14, *(f32 *)((char *)temp_3 + 0x10));
         }
     }
     return *(s32 *)0x70000010;
@@ -10422,13 +11591,437 @@ void func_00120EF0(char *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00121438);
+/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); pref, ruling 3.47. Names, types and offsets are
+   Unconfirmed readings. */
+
+s32 func_00121438(f32 *arg0, f32 *arg1) {
+    f32 pad[4]; /* ruling 3.13: unused, sizes the frame */
+    s32 *sp = (s32 *)0x70000000;
+    char *obj;
+    char *mesh;
+    char *src;
+    char *strip;
+    char *v;
+    f32 best;
+    s32 id;
+    s32 side;
+    s32 cnt;
+    s32 i;
+    s32 k;
+    s32 n;
+
+    best = 65536.0f;
+    side = D_001FFAA9[0];
+    id = -1;
+    cnt = *(u16 *)D_0035B8F0;
+    obj = D_0035B8A0;
+    for (i = 0; i < cnt; i++, obj += 0x180) {
+        if (*(u16 *)(obj + 2) & 2) {
+            continue;
+        }
+        if (*(u16 *)(obj + 2) & 0x20) {
+            continue;
+        }
+        if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != side) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        if (func_00123BA8((float *)obj, arg0, *(f32 *)(mesh + 0x10))) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        k = *(u32 *)(mesh + 0xC) / 3;
+        src = *(char **)(mesh + 8);
+        v = (char *)0x70000100;
+        do {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(v), "r"(v + 0x10), "r"(v + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            v += 0x30;
+        } while (--k != 0);
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(v), "r"(src));
+            src += 0x10;
+            v += 0x10;
+        }
+        strip = *(char **)(mesh + 4);
+        k = *(s32 *)mesh;
+        do {
+            v = strip + 0x20;
+            n = *(u16 *)strip - 2;
+            if (*(s32 *)(v + 8) == 0xFF) {
+                if (*(s32 *)(v + 0xC) != 1) {
+                    do {
+                        func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), arg0);
+                        if (sp[4] != 0 && *(f32 *)&sp[1] < best) {
+                            best = *(f32 *)&sp[1];
+                            id = *(s32 *)(v + 0xC);
+                        }
+                        v += 0x10;
+                    } while (--n != 0);
+                } else {
+                    v += n * 0x10;
+                }
+            } else {
+                v += n * 0x10;
+            }
+            strip = v + 0x20;
+        } while (--k != 0);
+    }
+    *arg1 = best;
+    return id + 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00121720);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001220A0);
+/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); pref, ruling 3.47. Names, types and offsets are
+   Unconfirmed readings. */
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00122580);
+void func_001220A0(void) {
+    Vec4 p;
+    Vec4 pad; /* ruling 3.13: unused, sizes the frame */
+    Vec4 a = D_00354370; /* ruling 3.18: filled, never read */
+    Vec4 b = D_00354360; /* ruling 3.18: filled, never read */
+    u8 hit[0x100];
+    u8 skip[0x100];
+    f32 ys[0x100];
+    char *obj;
+    char *o;
+    char *e;
+    char *mesh;
+    char *src;
+    char *dst;
+    char *strip;
+    char *v;
+    f32 best;
+    s32 i;
+    s32 n0;
+    s32 n4;
+    s32 cnt;
+    s32 j;
+    s32 k;
+    s32 n;
+    s32 miss;
+
+    cnt = 0;
+    n0 = ((u16 *)D_0035B8F0)[0];
+    n4 = ((u16 *)D_0035B8F0)[2];
+    ((s32 (*)(int *, u32))func_00101200)((int *)hit, 0x40); /* ruling 3.22 */
+    e = (char *)D_002488C0;
+    for (j = 0; j < n4; j++, e += 0x180) {
+        ys[cnt] = 65536.0f;
+        *(u8 *)(e + 0x78) = 0;
+        D_01ADDE60[cnt++] = e;
+    }
+    if (cnt == 0) {
+        return;
+    }
+    obj = D_0035B8A0;
+    for (i = 0; i < n0; i++, obj += 0x180) {
+        if (*(u16 *)(obj + 2) & 2) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        miss = 0;
+        best = *(f32 *)(mesh + 0x10);
+        for (j = 0; j < cnt; j++) {
+            e = D_01ADDE60[j];
+            o = *(char **)e;
+            skip[j] = 0;
+            if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != (*(u16 *)(*(char **)(o + 0xFC) + 0x34) & 1)) {
+                skip[j] = 1;
+                miss++;
+            } else if (func_00123BA8((float *)obj, (float *)(o + 0x90), *(f32 *)(o + 0x114) + best)) {
+                skip[j] = 1;
+                miss++;
+            }
+        }
+        if (miss == cnt) {
+            continue;
+        }
+        func_001C9B38(obj + 0x50);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(u32 *)(mesh + 0xC) / 3;
+        do {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        } while (--k != 0);
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        for (j = 0; j < cnt; j++) {
+            if (skip[j]) {
+                continue;
+            }
+            best = ys[j];
+            e = D_01ADDE60[j];
+            o = *(char **)e;
+            p.v[0] = *(f32 *)(o + 0x90);
+            p.v[1] = *(f32 *)(o + 0x94) - 80.0f;
+            p.v[2] = *(f32 *)(o + 0x98);
+            strip = *(char **)(mesh + 4);
+            k = *(s32 *)mesh;
+            do {
+                v = strip + 0x20;
+                n = *(u16 *)strip - 2;
+                if (*(s32 *)(v + 8) == 0xFF) {
+                    do {
+                        func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                        if (*(s32 *)0x70000010 != 0) {
+                            if (*(f32 *)0x70000004 < best) {
+                                *(u16 *)(o + 0x158) = i;
+                                best = *(f32 *)0x70000004;
+                            }
+                            hit[j] = 1;
+                        }
+                        v += 0x10;
+                    } while (--n != 0);
+                } else {
+                    v += n * 0x10;
+                }
+                strip = v + 0x20;
+            } while (--k != 0);
+            ys[j] = best;
+        }
+    }
+    e = (char *)D_002488C0;
+    for (j = 0; j < n4; j++, e += 0x180) {
+        o = *(char **)e;
+        if (hit[j]) {
+            *(f32 *)(e + 0x54) = ys[j];
+        } else {
+            *(u16 *)(o + 0x158) = 0xFFFF;
+            *(f32 *)(e + 0x54) = *(f32 *)(o + 0x94);
+        }
+    }
+}
+
+extern char D_001F5800[];
+
+/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); pref, ruling 3.47. Names, types and offsets are
+   Unconfirmed readings. */
+
+void func_00122580(void) {
+    Vec4 p;
+    f32 m[4][4];
+    u8 hit[0x200];
+    u8 skip[0x200];
+    f32 ys[0x200];
+    s32 *sp = (s32 *)0x70000000;
+    char *obj;
+    char *o;
+    char *mesh;
+    char *src;
+    char *dst;
+    char *strip;
+    char *v;
+    f32 best;
+    s32 i;
+    s32 n0;
+    s32 n2;
+    s32 j;
+    s32 k;
+    s32 n;
+    s32 miss;
+
+    n0 = ((u16 *)D_0035B8F0)[0];
+    n2 = ((u16 *)D_0035B8F0)[1];
+    func_00101200((int *)hit, 0x80);
+    for (j = 0; j < n2; j++) {
+        ys[j] = 65536.0f;
+    }
+    obj = D_0035B8A0;
+    for (i = 0; i < n0; i++, obj += 0x180) {
+        if (*(u16 *)(obj + 2) & 2) {
+            continue;
+        }
+        mesh = *(char **)(obj + 0xF8);
+        if (*(u32 *)(mesh + 0xC) < 4) {
+            continue;
+        }
+        miss = 0;
+        best = *(f32 *)(mesh + 0x10);
+        o = D_0035B8A4;
+        for (j = 0; j < n2; j++, o += 0x180) {
+            skip[j] = 0;
+            if ((*(u16 *)(*(char **)(obj + 0xFC) + 0x34) & 1) != (*(u16 *)(*(char **)(o + 0xFC) + 0x34) & 1)) {
+                skip[j] = 1;
+                miss++;
+            } else if (func_00123BA8((float *)obj, (float *)(o + 0x90), *(f32 *)(*(char **)(o + 0xF8) + 0x10) + best)) {
+                skip[j] = 1;
+                miss++;
+            }
+        }
+        if (miss == n2) {
+            continue;
+        }
+        func_001C9EE8(m[0], (float *)(obj + 0x50), (char *)D_001F5800);
+        func_001C9B38(m);
+        src = *(char **)(mesh + 8);
+        dst = (char *)0x70000100;
+        k = *(u32 *)(mesh + 0xC) / 3;
+        do {
+            __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(src)); /* ruling 3.47 */
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%3)\n"
+                "lqc2 $vf17, 0x0(%4)\n"
+                "lqc2 $vf18, 0x0(%5)\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                "sqc2 $vf17, 0x0(%1)\n"
+                "vnop\n"
+                "sqc2 $vf18, 0x0(%2)\n"
+                : : "r"(dst), "r"(dst + 0x10), "r"(dst + 0x20), "r"(src), "r"(src + 0x10), "r"(src + 0x20));
+            src += 0x30;
+            dst += 0x30;
+        } while (--k != 0);
+        k = *(u32 *)(mesh + 0xC) % 3;
+        while (--k != -1) {
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%1)\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                "vnop\n"
+                "vnop\n"
+                "vnop\n"
+                "sqc2 $vf16, 0x0(%0)\n"
+                : : "r"(dst), "r"(src));
+            src += 0x10;
+            dst += 0x10;
+        }
+        o = D_0035B8A4;
+        for (j = 0; j < n2; j++, o += 0x180) {
+            if (skip[j]) {
+                continue;
+            }
+            best = ys[j];
+            p.v[0] = *(f32 *)(o + 0x90);
+            p.v[1] = *(f32 *)(o + 0x94) - 80.0f;
+            p.v[2] = *(f32 *)(o + 0x98);
+            strip = *(char **)(mesh + 4);
+            k = *(s32 *)mesh;
+            do {
+                v = strip + 0x20;
+                n = *(u16 *)strip - 2;
+                if (*(s32 *)(v + 8) == 0xFF) {
+                    do {
+                        func_001239B0(*(float **)v, *(float **)(v + 0x10), *(float **)(v + 0x20), p.v);
+                        if (sp[4] != 0) {
+                            if (*(f32 *)&sp[1] < best) {
+                                *(u16 *)(o + 0x158) = i;
+                                best = *(f32 *)&sp[1];
+                            }
+                            hit[j] = 1;
+                        }
+                        v += 0x10;
+                    } while (--n != 0);
+                } else {
+                    v += n * 0x10;
+                }
+                strip = v + 0x20;
+            } while (--k != 0);
+            ys[j] = best;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00122988);
 
@@ -10924,7 +12517,7 @@ int func_00123BA8(float *a0, float *a1, float r) {
 }
 
 /* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
-void func_00123C28(void *arg0, void *arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
+void func_00123C28(void *arg0, f32 fparg0, f32 fparg1, void *arg1, f32 fparg2, f32 fparg3) {
     f32 pad[4]; /* ruling 3.13: unused, sizes the frame (0x80) */
     f32 v[4];
     f32 r;
@@ -11116,7 +12709,6 @@ static inline float inline_001245A8(float d) {
 }
 
 extern const Vec4 D_00354380;
-extern int func_00123BA8(float *a0, float *a1, float r);
 extern float func_00111548(float *, float *);
 
 
