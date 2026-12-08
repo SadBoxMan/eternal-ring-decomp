@@ -4521,28 +4521,32 @@ its causes and the questions for LuciDin: `docs/last_functions.md`.
 Rulings used: **3.18** func_001694A0 (ER-350's note); **3.29** func_00111CB0. Unconfirmed: every name, type and offset; that the format was such an array. Unofficial: `fmt`, `inline_00111C10`, the `T<address>` names.
 Not verified: nothing was run. ER-350's and ER-308's C was moved over, its readings not checked again.
 
-### 2.119 The 23 functions of rulings 3.67 to 3.78 (ER-407, Tue 8 Dec 2026; Confirmed by `make regress`)
+### 2.119 22 of the 23 functions of rulings 3.67 to 3.78 (ER-407, Tue 8 Dec 2026; Confirmed by `make regress`)
 
-Branch `er-407` (worktree `C:\rs\wt\er407`, scratch `C:\rs\wt\er407_runs`). **All 23 placed, 8,300 bytes** (14 game, 9 of Sony's); Opus 5.5, medium; no helpers. The C is
+Branch `er-407` (worktree `C:\rs\wt\er407`, scratch `C:\rs\wt\er407_runs`). **22 placed, 7,508 bytes** (13 game, 9 of Sony's); func_001198E8 parked (below); Opus 5.5, medium; no helpers. The C is
 ER-383's, ER-312's, ER-341's, ER-342's, ER-350's, ER-390's, ER-395's to ER-398's, ER-401's, ER-403's and ER-406's.
 
 | Lesson | Proved by |
 |---|---|
 | **An ordinary loop does it after all**: `do { ... } while (cur != n && !(arg0 != 0 && size == 0));`. With the `cur == n` test as a `break` inside, `while (1)` or `do`, it is 76 words off. Ruling 3.72 is not used | func_001DA6C0 |
-| **A `-0.0f` that gcc moves out of a loop may have to be the literal.** `extern const f32 D[]` (2.106) matches in func_00124370, and in func_001198E8 gives two float registers swapped (4 words). The literal lands in `.sdata`, so the file owns that one word: a dotted yaml line at 0x25B954, as ER-406 did for a string; `tools/split.py` now asks no `INCLUDE_SDATA` line for a `-0.0f` word that the C file does not name | func_001198E8 (D_0035B954) |
-| **A call to a function nothing declares above, defined or declared with a prototype further down the file, builds**: a warning, no error. The draft's `(double)` casts were not needed | func_00127198, func_001198E8 |
+| **A `-0.0f` that gcc moves out of a loop may have to be the literal.** `extern const f32 D[]` (2.106) matches in func_00124370, and in func_001198E8 gives two float registers swapped (4 words); the literal matches | func_001198E8 (D_0035B954; parked) |
+| **A call to a function nothing declares above, defined or declared with a prototype further down the file, builds**: a warning, no error. The draft's `(double)` casts were not needed | func_00127198; func_001198E8 (parked) |
 | **`tools/place.py` refuses a C file with `if (x) goto A;`** (it takes `if` for a function), and splat does not see a function whose file has a `#define` with parentheses just above it. The first was pasted in by script, the second has its `#define` further up | func_00124370, func_001D15B0 |
 | **func_00127198 does not pass 1.0.** Its three calls put the double 1.0 in `$9`, with no `fptodp` before them; func_0012DDA0 reads `$f12`, which func_00127198 never sets there, so it gets what func_0012C788 left. The question (and 3.67) speaks of `fptodp` for all three functions: true of the other two. The form is the one ruled | func_00127198 |
 
 Each other form was taken out again and measured, in words off: 3.67 func_001198E8's cast 171, func_00127198 declared 33; 3.68 func_00124370 50 (the best of seven forms without `goto`); 3.69 234; 3.71 35;
 3.73 10; 3.74 75; 3.75 18 without `m`, 14 with `v[1][4]`; 3.76 func_001BE700 7 (`return 0;`), func_0015BA28 12 with func_00162E28 left `void`, 17 with `return v;`; 3.77 8. Not measured again: 3.68 func_001D15B0, 3.70, 3.78.
 
+**Parked: func_001198E8 (792 bytes).** It matches, 3.67's forms included (C: `C:\rs\wt\er407_runs\func_001198E8_PARKED.c`; the whole game was byte-identical with it), but only with `-0.0f` as gcc's own
+literal, which puts a word with no name into `.sdata`. `tools/split.py` wants every word of a file's `.sdata` listed, and it was made to skip such a word. LuciDin, Tue 8 Dec 2026: **"No, park it"** (refused: no looser split
+check). Do not ask it again in that form. Without it: a plain C form that reads `extern const f32 D_0035B954[]`, 4 words off now (seven tried), needs no change to the tool.
+
 **func_001D73D0** is no longer data to splat: func_check counts 3,608. Its symbol is 52 bytes long now (56 with the pad word), so **the port's `syms_to_csv.py` refuses the map** (3,609 functions
 still, SHA-1 505d1801): that one row's end, 0x001D7404 for 0x001D7408, is the only difference. ER-408 has the script keep the old end.
 
-Rulings used: **3.67** func_001BE0B0, func_00127198, func_001198E8; **3.68** func_00124370, func_001D15B0; **3.69** func_001C92D0; **3.70** func_001D1B08, func_001D1B50, func_001E28D0, func_001CA6B0; **3.71** func_00108B40;
+Rulings used: **3.67** func_001BE0B0, func_00127198; **3.68** func_00124370, func_001D15B0; **3.69** func_001C92D0; **3.70** func_001D1B08, func_001D1B50, func_001E28D0, func_001CA6B0; **3.71** func_00108B40;
 **3.73** func_001E0478; **3.74** func_001B4C38; **3.75** func_00140698; **3.76** func_001BE700, func_0015BA28 (and func_00162E28); **3.77** func_00166A60; **3.78** func_001C9B18, func_001C9B28, func_001D75B8, func_001D75C8, func_001D73D0; **3.13**
-func_001198E8, func_001E28D0; **3.16** func_001E0478; **3.18** func_001B4C38; **3.25** func_00108B40; **3.30** func_001E28D0; **3.3** func_001D73D0. Unconfirmed: every name, type and offset. Unofficial: `inline_001E0478`, `ARG`, the `T<address>` names.
+func_001E28D0; **3.16** func_001E0478; **3.18** func_001B4C38; **3.25** func_00108B40; **3.30** func_001E28D0; **3.3** func_001D73D0. Unconfirmed: every name, type and offset. Unofficial: `inline_001E0478`, `ARG`, the `T<address>` names.
 Not verified: nothing was run. The older cards' readings were not checked again.
 
 ## 3. Rulings (LuciDin)
@@ -4914,7 +4918,7 @@ The questions are `docs/last_functions.md` section 1, by its numbers; a yes cove
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (**3.67**, question 1) | **A decimal passed as a `double` to a function that takes an `f32`**, as the game's callers do (they call `fptodp`): func_001BE0B0 defined with `f32` while its callers keep `extern void func_001BE0B0(void *, double);`; func_00127198 calls func_0012DDA0 with nothing declared above it; func_001198E8 calls func_00123BA8 with nothing declared above it, and func_0010B188 through `((void (*)())func_0010B188)(...)`. Each with a PORT NOTE. Replaces the 'Not now' of 4 Dec for these three functions. func_0012B240 was not in the request. Used so far: func_001BE0B0, func_00127198, func_001198E8 (ER-407, 2.119). The reason given above is wrong for func_00127198: it has no `fptodp`. Its 1.0 is a constant double, passed in `$9`, and func_0012DDA0 reads `$f12`, so as shipped it does not get the 1.0 |
+| **Accepted** (**3.67**, question 1) | **A decimal passed as a `double` to a function that takes an `f32`**, as the game's callers do (they call `fptodp`): func_001BE0B0 defined with `f32` while its callers keep `extern void func_001BE0B0(void *, double);`; func_00127198 calls func_0012DDA0 with nothing declared above it; func_001198E8 calls func_00123BA8 with nothing declared above it, and func_0010B188 through `((void (*)())func_0010B188)(...)`. Each with a PORT NOTE. Replaces the 'Not now' of 4 Dec for these three functions. func_0012B240 was not in the request. Used so far: func_001BE0B0, func_00127198 (ER-407, 2.119). func_001198E8's call forms stay allowed, not used yet: it is parked for another reason (2.119). The reason given above is wrong for func_00127198: it has no `fptodp`. Its 1.0 is a constant double, passed in `$9`, and func_0012DDA0 reads `$f12`, so as shipped it does not get the 1.0 |
 | **Accepted** (**3.68**, question 3) | **`goto` in two more functions**: func_00124370 (three paths to a shared ending: `goto A`, `goto B`, `goto tail`, `goto end`) and func_001D15B0 (`goto again;` from three cases, back to the top of the same `switch`). Used so far: both (ER-407, 2.119) |
 | **Accepted** (**3.69**, question 5) | **An empty loop the game has**: func_001C92D0's `for (i = 0; i < 4; i++) { for (j = 0; j < 4; j++) { } }` at its start. Used so far: func_001C92D0 (ER-407, 2.119) |
 | **Accepted** (**3.70**, question 2) | **gcc's own `<stdarg.h>`**, read from the compiler's source folder: func_001D1B08, func_001D1B50, func_001E28D0 (which also has 3.13's unused array and 3.30's unset variable), func_001CA6B0. Settles ER-199 / ER-245 for these. func_001CB808 was not in the request. Used so far: all four (ER-407, 2.119) |

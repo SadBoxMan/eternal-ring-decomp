@@ -1,7 +1,7 @@
 # The last functions (ER-406, Tue 8 Dec 2026; ER-407, the same day)
 
 Every function still in assembly on main `206aa18`: 82, **59,828 bytes** (60 game, 22 of Sony's; the 7 hand-written libvu0 units are not counted, ruling 3.3).
-ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 23 (8,300 bytes, recipes 2.119). **Left: 56 functions, 47,496 bytes** (43 game, 13 of Sony's).
+ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 22 (7,508 bytes, recipes 2.119). **Left: 57 functions, 48,288 bytes** (44 game, 13 of Sony's).
 
 | Waits for | Functions | Bytes |
 |---|---|---|
@@ -9,12 +9,12 @@ ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 23 (8,300 bytes, re
 | Fable, Thursday 10 Dec | 31 | 27,212 |
 | nothing but work | 8 | 11,760 |
 | a compiler question | 7 | 4,600 |
-| refused (7 Dec) | 2 | 2,000 |
-| **Total** | **56** | **47,496** |
+| refused (7 and 8 Dec) | 3 | 2,792 |
+| **Total** | **57** | **48,288** |
 
 ## 1. Questions for LuciDin
 
-**Answered Tue 8 Dec 2026: yes to 1 to 12** (rulings 3.67 to 3.78); all 23 functions are placed (ER-407). 13 to 16 stay parked.
+**Answered Tue 8 Dec 2026: yes to 1 to 12** (rulings 3.67 to 3.78); 22 of the 23 functions are placed (ER-407), func_001198E8 is parked. 13 to 16 stay parked.
 
 Each is a yes or no. A yes covers exactly the form described, in the functions named. **"Matches" means the game's exact bytes come out in a test compile**; each is
 built into the whole game before it counts. Numbers in brackets are bytes. "Words off" counts the instructions that come out wrong without the form.
@@ -40,9 +40,9 @@ built into the whole game before it counts. Numbers in brackets are bytes. "Word
 
 Yes to 1 to 12 would free **23 functions, 8,300 bytes**; 13 to 16 hold 7 (1,652). Not in those totals: 12B240 and 1CB808, which need more work after a yes.
 
-Not asked again: the statement that does nothing (`b3 |= 0`) in func_00163368 and func_0018CAD0, refused on 7 Dec.
+Not asked again: the statement that does nothing (`b3 |= 0`) in func_00163368 and func_0018CAD0, refused on 7 Dec; and a looser check in `tools/split.py` for func_001198E8, refused on 8 Dec ("No, park it"; recipes 2.119).
 
-## 2. The 56 functions left
+## 2. The 57 functions left
 
 Distance = instructions that differ, measured tonight unless it says otherwise: the best of about 2,250 old drafts, with the compiler the build uses for that file. It is a test-compile
 score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes are the earlier cards' readings, not checked again.
@@ -121,10 +121,11 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 | func_001CB918 | `text_001CB528` | 240 | 7 | a loop base our gcc does not hoist (ER-282) | compiler | `er383_runs/h/J/k0.c` |
 | func_001CBA08 | `text_001CB528` | 320 | 35, 4 bytes short | as 001CB918 | compiler | `er337_runs/w/cba08/x1.c` |
 
-### Refused (7 Dec): 2 functions, 2,000 bytes
+### Refused (7 and 8 Dec): 3 functions, 2,792 bytes
 
 | Function | File | Bytes | Distance | Cause | Waits for | Best draft |
 |---|---|---|---|---|---|---|
+| func_001198E8 | `text_001000C0` | 792 | MATCH; 4 with the split check as it is | a literal `-0.0f`, a data word the split check wants listed | refused 8 Dec: no looser split check | `er407_runs/func_001198E8_PARKED.c` |
 | func_00163368 | `text_00150878` | 312 | MATCH | a statement that does nothing | refused 7 Dec | `er350_runs/h/X/func_00163368_best.c` |
 | func_0018CAD0 | `text_00150878` | 1,688 | MATCH | a statement that does nothing | refused 7 Dec | `er350_runs/h/T/func_0018CAD0_best_RULING.c` |
 
