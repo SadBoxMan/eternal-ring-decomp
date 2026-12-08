@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -3800,7 +3800,7 @@
     {
       "code": "ER-390",
       "title": "Near misses left in text_00150878 + func_001C3118 (ER-350 f5, f6)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
@@ -3809,11 +3809,11 @@
     {
       "code": "ER-391",
       "title": "The pref functions, 18 + func_00104D48 (ER-383 f2)",
-      "status": "Waiting",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, medium",
-      "waits_on": "LuciDin: pref as inline asm (ER-307 (c))",
-      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+      "waits_on": "",
+      "notes": "Ruling 3.47 (Mon 7 Dec 2026): pref as one-line marked inline asm. func_00104D48 stays with ER-375 (its plain ld / sd is not ruled)"
     },
     {
       "code": "ER-392",
@@ -3832,6 +3832,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "Done 7 Dec 2026 (branch er-383, b7f8843, ac492dc; recipes 2.106): 3 functions, 1,940 bytes; func_001CB918 / func_001CBA08 stay parked."
+    },
+    {
+      "code": "ER-394",
+      "title": "SDK wave, part 1: newlib libm / libc and libgcc",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Started on ruling 3.48 (Tue 8 Dec 2026): SDK functions before the game code is finished"
     }
   ]
 }
