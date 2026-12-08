@@ -3423,9 +3423,664 @@ void func_0010AAA0(char *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010B188);
+extern const Vec4 D_00354180;
+extern void func_001D7820(float *, float *, float);
+extern void func_001D7588(float *, float *, void *);
+extern void func_001CA018(void *, void *, void *);
+extern void func_001D7450(void *, float *);
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_0010C090);
+/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47. Names, types and offsets are
+   Unconfirmed readings. PORT NOTE: as shipped, the n >= 0x200 path swaps the packet buffers without setting pk0 again, so
+   the other path can then use a stale pk0. */
+
+void func_0010B188(char *arg0, char *arg1, f32 arg2) {
+    float mA[16];
+    float mB[16];
+    float d[4];
+    Vec4 c;
+    float mC[16];
+    T10AAA0 tag2;
+    T10AAA0 tag1;
+    s32 first;
+    s32 i;
+    s32 k;
+    s32 cnt2;
+    s32 n;
+    s32 j;
+    s32 fl;
+    s32 cnt;
+    f32 r2;
+    f32 inv;
+    f32 a;
+    float *id;
+    f32 fx;
+    f32 fz;
+    f32 t;
+    s32 *o;
+    float *v;
+    float *q;
+    char *p;
+    char *s;
+    char *idx;
+    char *pk;
+    char *pk0;
+
+    c = D_00354180;
+    first = 1;
+    inv = 1.0f / (arg2 * 100.0f);
+    arg2 *= 50.0f;
+    r2 = *(f32 *)(arg1 + 0x114) + 600.0f;
+    r2 *= r2;
+    tag2.x4 = 0x302A4000;
+    tag2.x8 = 0x412;
+    tag2.xC = 0;
+    tag1.x0 = 0x8003;
+    tag1.x4 = 0x10004000;
+    tag1.x8 = 0xE;
+    tag1.xC = 0;
+    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+        func_001D75C8(mB, *(char **)(arg0 + 0xE0) + i * 0xA0);
+        func_001CA018(d, &mB[12], arg1 + 0x90);
+        if (r2 < d[0] * d[0] + d[2] * d[2]) {
+            continue;
+        }
+        if (first != 0) {
+            first = 0;
+            pk0 = D_0035B920[D_0035B898];
+            *(T10AAA0 *)pk0 = tag1;
+            pk = pk0 + 0x10;
+            ((s64 *)pk)[2] = 0x8007F40599307840;
+            ((s64 *)pk)[3] = 6;
+            ((s64 *)pk)[0] = 0x60;
+            ((s64 *)pk)[1] = 0x14;
+            ((s64 *)pk)[4] = 5;
+            ((s64 *)pk)[5] = 8;
+            func_00104478((s32)pk0, 4);
+            D_0035B898 = D_0035B898 == 0;
+            pk0 = D_0035B920[D_0035B898];
+            pk = pk0;
+            id = D_001F5780;
+            a = *(f32 *)(*(char **)(arg1 + 0xE0) + 0xF4);
+            a += 3.1415927f;
+            a -= (f32)(s32)(a / 6.2831855f) * 6.2831855f;
+            a -= 3.1415927f;
+            func_001D7820(mA, id, a);
+            func_001D7588(mA, mA, *(char **)(arg1 + 0xE0) + 0xE0);
+            func_001C9EE8(mA, (float *)(arg1 + 0x50), (char *)mA);
+            func_001D7450(mA, mA);
+        }
+        p = *(char **)(arg0 + 8) + i * 0x50;
+        func_001C9EE8(mB, (float *)D_001FF200, (char *)mB);
+        mB[14] += 1000000.0f;
+        n = *(u16 *)(p + 0x38);
+        if (n >= 0x200) {
+            o = (s32 *)D_002CEAC0;
+            v = *(float **)(p + 0x3C);
+            q = (float *)D_0030EAC0;
+            cnt2 = 2;
+            func_001C9B38(mB);
+            for (k = n / 3 - 1; k != -1; k--) {
+                __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(v)); /* ruling 3.47 */
+                __asm__ __volatile__(
+                    "lqc2 $vf16, 0x0(%3)\n"
+                    "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                    "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                    "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                    "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                    "lqc2 $vf17, 0x0(%4)\n"
+                    "lqc2 $vf18, 0x0(%5)\n"
+                    "vnop\n"
+                    "vdiv Q, $vf0w, $vf16w\n"
+                    "vnop\n"
+                    "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                    "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                    "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                    "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                    "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                    "vmulq.xyzw $vf26, $vf16, Q\n"
+                    "vmulq.w $vf31, $vf0, Q\n"
+                    "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                    "vdiv Q, $vf0w, $vf17w\n"
+                    "vnop\n"
+                    "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                    "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                    "vftoi4.xyzw $vf16, $vf26\n"
+                    "sqc2 $vf31, 0x0(%6)\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vmulq.xyzw $vf27, $vf17, Q\n"
+                    "vmulq.w $vf31, $vf0, Q\n"
+                    "vdiv Q, $vf0w, $vf18w\n"
+                    "sqc2 $vf16, 0x0(%0)\n"
+                    "vnop\n"
+                    "vftoi4.xyzw $vf17, $vf27\n"
+                    "sqc2 $vf31, 0x0(%7)\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vmulq.xyzw $vf28, $vf18, Q\n"
+                    "sqc2 $vf17, 0x0(%1)\n"
+                    "vmulq.w $vf31, $vf0, Q\n"
+                    "vnop\n"
+                    "vftoi4.xyzw $vf18, $vf28\n"
+                    "vnop\n"
+                    "sqc2 $vf31, 0x0(%8)\n"
+                    "vnop\n"
+                    "sqc2 $vf18, 0x0(%2)\n"
+                    : : "r"(o), "r"(o + 4), "r"(o + 8), "r"(v), "r"(v + 4), "r"(v + 8), "r"(q), "r"(q + 4), "r"(q + 8));
+                if ((u32)o[2] > 0xFFFFFF || ((o[0] | o[1]) & 0xFFFF0000)) {
+                    o[3] |= 0x8000;
+                } else if (o[3] < 0) {
+                    o[3] = 0;
+                } else if (o[3] > 0xFF0) {
+                    o[3] = 0xFF0;
+                }
+                if ((u32)o[6] > 0xFFFFFF || ((o[4] | o[5]) & 0xFFFF0000)) {
+                    o[7] |= 0x8000;
+                } else if (o[7] < 0) {
+                    o[7] = 0;
+                } else if (o[7] > 0xFF0) {
+                    o[7] = 0xFF0;
+                }
+                if ((u32)o[10] > 0xFFFFFF || ((o[8] | o[9]) & 0xFFFF0000)) {
+                    o[11] |= 0x8000;
+                } else if (o[11] < 0) {
+                    o[11] = 0;
+                } else if (o[11] > 0xFF0) {
+                    o[11] = 0xFF0;
+                }
+                o += 12;
+                v += 12;
+                q += 12;
+            }
+            for (k = n % 3 - 1; k != -1; k--) {
+                __asm__ __volatile__(
+                    "lqc2 $vf16, 0x0(%1)\n"
+                    "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                    "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                    "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                    "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vdiv Q, $vf0w, $vf16w\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vmulq.xyzw $vf26, $vf16, Q\n"
+                    "vmulq.w $vf31, $vf0, Q\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vftoi4.xyzw $vf16, $vf26\n"
+                    "sqc2 $vf31, 0x0(%2)\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "sqc2 $vf16, 0x0(%0)\n"
+                    : : "r"(o), "r"(v), "r"(q));
+                if ((u32)o[2] > 0xFFFFFF || ((o[0] | o[1]) & 0xFFFF0000)) {
+                    o[3] |= 0x8000;
+                } else if (o[3] < 0) {
+                    o[3] = 0;
+                } else if (o[3] > 0xFF0) {
+                    o[3] = 0xFF0;
+                }
+                o += 4;
+                v += 4;
+                q += 4;
+            }
+            func_001C9EE8(mC, mA, *(char **)(arg0 + 0xE0) + i * 0xA0);
+            v = *(float **)(p + 0x3C);
+            q = (float *)D_0030EAC0;
+            o = (s32 *)D_002CEAC0;
+            func_001C9B38(mC);
+            for (k = n - 1; k != -1; k--) {
+                if (o[3] & 0x8000) {
+                    q += 4;
+                    v += 4;
+                    o += 4;
+                    cnt2++;
+                    continue;
+                }
+                t = q[3];
+                __asm__ __volatile__(
+                    "lqc2 $vf16, 0x0(%1)\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                    "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                    "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                    "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "sqc2 $vf16, 0x0(%0)\n"
+                    : : "r"(q), "r"(v));
+                fx = (q[0] + arg2) * inv;
+                fz = (q[2] + arg2) * inv;
+                q[0] = fx * t;
+                q[1] = fz * t;
+                q[2] = t;
+                if (fx < -1.0f || fx > 2.0f || fz < -1.0f || fz > 2.0f) {
+                    cnt2++;
+                    o[3] |= 0x8000;
+                }
+                q += 4;
+                v += 4;
+                o += 4;
+            }
+            if (cnt2 < n) {
+                cnt = *(u16 *)(p + 0x30);
+                s = *(char **)(p + 0x34);
+                pk = D_0035B920[D_0035B898];
+                *(T10AAA0 *)pk = tag1;
+                pk += 0x10;
+                ((s64 *)pk)[2] = 0x8007F40599307840;
+                ((s64 *)pk)[3] = 6;
+                ((s64 *)pk)[0] = 0x60;
+                ((s64 *)pk)[1] = 0x14;
+                ((s64 *)pk)[4] = 5;
+                ((s64 *)pk)[5] = 8;
+                pk += 0x30;
+                do {
+                    idx = s + 0x20;
+                    j = *(u16 *)s;
+                    fl = 0;
+                    tag2.x0 = j | 0x8000;
+                    *(T10AAA0 *)pk = tag2;
+                    pk += 0x10;
+                    __asm__ __volatile__("lqc2 $vf17, 0x0(%0)" : : "r"(&c));
+                    do {
+                        __asm__ __volatile__("pref 0x00, 0x20(%0)" : : "r"(idx)); /* ruling 3.47 */
+                        q = (float *)D_0030EAC0 + *(u16 *)idx * 4;
+                        o = (s32 *)D_002CEAC0 + *(u16 *)idx * 4;
+                        __asm__ __volatile__(
+                            "lqc2 $vf16, 0x0(%1)\n"
+                            "lqc2 $vf18, 0x0(%2)\n"
+                            "vnop\n"
+                            "sqc2 $vf17, 0x10(%0)\n"
+                            "sqc2 $vf16, 0x20(%0)\n"
+                            "sqc2 $vf18, 0x0(%0)\n"
+                            : : "r"(pk), "r"(o), "r"(q));
+                        fl = ((fl << 1) & 7) | ((o[3] & 0x8000) >> 15);
+                        if (fl != 0) {
+                            *(s32 *)(pk + 0x2C) |= 0x8000;
+                        }
+                        pk += 0x30;
+                        idx += 0x20;
+                    } while (--j != 0);
+                    s = idx;
+                    func_00104478((s32)D_0035B920[D_0035B898], (pk - D_0035B920[D_0035B898]) >> 4);
+                    D_0035B898 = D_0035B898 == 0;
+                    pk = D_0035B920[D_0035B898];
+                } while (--cnt != 0);
+            }
+        } else {
+            o = (s32 *)0x70000000;
+            v = *(float **)(p + 0x3C);
+            q = (float *)D_0030EAC0;
+            cnt2 = 2;
+            func_001C9B38(mB);
+            for (k = n / 3 - 1; k != -1; k--) {
+                __asm__ __volatile__("pref 0x00, 0x30(%0)" : : "r"(v)); /* ruling 3.47 */
+                __asm__ __volatile__(
+                    "lqc2 $vf16, 0x0(%3)\n"
+                    "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                    "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                    "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                    "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                    "lqc2 $vf17, 0x0(%4)\n"
+                    "lqc2 $vf18, 0x0(%5)\n"
+                    "vnop\n"
+                    "vdiv Q, $vf0w, $vf16w\n"
+                    "vnop\n"
+                    "vmulax.xyzw ACC, $vf1, $vf17x\n"
+                    "vmadday.xyzw ACC, $vf2, $vf17y\n"
+                    "vmaddaz.xyzw ACC, $vf3, $vf17z\n"
+                    "vmaddw.xyzw $vf17, $vf4, $vf17w\n"
+                    "vmulax.xyzw ACC, $vf1, $vf18x\n"
+                    "vmulq.xyzw $vf26, $vf16, Q\n"
+                    "vmulq.w $vf31, $vf0, Q\n"
+                    "vmadday.xyzw ACC, $vf2, $vf18y\n"
+                    "vdiv Q, $vf0w, $vf17w\n"
+                    "vnop\n"
+                    "vmaddaz.xyzw ACC, $vf3, $vf18z\n"
+                    "vmaddw.xyzw $vf18, $vf4, $vf18w\n"
+                    "vftoi4.xyzw $vf16, $vf26\n"
+                    "sqc2 $vf31, 0x0(%6)\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vmulq.xyzw $vf27, $vf17, Q\n"
+                    "vmulq.w $vf31, $vf0, Q\n"
+                    "vdiv Q, $vf0w, $vf18w\n"
+                    "sqc2 $vf16, 0x0(%0)\n"
+                    "vnop\n"
+                    "vftoi4.xyzw $vf17, $vf27\n"
+                    "sqc2 $vf31, 0x0(%7)\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vmulq.xyzw $vf28, $vf18, Q\n"
+                    "sqc2 $vf17, 0x0(%1)\n"
+                    "vmulq.w $vf31, $vf0, Q\n"
+                    "vnop\n"
+                    "vftoi4.xyzw $vf18, $vf28\n"
+                    "vnop\n"
+                    "sqc2 $vf31, 0x0(%8)\n"
+                    "vnop\n"
+                    "sqc2 $vf18, 0x0(%2)\n"
+                    : : "r"(o), "r"(o + 4), "r"(o + 8), "r"(v), "r"(v + 4), "r"(v + 8), "r"(q), "r"(q + 4), "r"(q + 8));
+                if ((u32)o[2] > 0xFFFFFF || ((o[0] | o[1]) & 0xFFFF0000)) {
+                    o[3] |= 0x8000;
+                } else if (o[3] < 0) {
+                    o[3] = 0;
+                } else if (o[3] > 0xFF0) {
+                    o[3] = 0xFF0;
+                }
+                if ((u32)o[6] > 0xFFFFFF || ((o[4] | o[5]) & 0xFFFF0000)) {
+                    o[7] |= 0x8000;
+                } else if (o[7] < 0) {
+                    o[7] = 0;
+                } else if (o[7] > 0xFF0) {
+                    o[7] = 0xFF0;
+                }
+                if ((u32)o[10] > 0xFFFFFF || ((o[8] | o[9]) & 0xFFFF0000)) {
+                    o[11] |= 0x8000;
+                } else if (o[11] < 0) {
+                    o[11] = 0;
+                } else if (o[11] > 0xFF0) {
+                    o[11] = 0xFF0;
+                }
+                o += 12;
+                v += 12;
+                q += 12;
+            }
+            for (k = n % 3 - 1; k != -1; k--) {
+                __asm__ __volatile__(
+                    "lqc2 $vf16, 0x0(%1)\n"
+                    "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                    "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                    "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                    "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vdiv Q, $vf0w, $vf16w\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vmulq.xyzw $vf26, $vf16, Q\n"
+                    "vmulq.w $vf31, $vf0, Q\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vftoi4.xyzw $vf16, $vf26\n"
+                    "sqc2 $vf31, 0x0(%2)\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "sqc2 $vf16, 0x0(%0)\n"
+                    : : "r"(o), "r"(v), "r"(q));
+                if ((u32)o[2] > 0xFFFFFF || ((o[0] | o[1]) & 0xFFFF0000)) {
+                    o[3] |= 0x8000;
+                } else if (o[3] < 0) {
+                    o[3] = 0;
+                } else if (o[3] > 0xFF0) {
+                    o[3] = 0xFF0;
+                }
+                o += 4;
+                v += 4;
+                q += 4;
+            }
+            v = *(float **)(p + 0x3C);
+            q = (float *)D_0030EAC0;
+            o = (s32 *)0x70000000;
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x0(%0)\n"
+                "lqc2 $vf17, 0x10(%0)\n"
+                "lqc2 $vf18, 0x20(%0)\n"
+                "lqc2 $vf19, 0x30(%0)\n"
+                "lqc2 $vf22, 0x0(%1)\n"
+                "lqc2 $vf23, 0x10(%1)\n"
+                "lqc2 $vf24, 0x20(%1)\n"
+                "lqc2 $vf25, 0x30(%1)\n"
+                "vmulax.xyzw ACC, $vf16, $vf22x\n"
+                "vmadday.xyzw ACC, $vf17, $vf22y\n"
+                "vmaddaz.xyzw ACC, $vf18, $vf22z\n"
+                "vmaddw.xyzw $vf1, $vf19, $vf22w\n"
+                "vmulax.xyzw ACC, $vf16, $vf23x\n"
+                "vmadday.xyzw ACC, $vf17, $vf23y\n"
+                "vmaddaz.xyzw ACC, $vf18, $vf23z\n"
+                "vmaddw.xyzw $vf2, $vf19, $vf23w\n"
+                "vmulax.xyzw ACC, $vf16, $vf24x\n"
+                "vmadday.xyzw ACC, $vf17, $vf24y\n"
+                "vmaddaz.xyzw ACC, $vf18, $vf24z\n"
+                "vmaddw.xyzw $vf3, $vf19, $vf24w\n"
+                "vmulax.xyzw ACC, $vf16, $vf25x\n"
+                "vmadday.xyzw ACC, $vf17, $vf25y\n"
+                "vmaddaz.xyzw ACC, $vf18, $vf25z\n"
+                "vmaddw.xyzw $vf4, $vf19, $vf25w\n"
+                : : "r"(mA), "r"(*(char **)(arg0 + 0xE0) + i * 0xA0));
+            for (k = n - 1; k != -1; k--) {
+                if (o[3] & 0x8000) {
+                    q += 4;
+                    v += 4;
+                    o += 4;
+                    cnt2++;
+                    continue;
+                }
+                t = q[3];
+                __asm__ __volatile__(
+                    "lqc2 $vf16, 0x0(%1)\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vmulax.xyzw ACC, $vf1, $vf16x\n"
+                    "vmadday.xyzw ACC, $vf2, $vf16y\n"
+                    "vmaddaz.xyzw ACC, $vf3, $vf16z\n"
+                    "vmaddw.xyzw $vf16, $vf4, $vf16w\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "vnop\n"
+                    "sqc2 $vf16, 0x0(%0)\n"
+                    : : "r"(q), "r"(v));
+                fx = (q[0] + arg2) * inv * t;
+                fz = (q[2] + arg2) * inv * t;
+                if (fx < -1.0f || fx > 2.0f || fz < -1.0f || fz > 2.0f) {
+                    cnt2++;
+                    o[3] |= 0x8000;
+                } else {
+                    q[0] = fx;
+                    q[1] = fz;
+                    q[2] = t;
+                }
+                q += 4;
+                v += 4;
+                o += 4;
+            }
+            if (cnt2 < n) {
+                cnt = *(u16 *)(p + 0x30);
+                s = *(char **)(p + 0x34);
+                __asm__ __volatile__("lqc2 $vf17, 0x0(%0)" : : "r"(&c));
+                while (1) {
+                    idx = s + 0x20;
+                    j = *(u16 *)s;
+                    fl = 0;
+                    tag2.x0 = j | 0x8000;
+                    *(T10AAA0 *)pk = tag2;
+                    pk += 0x10;
+                    do {
+                        __asm__ __volatile__("pref 0x00, 0x20(%0)" : : "r"(idx)); /* ruling 3.47 */
+                        q = (float *)D_0030EAC0 + *(u16 *)idx * 4;
+                        o = (s32 *)0x70000000 + *(u16 *)idx * 4;
+                        __asm__ __volatile__(
+                            "lqc2 $vf16, 0x0(%1)\n"
+                            "lqc2 $vf18, 0x0(%2)\n"
+                            "vnop\n"
+                            "sqc2 $vf17, 0x10(%0)\n"
+                            "sqc2 $vf16, 0x20(%0)\n"
+                            "sqc2 $vf18, 0x0(%0)\n"
+                            : : "r"(pk), "r"(o), "r"(q));
+                        fl = ((fl << 1) & 7) | ((o[3] & 0x8000) >> 15);
+                        if (fl != 0) {
+                            *(s32 *)(pk + 0x2C) |= 0x8000;
+                        }
+                        pk += 0x30;
+                        idx += 0x20;
+                    } while (--j != 0);
+                    s = idx;
+                    if (cnt != 1 && (u32)(pk - pk0 + *(u16 *)s * 0x30) < 0xFA1) {
+                        cnt--;
+                        continue;
+                    }
+                    func_00104478((s32)pk0, (pk - pk0) >> 4);
+                    D_0035B898 = D_0035B898 == 0;
+                    pk0 = D_0035B920[D_0035B898];
+                    pk = pk0;
+                    if (--cnt == 0) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+extern const Vec4 D_00354190;
+void func_0010D340(char *arg0);
+extern void func_0010C4C0(void);
+extern void func_0010C630(void);
+extern void func_0010C6C8(char *, char *, s32);
+
+/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47. Names, types and offsets are
+   Unconfirmed readings. */
+
+void func_0010C090(char *arg0) {
+    Vec4 a;
+    T10AAA0 tag;
+    float m[16];
+    s32 i;
+    s32 k;
+    s32 n;
+    s32 j;
+    s32 cnt;
+    char *q;
+    char *p;
+    char *s;
+    char *idx;
+    char *pk;
+    char *o;
+
+    a = D_00354190;
+    func_0010C4C0();
+    ((s32 (*)(char *))func_0010D340)(arg0); /* ruling 3.22 */
+    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+        ((s32 (*)(void *, char *, float *))func_0010CAF0)(arg0, *(char **)(arg0 + 0xE0) + i * 0xA0, (float *)(*(char **)(arg0 + 0xE0) + i * 0xA0)); /* ruling 3.22 */
+    }
+    func_001D75C8(*(char **)(arg0 + 0xE0) + 0xA0, D_001F5780);
+    if (*(u16 *)(arg0 + 0xE8) & 1) {
+        for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+            func_00107A60(*(char **)(arg0 + 0xE0) + i * 0xA0);
+        }
+    }
+    tag.x4 = 0x20024000;
+    tag.x8 = 0x41;
+    tag.xC = 0;
+    for (i = 0; i < *(u16 *)(arg0 + 4); i++) {
+        if (*(u8 *)(i * 0xA0 + *(s32 *)(arg0 + 0xE0) + 0x78) != 0) {
+            continue;
+        }
+        n = 0xFFFF;
+        if (*(u16 *)(arg0 + 0xE8) & 1) {
+            q = *(char **)(arg0 + 0xE4);
+            q += *(u8 *)(q + 0x101) * 4;
+            k = *(u16 *)((i << 6) + *(s32 *)(q + 0x80) + 4);
+            if (k == n) {
+                continue;
+            }
+        } else {
+            k = i;
+        }
+        p = *(char **)(arg0 + 8) + k * 0x50;
+        func_001C9EE8(m, (float *)(arg0 + 0x10), (char *)(i * 0xA0 + *(s32 *)(arg0 + 0xE0)));
+        func_001C9B38(m);
+        n = *(u16 *)(p + 0x38);
+        if (n >= 0x200) {
+            o = D_002CEAC0;
+            func_0010C6C8(o, *(char **)(p + 0x3C), n);
+            cnt = *(u16 *)(p + 0x30);
+            s = *(char **)(p + 0x34);
+            __asm__ __volatile__("lqc2 $vf17, 0x0(%0)\n" : : "r"(&a));
+            pk = D_0035B920[D_0035B898];
+            do {
+                idx = s + 0x20;
+                j = *(u16 *)s;
+                tag.x0 = j | 0x8000;
+                *(T10AAA0 *)pk = tag;
+                pk += 0x10;
+                do {
+                    __asm__ __volatile__("pref 0x00, 0x20(%0)" : : "r"(idx)); /* ruling 3.47 */
+                    o = D_002CEAC0 + *(u16 *)idx * 16;
+                    __asm__ __volatile__(
+                        "lqc2 $vf16, 0x0(%1)\n"
+                        "vnop\n"
+                        "vnop\n"
+                        "sqc2 $vf17, 0x0(%0)\n"
+                        "sqc2 $vf16, 0x10(%0)\n"
+                        : : "r"(pk), "r"(o));
+                    idx += 0x20;
+                    pk += 0x20;
+                } while (--j != 0);
+                s = idx;
+                func_00104478((s32)D_0035B920[D_0035B898], (pk - D_0035B920[D_0035B898]) >> 4);
+                D_0035B898 = D_0035B898 == 0;
+                pk = D_0035B920[D_0035B898];
+            } while (--cnt != 0);
+        } else {
+            o = (char *)0x70000000;
+            func_0010C6C8(o, *(char **)(p + 0x3C), n);
+            cnt = *(u16 *)(p + 0x30);
+            s = *(char **)(p + 0x34);
+            __asm__ __volatile__("lqc2 $vf17, 0x0(%0)\n" : : "r"(&a));
+            pk = D_0035B920[D_0035B898];
+            while (1) {
+                idx = s + 0x20;
+                j = *(u16 *)s;
+                tag.x0 = j | 0x8000;
+                *(T10AAA0 *)pk = tag;
+                pk += 0x10;
+                do {
+                    __asm__ __volatile__("pref 0x00, 0x20(%0)" : : "r"(idx)); /* ruling 3.47 */
+                    o = (char *)0x70000000 + *(u16 *)idx * 16;
+                    __asm__ __volatile__(
+                        "lqc2 $vf16, 0x0(%1)\n"
+                        "vnop\n"
+                        "vnop\n"
+                        "sqc2 $vf17, 0x0(%0)\n"
+                        "sqc2 $vf16, 0x10(%0)\n"
+                        : : "r"(pk), "r"(o));
+                    idx += 0x20;
+                    pk += 0x20;
+                } while (--j != 0);
+                s = idx;
+                if (cnt != 1 && (u32)(pk - D_0035B920[D_0035B898] + *(u16 *)s * 32) < 0xFF0) {
+                    cnt--;
+                    continue;
+                }
+                func_00104478((s32)D_0035B920[D_0035B898], (pk - D_0035B920[D_0035B898]) >> 4);
+                D_0035B898 = D_0035B898 == 0;
+                pk = D_0035B920[D_0035B898];
+                if (--cnt == 0) {
+                    break;
+                }
+            }
+        }
+    }
+    func_001CEC80(0, 0);
+    func_0010C630();
+}
 
 typedef struct { s32 tag[4]; s64 d[16]; } T10C4C0; /* Unofficial: a 16-byte header, then a 0x80-byte block */
 extern void func_00115CE8(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -3627,8 +4282,6 @@ void func_0010CA48(void *arg0) {
 
 extern void func_001D7778(float *, float *, float);
 extern void func_001D76D0(float *, float *, float);
-extern void func_001D7820(float *, float *, float);
-extern void func_001D7588(float *, float *, void *);
 
 /* ER-081: by hand from the m2c draft (the first argument is not used); names, types and offsets are Unconfirmed readings. */
 void func_0010CAF0(void *arg0, char *arg1, float *arg2) {
@@ -3714,7 +4367,6 @@ void func_0010CD98(void *arg0, s32 arg1, s32 arg2) {
     func_001D75C8(arg2, D_001F58C0);
 }
 
-extern void func_001CA018(void *, void *, void *);
 extern void func_001CA0C0(void *, void *);
 extern void func_001C9FE8(void *, void *, void *);
 extern void func_001C9B18(void *, void *);
@@ -7088,7 +7740,6 @@ void func_00115038(void *arg0) {
     func_00107BF8(*(s32 *)((char *)arg0 + 0x134), (s32)c, (s32)a, (s32)b);
 }
 
-extern void func_001D7450(void *, float *);
 
 /* ER-383: by hand from the asm (recipes 2.106). Names, types and offsets are Unconfirmed readings. */
 void func_001150C8(char *arg0, char *arg1, f32 *arg2, f32 *arg3) {
