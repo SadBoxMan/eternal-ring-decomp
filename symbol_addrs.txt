@@ -37,6 +37,13 @@ D_00356640 = 0x00356640; // function_owner:func_001C3118
 D_00356650 = 0x00356650; // function_owner:func_001C3118
 // ER-401: libdma's "sync timeout" string: func_001D4A68 uses it first, seven later functions share it (gcc pools equal strings).
 D_00357230 = 0x00357230; // function_owner:func_001D4A68
+// ER-402: libcdvd's "cdread end" string: func_001D8C38 uses it first. func_001D8220 (a second function in what splat took for
+// func_001D8148: nothing in the split code calls it).
+D_00357598 = 0x00357598; // function_owner:func_001D8C38
+func_001D8220 = 0x001D8220; // type:func
+// ER-402: the syscall stubs (asm/sdk/libkernl_stubs) start on a 64-byte boundary, after 20 zero bytes (libgraph's last
+// function is C now, so its file no longer carries them).
+func_001CFD40 = 0x001CFD40; // type:func align:0x40
 // ER-394 (Tue 8 Dec 2026): newlib and libgcc functions compiled from the public source in src/sdk/newlib and src/sdk/gcc
 // (docs/decomp_recipes.md 2.109): the source proves the names. defined:True: splat does not split these objects (yaml
 // type `o`), so without it the names would become absolute symbols. Address names for C callers: aliases.ld.
