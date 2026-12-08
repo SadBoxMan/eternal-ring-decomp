@@ -2304,7 +2304,7 @@ typedef struct { f32 x[4]; } T1082A0;
 extern T1082A0 D_001FF330;
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } T106230; /* Unofficial: a 16-byte packet header */
 
-/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47; the packet loop's plain ld / sd, ruling 3.48. Names, types and
+/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47; the packet loop's plain ld / sd, ruling 3.54. Names, types and
    offsets are Unconfirmed readings. */
 
 void func_00106230(char *arg0, s32 arg1) {
@@ -2496,7 +2496,7 @@ void func_00106230(char *arg0, s32 arg1) {
                         "sqc2 $vf17, 0x10(%0)\n"
                         "sqc2 $vf16, 0x20(%0)\n"
                         "sd $2, 0x0(%0)\n"
-                        : : "r"(pk), "r"(o), "r"(idx + 8)); /* ruling 3.48 */
+                        : : "r"(pk), "r"(o), "r"(idx + 8)); /* ruling 3.54 */
                     fl = ((fl << 1) & 7) | ((o[3] & 0x8000) >> 15);
                     if (fl != 0) {
                         *(s32 *)(pk + 0x2C) |= 0x8000;
@@ -2536,7 +2536,7 @@ extern float sqrtf(float);
 typedef struct { char pad0[0x78]; u8 x78; u8 x79; char pad7A[0x26]; } T106A38E; /* Unofficial */
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } T106A38; /* Unofficial: a 16-byte packet header or record */
 
-/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47; an asm input the block does not use, ruling 3.49. Names, types and
+/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47; an asm input the block does not use, ruling 3.55. Names, types and
    offsets are Unconfirmed readings. */
 
 void func_00106A38(void *arg0, s32 arg1, u64 arg2) {
@@ -2912,7 +2912,7 @@ void func_00106A38(void *arg0, s32 arg1, u64 arg2) {
                     "sqc2 $vf16, 0x20(%0)\n"
                     "sqc2 $vf17, 0x10(%0)\n"
                     : : "r"(pk), "r"(o), "r"(D_002EEAC0 + (*(u16 *)(idx + 2) << 4)),
-                    "r"(D_0030EAC0 + (*(u16 *)(idx + 2) << 4))); /* ruling 3.49: %3 is not used */
+                    "r"(D_0030EAC0 + (*(u16 *)(idx + 2) << 4))); /* ruling 3.55: %3 is not used */
                 fl = ((fl << 1) & 7) | ((o[3] & 0x8000) >> 15);
                 if (fl != 0) {
                     *(s32 *)(pk + 0x2C) |= 0x8000;
@@ -3907,7 +3907,7 @@ INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00109B88);
 extern s64 D_0035B940;
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } T109FD8;  /* Unofficial: a 16-byte packet header */
 
-/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47; the packet loop's plain ld / sd, ruling 3.48. Names, types and
+/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47; the packet loop's plain ld / sd, ruling 3.54. Names, types and
    offsets are Unconfirmed readings. */
 
 void func_00109FD8(char *arg0, void *arg1) {
@@ -4065,7 +4065,7 @@ void func_00109FD8(char *arg0, void *arg1) {
                         "sqc2 $vf17, 0x10(%0)\n"
                         "sqc2 $vf16, 0x20(%0)\n"
                         "sd $2, 0x0(%0)\n"
-                        : : "r"(pk), "r"(o), "r"(idx + 8)); /* ruling 3.48 */
+                        : : "r"(pk), "r"(o), "r"(idx + 8)); /* ruling 3.54 */
                     fl = ((fl << 1) & 7) | ((o[3] & 0x8000) >> 15);
                     if (fl != 0) {
                         *(s32 *)(pk + 0x2C) |= 0x8000;
@@ -4082,7 +4082,7 @@ void func_00109FD8(char *arg0, void *arg1) {
     }
 }
 
-/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47; the packet loop's plain ld / sd, ruling 3.48. Names, types and
+/* ER-391: from the asm; VU0 macro inline asm, ruling 3.3 (recipes 2.74); prefs, ruling 3.47; the packet loop's plain ld / sd, ruling 3.54. Names, types and
    offsets are Unconfirmed readings. */
 
 void func_0010A530(char *arg0, void *arg1) {
@@ -4240,7 +4240,7 @@ void func_0010A530(char *arg0, void *arg1) {
                         "sqc2 $vf17, 0x10(%0)\n"
                         "sqc2 $vf16, 0x20(%0)\n"
                         "sd $2, 0x0(%0)\n"
-                        : : "r"(pk), "r"(o), "r"(idx + 8)); /* ruling 3.48 */
+                        : : "r"(pk), "r"(o), "r"(idx + 8)); /* ruling 3.54 */
                     fl = ((fl << 1) & 7) | ((o[3] & 0x8000) >> 15);
                     if (fl != 0) {
                         *(s32 *)(pk + 0x2C) |= 0x8000;
@@ -6046,7 +6046,7 @@ extern void func_00110748(s32, s32, s32, s32, s32, s32);
 extern s32 D_0035C48C;
 extern char *D_01ADCD30[];
 extern void func_00109B88(char *, char *);
-extern s32 func_00109738(char *, char *); /* ruling 3.50 */
+extern s32 func_00109738(char *, char *); /* ruling 3.56 */
 
 /* ER-391: by hand from the asm (recipes 2.108). Names, types and offsets are Unconfirmed readings. */
 void func_0010E690(void) {
