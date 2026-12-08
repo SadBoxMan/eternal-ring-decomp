@@ -65,7 +65,7 @@
           "name": "Every game function in C that compiles byte-identical; SDK code matched or linked as library",
           "status": "In progress",
           "percent": 0,
-          "notes": "8 Dec 2026: 206 of 3,609 functions are still assembly: 78 in the game's own files, 128 in Sony's libraries. Counted from src/."
+          "notes": "8 Dec 2026: 201 of 3,609 functions are still assembly: 78 in the game's own files, 123 in Sony's libraries. Counted from src/."
         },
         {
           "id": "p2",
