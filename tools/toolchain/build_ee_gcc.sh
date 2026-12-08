@@ -11,8 +11,9 @@
 # ER-034: first applies our compiler patches from patches/ beside this script, once (docs/toolchain.md 4.1):
 #   ee-gcc_r5900_fdiv_nops.patch  div.s / sqrt.s as "nop; nop; div.s", length 3 (ruling 3.7)
 # Run:  MSYSTEM=MSYS C:\msys64\usr\bin\bash.exe -lc "'<repo>/tools/toolchain/build_ee_gcc.sh'"
-# Output: /c/rs/toolchain/ee-gcc-2.9-991111-r1/{gcc,cpp,cc1}.exe (+ msys-2.0.dll)
-#   (r1 = with the ER-034 patch; ER-002's unpatched build in ee-gcc-2.9-991111 stays as a fallback)
+# Output: /c/rs/toolchain/ee-gcc-2.9-991111-r2/{gcc,cpp,cc1}.exe (+ msys-2.0.dll)
+#   (r2 = r1's source configured as in a whole-tree build, ER-215: loops aligned with .p2align, docs/toolchain.md 4.5;
+#   r1 = with the ER-034 patch, and ER-002's unpatched build in ee-gcc-2.9-991111, stay as fallbacks)
 set -e
 export PATH="/usr/bin:$PATH"
 unset CC CXX
@@ -21,9 +22,10 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 PATCHES="$HERE/patches"
 ROOT=/c/rs/toolchain
 SRC=$ROOT/src-lf/ee
-BUILD=$ROOT/b-gcc-r1
-OUT=$ROOT/ee-gcc-2.9-991111-r1
-LOG=$ROOT/build_ee_gcc-r1.log
+TREE=$ROOT/b-gcc-r2          # bison, libiberty, gas/Makefile (a marker) and gcc side by side, as in a whole-tree build
+OUT=$ROOT/ee-gcc-2.9-991111-r2
+LOG=$ROOT/build_ee_gcc-r2.log
+test ! -e "$OUT"             # never overwrite a toolchain folder in use: a changed compiler gets the next number
 
 # Host compiler flags: GCC 15 rejects much 1990s C by default; these only relax diagnostics.
 CFLAGS="-O0 -g0 -std=gnu89 -w -fcommon -Wno-int-conversion -Wno-implicit-function-declaration -Wno-implicit-int -Wno-return-mismatch -Wno-incompatible-pointer-types"
@@ -79,26 +81,33 @@ for p in "$PATCHES"/ee-gcc_*.patch; do
     fi
 done
 grep -q 'Ringsmith ER-034' "$SRC/gcc/config/mips/mips.md"
+# ER-401: never the patches for Sony's libraries (sdk_*.patch, ruling 3.61; build_ee_sdk.sh, which has its own source copy).
+if grep -q 'Ringsmith ER-399' "$SRC/gcc/config/mips/mips.c"; then echo "$SRC holds an sdk_ patch" >&2; exit 1; fi
 
 # 3. The tree ships no generated c-parse.c / cexp.c; MSYS2's bison 3.8 rejects the 1999 grammar.
 #    Build the tree's own bison 1.25 and use it, with the grammar unchanged.
-BISONB=$ROOT/b-bison
-rm -rf "$BISONB"; mkdir -p "$BISONB"; cd "$BISONB"
-"$SRC/bison/configure" --host=x86_64-pc-msys --build=x86_64-pc-msys > "$ROOT/build_bison.log" 2>&1
-make CFLAGS="$CFLAGS" >> "$ROOT/build_bison.log" 2>&1
+rm -rf "$TREE"
+BISONB=$TREE/bison
+mkdir -p "$BISONB"; cd "$BISONB"
+"$SRC/bison/configure" --host=x86_64-pc-msys --build=x86_64-pc-msys > "$TREE/build_bison.log" 2>&1
+make CFLAGS="$CFLAGS" >> "$TREE/build_bison.log" 2>&1
 export BISON_SIMPLE="$SRC/bison/bison.simple" BISON_HAIRY="$SRC/bison/bison.hairy"
 "$BISONB/bison.exe" --version
 
 # 4. libiberty, as a sibling of the gcc build dir (gcc links ../libiberty/libiberty.a).
-rm -rf "$ROOT/libiberty"; mkdir -p "$ROOT/libiberty"; cd "$ROOT/libiberty"
-"$SRC/libiberty/configure" --host=x86_64-pc-msys --build=x86_64-pc-msys --target=ee > "$ROOT/build_libiberty.log" 2>&1
-make -j4 CFLAGS="$CFLAGS" >> "$ROOT/build_libiberty.log" 2>&1
+mkdir -p "$TREE/libiberty"; cd "$TREE/libiberty"
+"$SRC/libiberty/configure" --host=x86_64-pc-msys --build=x86_64-pc-msys --target=ee > "$TREE/build_libiberty.log" 2>&1
+make -j4 CFLAGS="$CFLAGS" >> "$TREE/build_libiberty.log" 2>&1
 test -f libiberty.a
 
 # 5. configure and build cpp, cc1 and the driver only (-j4, project rule).
-rm -rf "$BUILD"; mkdir -p "$BUILD"; cd "$BUILD"
+# ER-215: gcc/configure takes the assembler's features from the tree's own gas when ../gas/Makefile exists (a
+# whole-tree build). Without it, it assumes none, and gcc writes .align for .p2align at loop labels.
+mkdir -p "$TREE/gas"; touch "$TREE/gas/Makefile"
+mkdir -p "$TREE/gcc"; cd "$TREE/gcc"
 "$SRC/gcc/configure" --target=ee --host=x86_64-pc-msys --build=x86_64-pc-msys \
     --prefix=$ROOT/ee-prefix --with-gnu-as --with-gnu-ld --disable-nls > "$LOG" 2>&1
+grep -q '#define HAVE_GAS_MAX_SKIP_P2ALIGN 1' auto-host.h
 make -j4 cpp cc1 xgcc CFLAGS="$CFLAGS" LANGUAGES=c BISON="$BISONB/bison.exe" >> "$LOG" 2>&1
 
 mkdir -p "$OUT"

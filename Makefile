@@ -17,12 +17,15 @@ SHELL := /usr/bin/bash
 TOOLCHAIN ?= C:/rs/toolchain
 # ER-034: -r1 = ee-gcc with tools/toolchain/patches/ee-gcc_r5900_fdiv_nops.patch (ruling docs/decomp_recipes.md
 # 3.7: div.s / sqrt.s as "nop; nop; div.s", never in a delay slot). The unpatched ee-gcc-2.9-991111 stays as a fallback.
-GCC_DIR   := $(TOOLCHAIN)/ee-gcc-2.9-991111-r1
+# ER-401: -r2 = the same source, configured as in a whole-tree build (ruling 3.60; docs/toolchain.md 4.5): loop heads come
+# out as .p2align, with no hazard nops. -r1 stays as a fallback.
+GCC_DIR   := $(TOOLCHAIN)/ee-gcc-2.9-991111-r2
 # ER-070: -r4 = ee-as with the four ee-as_*.patch files in tools/toolchain/patches/ (rulings docs/decomp_recipes.md
 # 3.4, 3.5, 3.8, 3.12). ER-034's -r3 (first three), ER-035's -r2 (first two), ER-026's -r1 (first only) and the
 # unpatched ER-011 build (ee-binutils-2.9-991111) stay as fallbacks.
 BIN_DIR   ?= $(TOOLCHAIN)/ee-binutils-2.9-991111-r4
-CC        := $(GCC_DIR)/gcc.exe
+# (= not :=, so that a file's own GCC_DIR gives it its own gcc: ruling 3.61 below)
+CC         = $(GCC_DIR)/gcc.exe
 AS        := $(BIN_DIR)/ee-as.exe
 LD        := $(BIN_DIR)/ee-ld.exe
 PYTHON    ?= .venv/Scripts/python.exe
@@ -126,6 +129,16 @@ $(BUILD)/src/sdk/libkernl.s: CFLAGS += -G0
 # ER-395: libgraph is built without GCSE (ruling 3.49 too): func_001CE130 and func_001CE8D8 match only so (77 and 165 words
 # off without the flag); the rest of the file matches either way. libdma, libpad, libcdvd and libmc need GCSE.
 $(BUILD)/src/sdk/libgraph.s: CFLAGS += -fno-gcse
+
+# ER-401: nine of Sony's libraries are built with a second compiler and assembler (ruling docs/decomp_recipes.md 3.61,
+# LuciDin, Tue 8 Dec 2026; docs/toolchain.md 4.6; tools/toolchain/build_ee_sdk.sh): ee-gcc without two r5900 special cases
+# (loop padding, varargs float saves) and an ee-as that pads short loops itself. Never the game, vudev, libvu0,
+# libkernl_tail, newlib or libgcc. The libmpeg_% lines are for the parts libmpeg is cut into (ER-396).
+SDK_LIBS  := libgraph libkernl libdma libpad libcdvd libmpeg libipu libsdr libmc
+SDK_GCC   := $(TOOLCHAIN)/ee-gcc-2.9-991111-sdk2
+SDK_AS    := $(TOOLCHAIN)/ee-binutils-2.9-991111-sdk2/ee-as.exe
+$(SDK_LIBS:%=$(BUILD)/src/sdk/%.s) $(BUILD)/src/sdk/libmpeg_%.s: GCC_DIR := $(SDK_GCC)
+$(SDK_LIBS:%=$(BUILD)/src/sdk/%.o) $(BUILD)/src/sdk/libmpeg_%.o: AS := $(SDK_AS)
 
 # ER-394: the C runtime (newlib's libm and libc in src/sdk/newlib, libgcc in src/sdk/gcc; public source) has its own
 # settings (rulings docs/decomp_recipes.md 3.49 and 3.57, LuciDin, Tue 8 Dec 2026; evidence recipes 2.109): -O2 -G0 with this gcc's

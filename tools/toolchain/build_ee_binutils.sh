@@ -45,6 +45,8 @@ grep -q 'Ringsmith ER-014/ER-026' "$SRC/gas/config/tc-mips.c"
 grep -q 'Ringsmith ER-035' "$SRC/gas/config/tc-mips.c"
 grep -q 'Ringsmith ER-034' "$SRC/gas/config/tc-mips.c"
 grep -q 'Ringsmith ER-070' "$SRC/gas/config/tc-mips.c"
+# ER-401: never the patches for Sony's libraries (sdk_*.patch, ruling 3.61; build_ee_sdk.sh, which has its own source copy).
+if grep -q 'Ringsmith ER-399' "$SRC/gas/config/tc-mips.c"; then echo "$SRC holds an sdk_ patch" >&2; exit 1; fi
 
 rm -rf "$BUILD"; mkdir -p "$BUILD"; cd "$BUILD"
 "$SRC/configure" --target=ee --host=x86_64-pc-msys --build=x86_64-pc-msys \

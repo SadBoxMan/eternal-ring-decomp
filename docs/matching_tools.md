@@ -55,6 +55,11 @@ python -I tools/cmpfunc.py <file.c> [func ...] [--addr 0x...] [--full] [--contex
   func_001CA9A8 as a scratch copy (the file's types and externs plus the function) MATCH through cmpfunc and
   `ordersearch score` with no flag (DIFF, 43 words, with the tools before ER-205 and with `--cflags=-fno-edge-lcm`);
   a whole-file scratch copy of `text_0014C840.c` gives a byte-identical cmpfunc report before and after (30 MATCH).
+- **Per-file compiler and assembler (ER-401, Tue 8 Dec 2026).** The same question to make also brings back `GCC_DIR`, `CC`, `AS` and the other
+  flags of the home file (`eematch.file_settings` / `scratch_settings`), so a scratch copy of a function of Sony's nine libraries is built
+  with their own pair (ruling 3.61) and everything else with the game's. A script that runs gcc itself must take these from
+  `eematch.scratch_settings(file)` (or `file_settings("src/sdk/libdma.c")`), not from `eematch.settings()`, which is the game's; older scratch
+  scorers under `C:\rs\wt` do not. Proof: func_001D4A68 and func_001D46E0 (libdma) as scratch copies MATCH; 2 words off with the tools before.
 - `--addr` for a function not named after its address; `--full` prints every word with its relocation note;
   `--cflags` adds gcc flags to a scratch compile (experiments only: a flag in the build needs a ruling; a value
   starting with `-` needs the `=` form, `--cflags=-fno-edge-lcm`).
