@@ -476,6 +476,98 @@ how we built the compiler: on its own, so it did not know which assembler it had
 2. **Patch the assembler** (a fifth patch, like 3.5).
 3. **Neither:** the nine functions stay in assembly.
 
+### 4.6 Sony's libraries pad short loops differently: an SDK-only compiler (ER-399, Tue 8 Dec 2026; waits for LuciDin's ruling)
+
+**Nothing is adopted: everything is still built with ee-gcc r1.** Found by ER-395 and ER-396; this section has the
+counts, one patch out of their two, the proof and the question.
+
+**The difference.** A chip bug in the r5900 needs loops of at least 7 instructions, so gcc fills short ones with `nop`s
+(`mips_r5900_lengthen_loops`). Our ee-gcc does it **before** it fills branch delay slots, so a `nop` takes the slot: the
+game's form. In Sony's libraries the slot holds a real instruction and the `nop`s stand before the branch, so there
+the padding came **after**.
+
+**No stock build choice explains it.** The order of the two passes in `gcc/toplev.c` is fixed; ER-215's configure
+difference (4.5) changes alignment lines only; and some 220 option settings (every `-f` flag both ways, every `-m` switch,
+some `-O` and CPU settings) tried on two test loops gave no padded loop with a filled slot.
+
+**Counts** (`C:\rs\wt\er399_runs\census.py`: backward branches in the original `.text` with no other branch or call in
+the loop):
+
+| Where | Padded, slot filled | Padded, slot `nop` | 7 words without padding: filled / `nop` | Under 7 words | Follows |
+|---|---:|---:|---:|---:|---|
+| Game | 0 | 282 | 0 / 42 | 6 | r1 |
+| Game files with `-fedge-lcm` | 0 | 17 | 0 / 2 | 0 | r1 |
+| libm, libgcc, libc: C | 0 | 17 | 0 / 9 | 0 | r1 |
+| libc: the hand-written routines | 8 | 0 | 4 / 0 | 0 | not gcc |
+| crt0 (hand-written) | 1 | 0 | 0 / 0 | 0 | not gcc |
+| libkernl | 25 | 12 | 3 / 0 | 0 | SDK rule |
+| libdma | 9 | 0 | 0 / 0 | 0 | SDK rule |
+| libpad | 2 | 0 | 2 / 0 | 0 | SDK rule |
+| libcdvd | 12 | 1 | 0 / 0 | 0 | SDK rule |
+| libmpeg | 8 | 6 | 0 / 0 | 0 | SDK rule |
+| libipu | 9 | 3 | 0 / 0 | 0 | SDK rule |
+| libsdr | 2 | 1 | 0 / 0 | 0 | SDK rule |
+| libmc | 2 | 1 | 0 / 0 | 0 | SDK rule |
+| libgraph | 0 | 0 | 1 / 0 | 0 | SDK rule (one loop) |
+| libkernl_tail | 0 | 2 | 0 / 0 | 0 | no evidence |
+| vudev, libvu0 | 0 | 0 | 0 / 0 | 0 | no evidence |
+
+A filled slot is the sign: 69 padded and 6 unpadded loops in Sony's libraries, none in the game. Every padded loop
+is exactly 7 words. The sites that need a word:
+
+- **Sony's 26 `nop` slots** fit both rules: the SDK rule leaves a `nop` where nothing could fill the slot. The ones in the
+  functions matched below come out right; the others (libkernl's 12 among them) were not tested one by one.
+- **The game's 6 loops of 6 words** are all in func_00140250 (still asm). Reading (Unconfirmed): the loop was longer when it
+  was padded, and delay-slot filling then skipped repeated instructions at its top, as it does in our draft of
+  func_001CB918. A padding assembler would not have left them, so the game's assembler did not pad.
+- **The hand-written routines** have the SDK's form without gcc. So the padding may be the work of the SDK's assembler
+  (ER-394's idea) and not its gcc; for C the bytes are the same, so this is open (Unconfirmed).
+- A `nop` before the branch of two longer loops (func_001C0A10, 10 words; one in libm, 9 words) is not padding.
+- `while (1);` is padded under both rules (func_001CB528 in the game); ER-395's note says r1 does not.
+
+**The patch:** `tools/toolchain/patches/proposed_ee-gcc_r5900_sdk_looppad.patch`, ER-396's, the smaller of the two. ER-395's gives the same
+assembly on all 2,819 C functions in `src/` at the time. Built in **`C:\rs\toolchain\ee-gcc-2.9-991111-sdk\`** (`cc1.exe` SHA-1
+`0428349BF3C374806A7E6672CEDAD671B6683DCF`) by `C:\rs\wt\er399_runs\build_sdk.sh` from its own source copy; r1 and `src-lf` are
+untouched. The file name does not start with `ee-gcc_` on purpose: `build_ee_gcc.sh` applies every `ee-gcc_*.patch`.
+
+**Proof:**
+
+| Test | Result |
+|---|---|
+| main's sources, the SDK compiler for Sony's libraries | regress PASS |
+| the same + 19 functions in C that need it (libdma 9, libipu 3, libmpeg 3, libpad 3, libmc 1; 4,660 bytes) | **regress PASS** |
+| control: those 19 with r1 | FAIL |
+| ER-395's and ER-396's drafts with both compilers, 317 functions (scratch compare) | 269 match with both; **27 only with the SDK compiler; 0 only with r1** |
+| control: the game's placed C with the SDK compiler | 139 of 2,681 functions change, and 12 of 73 in the `-fedge-lcm` files |
+| control: newlib and libgcc (ER-394) with the SDK compiler | 16 of 130 functions change |
+
+For the proof the 19 drafts' types and externs were renamed by script (`place_iso.py`) so that they could share files; that text is
+not fit to place. libipu and libmpeg were given `-G0` (ruling 3.49, ER-396). The other 8 of the 27 were left out: their strings or declarations first need their own cards' work.
+
+**func_001CB918 and func_001CBA08** (recipes 2.69) do not match with it (38 and 7 words), and the `-fedge-lcm` game files follow r1. Those
+two loops are padded the game's way: r1 gives their shape to a 4-instruction loop, and our drafts' loop has 5.
+
+**What it unlocks:** 27 functions (8,232 bytes) match in scratch today, some of which also wait for other rulings. The
+loops point to 51 functions (17,752 bytes) in all that need it, 20 of them in libkernl.
+
+**Risk:** low. It would build only Sony's libraries, whose placed C does not change. Scratch tools that read `GCC_DIR` from the
+Makefile (`tools/eematch.py`, so `cmpfunc.py`) would still use r1 for a scratch file, so they need a small change.
+
+**To adopt** (in the Makefile, beside ER-395's `-G0` line):
+
+```
+ER399_SDK := libgraph libkernl libdma libpad libcdvd libmpeg libipu libsdr libmc
+$(ER399_SDK:%=$(BUILD)/src/sdk/%.s): GCC_DIR := $(TOOLCHAIN)/ee-gcc-2.9-991111-sdk
+```
+
+If 4.5's option 1 is chosen too, rebuild this compiler the same way (it changes alignment lines only).
+
+**Question for LuciDin:** Sony's own libraries were built by a toolchain that pads short loops a little differently from
+the game's. May we use a second, patched compiler for nine of Sony's libraries only?
+
+1. **Yes (recommended).** A documented reconstruction, as ruling 3.7 was; the game and the C runtime keep today's compiler.
+2. **No:** the functions that need it (27 ready, about 51 in all) stay in assembly.
+
 ## 5. Flags
 
 | Flag | Status | Evidence |
