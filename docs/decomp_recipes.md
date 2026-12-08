@@ -4979,5 +4979,12 @@ The questions are `docs/last_functions.md` section 1, by its numbers; a yes cove
 | **Accepted** (**3.79**) | **The same constant in two locals**, in func_00177858 and its twin func_00178028 only: `colsDiv = 0x2A; colsMul = 0x2A;` (the glyph columns), one used for the division and remainder, the other for the multiplication. Both are used; LuciDin was told that having two is only to steer the compiler (about 5 words off with a plain 0x2A, more with one local). Used so far: both (ER-409, 2.120) |
 | **Accepted** (**3.80**) | **Nine empty loops the game has**, in func_001C8EE0 only (3.69's kind): six times `s32 n = *(u16 *)(q + 4); for (j = 0; j < n; j++) { }`, once `for (i = 0; i < D_001F65E8[33]; i++) { }`, twice `for (i = 0; i < 8; i++) { }`. Without them the function is 0x1A8 bytes instead of 0x3EC. Used so far: func_001C8EE0 (ER-409, 2.120) |
 
+### 3.81 and 3.82 ER-409: two rulings for func_0017A300 (Tue 8 Dec 2026, 18:59 Eastern, LuciDin in the DISP-12 session: "Yes, allow both")
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (**3.81**) | **func_0017A300 returns 0 on its early exit and no value at its end** (3.33's kind), as the game sets the return register on the early path only; its only caller ignores the value. 318 words off as `void`, 110 with a `return` at the end. With a PORT NOTE. Used so far: none yet (ER-409) |
+| **Accepted** (**3.82**) | **A test held in a local**, in func_0017A300 only: `sel = D_003496C0[1] == i; if (sel == 1)`. LuciDin was told that it is a real test, and that writing it so is only to steer the compiler (340 words off with the plain `if`). Used so far: none yet (ER-409) |
+
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
