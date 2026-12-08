@@ -1,0 +1,92 @@
+Ringsmith ER-399 (PROPOSED, not adopted: waits for LuciDin's ruling; docs/toolchain.md 4.6)
+
+ee-as for Sony's own libraries and newlib's hand-written routines only (never the game): a loop is padded with nops
+before its branch so that it is at least seven instructions long, branch and delay slot included (a bug of the r5900
+chip). Only loops with no other branch, jump or call in them. With it newlib's memcpy, memset, memmove, strcpy, strlen
+and strncpy match the game from their unedited 1999 source. A documented reconstruction, not Sony's code.
+
+The game must not be assembled with it: func_00140250 has six shorter loops.
+The name does not start with ee-as_ on purpose: build_ee_binutils.sh applies every ee-as_*.patch.
+Applies to SSXModding/ps2-ee-toolchain b595ded, directory ee/ (patch -p1 -d <src>/ee), after the four ee-as_*.patch
+files.
+
+--- a/gas/config/tc-mips.c
++++ b/gas/config/tc-mips.c
+@@ -1377,6 +1377,36 @@
+    information.  ADDRESS_EXPR is an operand of the instruction to be
+    used with RELOC_TYPE.  */
+ 
++/* Ringsmith ER-399: where the last branch, jump or call was put.  */
++static fragS *r5900_branch_frag;
++static long r5900_branch_offset;
++
++/* Ringsmith ER-399: the bytes from OFFSET in frag F to here, or -1 if they
++   are not known yet.  */
++
++static long
++r5900_bytes_since (f, offset)
++     fragS *f;
++     long offset;
++{
++  long bytes;
++
++  if (f == frag_now)
++    return frag_now_fix () - offset;
++  bytes = f->fr_fix - offset;
++  for (;;)
++    {
++      if (f->fr_type != rs_fill)
++	return -1;
++      f = f->fr_next;
++      if (f == NULL)
++	return -1;
++      if (f == frag_now)
++	return bytes + frag_now_fix ();
++      bytes += f->fr_fix;
++    }
++}
++
+ static void
+ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
+      char *place;
+@@ -1703,6 +1733,40 @@
+ 	}
+     }
+ 
++  /* Ringsmith ER-399: the r5900 needs a loop of at least seven instructions.
++     Before a branch back to a label less than five instructions away, with
++     no other branch, jump or call after the label, put nops: with the branch
++     and its delay slot the loop is then seven long.  */
++  if (mips_cpu == 5900
++      && place == NULL
++      && (pinfo & (INSN_UNCOND_BRANCH_DELAY
++		   | INSN_COND_BRANCH_DELAY
++		   | INSN_COND_BRANCH_LIKELY)))
++    {
++      if (reloc_type == BFD_RELOC_16_PCREL_S2
++	  && address_expr != NULL
++	  && address_expr->X_op == O_symbol
++	  && address_expr->X_add_number == 0
++	  && S_GET_SEGMENT (address_expr->X_add_symbol) == now_seg)
++	{
++	  symbolS *label = address_expr->X_add_symbol;
++	  long loop = r5900_bytes_since (label->sy_frag,
++					 (long) S_GET_VALUE (label));
++	  long branch = (r5900_branch_frag == NULL ? -1
++			 : r5900_bytes_since (r5900_branch_frag,
++					      r5900_branch_offset));
++
++	  if (loop >= 0 && loop < 20 && ! (branch >= 0 && branch <= loop))
++	    for (; loop < 20; loop += 4)
++	      {
++		emit_nop ();
++		nops = 1;
++	      }
++	}
++      r5900_branch_frag = frag_now;
++      r5900_branch_offset = frag_now_fix ();
++    }
++
+   if (reloc_type > BFD_RELOC_UNUSED)
+     {
+       /* We need to set up a variant frag.  */

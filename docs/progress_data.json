@@ -3885,7 +3885,7 @@
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "LuciDin's ruling",
-      "notes": "Tue 8 Dec 2026: counted and proven, nothing adopted (docs/toolchain.md 4.6). Sony's libraries pad short loops after the delay slots are filled, the game before; no stock choice explains it. A patched ee-gcc for nine Sony libraries only: whole-ELF PASS with 19 functions; 27 match in scratch (8,232 bytes), about 51 need it. The game and newlib / libgcc keep r1"
+      "notes": "Tue 8 Dec 2026: proven, nothing adopted (docs/toolchain.md 4.6). Sony's libraries were built with an assembler that pads short loops and a gcc without two r5900 special cases; a second, patched pair for nine Sony libraries only gives whole-ELF PASS and 39 more matches in scratch (13,052 bytes). The game keeps today's tools"
     },
     {
       "code": "ER-400",
