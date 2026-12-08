@@ -3940,6 +3940,15 @@
       "model": "Fable",
       "waits_on": "",
       "notes": "ER-402 follow-up, filed Tue 8 Dec 2026 (DISP-12); Thursday 10 Dec with ER-366."
+    },
+    {
+      "code": "ER-406",
+      "title": "The last 82 functions in one table, with the questions for LuciDin",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "In ER-403's session from Tue 8 Dec 2026 (DISP-12)."
     }
   ]
 }
