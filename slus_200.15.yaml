@@ -301,6 +301,8 @@ segments:
       - [0x25B618, .lit4, text_001BE7A0]   # ER-403
       - [0x25B784, pad]
       - [0x25B800, sdata, sdata_0035B800]
+      - [0x25B954, .sdata, text_001000C0]   # ER-407: func_001198E8's literal -0.0f (it matches only as a literal)
+      - [0x25B958, sdata, sdata_0035B958]
       - [0x25BA08, .sdata, text_001388E8]   # ER-051
       - [0x25BA68, .sdata, text_0013A410]   # ER-051
       - [0x25BAB0, .sdata, text_0013B748]   # ER-051

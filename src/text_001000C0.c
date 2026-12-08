@@ -11220,7 +11220,94 @@ void func_001198C0(void) {
 void func_001198E0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_001198E8);
+/* Unofficial: the D_001F5910 rows. */
+typedef struct {
+    s32 x0;
+    f32 x4;
+    f32 x8;
+    s32 xC[5];
+} T1198E8;
+typedef struct {
+    T1198E8 r[16];
+} T1198E8A;
+
+/* ER-383's C, placed by ER-407 (recipes 2.119). Ruling 3.67: func_00123BA8 is called with nothing declared above it and
+   func_0010B188 through a cast that hides its parameters, so both get their float as a double, as in the game.
+   PORT NOTE: both read it from $f12, which still holds the float (the float-to-double routine leaves $f12 as it was): a
+   PC build passes the float. Names, types and offsets are
+   Unconfirmed readings. */
+void func_001198E8(void) {
+    s32 pad[8]; /* ruling 3.13: sizes the frame only */
+    u8 fl[0x100];
+    f32 al[0x100];
+    s32 i;
+    s32 j;
+    s32 cnt;
+    char *a;
+    char *e;
+    char *o;
+    f32 h;
+    f32 inv;
+    f32 off;
+    f32 top;
+    f32 m;
+    f32 r;
+
+    if (D_0035B8C4 != 0 && D_0035B8C8 != 0) {
+        h = ((T1198E8A *)D_001F5910)->r[D_0035B824].x4;
+        inv = 1.0f / h;
+        off = ((T1198E8A *)D_001F5910)->r[D_0035B824].x8;
+        for (i = 0; i < D_0035B8C4; i++) {
+            a = D_00202F60[i];
+            top = *(f32 *)(a + 0x94) + off;
+            m = *(f32 *)(*(char **)(a + 0xF8) + 0x10);
+            cnt = 0;
+            j = D_0035B8C8 - 1;
+            do {
+                e = D_00203F60[j];
+                o = *(char **)e;
+                if (*(u16 *)(o + 2) & 0x80) {
+                    fl[j] = 1;
+                    cnt++;
+                } else if ((fl[j] = top < *(f32 *)(o + 0x94)) != 0) {
+                    cnt++;
+                } else if ((fl[j] = top + h < *(f32 *)(o + 0x94)) != 0) {
+                    cnt++;
+                } else if (*(f32 *)(e + 0x54) < D_001FF340[1]) {
+                    cnt++;
+                    fl[j] = 1;
+                } else {
+                    r = *(f32 *)(*(char **)(o + 0x11C) + 0x1E8);
+                    if (r < 0.1f) {
+                        fl[j] = 1;
+                        cnt++;
+                    } else if ((fl[j] = func_00123BA8(a, o + 0x90, r * 60.0f + m)) != 0) {
+                        cnt++;
+                    } else {
+                        al[j] = r * (h - (*(f32 *)(e + 0x54) - *(f32 *)(o + 0x94))) * inv;
+                        if (al[j] < -0.0f) {
+                            cnt++;
+                            fl[j] = 1;
+                        }
+                    }
+                }
+            } while (--j != -1);
+            if (cnt != D_0035B8C8) {
+                char *q = *(char **)(a + 0x138);
+
+                j = D_0035B8C8 - 1;
+                do {
+                    if (fl[j] == 0) {
+                        e = D_00203F60[j];
+                        o = *(char **)e;
+                        ((void (*)())func_0010B188)(q, o, al[j]);
+                    }
+                } while (--j != -1);
+            }
+        }
+        func_001CEC80(0, 0);
+    }
+}
 
 void func_00119C00(void) {
 }
