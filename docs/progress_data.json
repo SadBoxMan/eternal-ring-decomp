@@ -2234,11 +2234,11 @@
     {
       "code": "ER-215",
       "title": "ee-as nops after mtc1 at .align (ruling first)",
-      "status": "Queued",
+      "status": "Waiting",
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "LuciDin's ruling",
-      "notes": ""
+      "notes": "Tue 8 Dec 2026: cause found and two fixes proven (docs/toolchain.md 4.5). Our gcc was configured with no assembler in sight, so it writes .align at loops; a whole-tree configure writes .p2align, without the nops. Game sites 10 for, 0 against. Nine functions (8,452 bytes) ready, none placed; waits on LuciDin: rebuild gcc (recommended), patch ee-as, or neither"
     },
     {
       "code": "ER-216",
@@ -3877,6 +3877,15 @@
       "model": "Opus, high",
       "waits_on": "ER-394",
       "notes": ""
+    },
+    {
+      "code": "ER-399",
+      "title": "The SDK's compiler: short-loop padding (ER-395 + ER-396)",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "In ER-215's session (local_5981dd2a); ends in a ruling question for LuciDin"
     }
   ]
 }

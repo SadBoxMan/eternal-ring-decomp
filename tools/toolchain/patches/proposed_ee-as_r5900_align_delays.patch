@@ -1,0 +1,28 @@
+Ringsmith ER-215 (PROPOSED, not adopted: waits for LuciDin's ruling; docs/toolchain.md 4.5)
+
+ee-as for the r5900: no hazard nops at an alignment or a section change. gas's s_align calls
+mips_emit_delays (false), which after an mtc1 / li.s (one nop), an mfc1 (one) or a c.cond.s (two) in reorder
+mode emits the hazard nops at once, without looking at the next instruction; rulings 3.4, 3.5 and 3.8 patched
+append_insn only. mips_emit_delays (true), the call at .set noreorder, is not changed. The r5900 has the
+hi / lo and load interlocks in this gas, so the coprocessor delays are the only ones this block can emit for it.
+
+The game has 10 loop heads where the two behaviours differ (nine functions, all still asm): 10 without the
+nops, 0 with them. The other 17 mtc1-before-a-loop sites give the same bytes either way (the alignment pads
+one nop where the hazard nop would go).
+
+The name does not start with ee-as_ on purpose: build_ee_binutils.sh applies every ee-as_*.patch.
+Applies to SSXModding/ps2-ee-toolchain b595ded, directory ee/ (patch -p1 -d <src>/ee), after the four
+ee-as_*.patch files.
+
+--- a/gas/config/tc-mips.c
++++ b/gas/config/tc-mips.c
+@@ -2282,7 +2282,8 @@
+ mips_emit_delays (insns)
+      boolean insns;
+ {
+-  if (! mips_opts.noreorder)
++  if (! mips_opts.noreorder
++      && ! (mips_cpu == 5900 && ! insns)) /* Ringsmith ER-215 */
+     {
+       int nops;
+ 
