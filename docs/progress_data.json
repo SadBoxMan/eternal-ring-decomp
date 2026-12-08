@@ -11,7 +11,7 @@
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 3403,
+          "done": 3408,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 869408,
+          "done": 870992,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -31,7 +31,7 @@
           "id": "m-dec-sdk",
           "phase": "Phase 1: matching",
           "name": "SDK library functions identified",
-          "done": 645,
+          "done": 650,
           "total": 775,
           "unit": "functions",
           "source": "ER-004 census",
@@ -3854,11 +3854,11 @@
     {
       "code": "ER-396",
       "title": "SDK wave, part 3: libmpeg and libipu",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "110 of 124 placed, 20,920 bytes (libmpeg, libipu); 5 more after ER-401; rulings asked (recipes 2.111)"
+      "notes": "115 of 124 placed, 22,504 bytes (libmpeg, libipu); left: 5 wait on rulings, 3 on the compiler, 1 parked (recipes 2.111)"
     },
     {
       "code": "ER-397",

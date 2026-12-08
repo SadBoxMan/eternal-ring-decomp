@@ -765,7 +765,56 @@ s32 func_001E1528(T1DBC90 *arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DECF8", func_001E15C8);
+/* ruling 3.16: hardware registers (IPU, DMA) */
+void func_001E15C8(T1DBC90 *arg0) {
+    T1DBC30 *p;
+    u32 src;
+    u32 dst;
+    u32 d;
+    s32 step;
+    s32 size;
+    s32 qwc;
+    s32 n;
+    s32 i;
+    s32 j;
+
+    p = D_003514FC->x40;
+    src = arg0->x0 & 0xFFFFFFF;
+    dst = p->xD8 & 0xFFFFFFF;
+    if (D_003516EC == 3 || p->xE0 == 0) {
+        size = arg0->x10 * 0x180;
+        qwc = size >> 4;
+        step = p->xE0 != 0 ? (p->xE0 >> 4) * 0x180 : size;
+        n = 1;
+    } else {
+        step = (p->xE0 >> 4) * 0xC0;
+        size = (arg0->x10 >> 1) * 0x180;
+        qwc = size >> 4;
+        n = 2;
+    }
+    for (i = 0; i < n; i++) {
+        d = dst;
+        for (j = 0; j < arg0->xC; j++) {
+            *(volatile u32 *)0x1000D480 = 0;
+            *(volatile u32 *)0x1000D410 = src;
+            *(volatile u32 *)0x1000D420 = qwc;
+            *(volatile u32 *)0x1000D400 = 0x101;
+            while (*(volatile u32 *)0x1000D400 & 0x100) {
+            }
+            *(volatile u32 *)0x1000D080 = 0;
+            *(volatile u32 *)0x1000D010 = d;
+            *(volatile u32 *)0x1000D020 = qwc;
+            *(volatile u32 *)0x1000D000 = 0x100;
+            while (*(volatile u32 *)0x1000D000 & 0x100) {
+            }
+            while (*(volatile u32 *)0x1000D020 != 0) {
+            }
+            d += step;
+            src += size;
+        }
+        dst += p->xE4 * 0xC0;
+    }
+}
 
 void func_001E17E8(void) {
     T1DBC30 *p = D_003514FC->x40;
@@ -868,10 +917,48 @@ void func_001E1AD0(T1DBC90 *arg0, T1DBC90 *arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DECF8", func_001E1C98);
+/* ruling 3.16: hardware registers (IPU, DMA) */
+void func_001E1C98(u32 arg0, s32 arg1) {
+    T1E06C8 m;
+    s32 n = arg1 << 6;
+
+    while (*(volatile s32 *)0x10002010 < 0) {}
+    *(volatile u32 *)0x1000B010 = arg0 & 0xFFFFFFF;
+    *(volatile u32 *)0x1000B020 = n;
+    *(volatile u32 *)0x1000B000 = 0x100;
+    func_001DFF18(arg1 | 0x70000000);
+    m.x0 = 4;
+    func_001DBD20(D_003514FC, &m);
+    while ((*(volatile u32 *)0x1000B000 >> 8) & 1) {}
+    while (*(volatile s32 *)0x10002010 < 0) {}
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DECF8", func_001E1D78);
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DECF8", func_001E1E28);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DECF8", func_001E1FD0);
+/* ruling 3.16: hardware registers (IPU, DMA) */
+void func_001E1FD0(T1DBC90 *arg0) {
+    T1E1FD0 m;
+    T1DBC30 *p = D_003514FC->x40;
+    s32 n = arg0->xC * arg0->x10;
+
+    m.x0 = 2;
+    func_001DBD20(D_003514FC, &m);
+    if (*(volatile u32 *)0x10002010 & 0x4000) {
+        *(u32 *)0x10002010 = 0x40000000;
+    }
+    while (*(volatile s32 *)0x10002010 < 0) {}
+    func_001DFF18(0);
+    while (*(volatile s32 *)0x10002010 < 0) {}
+    *(volatile u32 *)0x1000B410 = arg0->x0 & 0xFFFFFFF;
+    *(volatile u32 *)0x1000B420 = n * 0x180 / 16;
+    *(volatile u32 *)0x1000B400 = 0x101;
+    if (n < 0x400) {
+        func_001E1C98(p->xD8, n);
+    } else {
+        func_001E1E28(p->xD8, n);
+    }
+    m.x0 = 3;
+    func_001DBD20(D_003514FC, &m);
+}
