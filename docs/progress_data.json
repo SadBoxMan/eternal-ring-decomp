@@ -3872,11 +3872,11 @@
     {
       "code": "ER-398",
       "title": "SDK wave, part 5: libkernl and the hand-written units",
-      "status": "Queued",
+      "status": "In progress",
       "track": "decomp",
       "model": "Opus, high",
-      "waits_on": "ER-394",
-      "notes": ""
+      "waits_on": "",
+      "notes": "In ER-394's session (local_7a27a6c4), branch er-398"
     },
     {
       "code": "ER-399",
@@ -3886,6 +3886,15 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "In ER-215's session (local_5981dd2a); ends in a ruling question for LuciDin"
+    },
+    {
+      "code": "ER-400",
+      "title": "The port's function map after ER-394's names",
+      "status": "Queued",
+      "track": "recomp",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
     }
   ]
 }
