@@ -3986,7 +3986,7 @@ helpers' reports (only the matches were checked). Unofficial: every `T<address>`
 
 ### 2.113 Three parked functions of `text_001000C0` placed on rulings already given: func_00104D48, func_0010EC20, func_00125330 (ER-375, Tue 8 Dec 2026; Confirmed by `make regress`)
 
-Branch `er-375` (worktree `C:s\wt\er391`), commit `a0e4c28`: **3 functions, 7,192 bytes**, from scratch MATCHes of earlier cards; no new ruling.
+Branch `er-375` (worktree `C:\rs\wt\er391`), commit `a0e4c28`: **3 functions, 7,192 bytes**, from scratch MATCHes of earlier cards; no new ruling.
 
 | Function | Bytes | What unblocked it | Rulings |
 |---|---|---|---|
