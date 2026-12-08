@@ -219,7 +219,7 @@ segments:
       - [0x256AF0, .rodata, sdk/libgraph]     # ER-395: SDK .rodata; the runs below without a dot are still shared asm
       - [0x257020, rodata, rodata_00357020]
       - [0x257230, .rodata, sdk/libdma]       # ER-395
-      - [0x2572F0, rodata, rodata_003572F0]
+      - [0x2572F0, .rodata, sdk/vudev]        # ER-397: its two jump tables
       - [0x257328, .rodata, sdk/libpad]       # ER-395
       - [0x257428, .rodata, sdk/libcdvd]      # ER-395
       - [0x2577F8, rodata, rodata_003577F8]
