@@ -3994,6 +3994,15 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "One rule fits: Sony's library compiler had a gcc bug of March-April 1999 (recipes 2.121). With it back in a scratch compiler, 8 of the nine functions match (4,264 bytes), the ninth with a second, weaker change; the whole game builds byte-identical. Nothing placed: needs LuciDin's ruling."
+    },
+    {
+      "code": "ER-412",
+      "title": "Land ruling 3.83: Sony's library compiler, part A",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "In ER-411's session. Seven functions, 4,176 bytes; libgraph's -fno-gcse out."
     }
   ]
 }

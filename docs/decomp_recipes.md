@@ -5053,5 +5053,11 @@ The questions are `docs/last_functions.md` section 1, by its numbers; a yes cove
 | **Accepted** (**3.81**) | **func_0017A300 returns 0 on its early exit and no value at its end** (3.33's kind), as the game sets the return register on the early path only; its only caller ignores the value. 318 words off as `void`, 110 with a `return` at the end. With a PORT NOTE. Used so far: func_0017A300 (ER-409, 2.120) |
 | **Accepted** (**3.82**) | **A test held in a local**, in func_0017A300 only: `sel = D_003496C0[1] == i; if (sel == 1)`. LuciDin was told that it is a real test, and that writing it so is only to steer the compiler (340 words off with the plain `if`). Used so far: func_0017A300 (ER-409, 2.120) |
 
+### 3.83 ER-411: the libraries' compiler gets back gcc's cprop bug of spring 1999, part A (Tue 8 Dec 2026, 23:05 Eastern, LuciDin in the DISP-13 session: "Yes, part A")
+
+| Ruling | Item |
+|---|---|
+| **Accepted** (**3.83**; recipes 2.121, `docs/toolchain.md` 4.6) | **Part A only.** The second compiler of 3.61 (Sony's nine libraries only, never the game) gets one line of `gcse.c` back as gcc had it between 10 March and 30 April 1999: in `compute_local_properties`, `transp` always starts as all ones (`sbitmap_vector_ones`), so for constant and copy propagation a block passes on only what it sets itself. A documented reconstruction of Sony's compiler, as 3.5, 3.7 and 3.61 were. It frees func_001D05D0, func_001D3060, func_001D4350, func_001DD290, func_001E0978, func_001E1170, func_001E1D78 (4,176 bytes); libgraph's `-fno-gcse` (3.49) comes out; libpad's func_001D6DA8 and func_001D6E40 take their pointer at the declaration. **Not covered:** part B (the libcall change for func_001D1410: not asked for), and func_001D0608's second `volatile` local (question 16's kind). Replaces `docs/last_functions.md` question 15. Used so far: none yet (ER-412 lands it) |
+
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
