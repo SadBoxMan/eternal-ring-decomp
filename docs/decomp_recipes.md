@@ -4657,6 +4657,26 @@ func_001D0608 still needs its second `volatile` local (question 16's kind).
 
 Unconfirmed: which ee-gcc release Sony used. Not verified: nothing was run; the drafts' readings are the earlier cards'.
 
+### 2.122 Ruling 3.83 landed: the third compiler for Sony's libraries; seven functions (ER-412, Tue 8 Dec 2026; Confirmed by `make regress`)
+
+Branch `er-412` (worktree `C:\rs\wt\er411`, scratch `C:\rs\wt\er411_runs`). **7 placed, 4,176 bytes**: func_001D05D0 (56), func_001D3060 (380), func_001D4350 (320),
+func_001DD290 (1,736), func_001E0978 (556), func_001E1170 (952), func_001E1D78 (176). Opus 5.5, high; no helpers. The evidence is 2.121.
+
+| What | Where |
+|---|---|
+| The patch: one line of `gcse.c` (`compute_local_properties`) | `tools/toolchain/patches/sdk3_ee-gcc_gcse_cprop_1999.patch` |
+| The third compiler, built by `tools/toolchain/build_ee_sdk.sh` (now `STAGE=3` by default; `STAGE=2` rebuilds the second pair) | `C:\rs\toolchain\ee-gcc-2.9-991111-sdk3`; the assembler stays `ee-binutils-2.9-991111-sdk2` |
+| Makefile | `SDK_GCC` points at it; libgraph's `-fno-gcse` (3.49) is gone: all of libgraph matches with GCSE on |
+| libpad | func_001D6DA8 and func_001D6E40 set their pointer where it is declared (they match with either compiler that way) |
+
+The C is ER-398's (libkernl) and ER-396's (libmpeg); func_001DD290 takes ER-411's `if / else` for its flag; func_001E1D78 is ER-402's. Each carries a comment naming 3.83, and 3.16, 3.62 or 3.63 where
+it uses them. func_001DD290's prototype in `include/libmpeg.h` now has all seven parameters (func_001DCF60, still asm, is its caller).
+
+**Left of 2.121's nine:** func_001D0608 (its second `volatile` local: question 16's kind) and func_001D1410 (part B, not asked for).
+
+Rulings used: **3.83** (all seven, libgraph, libpad's two), **3.16** func_001D05D0, func_001E0978, func_001E1D78; **3.62** and **3.63** func_001E1D78. Unconfirmed: every type, prototype and parameter; the
+release of Sony's gcc. Unofficial: every `T<address>` name. Not verified: nothing was run.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
@@ -5057,7 +5077,7 @@ The questions are `docs/last_functions.md` section 1, by its numbers; a yes cove
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (**3.83**; recipes 2.121, `docs/toolchain.md` 4.6) | **Part A only.** The second compiler of 3.61 (Sony's nine libraries only, never the game) gets one line of `gcse.c` back as gcc had it between 10 March and 30 April 1999: in `compute_local_properties`, `transp` always starts as all ones (`sbitmap_vector_ones`), so for constant and copy propagation a block passes on only what it sets itself. A documented reconstruction of Sony's compiler, as 3.5, 3.7 and 3.61 were. It frees func_001D05D0, func_001D3060, func_001D4350, func_001DD290, func_001E0978, func_001E1170, func_001E1D78 (4,176 bytes); libgraph's `-fno-gcse` (3.49) comes out; libpad's func_001D6DA8 and func_001D6E40 take their pointer at the declaration. **Not covered:** part B (the libcall change for func_001D1410: not asked for), and func_001D0608's second `volatile` local (question 16's kind). Replaces `docs/last_functions.md` question 15. Used so far: none yet (ER-412 lands it) |
+| **Accepted** (**3.83**; recipes 2.121, `docs/toolchain.md` 4.6) | **Part A only.** The second compiler of 3.61 (Sony's nine libraries only, never the game) gets one line of `gcse.c` back as gcc had it between 10 March and 30 April 1999: in `compute_local_properties`, `transp` always starts as all ones (`sbitmap_vector_ones`), so for constant and copy propagation a block passes on only what it sets itself. A documented reconstruction of Sony's compiler, as 3.5, 3.7 and 3.61 were. It frees func_001D05D0, func_001D3060, func_001D4350, func_001DD290, func_001E0978, func_001E1170, func_001E1D78 (4,176 bytes); libgraph's `-fno-gcse` (3.49) comes out; libpad's func_001D6DA8 and func_001D6E40 take their pointer at the declaration. **Not covered:** part B (the libcall change for func_001D1410: not asked for), and func_001D0608's second `volatile` local (question 16's kind). Replaces `docs/last_functions.md` question 15. Used so far (ER-412, 2.122; `ee-gcc-2.9-991111-sdk3`): func_001D05D0, func_001D3060, func_001D4350, func_001DD290, func_001E0978, func_001E1170, func_001E1D78; libgraph without `-fno-gcse`; func_001D6DA8 and func_001D6E40 in their other form. **Landed** by ER-412, regress PASS |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.

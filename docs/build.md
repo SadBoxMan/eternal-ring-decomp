@@ -65,7 +65,8 @@ dumped disc (ER-001, `docs/disc_layout.md`).
    |---|---|---|
    | `ee-gcc-2.9-991111-r2` (`gcc.exe`, `cpp.exe`, `cc1.exe`) | everything but the nine libraries below (ruling 3.60) | `GCC_DIR` |
    | `ee-binutils-2.9-991111-r4` (`ee-as.exe`, `ee-ld.exe`, ...) | the game's assembly; links everything | `BIN_DIR` |
-   | `ee-gcc-2.9-991111-sdk2`, `ee-binutils-2.9-991111-sdk2` | nine of Sony's libraries in `src/sdk` (ruling 3.61, `docs/toolchain.md` 4.6) | `SDK_GCC`, `SDK_AS` |
+   | `ee-gcc-2.9-991111-sdk3` | nine of Sony's libraries in `src/sdk` (rulings 3.61, 3.83; `docs/toolchain.md` 4.6); `build_ee_sdk.sh` with `STAGE=3`, its default | `SDK_GCC` |
+| `ee-binutils-2.9-991111-sdk2` (and `ee-gcc-2.9-991111-sdk2`, now a fallback) | the assembler for those libraries (ruling 3.61); `build_ee_sdk.sh` with `STAGE=2` | `SDK_AS` |
    | `ee-binutils-2.9-991111-r3` | the assembler for newlib and libgcc (ruling 3.57); r4 without `ee-as_r5900_delay_swap.patch`; no script builds it now | `BIN_R3` |
 
    Older folders (`-r1`, unpatched) are fallbacks and cannot build the game any more.

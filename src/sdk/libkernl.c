@@ -150,9 +150,22 @@ extern void func_001D2148();
 extern void func_001D2318();
 typedef struct { u16 x0; u16 x2; u16 x4; u8 x6; u8 x7; s32 x8; u8 xC[1]; } T001D10D8;
 extern void func_001D42F8(s32, void (*)(), void *);
+/* ER-412: ER-398's C for the functions of ruling 3.83 (recipes 2.122); names and types are Unconfirmed readings */
+typedef struct { u32 x0; u32 x4; u32 x8; u32 xC; } T001D4350d;
+typedef struct { s32 x0; u8 *x4; s32 x8; s32 xC; u8 x10[0x10]; } T001D3060;
+extern s32 func_001D04D0(volatile s32 *, volatile s64 *);
+extern s32 func_001D0530(T001D0520 *, s32);
 /* end of declarations */
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D05D0);
+/* ruling 3.83: matches only with the third compiler (Sony's gcse.c of spring 1999); ruling 3.16: the INTC status register */
+void func_001D05D0(void) {
+    volatile s32 *p = (volatile s32 *)0x1000F000;
+
+    *p = 4;
+    while (!(*p & 4)) {
+    }
+    *p = 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D0608);
 
@@ -1576,7 +1589,50 @@ s32 func_001D2F30(s32 arg0, u8 *arg1, s32 arg2) {
     return D_01B75F80[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D3060);
+/* ruling 3.83: matches only with the third compiler (Sony's gcse.c of spring 1999) */
+s32 func_001D3060(s32 arg0, u8 *arg1, s32 arg2) {
+    T001D3060 *p = (T001D3060 *)D_01B75B40;
+    T01B76050 *f = func_001D2A90(arg0);
+    s32 mode = 0;
+    s32 n;
+    s32 i;
+
+    if (D_00351284 == 0) {
+        return -1;
+    }
+    if (f == 0 || f->x4 == 0) {
+        return -9;
+    }
+    p->x0 = f->x0;
+    p->x8 = arg2;
+    p->x4 = arg1;
+    if (((u32)arg1 & 0xF) == 0) {
+        n = 0;
+    } else {
+        n = (u8 *)(((u32)arg1 >> 4 << 4) + 16) - arg1;
+    }
+    if (arg2 < n) {
+        n = arg2;
+    }
+    if (f->x4 & 0x8000) {
+        mode |= 1;
+    }
+    if (!(f->x4 & 0x20000000)) {
+        func_001D4630(arg1, arg2);
+    }
+    p->xC = n;
+    arg1 = (u8 *)((u32)arg1 | 0x20000000);
+    for (i = 0; i < n; i++) {
+        p->x10[i] = arg1[i];
+    }
+    if (func_001D23A8(&D_01B76150, 3, mode, D_01B75B40, 0x20, D_01B75F80, 4, 0, 0) < 0) {
+        return -1;
+    }
+    if (f->x4 & 0x8000) {
+        return 0;
+    }
+    return D_01B75F80[0];
+}
 
 s32 func_001D31E0(s32 arg0, s32 arg1, s32 *arg2) {
     s32 pad[4]; /* ruling 3.13 */
@@ -2074,7 +2130,45 @@ void func_001D4328(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libkernl", func_001D4350);
+/* ruling 3.83: matches only with the third compiler (Sony's gcse.c of spring 1999) */
+s32 func_001D4350(s32 arg0, s32 arg1, void *arg2, u32 arg3, void *arg4, void *arg5, s32 arg6) {
+    T001D4350d d[2];
+    T001D4350 *h;
+    s32 n;
+
+    if (arg3 < 0x10 || arg3 > 0x70) {
+        return 0;
+    }
+    h = arg2;
+    n = 0;
+    if (arg6 > 0) {
+        d[0].x0 = (u32)arg4;
+        d[0].x4 = (u32)arg5;
+        d[0].x8 = arg6;
+        d[0].xC = 0;
+        h->x4 = arg5;
+        h->x1 = arg6;
+        n = 1;
+        if (arg1 & 4) {
+            func_001D4630(arg4, arg6);
+        }
+    } else {
+        h->x1 = 0;
+        h->x4 = 0;
+    }
+    h->x0 = arg3;
+    h->x8 = arg0;
+    d[n].x0 = (u32)arg2;
+    d[n].x4 = (u32)D_01B76758.x8;
+    d[n].x8 = arg3;
+    d[n].xC = 0x44;
+    n++;
+    func_001D4630(arg2, arg3);
+    if (arg1 & 1) {
+        return func_001D0530((T001D0520 *)d, n);
+    }
+    return func_001D0520((T001D0520 *)d, n);
+}
 
 s32 func_001D4490(u32 arg0, void *arg1, s32 arg2, void *arg3, void *arg4, s32 arg5) {
     return func_001D4350(arg0, 0, arg1, arg2, arg3, arg4, arg5);

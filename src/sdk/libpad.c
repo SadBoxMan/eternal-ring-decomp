@@ -384,13 +384,12 @@ s32 func_001D6CF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 s32 func_001D6DA8(s32 arg0, s32 arg1, u8 *arg2) {
     s32 i;
-    s32 *p;
+    s32 *p = D_01B76F80;
     u8 *q;
 
     D_01B76F80[0] = 7;
     D_01B76F80[1] = arg0;
     D_01B76F80[2] = arg1;
-    p = D_01B76F80;
     q = (u8 *)&p[3];
     for (i = 0; i < 6; i++) {
         q[i] = arg2[i];
@@ -403,13 +402,12 @@ s32 func_001D6DA8(s32 arg0, s32 arg1, u8 *arg2) {
 
 s32 func_001D6E40(s32 arg0, s32 arg1, u8 *arg2) {
     s32 i;
-    s32 *p;
+    s32 *p = D_01B76F80;
     u8 *q;
 
     D_01B76F80[0] = 8;
     D_01B76F80[1] = arg0;
     D_01B76F80[2] = arg1;
-    p = D_01B76F80;
     q = (u8 *)&p[3];
     for (i = 0; i < 6; i++) {
         q[i] = arg2[i];
