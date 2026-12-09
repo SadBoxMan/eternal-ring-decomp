@@ -3704,7 +3704,7 @@
       "status": "In progress",
       "track": "recomp",
       "model": "Opus, high",
-      "waits_on": "ER-378",
+      "waits_on": "",
       "notes": "In ER-370's session from Wed 9 Dec 2026. Worshipping Area: game thread 15.86 ms, about 14 needed; estimate -0.8 to -2.1 ms (Unconfirmed)."
     },
     {
