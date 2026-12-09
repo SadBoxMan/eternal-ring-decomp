@@ -17521,7 +17521,7 @@ extern char D_0035C350[];
 extern char D_0035C358[];
 extern void func_00176A98(void);
 extern void func_0017B810(void);
-extern void func_0017A300(void);
+extern s32 func_0017A300(void);
 extern s32 func_001E6FA0(s64, s32);
 extern void func_001BCCF8(s32);
 extern void func_001BCD30(s32);
@@ -18206,7 +18206,129 @@ void func_0017A2E0(void) {
     *(s32 *)((char *)D_003496C0 + 4) = (s32) D_001FFAF1[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017A300);
+typedef struct { s64 x0; u8 pad8[0x6A]; s8 x72; u8 pad73[0x1EF]; u8 x262[10]; s8 x26C; s8 x26D; } T17A300;
+
+/* ER-409: ER-350's hand draft, finished (recipes 2.120). ruling 3.82: sel. Names, types and offsets are Unconfirmed readings.
+   PORT NOTE (ruling 3.81): returns 0 on the early exit and no value at the end, so the caller gets whatever $v0 holds there (D_003496C0[0]
+   less one, as loaded); its one caller, func_00178C60, ignores it. A PC build returns a value explicitly. */
+s32 func_0017A300(void) {
+    ER132Vtx v[2];
+    ER132Rgba col;
+    ER132Uv uv;
+    s32 pad[4]; /* ruling 3.13 */
+    s32 alpha;
+    s32 i;
+    s32 k;
+    s32 a;
+    s32 d;
+    s32 sel;
+    u32 t;
+
+    if (((T17A300 *)D_001FF890)->x26C == 0 && ((T17A300 *)D_001FF890)->x26D == 0 && ((T17A300 *)D_001FF890)->x72 == 1) {
+        D_003496C0[0] = 0xA0;
+    }
+    if (D_003496C0[0] == 0) {
+        return 0; /* ruling 3.81 */
+    }
+    if (D_003496C0[0] >= 0xA5) {
+        alpha = (0xB4 - D_003496C0[0]) * 8;
+    } else {
+        alpha = (D_003496C0[0] > 0x10) ? 0x80 : D_003496C0[0] * 8;
+    }
+    if (((T17A300 *)D_001FF890)->x262[D_003496C0[1]] != 0) {
+        a = 0x90 - func_001E9E8C((char *)D_0035B8DC + (((T17A300 *)D_001FF890)->x262[D_003496C0[1]] << 8) + 0x40) * 8;
+        func_001777F0((a >> 1) + 0x1BC, 0x1C, D_0035B8DC + (((T17A300 *)D_001FF890)->x262[D_003496C0[1]] << 8) + 0x40, alpha / 16);
+    }
+    func_00110748(0, 1, 0, 1, 0, 1);
+    col.r = col.g = col.b = 0x80;
+    uv.u0 = 0.01f;
+    uv.u1 = 0.499f;
+    uv.v1 = 0.999f;
+    v[0].x = 0x8640;
+    v[0].y = 0x7940;
+    v[1].x = 0x87C0;
+    col.a = alpha;
+    uv.v0 = 0.0f;
+    v[0].z = 0x124F7F0;
+    v[1].y = 0x7AC0;
+    v[0].w = 0;
+    v[1].z = 0x124F7F0;
+    v[1].w = 0;
+    func_00178700(&col, v, 0x4007F805DD30B940LL, &uv, 0x302B4000, 1);
+    /* ruling 3.16: GIF DMA / STAT hardware registers */
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+    uv.u0 = 0.5f;
+    uv.v0 = 0.001f;
+    uv.u1 = 0.749f;
+    uv.v1 = 0.999f;
+    v[0].x = 0x87C0;
+    v[0].y = 0x7940;
+    v[0].z = 0x124F7F0;
+    v[0].w = 0;
+    v[1].x = 0x91C0;
+    v[1].y = 0x7AC0;
+    v[1].z = 0x124F7F0;
+    v[1].w = 0;
+    func_00178700(&col, v, 0x4007F805DD30B940LL, &uv, 0x302B4000, 1);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+    uv.u0 = 0.75f;
+    uv.v0 = 0.001f;
+    uv.u1 = 0.999f;
+    uv.v1 = 1.0f;
+    v[0].x = 0x91C0;
+    v[0].y = 0x7940;
+    v[0].z = 0x124F7F0;
+    v[0].w = 0;
+    v[1].x = 0x9280;
+    v[1].y = 0x7AC0;
+    v[1].z = 0x124F7F0;
+    v[1].w = 0;
+    func_00178700(&col, v, 0x4007F805DD30B940LL, &uv, 0x302B4000, 1);
+    while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+    }
+    func_00110748(0, 1, 0, 1, 0, 1);
+    uv.u0 = 0.001f;
+    uv.v0 = 0.001f;
+    uv.u1 = 0.999f;
+    uv.v1 = 0.999f;
+    t = (u32)D_0035B810 & 0x1F;
+    if (t < 0x10) {
+        k = t * 6 + 0x40;
+    } else {
+        k = (0x20 - t) * 6 + 0x40;
+    }
+    for (i = 0; i < 5; i++) {
+        if (((T17A300 *)D_001FF890)->x262[i] != 0) {
+            col.r = col.g = col.b = 0x80;
+            d = 0x80 - alpha;
+            sel = D_003496C0[1] == i; /* ruling 3.82 */
+            if (sel == 1) {
+                a = k - d;
+            } else {
+                a = 0x20 - d;
+            }
+            col.a = (a >= 0) ? a : 0;
+            func_001775B0(((T17A300 *)D_001FF890)->x262[i], 0);
+            func_001119B8();
+            v[0].x = (i * 0x20 + 0x878) * 0x10;
+            v[0].y = 0x7980;
+            v[0].z = 0x124F870;
+            v[0].w = 0;
+            v[1].x = (i * 0x20 + 0x898) * 0x10;
+            v[1].y = 0x7A80;
+            v[1].z = 0x124F870;
+            v[1].w = 0;
+            func_00178700(&col, v, 0x4007FE8555307B00LL, &uv, 0x306B4000, 1);
+            while ((*(volatile s32 *)0x1000A000 & 0x100) || (*(volatile s32 *)0x10003020 & 0xC00)) {
+            }
+        }
+    }
+    if (--D_003496C0[0] <= 0) {
+        D_003496C0[0] = 0;
+    }
+}
 
 extern void func_001775B0(s32, s32);
 

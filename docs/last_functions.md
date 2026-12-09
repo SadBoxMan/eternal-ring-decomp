@@ -1,15 +1,15 @@
 # The last functions (ER-406, Tue 8 Dec 2026; ER-407 and ER-409, the same day)
 
 Every function still in assembly on main `206aa18`: 82, **59,828 bytes** (60 game, 22 of Sony's; the 7 hand-written libvu0 units are not counted, ruling 3.3).
-ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 22 (7,508 bytes, recipes 2.119), ER-409 5 (6,984 bytes, recipes 2.120). **Left: 52 functions, 41,304 bytes** (40 game, 12 of Sony's).
+ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 22 (7,508 bytes, recipes 2.119), ER-409 6 (8,416 bytes, recipes 2.120). **Left: 51 functions, 39,872 bytes** (39 game, 12 of Sony's).
 
 | Waits for | Functions | Bytes |
 |---|---|---|
-| a yes from LuciDin | 9 | 3,356 |
+| a yes from LuciDin | 8 | 1,924 |
 | Fable, Thursday 10 Dec | 33 | 30,556 |
 | a compiler question | 7 | 4,600 |
 | refused (7 and 8 Dec) | 3 | 2,792 |
-| **Total** | **52** | **41,304** |
+| **Total** | **51** | **39,872** |
 
 ## 1. Questions for LuciDin
 
@@ -41,12 +41,12 @@ Yes to 1 to 12 would free **23 functions, 8,300 bytes**; 13 to 16 hold 7 (1,652)
 
 Not asked again: the statement that does nothing (`b3 |= 0`) in func_00163368 and func_0018CAD0, refused on 7 Dec; and a looser check in `tools/split.py` for func_001198E8, refused on 8 Dec ("No, park it"; recipes 2.119).
 
-## 2. The 52 functions left
+## 2. The 51 functions left
 
 Distance = instructions that differ, measured tonight unless it says otherwise: the best of about 2,250 old drafts, with the compiler the build uses for that file. It is a test-compile
 score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes are the earlier cards' readings, not checked again.
 
-### A yes from LuciDin: 9 functions, 3,356 bytes
+### A yes from LuciDin: 8 functions, 1,924 bytes
 
 | Function | File | Bytes | Distance | Cause | Waits for | Best draft |
 |---|---|---|---|---|---|---|
@@ -57,7 +57,6 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 | func_001E1D78 | `sdk/libmpeg_001DECF8` | 176 | MATCH with `-fno-gcse`, 35 without | gcse | LuciDin, question 15 | `er402_runs/func_001E1D78_NOGCSE.c` |
 | func_001012C8 | `text_001000C0` | 168 | MATCH | a cast on its last call only stops a tail jump | LuciDin, question 14 | `er339_runs/w/12c8/f12c8_c.c` |
 | func_0016E408 | `text_00150878` | 556 | MATCH | a call with one value too many | LuciDin, question 13 | `er350_runs/h/EE/func_0016E408_RULING.c` |
-| func_0017A300 | `text_00150878` | 1,432 | MATCH | returns 0 early and no value at its end (3.33's kind), and a local for one test | LuciDin (recipes 2.120) | `er409_runs/func_0017A300_RULING.c` |
 | func_001CB808 | `text_001CB528` | 272 | 42, 4 bytes short | `<stdarg.h>`, then one instruction | question 2, then work | `er237_runs/best/hb808_v3.c` |
 
 ### Fable, Thursday 10 Dec: 33 functions, 30,556 bytes
