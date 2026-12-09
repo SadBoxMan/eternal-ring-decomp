@@ -3701,11 +3701,11 @@
     {
       "code": "ER-379",
       "title": "Tight VU1 path part 2 (ER-365 card 3)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "In ER-370's session from Wed 9 Dec 2026. Worshipping Area: game thread 15.86 ms, about 14 needed; estimate -0.8 to -2.1 ms (Unconfirmed)."
+      "notes": "Patch 47 er379_vu1_homes.patch + the generator: a fourth VU1 function runHomes (PS2X_VU1_HOMES, default on on LuciDin's yes; 0 = ER-378's runTight): guest registers in locals, bookkeeping carried to the exits, MAC only where read; runT / runTight unchanged. Replays 1.22-1.26x; proofs: VU1 replays, check, 101 budgets, 4.63 M forced bail-outs (606 of 607 stubs), helper tests, MAC text check, GS matrix both halves, live checks 6.7 M runs 0 mismatches. Live A/B Worshipping Area: game thread -1.77 ms (se 0.08), 15.49 -> 13.72 ms, 36.9 -> 40 FPS; not yet 60 (why: Unconfirmed). Recomp spike 62."
     },
     {
       "code": "ER-380",
