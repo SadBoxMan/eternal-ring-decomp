@@ -3985,6 +3985,15 @@
       "model": "Fable",
       "waits_on": "",
       "notes": "Filed Tue 8 Dec 2026 (DISP-12); Thursday 10 Dec."
+    },
+    {
+      "code": "ER-411",
+      "title": "Sony's library compiler: why fewer constants?",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "Nine functions, 4,680 bytes; research, scratch compilers only. Card put up Tue 8 Dec 2026."
     }
   ]
 }
