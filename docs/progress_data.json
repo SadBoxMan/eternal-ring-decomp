@@ -3521,11 +3521,11 @@
     {
       "code": "ER-359",
       "title": "Dip survey past the beach (ER-354 fd, optional)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Started Tue 8 Dec 2026 (local_6f350de2): what still dips below 60 FPS after patch 44"
+      "notes": "Five live runs on the final build (patches 1-44): every earlier dip spot holds 60 FPS. Worshipping Area (game's name) steady 30, game thread 16.8-18.2 ms (VU1 75%, DMA chain buffer 2.0 ms); NEWGAME opening first view 49-56 (game 12.1, GS 7.9, GPU 70%; cause Unconfirmed). Order: DMA chain buffer kept (new), ER-370, ER-379, ER-254; opening readback/GPU measurement (new). Recomp spike 59."
     },
     {
       "code": "ER-360",
