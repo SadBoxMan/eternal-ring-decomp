@@ -4015,12 +4015,12 @@
     },
     {
       "code": "ER-414",
-      "title": "NEWGAME opening's first view: split the frame into its waits",
+      "title": "What binds 40 FPS: frame times and waits",
       "status": "Queued",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "ER-359 follow-up 5; live, reads only; then decide on ER-348."
+      "notes": "Widened by ER-379 follow-up 1 (Wed 9 Dec 2026): Worshipping Area at 40 FPS with no resource full."
     },
     {
       "code": "ER-415",
@@ -4030,6 +4030,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "ER-370 follow-up 2; estimate 0 to -0.1 ms (Unconfirmed)."
+    },
+    {
+      "code": "ER-416",
+      "title": "The last unhit VU1 boundary stub (0x2318)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-379 follow-up 3; optional."
     }
   ]
 }
