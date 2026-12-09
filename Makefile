@@ -126,17 +126,19 @@ ER395_G0  := libdma libpad libcdvd libsdr libsdr_001E2AE0 libmc
 $(ER395_G0:%=$(BUILD)/src/sdk/%.s): CFLAGS += -G0
 # ER-398: libkernl too (ruling 3.49; evidence recipes 2.114: its 4-byte variables D_00351270 to D_0035128C go through %hi / %lo)
 $(BUILD)/src/sdk/libkernl.s: CFLAGS += -G0
-# ER-395: libgraph is built without GCSE (ruling 3.49 too): func_001CE130 and func_001CE8D8 match only so (77 and 165 words
-# off without the flag); the rest of the file matches either way. libdma, libpad, libcdvd and libmc need GCSE.
-$(BUILD)/src/sdk/libgraph.s $(BUILD)/src/sdk/libgraph_%.s: CFLAGS += -fno-gcse
+# (ER-395's -fno-gcse for libgraph is gone since ER-412: with ruling 3.83's compiler func_001CE130 and func_001CE8D8 match with
+# GCSE on, as the other libraries are built.)
 
 # ER-401: nine of Sony's libraries are built with a second compiler and assembler (ruling docs/decomp_recipes.md 3.61,
 # LuciDin, Tue 8 Dec 2026; docs/toolchain.md 4.6; tools/toolchain/build_ee_sdk.sh): ee-gcc without two r5900 special cases
 # (loop padding, varargs float saves) and an ee-as that pads short loops itself. Never the game, vudev, libvu0,
 # libkernl_tail, newlib or libgcc. A name with an address is a second part of that library, its own object in the original
 # link; the libmpeg_% lines are for the parts libmpeg is cut into (ER-396).
+# ER-412: the compiler is the third one (ruling docs/decomp_recipes.md 3.83, LuciDin, Tue 8 Dec 2026; docs/toolchain.md 4.6):
+# the second plus tools/toolchain/patches/sdk3_ee-gcc_gcse_cprop_1999.patch, gcse.c's constant propagation as gcc had it in
+# March / April 1999. The assembler is still the second one.
 SDK_LIBS  := libgraph libgraph_001CEF98 libgraph_001CF440 libkernl libdma libpad libcdvd libmpeg libipu libsdr libsdr_001E2AE0 libmc
-SDK_GCC   := $(TOOLCHAIN)/ee-gcc-2.9-991111-sdk2
+SDK_GCC   := $(TOOLCHAIN)/ee-gcc-2.9-991111-sdk3
 SDK_AS    := $(TOOLCHAIN)/ee-binutils-2.9-991111-sdk2/ee-as.exe
 $(SDK_LIBS:%=$(BUILD)/src/sdk/%.s) $(BUILD)/src/sdk/libmpeg_%.s: GCC_DIR := $(SDK_GCC)
 $(SDK_LIBS:%=$(BUILD)/src/sdk/%.o) $(BUILD)/src/sdk/libmpeg_%.o: AS := $(SDK_AS)

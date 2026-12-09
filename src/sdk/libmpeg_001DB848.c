@@ -711,7 +711,87 @@ void func_001DCF50(T1DBD20 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DB848", func_001DCF60);
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DB848", func_001DD290);
+/* ruling 3.83: matches only with the third compiler; ER-396's C, ER-411's if / else for k (recipes 2.121) */
+void func_001DD290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 (*arg4)[2][2], s32 (*arg5)[2], s32 *arg6) {
+    s32 fl = 1;
+    s32 avg = 0;
+    s32 dmv[2][2];
+    T1DBC90 *refs[2][2];
+    s32 cur;
+    s32 k;
+
+    D_00351B38.x0[D_00351B38.x280].x12C = 0;
+    if ((arg2 & 8) || D_003516BC == 2) {
+        if (D_003516EC == 3) {
+            if (arg3 == 2 || !(arg2 & 8)) {
+                func_001DD958(D_00351540, 0, 0, 0, 16, arg0, arg1, arg4[0][0][0], arg4[0][0][1], 0, 0);
+            } else if (arg3 == 1) {
+                func_001DD958(D_00351540, arg5[0][0], 0, 0, 8, arg0, arg1, arg4[0][0][0], arg4[0][0][1] >> 1, fl, 0);
+                func_001DD958(D_00351540, arg5[1][0], 1, 0, 8, arg0, arg1, arg4[1][0][0], arg4[1][0][1] >> 1, fl, 0);
+            } else if (arg3 == 3) {
+                func_001DEF10(dmv[0], arg6, arg4[0][0][0], arg4[0][0][1] >> 1);
+                func_001DD958(D_00351540, 0, 0, 0, 8, arg0, arg1, arg4[0][0][0], arg4[0][0][1] >> 1, fl, 0);
+                func_001DD958(D_00351540, 1, 0, 0, 8, arg0, arg1, dmv[0][0], dmv[0][1], fl, 1);
+                func_001DD958(D_00351540, 1, 1, 0, 8, arg0, arg1, arg4[0][0][0], arg4[0][0][1] >> 1, fl, 0);
+                func_001DD958(D_00351540, 0, 1, 0, 8, arg0, arg1, dmv[1][0], dmv[1][1], fl, 1);
+            } else {
+                func_001DC520("(a) invalid motion_type(%d)-0", arg3);
+            }
+        } else {
+            refs[0][0] = D_0035154C;
+            refs[0][1] = D_00351558;
+            refs[1][0] = D_00351550;
+            refs[1][1] = D_0035155C;
+            cur = D_003516EC == 2;
+            fl = 0;
+            if (D_003516BC == 2 && D_0035165C != 0 && cur != arg5[0][0]) {
+                k = 1;
+            } else {
+                k = 0;
+            }
+            if (arg3 == 1 || !(arg2 & 8)) {
+                func_001DD958(refs[k][arg5[0][0]], 0, 0, 0, 16, arg0, arg1, arg4[0][0][0], arg4[0][0][1], fl, 0);
+            } else if (arg3 == 2) {
+                func_001DD958(refs[k][arg5[0][0]], 0, 0, 0, 8, arg0, arg1, arg4[0][0][0], arg4[0][0][1], fl, 0);
+                k = D_003516BC == 2 && D_0035165C != 0 && cur != arg5[1][0] ? 1 : 0;
+                func_001DD958(refs[k][arg5[1][0]], 0, 0, 8, 8, arg0, arg1, arg4[1][0][0], arg4[1][0][1], fl, 0);
+            } else if (arg3 == 3) {
+                if (D_0035165C) {
+                    k = 1;
+                } else {
+                    k = 0;
+                }
+                func_001DEF10(dmv[0], arg6, arg4[0][0][0], arg4[0][0][1]);
+                func_001DD958(refs[0][cur], 0, 0, 0, 16, arg0, arg1, arg4[0][0][0], arg4[0][0][1], fl, 0);
+                func_001DD958(refs[k][cur ? 0 : 1], 0, 0, 0, 16, arg0, arg1, dmv[0][0], dmv[0][1], fl, 1);
+            } else {
+                func_001DC520("(b) invalid motion_type(%d)-1", arg3);
+            }
+        }
+        avg = 1;
+    }
+    if (arg2 & 4) {
+        if (D_003516EC == 3) {
+            fl = 1;
+            if (arg3 == 2) {
+                func_001DD958(D_00351544, 0, 0, 0, 16, arg0, arg1, arg4[0][1][0], arg4[0][1][1], 0, avg);
+            } else {
+                func_001DD958(D_00351544, arg5[0][1], 0, 0, 8, arg0, arg1, arg4[0][1][0], arg4[0][1][1] >> 1, fl, avg);
+                func_001DD958(D_00351544, arg5[1][1], 1, 0, 8, arg0, arg1, arg4[1][1][0], arg4[1][1][1] >> 1, fl, avg);
+            }
+        } else {
+            fl = 0;
+            if (arg3 == 1) {
+                func_001DD958(arg5[0][1] ? D_0035155C : D_00351550, 0, 0, 0, 16, arg0, arg1, arg4[0][1][0], arg4[0][1][1], fl, avg);
+            } else if (arg3 == 2) {
+                func_001DD958(arg5[0][1] ? D_0035155C : D_00351550, 0, 0, 0, 8, arg0, arg1, arg4[0][1][0], arg4[0][1][1], fl, avg);
+                func_001DD958(arg5[1][1] ? D_0035155C : D_00351550, 0, 0, 8, 8, arg0, arg1, arg4[1][1][0], arg4[1][1][1], fl, avg);
+            } else {
+                func_001DC520("(c) invalid motion_type(%d)-2", arg3);
+            }
+        }
+    }
+}
 
 void func_001DD958(T1DBC90 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
     s32 n;

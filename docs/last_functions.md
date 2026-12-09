@@ -1,15 +1,15 @@
 # The last functions (ER-406, Tue 8 Dec 2026; ER-407 and ER-409, the same day)
 
 Every function still in assembly on main `206aa18`: 82, **59,828 bytes** (60 game, 22 of Sony's; the 7 hand-written libvu0 units are not counted, ruling 3.3).
-ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 22 (7,508 bytes, recipes 2.119), ER-409 6 (8,416 bytes, recipes 2.120). **Left: 51 functions, 39,872 bytes** (39 game, 12 of Sony's).
+ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 22 (7,508 bytes, recipes 2.119), ER-409 6 (8,416 bytes, recipes 2.120), ER-412 7 (4,176 bytes, recipes 2.122, ruling 3.83). **Left: 44 functions, 35,696 bytes** (39 game, 5 of Sony's).
 
 | Waits for | Functions | Bytes |
 |---|---|---|
-| a yes from LuciDin | 8 | 1,924 |
+| a yes from LuciDin | 5 | 1,372 |
 | Fable, Thursday 10 Dec | 33 | 30,556 |
-| a compiler question | 7 | 4,600 |
+| a compiler question | 3 | 976 |
 | refused (7 and 8 Dec) | 3 | 2,792 |
-| **Total** | **51** | **39,872** |
+| **Total** | **44** | **35,696** |
 
 ## 1. Questions for LuciDin
 
@@ -34,7 +34,7 @@ built into the whole game before it counts. Numbers in brackets are bytes. "Word
 | 12 | A small inline helper in one Sony function | 1E0478 (376) | 376 | In 1E0478: the wait test as a `static inline` function with a name of ours (Unofficial). Not the other form, a mask that does nothing. | 10 words off without | Yes for other functions (3.29) | **Yes** |
 | 13 | A call with one value too many | 16E408 (556) | 556 | 16E408 calls the text routine func_00177730, which takes three values, with four in two places (`0x668` extra). That needs the file's declaration to become `extern void func_00177730();`, with no list, so calls there are no longer checked. | The game really passes the fourth value | 28 Nov "park", 4 Dec "Park it", for two like it | No: wait, since it loosens a whole file for one function |
 | 14 | A cast that only stops a shortcut | 1012C8 (168) | 168 | 1012C8: ruling 3.22's cast on its last call, only so that gcc does not end the function with a jump. | 4 words off in tonight's best draft without it | 4 Dec: "Park it" | No change: stay parked |
-| 15 | One compiler step switched off for four Sony functions | 1D05D0 (56), 1D0608 (88), 1D4350 (320), 1E1D78 (176) | 640 | `-fno-gcse` (as libgraph has), which means cutting libkernl and libmpeg into more files at places the game's data does not show. 1D0608 also needs `volatile` on a second local. | 9 to 75 words off without | Not answered (2.115) | No: **replaced by ER-411's question** (recipes 2.121), which settles these and the five others without new files |
+| 15 | ~~One compiler step switched off for four Sony functions~~ | | | **Answered by ruling 3.83** (ER-411's question, a third compiler for the libraries): ER-412 placed 1D05D0, 1D4350, 1E1D78. 1D0608 still needs its second `volatile` | | | |
 | 16 | `volatile` (always re-read) in one Sony function | 1D4510 (288) | 288 | 1D4510: on the incoming packet and on its copy on the stack. | 57 and 23 words off with only one of them | 8 Dec: 3.63 left it out | No: nothing shows that the stack copy is shared |
 
 Yes to 1 to 12 would free **23 functions, 8,300 bytes**; 13 to 16 hold 7 (1,652). Not in those totals: 12B240 and 1CB808, which need more work after a yes.
@@ -46,15 +46,12 @@ Not asked again: the statement that does nothing (`b3 |= 0`) in func_00163368 an
 Distance = instructions that differ, measured tonight unless it says otherwise: the best of about 2,250 old drafts, with the compiler the build uses for that file. It is a test-compile
 score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes are the earlier cards' readings, not checked again.
 
-### A yes from LuciDin: 8 functions, 1,924 bytes
+### A yes from LuciDin: 5 functions, 1,372 bytes
 
 | Function | File | Bytes | Distance | Cause | Waits for | Best draft |
 |---|---|---|---|---|---|---|
-| func_001D05D0 | `sdk/libkernl` | 56 | MATCH with `-fno-gcse`, 9 without | gcse | LuciDin, ER-411 (was question 15) | `er398_runs/k3.c` |
-| func_001D0608 | `sdk/libkernl` | 88 | MATCH with `-fno-gcse`, 14 without | gcse, and `volatile` on a local | LuciDin, ER-411 (was question 15) | `er398_runs/k3.c` |
-| func_001D4350 | `sdk/libkernl` | 320 | MATCH with `-fno-gcse`, 75 without | gcse | LuciDin, ER-411 (was question 15) | `er398_runs/k3.c` |
+| func_001D0608 | `sdk/libkernl` | 88 | MATCH with `-fno-gcse`, 14 without | `volatile` on a second local (the compiler is settled: 3.83) | LuciDin (question 16's kind) | `er398_runs/k3.c` |
 | func_001D4510 | `sdk/libkernl` | 288 | MATCH | `volatile` twice | LuciDin, question 16 | `er398_runs/k3.c` |
-| func_001E1D78 | `sdk/libmpeg_001DECF8` | 176 | MATCH with `-fno-gcse`, 35 without | gcse | LuciDin, ER-411 (was question 15) | `er402_runs/func_001E1D78_NOGCSE.c` |
 | func_001012C8 | `text_001000C0` | 168 | MATCH | a cast on its last call only stops a tail jump | LuciDin, question 14 | `er339_runs/w/12c8/f12c8_c.c` |
 | func_0016E408 | `text_00150878` | 556 | MATCH | a call with one value too many | LuciDin, question 13 | `er350_runs/h/EE/func_0016E408_RULING.c` |
 | func_001CB808 | `text_001CB528` | 272 | 42, 4 bytes short | `<stdarg.h>`, then one instruction | question 2, then work | `er237_runs/best/hb808_v3.c` |
@@ -97,15 +94,11 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 | func_001C8600 | `text_001BE7A0` | 68 | 2 | store order | Fable, Thursday | `er284_runs/t/a600.c` |
 | func_001C8758 | `text_001BE7A0` | 100 | 2 | load order | Fable, Thursday | `er284_runs/t/a758.c` |
 
-### A compiler question: 7 functions, 4,600 bytes
+### A compiler question: 3 functions, 976 bytes
 
 | Function | File | Bytes | Distance | Cause | Waits for | Best draft |
 |---|---|---|---|---|---|---|
-| func_001D1410 | `sdk/libkernl` | 416 | MATCH with ER-411's compiler; 78, 4 bytes short today | gcse; no flag helps | LuciDin, ER-411 (part B) | `er411_runs/work/d1410.c` |
-| func_001D3060 | `sdk/libkernl` | 380 | MATCH with ER-411's compiler; 71, 8 bytes short today | gcse; no flag helps | LuciDin, ER-411 | `er398_runs/k3.c` |
-| func_001DD290 | `sdk/libmpeg_001DB848` | 1,736 | MATCH with ER-411's compiler; 282, 28 bytes short today | gcse's constants | LuciDin, ER-411 | `er411_runs/work/DD290.c` |
-| func_001E0978 | `sdk/libmpeg_001DECF8` | 556 | MATCH with ER-411's compiler; 128, 8 bytes long today | gcse's constants | LuciDin, ER-411 | `er396_runs/h/B/func_001E0978_best.c` |
-| func_001E1170 | `sdk/libmpeg_001DECF8` | 952 | MATCH with ER-411's compiler; 169, 20 bytes long today | gcse's constants | LuciDin, ER-411 | `er396_runs/h/B/func_001E1170_best.c` |
+| func_001D1410 | `sdk/libkernl` | 416 | MATCH with parts A and B; 95, 40 bytes short with part A only (the build's compiler) | gcse; no flag helps | part B of ER-411 (not asked) | `er411_runs/work/d1410.c` |
 | func_001CB918 | `text_001CB528` | 240 | 7 | a loop base our gcc does not hoist (ER-282) | compiler | `er383_runs/h/J/k0.c` |
 | func_001CBA08 | `text_001CB528` | 320 | 35, 4 bytes short | as 001CB918 | compiler | `er337_runs/w/cba08/x1.c` |
 
@@ -122,5 +115,5 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 - **Changed since the old lists:** func_0019B6D0's best draft is 10 words off, not 14.
 - **Not on a Fable list yet, though the cause is the kind Fable gets:** func_0015FD28, func_0016A808, func_00181838, func_001A7000, func_001DAA88. The dispatcher decides.
 - **func_0012B240** and **func_001CB808** are not covered by the yes to questions 1 and 2 (rulings 3.67, 3.70): each needs its own before it can be placed.
-- **Compiler (ER-411, recipes 2.121): answered, waiting for a yes.** Those five and question 15's four come from one gcc bug of spring 1999 that Sony's library compiler had. One line in the libraries' compiler makes 8 of the nine match (4,264 bytes; func_001D0608 also needs its `volatile`); func_001D1410 needs a second, weaker change. This replaces question 15: no files need cutting. func_001CB918 and func_001CBA08 are ER-282's loop (recipes 2.69) and not this.
+- **Compiler (ER-411, recipes 2.121; ruling 3.83, landed by ER-412, 2.122): settled.** Seven of the nine are placed; func_001D0608 needs its `volatile`, func_001D1410 part B. Those five and question 15's four come from one gcc bug of spring 1999 that Sony's library compiler had. One line in the libraries' compiler makes 8 of the nine match (4,264 bytes; func_001D0608 also needs its `volatile`); func_001D1410 needs a second, weaker change. This replaces question 15: no files need cutting. func_001CB918 and func_001CBA08 are ER-282's loop (recipes 2.69) and not this.
 - **Nothing is left that waits only for work** (ER-409).

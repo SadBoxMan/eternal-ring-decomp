@@ -1,4 +1,5 @@
 #include "libmpeg.h"
+#include "sdk_asm.h"
 
 /* ruling 3.16: hardware registers (IPU, DMA) */
 void func_001DECF8(s32 arg0) {
@@ -622,7 +623,42 @@ void func_001E08B8(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DECF8", func_001E0978);
+/* ruling 3.83: matches only with the third compiler (Sony's gcse.c of spring 1999); ruling 3.16: the IPU control register */
+void func_001E0978(void) {
+    T1DBC30 *p = D_003514FC->x40;
+    volatile u32 *r = (volatile u32 *)0x10002010;
+
+    D_003516D8[0] = func_001E0478(4);
+    D_003516D8[1] = func_001E0478(4);
+    D_003516D8[2] = func_001E0478(4);
+    D_003516D8[3] = func_001E0478(4);
+    D_003516E8 = func_001E0478(2);
+    *r = (*r & ~0x30000) | (D_003516E8 << 16);
+    D_003516EC = func_001E0478(2);
+    if (p->xD4 == 0) {
+        p->xD4 = D_003516EC;
+    }
+    D_003516F0 = func_001E0478(1);
+    D_003516F4 = func_001E0478(1);
+    D_003516F8 = func_001E0478(1);
+    D_00351DF4 = func_001E0478(1);
+    *r = (*r & ~0x400000) | (D_00351DF4 << 22);
+    D_003516FC = func_001E0478(1);
+    *r = (*r & ~0x200000) | (D_003516FC << 21);
+    D_00351DF8 = func_001E0478(1);
+    *r = (*r & ~0x100000) | (D_00351DF8 << 20);
+    D_00351700 = func_001E0478(1);
+    D_00351704 = func_001E0478(1);
+    D_00351708 = func_001E0478(1);
+    D_0035170C = func_001E0478(1);
+    if (D_0035170C != 0) {
+        D_00351710 = func_001E0478(1);
+        D_00351714 = func_001E0478(3);
+        D_00351718 = func_001E0478(1);
+        D_0035171C = func_001E0478(7);
+        D_00351720 = func_001E0478(8);
+    }
+}
 
 void func_001E0BA8(void) {
     while (func_001E0478(1) != 0) {
@@ -775,7 +811,95 @@ void func_001E10B8(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DECF8", func_001E1170);
+/* ruling 3.83: matches only with the third compiler (Sony's gcse.c of spring 1999) */
+s32 func_001E1170(s32 arg0) {
+    T1DBC30 *p = D_003514FC->x40;
+    T1DBC90 *q = NULL;
+    s32 r = 0;
+    s32 n = D_003516EC == 3 ? 2 : 4;
+    T1DBC90 *t;
+
+    if (D_003516BC == 3) {
+        D_00351784 = D_00351548;
+        D_00351788 = D_00351554;
+        D_0035178C = D_00351560;
+        if (p->xA0[0] + p->xA0[1] >= n) {
+            p->xE8 = 0;
+            D_00351770 = 0;
+            D_00351774 = 0;
+        }
+        if ((p->xE8 != 0 || D_00351774 != 0) && D_00351770 == 0) {
+            D_00351540->x28 = 0;
+            D_0035154C->x28 = 0;
+            D_00351558->x28 = 0;
+        }
+        p->xE8 = 0;
+        D_00351774 = 0;
+        if (D_003516EC == 3) {
+            if ((D_00351540->x28 == 1 || D_00351770 != 0) && D_00351544->x28 == 1) {
+                r = 1;
+            }
+        } else {
+            if (((D_0035154C->x28 == 1 && D_00351558->x28 == 1) || D_00351770 != 0) && D_00351550->x28 == 1 && D_0035155C->x28 == 1) {
+                r = 1;
+            }
+        }
+    } else {
+        if (arg0 == 0) {
+            t = D_00351540;
+            D_00351540 = D_00351544;
+            D_00351544 = t;
+            t = D_0035154C;
+            D_0035154C = D_00351550;
+            D_00351550 = t;
+            t = D_00351558;
+            D_00351558 = D_0035155C;
+            D_0035155C = t;
+        }
+        D_00351784 = D_00351544;
+        D_00351788 = D_00351550;
+        D_0035178C = D_0035155C;
+        if (D_003516EC == 3) {
+            if (D_003516BC != 2 || D_00351540->x28 == 1) {
+                r = 1;
+            }
+        } else {
+            T1DBC90 *u = D_003516EC == 1 ? D_0035155C : D_00351550;
+            if (D_003516BC != 2 || (arg0 != 0 && u->x28 == 1) || (D_0035154C->x28 == 1 && D_00351558->x28 == 1)) {
+                r = 1;
+            }
+        }
+    }
+    switch (D_003516EC) {
+    case 3:
+        q = D_00351784;
+        break;
+    case 1:
+        q = D_00351788;
+        break;
+    case 2:
+        q = D_0035178C;
+        break;
+    }
+    q->x18 = D_00351DC8;
+    q->x20 = D_00351DD0;
+    q->x28 = 0;
+    q->x2C = D_003516BC;
+    q->x30 = D_003516EC;
+    q->x34 = D_00351688;
+    q->x38 = D_00351708;
+    q->x3C = D_003516F0;
+    q->x40 = D_00351700;
+    q->x44[0] = D_00351728[0];
+    q->x44[1] = D_00351728[1];
+    q->x44[2] = D_00351728[2];
+    q->x50[0] = D_00351738[0];
+    q->x50[1] = D_00351738[1];
+    q->x50[2] = D_00351738[2];
+    q->x5C = D_003516B0;
+    q->x60 = D_003516B4;
+    return r;
+}
 
 s32 func_001E1528(T1DBC90 *arg0) {
     char buf[256];
@@ -962,7 +1086,25 @@ void func_001E1C98(u32 arg0, s32 arg1) {
     while (*(volatile s32 *)0x10002010 < 0) {}
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DECF8", func_001E1D78);
+/* ruling 3.83: matches only with the third compiler; ruling 3.16: hardware registers (INTC, IPU, DMA); ruling 3.63: D_00351F00.x0;
+   ruling 3.62: sync, ei */
+s32 func_001E1D78(void) {
+    *(volatile u32 *)0x1000E010 = 8;
+    if (*(volatile u32 *)0x1000B020 != 0 || (*(volatile u32 *)0x1000B000 & 0x100)) {
+        D_00351EF8 = 1;
+        return 0;
+    }
+    if (D_00351F00.x0 == 0) {
+        *(volatile u32 *)0x1000B010 = D_00351F00.x4;
+        *(volatile u32 *)0x1000B020 = D_00351F00.x8;
+        *(volatile u32 *)0x1000B000 = 0x100;
+        *(volatile u32 *)0x10002000 = D_00351F00.xC | 0x70000000;
+    }
+    D_00351F00.x0++;
+    ASM_SYNC();
+    ASM_EI();
+    return 0;
+}
 
 /* ruling 3.16: hardware registers (INTC, IPU, DMA); ruling 3.63: D_00351F00.x0 */
 void func_001E1E28(u32 arg0, s32 arg1) {

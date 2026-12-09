@@ -655,6 +655,12 @@ private ee branch took either change is not known, so the release is **Unconfirm
 2. **Yes, A and B.** It also places func_001D1410 (416), but B is a guess made to fit that one function.
 3. **No:** they stay in assembly.
 
+**In use since ER-412 (Tue 8 Dec 2026; ruling 3.83, part A).** The nine libraries are compiled by a **third** compiler, `C:\rs\toolchain\ee-gcc-2.9-991111-sdk3` (the Makefile's
+`SDK_GCC`): the second one plus `tools/toolchain/patches/sdk3_ee-gcc_gcse_cprop_1999.patch` (part A above). The assembler stays `ee-binutils-2.9-991111-sdk2`; `ee-gcc-2.9-991111-sdk2` stays as a fallback.
+Built by `tools/toolchain/build_ee_sdk.sh`, which now takes `STAGE=3` (the default: applies `sdk_*.patch`, then `sdk3_*.patch`, builds the compiler only, in `b-sdk3`) or `STAGE=2` (the second compiler and
+assembler, in `b-sdk2`); it still refuses to overwrite an output folder. SHA-1 `cc1.exe` `5BCC57183F345C693BF28C1F1011D214E4E403A5`, `gcc.exe` `09F9E7E6C157E23CE30D922683FFBBF3750AACAB` (local build). Proof: `tools/regress.py` PASS with the seven functions in C and
+libgraph's `-fno-gcse` gone (`docs/decomp_recipes.md` 2.122). Part B was not asked for.
+
 ## 5. Flags
 
 | Flag | Status | Evidence |
