@@ -4007,11 +4007,11 @@
     {
       "code": "ER-413",
       "title": "Keep the DMA chain buffer between transfers",
-      "status": "In progress",
+      "status": "Waiting",
       "track": "port",
       "model": "Opus, medium",
-      "waits_on": "",
-      "notes": "In ER-359's session. About 2.0 ms per frame in Worshipping Area (estimate -1 to -2 ms, Unconfirmed)."
+      "waits_on": "LuciDin's live run",
+      "notes": "Offline part done Tue 8 Dec 2026 (patch 45 er413_dma_chain_pool.patch, PS2X_DMA_CHAIN_POOL default on; replays, GS matrix, headless check 0 mismatches; plant caught; Recomp spike 60). Live check + A/B in Worshipping Area still to do (LuciDin, next day)."
     },
     {
       "code": "ER-414",
