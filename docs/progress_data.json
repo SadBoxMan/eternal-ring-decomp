@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -4007,11 +4007,11 @@
     {
       "code": "ER-413",
       "title": "Keep the DMA chain buffer between transfers",
-      "status": "Waiting",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
-      "waits_on": "LuciDin's live run",
-      "notes": "Offline part done Tue 8 Dec 2026 (patch 45 er413_dma_chain_pool.patch, PS2X_DMA_CHAIN_POOL default on; replays, GS matrix, headless check 0 mismatches; plant caught; Recomp spike 60). Live check + A/B in Worshipping Area still to do (LuciDin, next day)."
+      "waits_on": "",
+      "notes": "Patch 45 er413_dma_chain_pool.patch (PS2X_DMA_CHAIN_POOL, default on): source-chain DMA buffers pooled, same bytes. Offline proofs + live check 262,144 transfers 0 mismatches. Live A/B Worshipping Area: game thread 17.80 -> 15.90 ms (-1.81), 30 -> 34 FPS; not 60 yet (ER-370, ER-379 next). Recomp spike 60."
     },
     {
       "code": "ER-414",
