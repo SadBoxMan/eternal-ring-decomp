@@ -3602,11 +3602,11 @@
     {
       "code": "ER-370",
       "title": "Fewer ring publications, same commands (ER-273 fa)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Re-estimated -0.5 to -1.2 ms in Worshipping Area (spikes 59, 60). Card put up Wed 9 Dec 2026."
+      "notes": "Patch 46 er370_ring_publish.patch (PS2X_GS_PUBLISH, default on; 0 = original, check = per-record check): the GS ring published every 4 KiB and at ticks, syncs, waits and stop, ER-231's wake handshake unchanged; the same records in the same order; about 13 records per publication. Proofs: VU1 13/13, GS matrix both halves (Software 301/301 vs ER-364, Hardware 315/315 = Software), planted error caught, live check 90.2 M records 0 mismatches. Live A/B Worshipping Area: game thread -0.52 ms per frame (se 0.08), 32 -> 35 FPS, GS thread -0.62; still not 60 (ER-379 next). Recomp spike 61."
     },
     {
       "code": "ER-371",
