@@ -3701,11 +3701,11 @@
     {
       "code": "ER-379",
       "title": "Tight VU1 path part 2 (ER-365 card 3)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "ER-378",
-      "notes": "Filed by DISP-10, Sun 6 Dec 2026."
+      "notes": "In ER-370's session from Wed 9 Dec 2026. Worshipping Area: game thread 15.86 ms, about 14 needed; estimate -0.8 to -2.1 ms (Unconfirmed)."
     },
     {
       "code": "ER-380",
@@ -4021,6 +4021,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "ER-359 follow-up 5; live, reads only; then decide on ER-348."
+    },
+    {
+      "code": "ER-415",
+      "title": "The GS ring's batch size and its tail",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-370 follow-up 2; estimate 0 to -0.1 ms (Unconfirmed)."
     }
   ]
 }
