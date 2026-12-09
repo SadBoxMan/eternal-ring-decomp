@@ -3602,7 +3602,7 @@
     {
       "code": "ER-370",
       "title": "Fewer ring publications, same commands (ER-273 fa)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "",
