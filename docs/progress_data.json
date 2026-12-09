@@ -11,7 +11,7 @@
           "id": "m-dec-funcs",
           "phase": "Phase 1: matching",
           "name": "Functions matched (EE ELF)",
-          "done": 3557,
+          "done": 3558,
           "total": 3609,
           "unit": "functions",
           "source": "ER-003 split, ER-004 census",
@@ -21,7 +21,7 @@
           "id": "m-dec-bytes",
           "phase": "Phase 1: matching",
           "name": "Code bytes matched (EE ELF .text)",
-          "done": 935808,
+          "done": 937240,
           "total": 984916,
           "unit": "bytes",
           "source": "ER-003 split",
@@ -3975,7 +3975,7 @@
       "track": "decomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "5 of 8 placed, 6,984 bytes (recipes 2.120); func_0017A300 matches and waits for LuciDin; func_001AFBE0 / func_001B55E8 parked for Fable with one cause. 52 functions left."
+      "notes": "6 of 8 placed, 8,416 bytes (recipes 2.120, rulings 3.79 to 3.82); func_001AFBE0 / func_001B55E8 parked for Fable with one cause. 51 functions left."
     },
     {
       "code": "ER-410",

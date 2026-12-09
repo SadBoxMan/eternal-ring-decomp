@@ -4549,17 +4549,17 @@ Rulings used: **3.67** func_001BE0B0, func_00127198; **3.68** func_00124370, fun
 func_001E28D0; **3.16** func_001E0478; **3.18** func_001B4C38; **3.25** func_00108B40; **3.30** func_001E28D0; **3.3** func_001D73D0. Unconfirmed: every name, type and offset. Unofficial: `inline_001E0478`, `ARG`, the `T<address>` names.
 Not verified: nothing was run. The older cards' readings were not checked again.
 
-### 2.120 Five of the eight functions that needed only work; a sixth waits on a ruling (ER-409, Tue 8 Dec 2026; Confirmed by `make regress`)
+### 2.120 Six of the eight functions that needed only work (ER-409, Tue 8 Dec 2026; Confirmed by `make regress`)
 
-Branch `er-409` (worktree `C:\rs\wt\er409`, scratch `C:\rs\wt\er409_runs`). **5 placed, 6,984 bytes**: func_001D0EB0 (336), func_00177858 (1,996), func_00178028 (1,752), func_001C8EE0 (1,004), func_00179B30 (1,896).
-func_0017A300 (1,432) matches and waits for LuciDin; func_001AFBE0 and func_001B55E8 are parked for Fable. Opus 5.5, high; no helpers.
+Branch `er-409` (worktree `C:\rs\wt\er409`, scratch `C:\rs\wt\er409_runs`). **6 placed, 8,416 bytes**: func_001D0EB0 (336), func_00177858 (1,996), func_00178028 (1,752), func_001C8EE0 (1,004), func_00179B30 (1,896), func_0017A300 (1,432).
+func_001AFBE0 and func_001B55E8 are parked for Fable. Opus 5.5, high; no helpers.
 
 | Lesson | Proved by |
 |---|---|
 | **An expression the game seems to copy or share may have been computed twice**: reload deletes the second copy, or turns it into a move, when the register already holds the value. The sign is register choice, not code: values that live in one block in the draft behave as if they lived in two. `hi[k] == s[0] && lo[k] == s[1]` with `hi = lo + 1` gives two sums, where `p[1]`, `p[0]` gives one | func_00177858, func_00178028 |
 | **One variable for two jobs** (2.105's reverse case): the "letter found" flag and the third argument of the draw call sit in one register because they are one variable (40 words to 18) | func_00177858, func_00178028, func_00179B30 |
 | **Read the sched dump to count the missing instructions** (`-fsched-verbose-6`, the `.sched` file). Free slots are filled in source order, so a wrong store order can mean that sets stand in the block which vanish later. A constant in a local is folded away early unless an instruction cannot take it (a multiply, a divide): those stay and are rebuilt at each use | func_00177858, func_00178028 (ruling 3.79) |
-| **A loop's length decides what gcc moves out of it.** `gcc -dL` (the `.loop` file) prints "real insns" for each pass and "moved" or "not desirable" for each candidate. Here 62 to 64 moves an address out, 65 does not: `sel = x == i; if (sel == 1)` adds three that leave no code | func_0017A300 (waits) |
+| **A loop's length decides what gcc moves out of it.** `gcc -dL` (the `.loop` file) prints "real insns" for each pass and "moved" or "not desirable" for each candidate. Here 62 to 64 moves an address out, 65 does not: `sel = x == i; if (sel == 1)` adds three that leave no code | func_0017A300 (ruling 3.82) |
 | **`bnel` where the game has `bne` at the last test of a function**: `$v0` is live at the end, so the function must be `void` | func_00177858 |
 | **A wait loop whose first test is missing** (2.107): the loop's test and its copy were merged because they took the same register. The callee in the loop had to be `void`. An unfilled `jal` slot came with it: ee-as does not move an instruction into a slot when the one before that is in a `noreorder` block | func_001D0EB0 (func_001D3E70) |
 | **An empty loop's count in a local of its own block**, for each loop (60 words to MATCH) | func_001C8EE0 |
@@ -4584,11 +4584,11 @@ the sine index as `a * 32`, `a << 5` or two pointers; the constant read direct o
 | `func_001B55E8_size.c` | 65 words, the right size (as above) |
 | `func_001B55E8_closest.c` | 4 bytes short, 24 when aligned: start here |
 
-**func_0017A300, for LuciDin**: it returns 0 on its early exit and no value at its end (3.33's kind): 318 words off as `void`, 110 with a `return` at the end. Its caller func_00178C60 matches either way. It also has the `sel` local above (340 words off with a plain `if`). C: `C:\rs\wt\er409_runs\func_0017A300_RULING.c`.
+**func_0017A300** returns 0 on its early exit and no value at its end (ruling 3.81): 318 words off as `void`, 110 with a `return` at the end. Its caller func_00178C60 matches either way. Its `sel` local is ruling 3.82 (340 words off with a plain `if`).
 
-Rulings used: **3.13** func_00177858, func_00178028, func_00179B30; **3.16** the same three; **3.22** func_00177858's ten callers; **3.62**, **3.63** func_001D0EB0; **3.79** func_00177858, func_00178028; **3.80** func_001C8EE0.
+Rulings used: **3.13** func_00177858, func_00178028, func_00179B30, func_0017A300; **3.16** the same four; **3.22** func_00177858's ten callers; **3.62**, **3.63** func_001D0EB0; **3.79** func_00177858, func_00178028; **3.80** func_001C8EE0; **3.81**, **3.82** func_0017A300.
 For LuciDin to look over (plain C, placed): func_00179B30 copies a colour as a union of four words and two 64-bit words, because the game copies it with `ld` / `sd`. Unconfirmed: every name, type and offset; the statement orders a search found.
-Unofficial: U179B30, T179B30, T1C8EE0, colsDiv, colsMul and the other local names. Not verified: nothing was run. The compiler reasons were read in our own dumps only; the matches are what is proven.
+Unofficial: U179B30, T179B30, T1C8EE0, T17A300, colsDiv, colsMul, sel and the other local names. Not verified: nothing was run. The compiler reasons were read in our own dumps only; the matches are what is proven.
 
 ## 3. Rulings (LuciDin)
 
@@ -4983,8 +4983,8 @@ The questions are `docs/last_functions.md` section 1, by its numbers; a yes cove
 
 | Ruling | Item |
 |---|---|
-| **Accepted** (**3.81**) | **func_0017A300 returns 0 on its early exit and no value at its end** (3.33's kind), as the game sets the return register on the early path only; its only caller ignores the value. 318 words off as `void`, 110 with a `return` at the end. With a PORT NOTE. Used so far: none yet (ER-409) |
-| **Accepted** (**3.82**) | **A test held in a local**, in func_0017A300 only: `sel = D_003496C0[1] == i; if (sel == 1)`. LuciDin was told that it is a real test, and that writing it so is only to steer the compiler (340 words off with the plain `if`). Used so far: none yet (ER-409) |
+| **Accepted** (**3.81**) | **func_0017A300 returns 0 on its early exit and no value at its end** (3.33's kind), as the game sets the return register on the early path only; its only caller ignores the value. 318 words off as `void`, 110 with a `return` at the end. With a PORT NOTE. Used so far: func_0017A300 (ER-409, 2.120) |
+| **Accepted** (**3.82**) | **A test held in a local**, in func_0017A300 only: `sel = D_003496C0[1] == i; if (sel == 1)`. LuciDin was told that it is a real test, and that writing it so is only to steer the compiler (340 words off with the plain `if`). Used so far: func_0017A300 (ER-409, 2.120) |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.
