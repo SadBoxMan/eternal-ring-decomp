@@ -605,7 +605,7 @@ libraries be built with a second, patched pair?
    then also use that assembler, unedited.
 2. **No:** the functions that need it (31 ready, about 50 in all) stay in assembly.
 
-**One older gcc for everything? No (ER-399, Tue 8 Dec 2026, 02:24 Eastern; ER-398's question; scratch only).** The pair above explains the
+**One older gcc for everything? No (superseded by ER-411 below) (ER-399, Tue 8 Dec 2026, 02:24 Eastern; ER-398's question; scratch only).** The pair above explains the
 padding, the varargs saves and the block moves in every library, and the edge LCM stays off in all of them. But gcc's global constant
 and copy propagation (`cprop`, in `gcse.c`) goes by library, so no single gcc fits them all. Test: the same gcc with the `cprop` table
 left empty (`C:\rs\wt\er349_runs\gccx\v1`), on the cards' drafts and the 252 Sony functions placed on main:
@@ -623,6 +623,37 @@ Reading (Unconfirmed): libkernl and libgraph come from an older gcc than libdma,
 (ER-396's test) does not settle it: it gives libkernl three of its four and loses func_001D4A40, func_001DED20 and func_001E1FD0. Not tested again:
 ER-396's func_001E0978 and func_001E1170. Those four libkernl functions would need a third gcc, for that library only: a question for later, not asked yet. (ER-401: three of the four, not
 func_001D3060, also match with the stock `-fno-gcse`, if they get files of their own: `docs/decomp_recipes.md` 2.115.)
+
+**One older gcc for Sony's libraries: yes (ER-411, Tue 8 Dec 2026, 20:30 Eastern; scratch only, needs a ruling).** This replaces the paragraph above: `cprop` does not go by library. All nine
+libraries fit one gcc, with a bug that gcc's own history records. The table of functions and the tests are in `docs/decomp_recipes.md` 2.121.
+
+| Step | Date | Source |
+|---|---|---|
+| `compute_local_properties` replaces `compute_cprop_local_properties` in `gcse.c`; a last `cprop` pass after PRE is added | 10 Mar 1999 | this tree's `gcc/ChangeLog`, line 632 on |
+| The bug: for `cprop` the new function starts its "altered" bitmap as all ones, and nothing clears it. Every block then counts as altering every register, so a block passes on only what it sets itself. The code stays correct, only less optimised (our reading) | from then | [Bernd Schmidt, gcc-patches, 16 Apr 1999](https://gcc.gnu.org/pipermail/gcc-patches/1999-April/009357.html) |
+| The fix is applied | 30 Apr 1999 | [Richard Henderson's reply](https://gcc.gnu.org/pipermail/gcc-patches/1999-April/010082.html) |
+| The edge LCM, which no library fits, is added | 27 Sep 1999 | `gcc/ChangeLog`, line 44; section 5.1 |
+
+So Sony's libraries come from a gcc with the March 1999 code and without the April fix; func_001D8148 needs that code's last pass, which supports the first date. Those are the public tree's dates: when Cygnus's
+private ee branch took either change is not known, so the release is **Unconfirmed** (2.9-ee-990721 is a known one of the right time; its source was not looked at). The ELF holds no dates or compiler strings.
+
+**The change** (`C:\rs\wt\er411_runs\proposed_gcse.patch`, both parts; on top of the second compiler's source):
+
+| Part | `gcse.c` | Frees | Evidence |
+|---|---|---|---|
+| A | `compute_local_properties`: `if (setp) sbitmap_vector_zero (...); else sbitmap_vector_ones (...);` becomes `sbitmap_vector_ones (...);` | 8 functions, 4,264 bytes (func_001D0608, 88, needs a `volatile` too), and libgraph's `-fno-gcse` goes | strong: a recorded bug, eight functions, every placed library function, two controls |
+| B | `hash_scan_set`: `if (contains_call)` becomes `if (0)` | func_001D1410, 416 bytes | weak: that one function; nothing speaks against it |
+
+| Scratch compiler | What |
+|---|---|
+| `C:\rs\wt\er411_runs\cc_A`, `cc_AB` | the second compiler with part A, with both; built by `mk.sh` from `gcse_A.c`, `gcse_AB.c` (the build's compilers are untouched) |
+| `C:\rs\wt\er411_runs\cc3` | the same with logging and switches (`ER411_LOG`, `ER411_R`; `patch2.py`) |
+
+**Question for LuciDin:** Sony's libraries were built with a gcc from before a bug was fixed in April 1999. May the second compiler (3.61: those nine libraries only, never the game) get that bug back?
+
+1. **Yes, part A (recommended).** One line. It places seven functions (4,176 bytes); an eighth (88) waits only for its `volatile`.
+2. **Yes, A and B.** It also places func_001D1410 (416), but B is a guess made to fit that one function.
+3. **No:** they stay in assembly.
 
 ## 5. Flags
 

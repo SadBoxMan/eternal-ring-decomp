@@ -4590,6 +4590,73 @@ Rulings used: **3.13** func_00177858, func_00178028, func_00179B30, func_0017A30
 For LuciDin to look over (plain C, placed): func_00179B30 copies a colour as a union of four words and two 64-bit words, because the game copies it with `ld` / `sd`. Unconfirmed: every name, type and offset; the statement orders a search found.
 Unofficial: U179B30, T179B30, T1C8EE0, T17A300, colsDiv, colsMul, sel and the other local names. Not verified: nothing was run. The compiler reasons were read in our own dumps only; the matches are what is proven.
 
+### 2.121 Sony's library compiler had a gcc bug of spring 1999: one rule for the nine functions (ER-411, Tue 8 Dec 2026; scratch only: needs a ruling, nothing placed)
+
+Branch `er-411` (worktree `C:\rs\wt\er411`, scratch `C:\rs\wt\er411_runs`). Opus 5.5, high; one helper, to read two web pages. The compiler side, with the patch
+and the evidence for the date: `docs/toolchain.md` 4.6.
+
+**The rule.** gcc's global constant and copy propagation (`cprop`, in `gcse.c`) replaces a register by the constant or register it was set from. In Sony's
+libraries it does so **only in a block whose every predecessor makes that set itself**: a block passes on what it sets, never what it received. Our
+gcc passes it on through any number of blocks. It is a bug that gcc really had in March and April 1999, and one line of `gcse.c` puts it back.
+
+**What it gives** (the scratch compiler against the one in use):
+
+| Tested on | Result |
+|---|---|
+| the nine functions | **8 MATCH** (4,264 bytes); the ninth, func_001D1410 (416), needs one more change (below) |
+| the 376 placed functions of the nine libraries | 374 still match; func_001D6DA8 and func_001D6E40 (libpad) do with one line moved, below |
+| libgraph, with GCSE on | every function matches: its `-fno-gcse` (3.49) is no longer needed |
+| the game's placed functions (control) | **130 stop matching**: the game's own compiler did not have the bug |
+| newlib and libgcc (control) | 13 files change, so neither did theirs |
+
+**Which propagation matters in each function.** "Blocks" = how many single-predecessor steps lie between the set and the use; "join" = a join or loop head
+lies between. Every row fits the rule.
+
+| Function | What is propagated | From, to | Blocks | The game |
+|---|---|---|---|---|
+| func_001D05D0 | 0x1000F000 | block 0 to a wait loop, and past it | join | keeps the register |
+| func_001D0608 | 0x1000F000 | the same | join | keeps it |
+| func_001D3060 | 0 (the mode) | block 0 to 8 | join | keeps it |
+| func_001D4350 | a copy of an argument | block 2 to 6 | join | keeps it |
+| func_001DD290 | 0 (the stack argument), 8 uses | blocks 11 and 31 to eight later calls | join | keeps it |
+| func_001E0978 | 0x10002010, 6 uses | block 0 to 2 | join | keeps it |
+| func_001E1170 | 0 (the result), 2 uses | block 0 to 10 and 15 | join | keeps it |
+| func_001E1D78 | 0x1000B020, 0x1000B000 | blocks 0 and 1 to 4 | **3 and 2, no join** | keeps both. This one shows that the limit is one step, not joins |
+| func_001CE130, func_001CE8D8 (placed, `-fno-gcse`) | copies of `s16` parameters (3 and 5) | block 0 to 5; 0 to 2 | join | keeps them |
+| func_001D4028 (placed) | 0x1000E010 | block 5 to 6 | 1 | propagates it |
+| func_001D4A40 (placed) | 0x1000E060 | block 0 to 1 | 1 | propagates it |
+| func_001DED20 (placed) | 0x10002010 | block 13 to 14 | 1 | propagates it |
+| func_001E1FD0 (placed) | 0x10002010 | block 0 to 1 | 1 | propagates it |
+| func_001DEF10 (placed) | three copies | blocks 8 to 10, 11 to 13, 18 to 20 | 1 each | propagates them (tested together) |
+| func_001D8148 (placed) | a copy made by PRE | block 5 to 6, in the pass after PRE | 1 | propagates it |
+| func_001D6DA8, func_001D6E40 (placed) | a copy of D_01B76F80's address | block 0 past a loop | join | **no evidence**: below |
+| every other propagation in the placed functions | | | any | the same code either way |
+
+| Lesson | Proved by |
+|---|---|
+| **A placed function that seems to contradict a rule may only have the wrong C.** libpad's two match either way with `s32 *p = D_01B76F80;` at the declaration instead of after the three stores | func_001D6DA8, func_001D6E40 (checked with both compilers) |
+| **`if / else` for a flag, not `k = a && b && c`**: the last 2 words of func_001DD290 | func_001DD290 |
+| **Log what a pass does and let a switch veto each step**: a table of cases comes out in one run, and the rule can be read off it | this section |
+
+**The whole game, byte-identical** (`tools/regress.py`, uncommitted, then put back):
+
+| Sources | Compiler for the nine libraries | Result |
+|---|---|---|
+| main + 7 of the eight in C (not func_001D0608) + libpad's two + libgraph with GCSE | the rule | **PASS** |
+| main + all nine in C + the same | the rule + the libcall change | **PASS** |
+| control: main + all nine in C + the same | the one in use | FAIL |
+
+**func_001D1410 is weaker.** It also needs a test left out where `gcse.c` shares library calls (it then also shares a block that contains a call). Nothing placed, in the
+libraries or the game, changes either way, so this one function is all the evidence, and no record of the change was found.
+
+**Not this:** func_001DCF60 (3 words with or without), and ER-282's func_001CB918 (7 words today, 11 with the rule) and func_001CBA08 (35 with or without).
+
+**Question for LuciDin:** in the completion message and `docs/toolchain.md` 4.6. Landing it, after a yes: `C:\rs\wt\er411_runs\proof_A_seven.diff` (or `proof_all_nine.diff`) holds the C
+and the Makefile line as tested. It needs the usual placing care: names, rulings marked in comments, and the scratch compiler path replaced by a real one.
+func_001D0608 still needs its second `volatile` local (question 16's kind).
+
+Unconfirmed: which ee-gcc release Sony used. Not verified: nothing was run; the drafts' readings are the earlier cards'.
+
 ## 3. Rulings (LuciDin)
 
 Standing rulings; each applies until LuciDin changes it.
