@@ -4016,11 +4016,11 @@
     {
       "code": "ER-414",
       "title": "What binds 40 FPS: frame times and waits",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "Widened by ER-379 follow-up 1 (Wed 9 Dec 2026): Worshipping Area at 40 FPS with no resource full."
+      "notes": "Worshipping Area bound by the GPU via the StoreImage readback: GPU 16.6 ms per game frame; frames alternate 1/2 VBlanks (the second waits 3.1 ms for the GPU at the readback + 1.4 ms drain). Opening first view (57 FPS, GPU 13.3) and the beach after the opening (49 FPS, GPU 13.8) miss on the same wait. Next: ER-348 (-4.5 ms GPU per frame needed, Unconfirmed), ER-254 after it. Recomp spike 63; game_build unchanged."
     },
     {
       "code": "ER-415",
