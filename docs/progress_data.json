@@ -3426,7 +3426,7 @@
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "Next GPU lever. Filed by DISP-09, Fri 4 Dec 2026."
+      "notes": "The lever for Worshipping Area since ER-414 (spike 63): GPU 16.6 ms per frame there, about 12 needed."
     },
     {
       "code": "ER-349",
@@ -4039,6 +4039,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "ER-379 follow-up 3; optional."
+    },
+    {
+      "code": "ER-417",
+      "title": "StoreImage readback without waiting for the whole GPU queue",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "ER-414 follow-up 2; design first; only if ER-348 leaves the opening or the beach short."
     }
   ]
 }
