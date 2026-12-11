@@ -3219,7 +3219,7 @@
       "track": "port",
       "model": "Opus, high",
       "waits_on": "the recomp build slot",
-      "notes": "23 ms over 25 captures; records from 512 bytes down. Filed by DISP-08, Thu 3 Dec 2026."
+      "notes": "ER-348 follow-up 2 (Fri 11 Dec 2026): the copies into the pass buffer cost 2.3 ms per frame in Worshipping Area, one per pass: this blob dedup is now a lever there."
     },
     {
       "code": "ER-326",
@@ -4057,6 +4057,33 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "C:\\rs\\recomp\\game_build2 (1.29 GB) + boot2 (1.31 GB): patches 1-47 on e563698, sources byte-identical to game_build, objects equal after path-derived names, relinks differ only in 168 path/hash bytes, headless logs identical; game_build unchanged (a56826c3). Found: game_build's ps2_pad.cpp.obj stale (ER-335 autostart diagnostic). Recomp README Two build trees, spike 64, build_game2.bat, run_live.ps1 -Boot."
+    },
+    {
+      "code": "ER-420",
+      "title": "HF raster part 2: pixel-disjoint entries side by side",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "ER-348 follow-up 1; Worshipping Area needs about -2 ms GPU."
+    },
+    {
+      "code": "ER-421",
+      "title": "Beach and opening with patch 48: does the readback fit?",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-348 follow-up 3; decides ER-417."
+    },
+    {
+      "code": "ER-422",
+      "title": "The GPU pass budget, inside the TDR margin",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": "ER-348 follow-up 4; design first."
     }
   ]
 }
