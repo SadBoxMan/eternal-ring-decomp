@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -4048,6 +4048,15 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "ER-414 follow-up 2; design first; only if ER-348 leaves the opening or the beach short."
+    },
+    {
+      "code": "ER-418",
+      "title": "A second build tree for the port",
+      "status": "Done",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "C:\\rs\\recomp\\game_build2 (1.29 GB) + boot2 (1.31 GB): patches 1-47 on e563698, sources byte-identical to game_build, objects equal after path-derived names, relinks differ only in 168 path/hash bytes, headless logs identical; game_build unchanged (a56826c3). Found: game_build's ps2_pad.cpp.obj stale (ER-335 autostart diagnostic). Recomp README Two build trees, spike 64, build_game2.bat, run_live.ps1 -Boot."
     }
   ]
 }
