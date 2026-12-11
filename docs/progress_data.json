@@ -3422,11 +3422,11 @@
     {
       "code": "ER-348",
       "title": "HF raster per-pixel work at the 128-register cap (ER-324 f4)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": "The lever for Worshipping Area since ER-414 (spike 63): GPU 16.6 ms per frame there, about 12 needed."
+      "notes": "Patch 48: the HF raster skips entries that cover no pixel (exact; matrix 184/184, fuzz 61k, optest 66.2 G, live check 0). Six captures raster -21 %; Worshipping Area live GPU 15.26 -> 14.15 ms/frame, 40.3 -> 42.2 FPS, not 60. Recomp spike 65."
     },
     {
       "code": "ER-349",
