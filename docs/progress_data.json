@@ -4088,11 +4088,11 @@
     {
       "code": "ER-419",
       "title": "Input design: keyboard, mouse free-look, rebinding",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "LuciDin 12 Dec: free-look option; left click attack, right click magic, wheel and 1-5 rings. Takes in ER-191."
+      "notes": "docs/input_design.md; LuciDin's 7 answers in it."
     },
     {
       "code": "ER-423",
@@ -4151,10 +4151,10 @@
     {
       "code": "ER-429",
       "title": "Playable keyboard and mouse, with free-look",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "a build tree",
+      "waits_on": "a build tree for its second half",
       "notes": ""
     },
     {
@@ -4177,7 +4177,7 @@
     },
     {
       "code": "ER-432",
-      "title": "Pad extras: right stick look, lightbar (optional)",
+      "title": "Stick controls: right stick looks, left stick walks",
       "status": "Queued",
       "track": "port",
       "model": "Opus, medium",
@@ -4196,6 +4196,24 @@
     {
       "code": "ER-434",
       "title": "Widescreen, design first",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-435",
+      "title": "The look limit, up to 85 degrees",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "LuciDin's yes to ER-429's mouse look",
+      "notes": ""
+    },
+    {
+      "code": "ER-436",
+      "title": "Lightbar follows health (DualShock 4 / DualSense)",
       "status": "Queued",
       "track": "port",
       "model": "Opus, medium",
