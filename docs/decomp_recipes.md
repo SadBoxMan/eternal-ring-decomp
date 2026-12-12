@@ -4677,10 +4677,10 @@ it uses them. func_001DD290's prototype in `include/libmpeg.h` now has all seven
 Rulings used: **3.83** (all seven, libgraph, libpad's two), **3.16** func_001D05D0, func_001E0978, func_001E1D78; **3.62** and **3.63** func_001E1D78. Unconfirmed: every type, prototype and parameter; the
 release of Sony's gcc. Unofficial: every `T<address>` name. Not verified: nothing was run.
 
-### 2.123 The Fable batch on the last functions: 19 placed; the flag line's trace; reload's rebuilt addresses; scheduler and allocator ties read from the source (ER-423, Sat 12 Dec 2026; Confirmed by `make regress`, 19 functions)
+### 2.123 The Fable batch on the last functions: 23 placed; the flag line's trace; reload's rebuilt addresses; scheduler and allocator ties read from the source (ER-423, Sat 12 Dec 2026; Confirmed by `make regress`, 23 functions)
 
-Branch `er-423` (worktree `C:\rs\wt\er423`), commits `767ec8a`, `ec8f956`, `d250734`, `3b5556e`, `497cbe9`, `ee5b13c`: **19 functions,
-12,780 bytes**, `make regress` PASS at each. Model: Fable 5.2, high; eight helpers (Fable, a fresh context each, read only; ER-423
+Branch `er-423` (worktree `C:\rs\wt\er423`), commits `767ec8a`, `ec8f956`, `d250734`, `3b5556e`, `497cbe9`, `ee5b13c`, `fb50617`, `b967a58`, `8121a31`: **23 functions,
+23,280 bytes**, `make regress` PASS at each. Model: Fable 5.2, high; eight helpers (Fable, a fresh context each, read only; ER-423
 placed and committed). Scratch (our C, scripts, dumps; game code, outside git): `C:\rs\wt\er423_runs\` (`HELPER.md` the helpers' brief;
 `notes\lessons_today.md`, `notes\af_b55e8.md`; `h1\` to `h8\` each helper's files and `REPORT.md`; `parked\`; `place\` the placed
 files; `d\` the RTL dumps; `tools\` ER-409's scorer re-pointed, the home file found per function; `h3\wf.py` compiles one file whole
@@ -4706,6 +4706,9 @@ and compares every function).
 | func_001C8758 | `text_001BE7A0` | 100 | ruling 3.85 |
 | func_0012B240 | `text_001000C0` | 764 | the `f32` parameter declared before the last `s32`; ruling 3.86 |
 | func_00109738, func_00109B88 | `text_001000C0` | 1,104 each | ruling 3.87: an unused fetch at the end of the packet loop |
+| func_0017B000, func_0017B380 | `text_00150878` | 892, 900 | natural source order; a struct for the 0x30-byte vertex record; the cursor slot read as a typed pointer; `v += k; slot = v;` |
+| func_00116450 | `text_001000C0` | 4,040 | the last loop counts up; `p` starts at the header and steps over it later; both element pointers taken before each inner test; ruling 3.88 |
+| func_00101F20 | `text_001000C0` | 4,668 | index order in all four store blocks; rulings 3.89 and 3.90; four duplicate strings as arrays |
 
 | Lesson | Proved by |
 |---|---|
@@ -4727,6 +4730,16 @@ and compares every function).
 | **A callee's declared return type moves registers in its caller even when the callee returns nothing** | func_001C53D8 with func_001C8600, func_0010E690 with func_00109738 (3.22's cast) |
 | **loop.c deletes a single-use invariant copy in a loop with a call and moves a two-use one to the preheader; a use that flow deletes later still counts.** gcse's cprop replaces a copied register only when the copy is in another block; this gcse's block-based PRE never delays an insertion past a loop header | func_00109738, func_00109B88 (ruling 3.87) |
 | **splat's function pattern does not read `s32 *func_X(`**: write a pointer return type `s32* func_X(` as the placed code does, or `tools/split.py` reports "INCLUDE / function order differs" | func_001C8758 |
+| **The scheduler flushes its pending memory lists at the first store after more than 32 pending reads and writes** (`haifa-sched.c` `sched_analyze_1`, about 3342): that store is a full barrier whatever the types, one every 33 memory references in source order. It fixed the record order as position, colour, uv. Old drafts written in the game's instruction order (sched2's output) could not match | func_0017B000, func_0017B380 |
+| **`v += k; slot = v;` keeps the add behind the stores through `v`; `slot = v + k` lets it float** (108 to 63 words alone). A read of a global scalar does not depend on stores through struct fields of a pointer (`fixed_scalar_and_varying_struct_p`); among equal-priority stores the one with more dependents goes first, and the store's type sets that count (union most, a pointer type almost none) | func_0017B000, func_0017B380 |
+| **A count-up loop that loop.c reverses still carries its `i + 1` for gcse.** func_00116450's last loop is `for (i = 0; i < 8; i++)`; its `i + 1` at the function's end stops PRE (`lcm.c` `pre_lcm`) from hoisting the four outer loops' `i + 1` (2.101's open point). When a hoisted value sits wrong, look at uses of the same expression down to the function's last block | func_00116450 |
+| **Reload's temporary registers are handed out round-robin across the whole function**, so one early difference shifts every later one: fix a long function from the top (`p` set to the header first and stepped later: 976 words to 70) | func_00116450, func_00101F20 |
+| **gcse's bucket for `(plus reg const)` is (14029 + register number + constant) mod table size**, so the table size a spill-slot order needs can be computed (2.107). `&hd->r0[j]` costs four more insns before gcse than `hd->r0[j].x30` with the same final code | func_00116450 (445 buckets against 443) |
+| **A `ld` beside an `lw` of the same word can be two mask tests joined by `\|\|`** in an aligned record (fold-const merges them in the widest mode the alignment allows), not a 64-bit field | func_00116450 |
+| **loop.c moves a single-use constant out of a loop of at most 64 insns** (`1 + n_non_fixed_regs`), only the first one; a loop can sit exactly on the line (2.120). `-ffixed-$25` lowers the limit by one and changes nothing else: a cheap test for "is this loop on the line?". The limit itself is right for the game: at 63 it changes 19 placed functions | func_00101F20 (ruling 3.90), func_0017A300 (3.82) |
+| **An insn at the head of a call's argument chain frees a slot for a floating set**: 3.39's form at the title label leaves `fog = 0` at the head of the chain, `state = 5` takes the slot before the call, and every later set moves up one slot (2.100's title entry) | func_00101F20 (ruling 3.89) |
+| **gcc pools equal string literals in one file, so a second copy the game has cannot be a literal.** func_00101F20 repeats four of func_001000C0's messages: the first build was 0x70 bytes short. As `static const char` arrays declared above and defined right after the function they follow its literals in `.rodata`; defined inside the function they come before them. Reading (Unconfirmed): the two functions came from two source files | func_00101F20 |
+| **`tools/place.py` reads a goto label at column 0 as a second definition** ("also defines if, if"): place such a function by hand | func_00101F20 |
 | Dump only, no match: `update_equiv_regs` doubles a register's live length when its first set is a constant with a REG_EQUAL note (`local-alloc.c` about 855); gcse, not loop.c, makes the `j + 1` copies at the top of a loop body; `adjust_priority` / `birthing_insn_p` raises an insn that sets a once-set register live at the block's end; local-alloc takes only pseudos used in one block that die exactly once; sched2 runs before jump2; stack MEMs lose their alias set in reload; a 64-bit `switch` costs a 0x10 frame in a leaf function | helpers' reports |
 
 **Parked** (the pass and cause; best files under `C:\rs\wt\er423_runs\` unless a path says otherwise):
@@ -4741,7 +4754,8 @@ and compares every function).
 | func_0019B6D0 | 10 words (`C:\rs\wt\er350_runs\h\Z\func_0019B6D0_e_b.c`) | the game's `daddu $v0, $s2` is what reload's cse makes of two separate `high` insns, so cse2 did not see them in one block: a label that was still a jump target stood before the loop. `-fno-rerun-cse-after-loop` as a diagnosis gives the copy (11 words) |
 
 **Rulings used.** New: **3.84** func_00114450; **3.85** func_001C8600, func_001C8758; **3.86** func_0012B240; **3.87** func_00109738,
-func_00109B88. Given before: **3.3** the twins' VU0 blocks; **3.10** func_0015FD28 (D_00354E20, D_00354E28), func_001A8F58 (D_00355FF8,
+func_00109B88; **3.88** func_00116450; **3.89**, **3.90** func_00101F20. Also: 3.13, 3.22, 3.39 (func_00116450); 3.16, 3.22, 3.30, 3.36
+(func_00101F20; 3.38's form is replaced by 3.89's); 3.19 and 3.25's union (func_0017B000, func_0017B380). Given before: **3.3** the twins' VU0 blocks; **3.10** func_0015FD28 (D_00354E20, D_00354E28), func_001A8F58 (D_00355FF8,
 D_00356000, D_00356008, D_00356010); **3.13** func_00122988, func_001589C0; **3.15** func_0019D090, and its `Vec4F` extension
 func_0015FD28, func_001A8F58; **3.16** func_00111780, func_001DCF60; **3.18** func_0015FD28; **3.22** func_00128EB8 (func_00104D48,
 func_00110748, func_0010D8F8), func_001C53D8 (func_001C8600), func_0010E690 (func_00109738: 3.56's extern is gone); **3.32**
@@ -4754,7 +4768,10 @@ func_001C8600. No function was split, joined or renamed.
 
 Readings (Unconfirmed): every name, type and offset of the placed C; `x128` as a pointer; what stood in place of ruling 3.87's fetch.
 Unofficial: the locals' names, T129F78, T15FD28, R1589C0. For LuciDin to look over: func_00129F78's `m[4].v[3] = 1.0f` writes one row
-past `m` (the game's own store; PORT NOTE). Not verified: nothing was run in the game or the port; the compiler reasons were read in
+past `m` (the game's own store; PORT NOTE); func_00101F20's four string arrays (plain C; a file cut between func_001000C0 and
+func_00101F20 would let both use literals); func_0017B000 / func_0017B380 read the scratchpad cursor slot as a typed pointer
+(`*(s64 **)&sp[0xE4 / 4]`, as placed code reads `*(s32 **)(s + 0xE0)`) beside 3.25's union on the same slot; func_00116450's record is
+16-byte aligned by typing its vector as `Vec4` (a reading). Not verified: nothing was run in the game or the port; the compiler reasons were read in
 our own dumps and the compiler's source, the matches are what is proven; h1's `REPORT.md` is partial (its lessons are in
 `notes\lessons_today.md`).
 
@@ -5160,7 +5177,7 @@ The questions are `docs/last_functions.md` section 1, by its numbers; a yes cove
 |---|---|
 | **Accepted** (**3.83**; recipes 2.121, `docs/toolchain.md` 4.6) | **Part A only.** The second compiler of 3.61 (Sony's nine libraries only, never the game) gets one line of `gcse.c` back as gcc had it between 10 March and 30 April 1999: in `compute_local_properties`, `transp` always starts as all ones (`sbitmap_vector_ones`), so for constant and copy propagation a block passes on only what it sets itself. A documented reconstruction of Sony's compiler, as 3.5, 3.7 and 3.61 were. It frees func_001D05D0, func_001D3060, func_001D4350, func_001DD290, func_001E0978, func_001E1170, func_001E1D78 (4,176 bytes); libgraph's `-fno-gcse` (3.49) comes out; libpad's func_001D6DA8 and func_001D6E40 take their pointer at the declaration. **Not covered:** part B (the libcall change for func_001D1410: not asked for), and func_001D0608's second `volatile` local (question 16's kind). Replaces `docs/last_functions.md` question 15. Used so far (ER-412, 2.122; `ee-gcc-2.9-991111-sdk3`): func_001D05D0, func_001D3060, func_001D4350, func_001DD290, func_001E0978, func_001E1170, func_001E1D78; libgraph without `-fno-gcse`; func_001D6DA8 and func_001D6E40 in their other form. **Landed** by ER-412, regress PASS |
 
-### 3.84 to 3.87 ER-423: four rulings for the Fable batch (Sat 12 Dec 2026, about 15:44 Eastern, LuciDin in the ER-423 session: "Yes" to each of four questions; numbered by ER-423, the dispatcher may renumber)
+### 3.84 to 3.90 ER-423: seven rulings for the Fable batch (Sat 12 Dec 2026, about 15:44 Eastern, LuciDin in the ER-423 session: "Yes" to each of four questions; 3.88 to 3.90 later the same day, times in their rows; numbered by ER-423, the dispatcher may renumber)
 
 Each use carries a comment naming its ruling. A yes covers the functions and the form named and no others.
 
@@ -5170,6 +5187,9 @@ Each use carries a comment naming its ruling. A yes covers the functions and the
 | **Accepted** (**3.85**; "Yes, these two") | **3.44's `volatile` x8 / xC of `T1C8678` in func_001C8600 and func_001C8758** (as 3.46 and 3.52 allowed for func_001C87C0 and func_001C8B48). 2 words off each otherwise. LuciDin was told the marking adds no instruction and keeps the two accesses in source order. The typedef moved up above func_001C8600. Used: both (ER-423, 2.123) |
 | **Accepted** (**3.86**; "Yes, place it") | **func_0012B240 calls func_001131C0 twice through `((void (*)())func_001131C0)(...)`**, which hides its `f32` last parameter, so the decimal is passed as a `double` as the game does (3.67's kind and spelling). 184 words off otherwise. With a PORT NOTE. Used: func_0012B240 (ER-423, 2.123) |
 | **Accepted** (**3.87**; "Yes, these two") | **An unused fetch at the end of the packet loop of func_00109738 and func_00109B88**: `pk = D_0035B920[D_0035B898];` right after the buffer flip (3.42's kind). LuciDin was told that the line has no effect and is there only for the compiler; func_00104D48 and func_00106230 have the same flush / flip / fetch sequence with the fetch used. 271 words off without. Used: both (ER-423, 2.123) |
+| **Accepted** (**3.88**; "Yes, place it", Sat 12 Dec 2026, between 16:12 and 16:49 Eastern, in the ER-423 session) | **Two tests in func_00116450 whose arms make the same call** (3.77's kind): `if (r->x38 & 0x40) { func_00115670(o, o->xEC, 0x280000); } else { func_00115670(o, o->xEC, 0x280000); }`, twice in section 4. The game keeps the test's load and mask there with no branch; sections 1 to 3 have the same test with different values. 1,002 words off as one call. Used: func_00116450 (ER-423, 2.123) |
+| **Accepted** (**3.89**; "Yes, allow it", Sat 12 Dec 2026, between 16:50 and 17:23 Eastern, in the ER-423 session) | **3.39's form in func_00101F20** at its `title:` label, in place of 3.38's: `fog = 0; if (D_0035B828 != 0) fog = 0;`. The condition leaves no instruction and is a guess (Unofficial), as in func_00103160, which calls the same function so. 31 words off with 3.38's form. PORT NOTE: the port passes 0. Used: func_00101F20 (ER-423, 2.123) |
+| **Accepted** (**3.90**; "Yes, allow it", the same answer round) | **A loop index held in a local of its own, in func_00101F20 only** (3.82's kind): `s32 strip = i;` at the top of the title strip loop, used in `(strip << 18)` and both `strip * 32`. LuciDin was told that it leaves no instruction and is there only for the compiler (the loop is one insn longer, so loop.c leaves a constant inside it). 794 words off without. Used: func_00101F20 (ER-423, 2.123) |
 
 No other ruling yet on matching tricks in C (`asm()`, `volatile` keep-alives, other dead code; 3.13 covers only frame-sizing locals, 3.14 only the sibcall blocker, 3.18 only stores the game makes, 3.26 only the two named flags): park such functions with a
 one-line cause and ask.

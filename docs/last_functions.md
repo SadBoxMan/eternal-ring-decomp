@@ -2,15 +2,15 @@
 
 Every function still in assembly on main `206aa18`: 82, **59,828 bytes** (60 game, 22 of Sony's; the 7 hand-written libvu0 units are not counted, ruling 3.3).
 ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 22 (7,508 bytes, recipes 2.119), ER-409 6 (8,416 bytes, recipes 2.120), ER-412 7 (4,176 bytes, recipes 2.122, ruling 3.83). Left then: 44 functions, 35,696 bytes.
-ER-423 (Sat 12 Dec 2026, the Fable batch) placed 19 (12,780 bytes, recipes 2.123, rulings 3.84 to 3.87). **Left: 25 functions, 22,916 bytes** (21 game, 4 of Sony's).
+ER-423 (Sat 12 Dec 2026, the Fable batch) placed 23 (23,280 bytes, recipes 2.123, rulings 3.84 to 3.90). **Left: 21 functions, 12,416 bytes** (17 game, 4 of Sony's).
 
 | Waits for | Functions | Bytes |
 |---|---|---|
 | a yes from LuciDin | 5 | 1,372 |
-| a source form (parked by ER-423 with the pass named) | 10 | 13,592 |
+| a source form (parked by ER-423 with the pass named) | 6 | 3,092 |
 | a compiler question | 3 | 976 |
 | refused (7 and 8 Dec) | 7 | 6,976 |
-| **Total** | **25** | **22,916** |
+| **Total** | **21** | **12,416** |
 
 ## 1. Questions for LuciDin
 
@@ -42,7 +42,7 @@ Yes to 1 to 12 would free **23 functions, 8,300 bytes**; 13 to 16 hold 7 (1,652)
 
 Not asked again: the statement that does nothing (`b3 |= 0`) in func_00163368 and func_0018CAD0, refused on 7 Dec; and a looser check in `tools/split.py` for func_001198E8, refused on 8 Dec ("No, park it"; recipes 2.119).
 
-## 2. The 25 functions left
+## 2. The 21 functions left
 
 Distance = instructions that differ, measured tonight unless it says otherwise: the best of about 2,250 old drafts, with the compiler the build uses for that file. It is a test-compile
 score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes are the earlier cards' readings, not checked again.
@@ -57,19 +57,15 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 | func_0016E408 | `text_00150878` | 556 | MATCH | a call with one value too many | LuciDin, question 13 | `er350_runs/h/EE/func_0016E408_RULING.c` |
 | func_001CB808 | `text_001CB528` | 272 | 42, 4 bytes short | `<stdarg.h>`, then one instruction | question 2, then work | `er237_runs/best/hb808_v3.c` |
 
-### A source form: 10 functions, 13,592 bytes (ER-423 parked each with the compiler pass named; recipes 2.123)
+### A source form: 6 functions, 3,092 bytes (ER-423 parked each with the compiler pass named; recipes 2.123)
 
 | Function | File | Bytes | Distance | Cause | Waits for | Best draft |
 |---|---|---|---|---|---|---|
 | func_001DAA88 | `sdk/libmpeg` | 144 | 6 | global-alloc: the game has the switch's pivot constant and the shift result both in `$a0` (recipes 2.123) | a source form | `er423_runs/h3/func_001DAA88_best.c` |
-| func_00101F20 | `text_001000C0` | 4,668 | 118 | the title entry's store order, constant registers | Fable, Thursday | `er368_runs/func_00101F20_er368_best.c` |
-| func_00116450 | `text_001000C0` | 4,040 | 888, 4 bytes long | gcse merges a loop counter the game keeps apart | Fable, Thursday | `er373_runs/w/b/f2.c` |
 | func_0015AE00 | `text_00150878` | 624 | 13 | local-alloc's tie (2.99); it exists because the `j + 0x400` load is issued one slot after the `j << 2` add (2.123) | a source form | `er320_runs/w/0015AE00/o_0.c` |
 | func_0016A808 | `text_00150878` | 888 | 40 | the spill slots are right (gcse's table M = 101); two near-tied global-alloc pairs left (2.123) | a source form | `er423_runs/h4/func_0016A808_best_40w.c` |
 | func_0016FB60 | `text_00150878` | 528 | 9 | sched2: the game leaves one issue slot of the `x10 == 1` arm empty (2.123) | a source form | `er390_runs/c/func_0016FB60_c.c` |
 | func_00170AC0 | `text_00150878` | 600 | 7 | as 0016FB60 | a source form | `er390_runs/c/func_00170AC0_a.c` |
-| func_0017B000 | `text_00150878` | 892 | 108 | store order, constant registers | Fable, Thursday | `er356_runs/BEST_func_0017B000_108w_union_slot.c` |
-| func_0017B380 | `text_00150878` | 900 | 105 | as 0017B000 | Fable, Thursday | `er356_runs/BEST_func_0017B380_105w_union_slot.c` |
 | func_0019B6D0 | `text_00150878` | 308 | 10 | two separate `high` insns that cse2 did not merge: a label stood before the loop (2.123) | a source form | `er350_runs/h/Z/func_0019B6D0_e_b.c` |
 
 ### A compiler question: 3 functions, 976 bytes
