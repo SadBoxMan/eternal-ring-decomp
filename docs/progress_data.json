@@ -4151,10 +4151,10 @@
     {
       "code": "ER-429",
       "title": "Playable keyboard and mouse, with free-look",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "LuciDin's click; a build tree for its second half",
+      "waits_on": "",
       "notes": ""
     },
     {
