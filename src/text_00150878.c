@@ -4134,10 +4134,46 @@ void func_00158988(void) {
     } while (var_3 >= 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001589C0);
+extern char D_00230880[];
+extern s32 D_0035B868;
+extern u16 * func_001036D0(void *, void *, s32 *);
+extern void * func_00103CD8(void *, void *);
+extern s32 func_00111C10(s32, s32);
+extern s32 func_001129B0(s32, void *, s32 *);
+extern s32 func_001C16C0(s32, s32, s32, s32);
+
+typedef struct { u8 a; u8 b; u8 c; u8 pad[13]; } R1589C0;
+/* ER-423: ER-367's draft, finished by ER-423's helper (recipes 2.123): both copies of the parameter are made before the
+   first call, the short-lived one first. `pad` is ruling 3.13's frame-sizing local. Names, types and offsets are
+   Unconfirmed readings; R1589C0 and the locals' names (`h`, `hdr`, `rec`, `end`) are Unofficial. */
+s32 func_001589C0(s32 arg0) {
+    s32 pad[32]; /* ruling 3.13: frame-sizing local */
+    char *end;
+    s32 *hdr;
+    R1589C0 *rec;
+    s32 i;
+    s32 n;
+    s32 *h;
+    h = (s32 *)arg0;
+    hdr = (s32 *)arg0;
+    func_001C16C0(1, arg0, 0, 1);
+    end = (char *)arg0 + h[1];
+    arg0 += 0x10;
+    rec = (R1589C0 *)arg0;
+    arg0 += h[0] * 0x10;
+    for (i = 0; i < hdr[0]; i++) {
+        if (rec[i].c != 0) {
+            arg0 = func_001129B0((s32)func_00103CD8((void *)arg0, D_00230880 + rec[i].a * 0x180), D_00230880 + rec[i].a * 0x180, (s32 *)&end);
+        } else {
+            arg0 = (s32)func_001036D0((void *)arg0, D_00230880 + rec[i].a * 0x180, (s32 *)&end);
+        }
+    }
+    D_0035B868 = arg0;
+    func_00111C10(arg0, 1);
+    return (s32)end;
+}
 
 extern s32 D_0021E880[];
-extern char D_00230880[];
 extern s32 D_00248880[];
 extern s32 D_0035C1BC;
 extern void func_00101200(int *p, u32 n);
@@ -4786,7 +4822,95 @@ void func_00159E88(void *arg0) {
     (*(s32 *)((char *)arg0 + 0x68)) = (s32) ((s32) (((*(f32 *)((char *)arg0 + 0x24)) * 4096.0f) / 6.2831855f) & 0xFFF);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_00159F58);
+/* ER-423: ER-355's draft, finished by ER-423's helper (recipes 2.123): the factor is multiplied into `k` itself and
+   then subtracted, with no temporary. Names, types and offsets are Unconfirmed readings; the locals' names are
+   Unofficial. */
+void func_00159F58(char *arg0) {
+    s32 i;
+    s32 j;
+    f32 m;
+    f32 k;
+    f32 p2;
+    f32 p3;
+    u32 n;
+    u32 c;
+    f32 a;
+    f32 b;
+    f32 d;
+    f32 r;
+    f32 lim;
+    f32 v;
+    f32 v1;
+    f32 v2;
+    f32 v3;
+    f32 v4;
+    f32 t1;
+    f32 t3;
+    f32 t2;
+
+    i = *(s32 *)(arg0 + 0x64);
+    j = *(s32 *)(arg0 + 0x68);
+    m = *(f32 *)(arg0 + 0x70);
+    k = m * D_001F0380[i + 0x400];
+    p3 = k * D_001F0380[j + 0x400];
+    k *= D_001F0380[j];
+    p2 = m * D_001F0380[i];
+    *(f32 *)(arg0 + 0x10) -= k;
+    *(f32 *)(arg0 + 0x14) -= p2;
+    *(f32 *)(arg0 + 0x18) -= p3;
+    n = *(u32 *)(arg0 + 0xC);
+    c = *(u32 *)(arg0 + 0x54);
+    if (c < n) {
+        lim = 255.0f;
+        v1 = *(f32 *)(arg0 + 0x40) + *(f32 *)(arg0 + 0x84);
+        if (!(v1 < lim)) {
+            t1 = lim;
+        } else {
+            t1 = v1;
+        }
+        *(f32 *)(arg0 + 0x40) = t1;
+        v2 = *(f32 *)(arg0 + 0x44) + *(f32 *)(arg0 + 0x88);
+        if (!(v2 < lim)) {
+            t1 = lim;
+        } else {
+            t1 = v2;
+        }
+        t2 = *(f32 *)(arg0 + 0x48) + *(f32 *)(arg0 + 0x8C);
+        *(f32 *)(arg0 + 0x44) = t1;
+        if (!(t2 < lim)) v3 = lim; else v3 = t2;
+        *(f32 *)(arg0 + 0x48) = v3;
+    } else {
+        a = *(f32 *)(arg0 + 0x40);
+        b = *(f32 *)(arg0 + 0x44);
+        d = *(f32 *)(arg0 + 0x48);
+        if (n == c) {
+            r = 1.0f / (f32)(s32)n;
+            *(f32 *)(arg0 + 0x84) = a * r;
+            *(f32 *)(arg0 + 0x88) = b * r;
+            *(f32 *)(arg0 + 0x8C) = d * r;
+        }
+        lim = 0.0f;
+        v3 = a - *(f32 *)(arg0 + 0x84);
+        if (!(lim < v3)) {
+            t3 = lim;
+        } else {
+            t3 = v3;
+        }
+        *(f32 *)(arg0 + 0x40) = t3;
+        v4 = b - *(f32 *)(arg0 + 0x88);
+        if (!(lim < v4)) {
+            t3 = lim;
+        } else {
+            t3 = v4;
+        }
+        *(f32 *)(arg0 + 0x44) = t3;
+        v3 = d - *(f32 *)(arg0 + 0x8C);
+        if (!(lim < v3)) {
+            v3 = lim;
+        }
+        *(f32 *)(arg0 + 0x48) = v3;
+    }
+}
 
 extern void func_00162D80(void *);
 extern s32 func_00162D40(void *);
@@ -8570,7 +8694,6 @@ void func_001634D8(void *arg0) {
     *(f32 *)((char *)arg0 + 0x48) = v3;
 }
 
-extern s32 func_001C16C0(s32, s32, s32, s32);
 
 /* ER-113: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 void func_001635E0(s32 arg0, s32 arg1) {
@@ -8580,7 +8703,6 @@ void func_001635E0(s32 arg0, s32 arg1) {
 extern u16 D_001FF390[];
 extern s32 D_0035B8CC;
 extern s32 func_001038F8(void *, void *, s32);
-extern s32 func_00111C10(s32, s32);
 extern s32 func_00113110(s32, void *);
 extern s32 func_00113238(s32, s32);
 extern void func_00115670(void *, void *, s32);
@@ -29756,7 +29878,35 @@ void func_0019CF58(char *arg0, f32 *arg1, f32 *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0019D090);
+/* ER-423: ER-284's draft, finished by ER-423's helper (recipes 2.123): the flag byte is written through the file's
+   bitfield type T248880F, so the store takes the integer alias set and keeps its place among the float and stack
+   stores; the stores are in their natural order. Vec4A is ruling 3.15's. Names, types and offsets are Unconfirmed
+   readings; the locals' names are Unofficial. */
+void func_0019D090(void *arg0, void *arg1, f32 *arg2, f32 f) {
+    Vec4A a = D_00355BD0;
+    Vec4A b = D_00355BE0;
+    f32 d;
+
+    d = func_00111480(arg1, (char *)arg2);
+    D_002488A0[0] = d;
+    if (!(d < 50.0f)) {
+        D_002488A0[1] = arg2[0];
+        D_002488A0[2] = arg2[1];
+        D_002488A0[3] = arg2[2];
+        D_00248880[0] = 1;
+        D_00248880[1] = 0;
+        D_00248880[2] = 2;
+        D_00248880[4] = 1;
+        D_00248880[5] = 0x5F;
+        D_00248880[6] = 0;
+        D_00248880[7] = 0;
+        ((T248880F *)&D_00248880[7])->b3 = 0;
+        a.v[0] = a.v[1] = (f * 0.15f) / 5.0f;
+        a.v[2] = f * 0.0625f;
+        func_0017CC28(b.v, 4, 2.0f);
+        func_00158AD8(0xB, 0x2B, arg1, (char *)arg0 + 0x60, &a, &b);
+    }
+}
 
 extern void func_0017CC98(char *, void *, void *, f32);
 
