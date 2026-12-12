@@ -4061,11 +4061,11 @@
     {
       "code": "ER-420",
       "title": "HF raster part 2: pixel-disjoint entries side by side",
-      "status": "In progress",
+      "status": "Waiting",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "",
-      "notes": "ER-348 follow-up 1; Worshipping Area needs about -2 ms GPU."
+      "waits_on": "a live run with LuciDin",
+      "notes": "Patch 49 (64165a2): Worshipping Area capture GPU 13.5 -> 8.1 ms; live numbers to come."
     },
     {
       "code": "ER-421",
@@ -4219,6 +4219,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": ""
+    },
+    {
+      "code": "ER-437",
+      "title": "Check the graphics card's subgroup features, with fall-backs",
+      "status": "In progress",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "ER-420 follow-up 4."
     }
   ]
 }
