@@ -37,7 +37,7 @@ Written Tue 17 Nov 2026, 11:52 Eastern, by the setup session.
 
 ## Decided (LuciDin, Tue 17 Nov 2026)
 
-- Task codes: **ER-NNN** (session title prefix, brief, commits; next free: ER-438; next patch 53, spike 70, ruling 3.84, recipe 2.123 (12 Dec: 49 / 66 are ER-420's, 50 / 67 ER-384's, 51 / 68 ER-429's, 52 / 69 ER-437's, 3.84 / 2.123 ER-423's)).
+- Task codes: **ER-NNN** (session title prefix, brief, commits; next free: ER-438; next patch 54, spike 71, ruling 3.84, recipe 2.123 (12 Dec: 49 / 66 are ER-420's, 50 / 67 ER-384's, 51 / 68 ER-429's, 52 / 69 ER-437's, 53 / 70 ER-386's, 3.84 / 2.123 ER-423's)).
 - Disc: **NTSC-U (US)** only; it is the matching target.
 - Sidebar: dispatcher pinned in "Project Ringsmith"; cards in "Ringsmith Decomp", "Ringsmith Recomp / PC Port",
   "Ringsmith Misc", and "Ringsmith Assets" (asset rips, from when the recomp is complete; added 17 Nov 2026).
