@@ -19122,7 +19122,9 @@ void func_00129F18(void) {
 typedef struct { float v[4]; } T129F78; 
 /* ER-423: ER-339's draft, finished by ER-423's helper (recipes 2.123): the colour word is one flat `|` chain stored to
    both tables at once. The (s64) float casts are ruling 3.32's. m[4].v[3] is the game's own store at 0x4C($sp), one
-   row past m[3]. Names, types and offsets are Unconfirmed readings; T129F78 and the locals' names are Unofficial. */
+   row past m[3]. Names, types and offsets are Unconfirmed readings; T129F78 and the locals' names are Unofficial.
+   PORT NOTE: `m[4].v[3] = 1.0f` writes past the end of `m` (the game's own stray store, into the frame's spare
+   bytes); on a PC compiler that is undefined, so the port gives `m` a fifth row or drops the store on its side. */
 void func_00129F78(u32 arg0) {
     T129F78 m[4];
     float f;
