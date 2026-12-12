@@ -1,15 +1,16 @@
 # The last functions (ER-406, Tue 8 Dec 2026; ER-407 and ER-409, the same day)
 
 Every function still in assembly on main `206aa18`: 82, **59,828 bytes** (60 game, 22 of Sony's; the 7 hand-written libvu0 units are not counted, ruling 3.3).
-ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 22 (7,508 bytes, recipes 2.119), ER-409 6 (8,416 bytes, recipes 2.120), ER-412 7 (4,176 bytes, recipes 2.122, ruling 3.83). **Left: 44 functions, 35,696 bytes** (39 game, 5 of Sony's).
+ER-406 placed 3 of them (4,032 bytes, recipes 2.118), ER-407 22 (7,508 bytes, recipes 2.119), ER-409 6 (8,416 bytes, recipes 2.120), ER-412 7 (4,176 bytes, recipes 2.122, ruling 3.83). Left then: 44 functions, 35,696 bytes.
+ER-423 (Sat 12 Dec 2026, the Fable batch) placed 19 (12,780 bytes, recipes 2.123, rulings 3.84 to 3.87). **Left: 25 functions, 22,916 bytes** (21 game, 4 of Sony's).
 
 | Waits for | Functions | Bytes |
 |---|---|---|
 | a yes from LuciDin | 5 | 1,372 |
-| Fable, Thursday 10 Dec | 33 | 30,556 |
+| a source form (parked by ER-423 with the pass named) | 10 | 13,592 |
 | a compiler question | 3 | 976 |
-| refused (7 and 8 Dec) | 3 | 2,792 |
-| **Total** | **44** | **35,696** |
+| refused (7 and 8 Dec) | 7 | 6,976 |
+| **Total** | **25** | **22,916** |
 
 ## 1. Questions for LuciDin
 
@@ -41,7 +42,7 @@ Yes to 1 to 12 would free **23 functions, 8,300 bytes**; 13 to 16 hold 7 (1,652)
 
 Not asked again: the statement that does nothing (`b3 |= 0`) in func_00163368 and func_0018CAD0, refused on 7 Dec; and a looser check in `tools/split.py` for func_001198E8, refused on 8 Dec ("No, park it"; recipes 2.119).
 
-## 2. The 51 functions left
+## 2. The 25 functions left
 
 Distance = instructions that differ, measured tonight unless it says otherwise: the best of about 2,250 old drafts, with the compiler the build uses for that file. It is a test-compile
 score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes are the earlier cards' readings, not checked again.
@@ -56,43 +57,20 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 | func_0016E408 | `text_00150878` | 556 | MATCH | a call with one value too many | LuciDin, question 13 | `er350_runs/h/EE/func_0016E408_RULING.c` |
 | func_001CB808 | `text_001CB528` | 272 | 42, 4 bytes short | `<stdarg.h>`, then one instruction | question 2, then work | `er237_runs/best/hb808_v3.c` |
 
-### Fable, Thursday 10 Dec: 33 functions, 30,556 bytes
+### A source form: 10 functions, 13,592 bytes (ER-423 parked each with the compiler pass named; recipes 2.123)
 
 | Function | File | Bytes | Distance | Cause | Waits for | Best draft |
 |---|---|---|---|---|---|---|
-| func_001DAA88 | `sdk/libmpeg` | 144 | 6 | one register | Fable, Thursday | `er396_runs (about 290 forms)` |
-| func_001DCF60 | `sdk/libmpeg_001DB848` | 812 | 3 | instruction order (ER-405) | Fable, Thursday | `er396_runs/h/B/func_001DCF60_best.c` |
+| func_001DAA88 | `sdk/libmpeg` | 144 | 6 | global-alloc: the game has the switch's pivot constant and the shift result both in `$a0` (recipes 2.123) | a source form | `er423_runs/h3/func_001DAA88_best.c` |
 | func_00101F20 | `text_001000C0` | 4,668 | 118 | the title entry's store order, constant registers | Fable, Thursday | `er368_runs/func_00101F20_er368_best.c` |
-| func_00109738 | `text_001000C0` | 1,104 | 125 | where gcse puts one address | Fable, Thursday | `er356_runs/BEST_func_00109738_125w_size_right.c` |
-| func_00109B88 | `text_001000C0` | 1,104 | as its twin 00109738 | the same | Fable, Thursday | `the twin's (one constant differs)` |
-| func_0010DC60 | `text_001000C0` | 292 | 8 | an address formed too early: two registers | Fable, Thursday | `er355_runs/r/func_0010DC60/n003.c` |
-| func_00111780 | `text_001000C0` | 568 | 2 | two instructions in the other order | Fable, Thursday | `er355_runs/r/func_00111780/n006.c` |
-| func_00114450 | `text_001000C0` | 100 | 10 | register order | Fable, Thursday | `er351_runs/x361/c/450.c` |
 | func_00116450 | `text_001000C0` | 4,040 | 888, 4 bytes long | gcse merges a loop counter the game keeps apart | Fable, Thursday | `er373_runs/w/b/f2.c` |
-| func_00122988 | `text_001000C0` | 480 | 4 | which register the last sum takes | Fable, Thursday | `er355_runs/r/func_00122988/n006.c` |
-| func_00128EB8 | `text_001000C0` | 2,620 | 7 (3.22 on func_00104D48) | two registers swapped | Fable, Thursday | `er351_runs/base/00128EB8_best.c` |
-| func_00129F78 | `text_001000C0` | 452 | 26 | the order of the last stores | Fable, Thursday | `er356_runs/w/29f78/t0.c` |
-| func_0012A658 | `text_001000C0` | 620 | 4 | two registers swapped | Fable, Thursday | `er351_runs/w/a658_v6.c` |
-| func_0012B240 | `text_001000C0` | 764 | 4 | 4 words, and question 1 | Fable + question 1 | `er355_runs/r/func_0012B240/n007.c` |
-| func_00132A08 | `text_00132200` | 660 | 11 (9 with its extern unprototyped, ER-351, not re-measured) | registers round one copy | Fable, Thursday | `er351_runs/w/a08_v9.c, a08_v7.c` |
-| func_001589C0 | `text_00150878` | 280 | 4 | one load too early | Fable, Thursday | `er367_runs/w/589/c589.c` |
-| func_00159F58 | `text_00150878` | 416 | 3 | instruction order | Fable, Thursday | `er355_runs/r/func_00159F58/n021.c` |
-| func_0015AE00 | `text_00150878` | 624 | 13 | which register the table value takes | Fable, Thursday | `er320_runs/w/0015AE00/o_0.c` |
-| func_0015FD28 | `text_00150878` | 1,400 | 23 | one load too early | Fable, Thursday | `er350_runs/h/Q/func_0015FD28_d.c` |
-| func_0016A808 | `text_00150878` | 888 | 50 | stack slots, saved registers | Fable, Thursday | `er350_runs/h/I/func_0016A808_best.c` |
-| func_0016FB60 | `text_00150878` | 528 | 9 | instruction order | Fable, Thursday | `er390_runs/c/func_0016FB60_c.c` |
-| func_00170AC0 | `text_00150878` | 600 | 7 | instruction order | Fable, Thursday | `er390_runs/c/func_00170AC0_a.c` |
+| func_0015AE00 | `text_00150878` | 624 | 13 | local-alloc's tie (2.99); it exists because the `j + 0x400` load is issued one slot after the `j << 2` add (2.123) | a source form | `er320_runs/w/0015AE00/o_0.c` |
+| func_0016A808 | `text_00150878` | 888 | 40 | the spill slots are right (gcse's table M = 101); two near-tied global-alloc pairs left (2.123) | a source form | `er423_runs/h4/func_0016A808_best_40w.c` |
+| func_0016FB60 | `text_00150878` | 528 | 9 | sched2: the game leaves one issue slot of the `x10 == 1` arm empty (2.123) | a source form | `er390_runs/c/func_0016FB60_c.c` |
+| func_00170AC0 | `text_00150878` | 600 | 7 | as 0016FB60 | a source form | `er390_runs/c/func_00170AC0_a.c` |
 | func_0017B000 | `text_00150878` | 892 | 108 | store order, constant registers | Fable, Thursday | `er356_runs/BEST_func_0017B000_108w_union_slot.c` |
 | func_0017B380 | `text_00150878` | 900 | 105 | as 0017B000 | Fable, Thursday | `er356_runs/BEST_func_0017B380_105w_union_slot.c` |
-| func_00181838 | `text_00150878` | 540 | 13 | two stores must come first (00163368's pattern?) | Fable, Thursday | `er350_runs/h/Z/func_00181838_best.c` |
-| func_0019B6D0 | `text_00150878` | 308 | 10 | which copy of an address is kept | Fable, Thursday | `er350_runs/h/Z/func_0019B6D0_e_b.c` |
-| func_0019D090 | `text_00150878` | 348 | 2 | instruction order | Fable, Thursday | `er284_runs/t/a090.c` |
-| func_001A7000 | `text_00150878` | 300 | 12 | as 00181838 | Fable, Thursday | `er350_runs/h/Z/func_001A7000_best.c` |
-| func_001A8F58 | `text_00150878` | 592 | 40 | one load too early | Fable, Thursday | `er355_runs/r/func_001A8F58/n007.c` |
-| func_001AFBE0 | `text_00150878` | 1,680 | 55; or 4 bytes short and closer | one address built twice (recipes 2.120 has the exact remainder) | Fable, Thursday | `er409_runs/parked/func_001AFBE0_closest.c` |
-| func_001B55E8 | `text_00150878` | 1,664 | 65; or 4 bytes short and closer | as 001AFBE0: one answer closes both | Fable, Thursday | `er409_runs/parked/func_001B55E8_closest.c` |
-| func_001C8600 | `text_001BE7A0` | 68 | 2 | store order | Fable, Thursday | `er284_runs/t/a600.c` |
-| func_001C8758 | `text_001BE7A0` | 100 | 2 | load order | Fable, Thursday | `er284_runs/t/a758.c` |
+| func_0019B6D0 | `text_00150878` | 308 | 10 | two separate `high` insns that cse2 did not merge: a label stood before the loop (2.123) | a source form | `er350_runs/h/Z/func_0019B6D0_e_b.c` |
 
 ### A compiler question: 3 functions, 976 bytes
 
@@ -102,13 +80,17 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 | func_001CB918 | `text_001CB528` | 240 | 7 | a loop base our gcc does not hoist (ER-282) | compiler | `er383_runs/h/J/k0.c` |
 | func_001CBA08 | `text_001CB528` | 320 | 35, 4 bytes short | as 001CB918 | compiler | `er337_runs/w/cba08/x1.c` |
 
-### Refused (7 and 8 Dec): 3 functions, 2,792 bytes
+### Refused (7 and 8 Dec): 7 functions, 6,976 bytes (six on one line, `((T248880F *)&D_00248880[7])->b3 |= 0;`: 6,184 bytes)
 
 | Function | File | Bytes | Distance | Cause | Waits for | Best draft |
 |---|---|---|---|---|---|---|
 | func_001198E8 | `text_001000C0` | 792 | MATCH; 4 with the split check as it is | a literal `-0.0f`, a data word the split check wants listed | refused 8 Dec: no looser split check | `er407_runs/func_001198E8_PARKED.c` |
 | func_00163368 | `text_00150878` | 312 | MATCH | a statement that does nothing | refused 7 Dec | `er350_runs/h/X/func_00163368_best.c` |
 | func_0018CAD0 | `text_00150878` | 1,688 | MATCH | a statement that does nothing | refused 7 Dec | `er350_runs/h/T/func_0018CAD0_best_RULING.c` |
+| func_001A7000 | `text_00150878` | 300 | MATCH; 13 without | the same | refused 7 Dec; not asked again | `er423_runs/h3/parked_refused/func_001A7000_MATCH_refused_form.c` |
+| func_00181838 | `text_00150878` | 540 | MATCH; 13 without | the same | refused 7 Dec; not asked again | `er423_runs/h3/parked_refused/func_00181838_MATCH_refused_form.c` |
+| func_001AFBE0 | `text_00150878` | 1,680 | MATCH; 2 words short without | the same statement that does nothing (2.123) | refused 7 Dec; not asked again | `er423_runs/parked/func_001AFBE0_MATCH_refused_form.c` |
+| func_001B55E8 | `text_00150878` | 1,664 | MATCH; 2 words short without | the same | refused 7 Dec; not asked again | `er423_runs/parked/func_001B55E8_MATCH_refused_form.c` |
 
 ## 3. Notes
 
@@ -117,3 +99,4 @@ score, not proof. Drafts are under `C:\rs\wt\` (game code, outside git). Causes 
 - **func_0012B240** and **func_001CB808** are not covered by the yes to questions 1 and 2 (rulings 3.67, 3.70): each needs its own before it can be placed.
 - **Compiler (ER-411, recipes 2.121; ruling 3.83, landed by ER-412, 2.122): settled.** Seven of the nine are placed; func_001D0608 needs its `volatile`, func_001D1410 part B. Those five and question 15's four come from one gcc bug of spring 1999 that Sony's library compiler had. One line in the libraries' compiler makes 8 of the nine match (4,264 bytes; func_001D0608 also needs its `volatile`); func_001D1410 needs a second, weaker change. This replaces question 15: no files need cutting. func_001CB918 and func_001CBA08 are ER-282's loop (recipes 2.69) and not this.
 - **Nothing is left that waits only for work** (ER-409).
+- **ER-423 (Sat 12 Dec 2026):** distances above are ER-423's rescore; drafts named `er423_runs/...` are under `C:\rs\wt\er423_runs\`. The four functions moved to the refused table match in the scorer with the refused line and were not asked again. Why that line leaves code, and the other causes: recipes 2.123.
