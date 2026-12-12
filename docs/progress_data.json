@@ -4061,11 +4061,11 @@
     {
       "code": "ER-420",
       "title": "HF raster part 2: pixel-disjoint entries side by side",
-      "status": "Waiting",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "a live run with LuciDin",
-      "notes": "Patch 49 (64165a2): Worshipping Area capture GPU 13.5 -> 8.1 ms; live numbers to come."
+      "waits_on": "",
+      "notes": "Patch 49: six captures raster -60 %, GPU -40 %; live Worshipping Area GPU 13.7 -> 8.1 ms, the opening's first view 60 FPS. Now bound by the game thread (ER-254)."
     },
     {
       "code": "ER-421",
