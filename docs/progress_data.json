@@ -2585,7 +2585,7 @@
     {
       "code": "ER-254",
       "title": "Why LTCG makes the logo draw 12% slower (port, optional)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "",
