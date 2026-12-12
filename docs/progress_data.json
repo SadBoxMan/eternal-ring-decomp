@@ -3251,7 +3251,7 @@
     {
       "code": "ER-329",
       "title": "func_00109738 / func_00109B88 round 3 (ER-319 f2)",
-      "status": "Queued",
+      "status": "Done",
       "track": "decomp",
       "model": "Opus, xhigh or Fable",
       "waits_on": "",
@@ -3548,7 +3548,7 @@
     {
       "code": "ER-362",
       "title": "Fable: ER-351's text_001000C0 survivors (ER-351 f1)",
-      "status": "Queued",
+      "status": "Done",
       "track": "decomp",
       "model": "Fable",
       "waits_on": "Thursday 10 Dec Fable batch",
@@ -3584,7 +3584,7 @@
     {
       "code": "ER-366",
       "title": "Fable: ER-336's text_00150878 survivors (ER-336 f1)",
-      "status": "Queued",
+      "status": "Done",
       "track": "decomp",
       "model": "Fable, high",
       "waits_on": "Thursday 10 Dec Fable batch",
@@ -3638,7 +3638,7 @@
     {
       "code": "ER-372",
       "title": "Fable: func_00101F20's last 118 words (ER-368 f1)",
-      "status": "Queued",
+      "status": "Done",
       "track": "decomp",
       "model": "Fable, high",
       "waits_on": "Thursday 10 Dec Fable batch",
@@ -3656,7 +3656,7 @@
     {
       "code": "ER-374",
       "title": "Fable: func_00116450 (ER-373 f1)",
-      "status": "Queued",
+      "status": "Done",
       "track": "decomp",
       "model": "Fable, high",
       "waits_on": "Thursday 10 Dec Fable batch",
@@ -3935,7 +3935,7 @@
     {
       "code": "ER-405",
       "title": "func_001DCF60 (libmpeg), 3 words off (Fable batch)",
-      "status": "Queued",
+      "status": "Done",
       "track": "decomp",
       "model": "Fable",
       "waits_on": "",
@@ -3980,7 +3980,7 @@
     {
       "code": "ER-410",
       "title": "Fable batch: the functions on no list yet (7)",
-      "status": "Queued",
+      "status": "Done",
       "track": "decomp",
       "model": "Fable",
       "waits_on": "",
@@ -4097,11 +4097,11 @@
     {
       "code": "ER-423",
       "title": "Fable batch: the last 33 decomp functions",
-      "status": "In progress",
+      "status": "Done",
       "track": "decomp",
       "model": "Fable, high",
       "waits_on": "",
-      "notes": "ER-362, 366, 372, 374, 329, 405, 410. Beside the port; the port comes first."
+      "notes": "23 functions, 23,280 bytes; 21 left (12,416 bytes)."
     },
     {
       "code": "ER-424",
@@ -4243,6 +4243,33 @@
       "title": "Point at menu entries with the mouse (research first)",
       "status": "Queued",
       "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-440",
+      "title": "Six functions parked on a source form",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Fable, high",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-441",
+      "title": "A file cut before func_00101F20?",
+      "status": "Queued",
+      "track": "decomp",
+      "model": "Opus, high",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-442",
+      "title": "tools/place.py: goto labels",
+      "status": "Queued",
+      "track": "decomp",
       "model": "Opus, medium",
       "waits_on": "",
       "notes": ""
