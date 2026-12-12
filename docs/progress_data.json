@@ -4106,19 +4106,19 @@
     {
       "code": "ER-424",
       "title": "Launcher core: settings file, file checks, crash watcher",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": ""
+      "notes": "tools/launcher core; 316 offline checks; watcher 1.2 MB, yes from LuciDin."
     },
     {
       "code": "ER-425",
       "title": "Launcher window",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, medium",
-      "waits_on": "ER-424",
+      "waits_on": "",
       "notes": ""
     },
     {
