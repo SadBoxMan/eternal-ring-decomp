@@ -1,4 +1,5 @@
 #include "libmpeg.h"
+#include "sdk_asm.h"
 
 /* ruling 3.16: hardware registers (IPU, DMA) */
 void func_001DB848(void) {
@@ -709,7 +710,70 @@ void func_001DCF50(T1DBD20 *arg0) {
     func_001E23F0(arg0->x40->x4C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/sdk/libmpeg_001DB848", func_001DCF60);
+/* ER-423: by hand from the asm (ER-396's draft, finished by ER-423's helper; recipes 2.123). The IPU busy-waits and
+   register writes are ruling 3.16's, the `sync` ruling 3.62's. Names, types and offsets are Unconfirmed readings; the
+   locals' names are Unofficial. */
+s32 func_001DCF60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 (*arg4)[2][2], s32 *arg5, s32 *arg6) {
+    s32 py = arg0 / D_00351668;
+    s32 px = arg0 % D_00351668;
+    s32 x = px;
+    s32 y = py;
+    s32 fl = arg2 & 1;
+    T1DBC90 *p;
+    u64 *q;
+    s32 n;
+    s32 i;
+    s32 k;
+    u64 a;
+    u64 b;
+
+    px *= 16;
+    py *= 16;
+    if (fl) {
+        while ((*(volatile u32 *)0x1000D400 >> 8) & 1) {
+        }
+        D_00351B38.x0[D_00351B38.x280].x138 = 0;
+    } else {
+        if ((u32)(arg3 - 1) >= 3) {
+            func_001DC520("Invalid modion type -- ignored(%d)", arg3);
+            D_00351648 = 1;
+            return 0;
+        }
+        func_001DD290(px, py, arg2, arg3, arg4, (s32 (*)[2])arg5, arg6);
+        while ((*(volatile u32 *)0x1000D400 >> 8) & 1) {
+        }
+        q = (u64 *)((D_003514F4 & 0xFFFFFFF) | 0x20000000);
+        n = D_00351B38.x0[D_00351B38.x280].x12C;
+        for (i = 0; i < n; i++, q += 4) {
+            a = (u32)D_00351B38.x0[D_00351B38.x280].x8[i] & 0xFFFFFFF;
+            b = (u32)D_00351B38.x0[D_00351B38.x280].x18[i] & 0xFFFFFFF;
+            k = i == n - 1 ? 0 : 3;
+            q[0] = (a << 32) | 0x30000030;
+            q[2] = (b << 32) | ((s64)k << 28) | 0x30;
+        }
+        ASM_SYNC(); /* ruling 3.62 */
+        *(volatile u32 *)0x1000D480 = (u32)D_00351B38.x0[D_00351B38.x280].x0;
+        *(volatile u32 *)0x1000D430 = D_003514F4;
+        *(volatile u32 *)0x1000D420 = 0;
+        *(volatile u32 *)0x1000D400 = 0x105;
+        D_00351B38.x0[D_00351B38.x280].x138 = 1;
+    }
+    if (arg1 == 1 && (arg2 & 2)) {
+        D_00351B38.x0[D_00351B38.x280].x134 = 1;
+    } else {
+        D_00351B38.x0[D_00351B38.x280].x134 = 0;
+    }
+    D_00351B38.x0[D_00351B38.x280].x130 = fl;
+    if (D_003516EC == 3) {
+        T1DBC90 *p2 = D_00351784;
+
+        D_00351B38.x0[D_00351B38.x280].x128 = (u8 *)(p2->x0 + (x * p2->x10 + y) * 0x180);
+    } else {
+        p = D_003516EC == 2 ? D_0035178C : D_00351788;
+        D_00351B38.x0[D_00351B38.x280].x128 = (u8 *)(p->x0 + (x * p->x10 + y) * 0x180);
+    }
+    return 1;
+}
 
 /* ruling 3.83: matches only with the third compiler; ER-396's C, ER-411's if / else for k (recipes 2.121) */
 void func_001DD290(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 (*arg4)[2][2], s32 (*arg5)[2], s32 *arg6) {

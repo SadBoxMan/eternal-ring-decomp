@@ -122,7 +122,7 @@ typedef struct {
     void (*x38[4])(T1DD958 *);
     T1DD958 x48[4];
     T1DD958 xB8[4];
-    s32 x128;
+    u8 *x128; /* ER-423: holds the address of a 0x180-byte record (Unconfirmed type); as a pointer its store is in another alias set than the s32 loads */
     s32 x12C;
     s32 x130;
     s32 x134;
@@ -363,8 +363,8 @@ extern s32 func_001DCF60(s32, s32, s32, s32, s32 (*)[2][2], s32 *, s32 *);
 extern void func_001DD290(s32, s32, s32, s32, s32 (*)[2][2], s32 (*)[2], s32 *);
 extern void func_001DD958(T1DBC90 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10);
 extern void func_001DDD80(s32 arg0);
-extern void func_001DEC40(s32, u8 *, u8 *);
-extern void func_001DECA0(s32, u8 *);
+extern void func_001DEC40(u8 *, u8 *, u8 *);
+extern void func_001DECA0(u8 *, u8 *);
 extern void func_001DECF8(s32 arg0);
 extern s32 func_001DED20(void);
 extern s32 func_001DEEF0(void);
