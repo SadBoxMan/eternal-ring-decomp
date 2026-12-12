@@ -18741,9 +18741,259 @@ s32 func_0017ADC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5) {
     return; /* ruling 3.45: no value, as in the game; PORT NOTE: return what the game leaves in $v0 */
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017B000);
+typedef union { s32 i; char *c; } U7B000; /* Unofficial; ruling 3.25: the packet cursor slot, read as an int and as a pointer */
+typedef struct { f32 s, t, q, w0; s32 r, g, b, a; s32 x, y, z, w; } PK7B000; /* Unofficial: one vertex record of the packet */
+/* ruling 3.19: func_00104478 is defined void in text_001000C0 (as func_00177098's declaration) */
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0017B380);
+/* ER-423 (recipes 2.123): by hand from the asm, on ER-132 / ER-336 / ER-356's drafts. Names, types and offsets are
+   Unconfirmed readings; U7B000 and PK7B000 are Unofficial. The packet cursor slot 0x700000E4 is read as an int through
+   the union (ruling 3.25, recipes 2.102) for the three 16-byte tag copies and as a typed pointer for the rest. */
+void func_0017B000(ER132Rgba *c0, ER132Vtx *v0, u64 arg2, ER132Uv *uv0, s32 arg4) {
+    s32 *sp = (s32 *)0x70000000;
+    s32 h1;
+    s32 h2;
+    s32 h3;
+    s64 *p;
+    s64 *g;
+    PK7B000 *q;
+    PK7B000 *r1;
+    PK7B000 *r2;
+    PK7B000 *r3;
+    PK7B000 *e;
+    char *b;
+    s32 n;
+
+    ((U7B000 *)&sp[0xE4 / 4])->c = D_0035B920[D_0035B898];
+    sp[0xA0 / 4] = 0x8004;
+    sp[0xA4 / 4] = 0x10004000;
+    sp[0xA8 / 4] = 0xE;
+    sp[0xAC / 4] = 0;
+    sp[0xB0 / 4] = 0x8002;
+    sp[0xB4 / 4] = 0x10004000;
+    sp[0xB8 / 4] = 0xE;
+    sp[0xBC / 4] = 0;
+    h1 = ((U7B000 *)0x700000E4)->i;
+    *(T157C58 *)h1 = *(T157C58 *)0x700000A0;
+    h1 += 0x10;
+    ((U7B000 *)0x700000E4)->i = h1;
+    p = *(s64 **)&sp[0xE4 / 4];
+    p[0] = 0;
+    p[1] = 0;
+    p[4] = arg2;
+    p[5] = 6;
+    p[2] = 0x60;
+    p[3] = 0x14;
+    p[6] = 0;
+    p[7] = 8;
+    p += 8;
+    *(s64 **)&sp[0xE4 / 4] = p;
+    h2 = ((U7B000 *)0x700000E4)->i;
+    *(T157C58 *)h2 = *(T157C58 *)0x700000B0;
+    h2 += 0x10;
+    ((U7B000 *)0x700000E4)->i = h2;
+    g = *(s64 **)&sp[0xE4 / 4];
+    g[0] = 4;
+    g[1] = 0x1C;
+    g[2] = arg2;
+    g[3] = 0x16;
+    g += 4;
+    *(s64 **)&sp[0xE4 / 4] = g;
+    sp[0x90 / 4] = 0x8004;
+    sp[0x94 / 4] = arg4 | 0x300E4000;
+    sp[0x98 / 4] = 0x412;
+    sp[0x9C / 4] = 0;
+    h3 = ((U7B000 *)0x700000E4)->i;
+    *(T157C58 *)h3 = *(T157C58 *)0x70000090;
+    h3 += 0x10;
+    ((U7B000 *)0x700000E4)->i = h3;
+    q = *(PK7B000 **)&sp[0xE4 / 4];
+    r1 = q + 1;
+    r2 = q + 2;
+    r3 = q + 3;
+    e = q + 4;
+    q->x = v0[0].x;
+    q->y = v0[0].y;
+    q->z = v0[0].z;
+    q->w = v0[0].w;
+    q->r = c0->r;
+    q->g = c0->g;
+    q->b = c0->b;
+    q->a = c0->a;
+    q->s = uv0->u0;
+    q->t = uv0->v1;
+    q->q = 1.0f;
+    q->w0 = 0.0f;
+    r1->x = v0[1].x;
+    r1->y = v0[1].y;
+    r1->z = v0[0].z;
+    r1->w = v0[0].w;
+    r1->r = c0->r;
+    r1->g = c0->g;
+    r1->b = c0->b;
+    r1->a = c0->a;
+    r1->s = uv0->u0;
+    r1->t = uv0->v0;
+    r1->q = 1.0f;
+    r1->w0 = 0.0f;
+    r2->x = v0[2].x;
+    r2->y = v0[2].y;
+    r2->z = v0[0].z;
+    r2->w = v0[0].w;
+    r2->r = c0->r;
+    r2->g = c0->g;
+    r2->b = c0->b;
+    r2->a = c0->a;
+    r2->s = uv0->u1;
+    r2->t = uv0->v1;
+    r2->q = 1.0f;
+    r2->w0 = 0.0f;
+    r3->x = v0[3].x;
+    r3->y = v0[3].y;
+    r3->z = v0[0].z;
+    r3->w = v0[0].w;
+    r3->r = c0->r;
+    r3->g = c0->g;
+    r3->b = c0->b;
+    r3->a = c0->a;
+    r3->s = uv0->u1;
+    r3->t = uv0->v0;
+    r3->q = 1.0f;
+    r3->w0 = 0.0f;
+    *(PK7B000 **)&sp[0xE4 / 4] = e;
+    b = D_0035B920[D_0035B898];
+    n = ((char *)e - b) >> 4;
+    if (n != 0) {
+        func_00104478((s32)b, n);
+        D_0035B898 = D_0035B898 == 0;
+    }
+}
+
+typedef union { s32 i; char *c; } U7B380; /* Unofficial; ruling 3.25: the packet cursor slot, read as an int and as a pointer */
+typedef struct { f32 s, t, q, w0; s32 r, g, b, a; s32 x, y, z, w; } PK7B380; /* Unofficial: one vertex record of the packet */
+/* ruling 3.19: func_00104478 is defined void in text_001000C0 (as func_00177098's declaration) */
+
+/* ER-423 (recipes 2.123): by hand from the asm, on ER-132 / ER-336 / ER-356's drafts. Names, types and offsets are
+   Unconfirmed readings; U7B380 and PK7B380 are Unofficial. The packet cursor slot 0x700000E4 is read as an int through
+   the union (ruling 3.25, recipes 2.102) for the three 16-byte tag copies and as a typed pointer for the rest. */
+void func_0017B380(ER132Rgba *c0, ER132Rgba *c1, ER132Rgba *c2, ER132Rgba *c3, ER132Vtx *v0, s64 arg2, ER132Uv *uv0, s32 arg4) {
+    s32 *sp = (s32 *)0x70000000;
+    s32 h1;
+    s32 h2;
+    s32 h3;
+    s64 *p;
+    s64 *g;
+    PK7B380 *q;
+    PK7B380 *r1;
+    PK7B380 *r2;
+    PK7B380 *r3;
+    PK7B380 *e;
+    char *b;
+    s32 n;
+
+    ((U7B380 *)&sp[0xE4 / 4])->c = D_0035B920[D_0035B898];
+    sp[0xA0 / 4] = 0x8004;
+    sp[0xA4 / 4] = 0x10004000;
+    sp[0xA8 / 4] = 0xE;
+    sp[0xAC / 4] = 0;
+    sp[0xB0 / 4] = 0x8002;
+    sp[0xB4 / 4] = 0x10004000;
+    sp[0xB8 / 4] = 0xE;
+    sp[0xBC / 4] = 0;
+    h1 = ((U7B380 *)0x700000E4)->i;
+    *(T157C58 *)h1 = *(T157C58 *)0x700000A0;
+    h1 += 0x10;
+    ((U7B380 *)0x700000E4)->i = h1;
+    p = *(s64 **)&sp[0xE4 / 4];
+    p[0] = 0;
+    p[1] = 0;
+    p[4] = arg2;
+    p[5] = 6;
+    p[2] = 0x60;
+    p[3] = 0x14;
+    p[6] = 0;
+    p[7] = 8;
+    p += 8;
+    *(s64 **)&sp[0xE4 / 4] = p;
+    h2 = ((U7B380 *)0x700000E4)->i;
+    *(T157C58 *)h2 = *(T157C58 *)0x700000B0;
+    h2 += 0x10;
+    ((U7B380 *)0x700000E4)->i = h2;
+    g = *(s64 **)&sp[0xE4 / 4];
+    g[0] = 4;
+    g[1] = 0x1C;
+    g[2] = arg2;
+    g[3] = 0x16;
+    g += 4;
+    *(s64 **)&sp[0xE4 / 4] = g;
+    sp[0x90 / 4] = 0x8004;
+    sp[0x94 / 4] = arg4 | 0x300E4000;
+    sp[0x98 / 4] = 0x412;
+    sp[0x9C / 4] = 0;
+    h3 = ((U7B380 *)0x700000E4)->i;
+    *(T157C58 *)h3 = *(T157C58 *)0x70000090;
+    h3 += 0x10;
+    ((U7B380 *)0x700000E4)->i = h3;
+    q = *(PK7B380 **)&sp[0xE4 / 4];
+    r1 = q + 1;
+    r2 = q + 2;
+    r3 = q + 3;
+    e = q + 4;
+    q->x = v0[0].x;
+    q->y = v0[0].y;
+    q->z = v0[0].z;
+    q->w = v0[0].w;
+    q->r = c0->r;
+    q->g = c0->g;
+    q->b = c0->b;
+    q->a = c0->a;
+    q->s = uv0->u0;
+    q->t = uv0->v1;
+    q->q = 1.0f;
+    q->w0 = 0.0f;
+    r1->x = v0[1].x;
+    r1->y = v0[1].y;
+    r1->z = v0[0].z;
+    r1->w = v0[0].w;
+    r1->r = c1->r;
+    r1->g = c1->g;
+    r1->b = c1->b;
+    r1->a = c1->a;
+    r1->s = uv0->u0;
+    r1->t = uv0->v0;
+    r1->q = 1.0f;
+    r1->w0 = 0.0f;
+    r2->x = v0[2].x;
+    r2->y = v0[2].y;
+    r2->z = v0[0].z;
+    r2->w = v0[0].w;
+    r2->r = c2->r;
+    r2->g = c2->g;
+    r2->b = c2->b;
+    r2->a = c2->a;
+    r2->s = uv0->u1;
+    r2->t = uv0->v1;
+    r2->q = 1.0f;
+    r2->w0 = 0.0f;
+    r3->x = v0[3].x;
+    r3->y = v0[3].y;
+    r3->z = v0[0].z;
+    r3->w = v0[0].w;
+    r3->r = c3->r;
+    r3->g = c3->g;
+    r3->b = c3->b;
+    r3->a = c3->a;
+    r3->s = uv0->u1;
+    r3->t = uv0->v0;
+    r3->q = 1.0f;
+    r3->w0 = 0.0f;
+    *(PK7B380 **)&sp[0xE4 / 4] = e;
+    b = D_0035B920[D_0035B898];
+    n = ((char *)e - b) >> 4;
+    if (n != 0) {
+        func_00104478((s32)b, n);
+        D_0035B898 = D_0035B898 == 0;
+    }
+}
 
 extern s32 D_003496E0[];
 
