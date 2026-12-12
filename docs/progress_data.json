@@ -4124,11 +4124,11 @@
     {
       "code": "ER-426",
       "title": "Launcher: extract the player's disc or ISO",
-      "status": "Queued",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
-      "waits_on": "ER-424",
-      "notes": ""
+      "waits_on": "",
+      "notes": "20 files from LuciDin's ISO identical to disc/extract."
     },
     {
       "code": "ER-427",
