@@ -4223,15 +4223,15 @@
     {
       "code": "ER-437",
       "title": "Check the graphics card's subgroup features, with fall-backs",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "",
-      "notes": "ER-420 follow-up 4."
+      "notes": "Patch 52; 322 of 322 replays equal."
     },
     {
       "code": "ER-438",
-      "title": "Ask Vulkan for full subgroups",
+      "title": "Check that subgroups are full, by a probe",
       "status": "Queued",
       "track": "port",
       "model": "Opus, medium",
