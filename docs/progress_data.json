@@ -4151,11 +4151,11 @@
     {
       "code": "ER-429",
       "title": "Playable keyboard and mouse, with free-look",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
-      "notes": ""
+      "notes": "Patch 51; free-look an option; LuciDin played it: 'Done, looks good'."
     },
     {
       "code": "ER-430",
@@ -4205,10 +4205,10 @@
     {
       "code": "ER-435",
       "title": "The look limit, up to 85 degrees",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "LuciDin's yes to ER-429's mouse look",
+      "waits_on": "",
       "notes": ""
     },
     {
@@ -4232,6 +4232,15 @@
     {
       "code": "ER-438",
       "title": "Check that subgroups are full, by a probe",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-439",
+      "title": "Point at menu entries with the mouse (research first)",
       "status": "Queued",
       "track": "port",
       "model": "Opus, medium",
