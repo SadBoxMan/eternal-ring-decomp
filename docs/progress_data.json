@@ -3398,7 +3398,7 @@
       "status": "In progress",
       "track": "recomp",
       "model": "Opus, medium",
-      "waits_on": "Hardware at full speed, then sound (ER-105); with or after ER-218",
+      "waits_on": "its build cards ER-424 to ER-428, ER-433",
       "notes": "LuciDin, Fri 4 Dec 2026; stylized launcher later by him. Filed by DISP-09."
     },
     {
@@ -4102,6 +4102,105 @@
       "model": "Fable, high",
       "waits_on": "",
       "notes": "ER-362, 366, 372, 374, 329, 405, 410. Beside the port; the port comes first."
+    },
+    {
+      "code": "ER-424",
+      "title": "Launcher core: settings file, file checks, crash watcher",
+      "status": "In progress",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-425",
+      "title": "Launcher window",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "ER-424",
+      "notes": ""
+    },
+    {
+      "code": "ER-426",
+      "title": "Launcher: extract the player's disc or ISO",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "ER-424",
+      "notes": ""
+    },
+    {
+      "code": "ER-427",
+      "title": "Window modes and the settings reader in the game",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "a build tree; ER-429",
+      "notes": ""
+    },
+    {
+      "code": "ER-428",
+      "title": "Picture options: aspect, filter, vsync",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "ER-427",
+      "notes": ""
+    },
+    {
+      "code": "ER-429",
+      "title": "Playable keyboard and mouse, with free-look",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "a build tree",
+      "notes": ""
+    },
+    {
+      "code": "ER-430",
+      "title": "Bindings and input settings read in the game",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "ER-429, ER-427",
+      "notes": ""
+    },
+    {
+      "code": "ER-431",
+      "title": "Launcher: bindings page",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "ER-425, ER-430",
+      "notes": ""
+    },
+    {
+      "code": "ER-432",
+      "title": "Pad extras: right stick look, lightbar (optional)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "ER-429",
+      "notes": ""
+    },
+    {
+      "code": "ER-433",
+      "title": "Run from the disc: save folder and speed test",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "ER-427",
+      "notes": ""
+    },
+    {
+      "code": "ER-434",
+      "title": "Widescreen, design first",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
     }
   ]
 }
