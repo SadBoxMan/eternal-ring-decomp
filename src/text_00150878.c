@@ -7201,7 +7201,70 @@ void func_0015F958(char *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_0015FD28);
+typedef struct {
+    f32 v[13];
+    u8 b34;
+    char pad35[0x4B];
+} T15FD28;
+
+/* ER-423: ER-350's draft, finished by ER-423's helper (recipes 2.123): the three vertex vectors are Vec4F (ruling 3.15's
+   extension), whose initialiser compiles otherwise than Vec4A's; a and b are filled and never read (ruling 3.18); the
+   double literals take the place of D_00354E20 / D_00354E28 (ruling 3.10). Names, types and offsets are Unconfirmed
+   readings; T15FD28 and the locals' names are Unofficial. */
+void func_0015FD28(char *arg0) {
+    f32 z = 275.668f;
+    Vec4F a = { -80.0f, -290.45f, z, 1.0f };
+    Vec4F b = { 80.0f, -290.45f, z, 1.0f };
+    Vec4F c = { 0.0f, -165.45f, z, 1.0f };
+    Vec4A d;
+    Vec4A e;
+    Vec4A f;
+    s32 n;
+
+    func_001E9B0C(&d, 0, 0x10);
+    d.v[3] = 1.0f;
+    e = D_00354D80;
+    f = D_00354D70;
+    if (*(u32 *)(arg0 + 0xC) > 0x78 && *(u32 *)(arg0 + 0xC) < 0x12C) {
+        func_00163368((T15F958 *)(D_00210BB0 + *(s32 *)(arg0 + 0x54) * 0x80), (T15F958 *)&c);
+        if (*(u32 *)(arg0 + 0xC) < 0x10E) {
+            ((T15FD28 *)D_00210BB0)[*(s32 *)(arg0 + 0x54)].v[0] += (c.x - ((T15FD28 *)D_00210BB0)[*(s32 *)(arg0 + 0x54)].v[0]) / (f32)(*(u32 *)(arg0 + 0xC) - 0x78);
+            ((T15FD28 *)D_00210BB0)[*(s32 *)(arg0 + 0x54)].v[1] += (c.y - ((T15FD28 *)D_00210BB0)[*(s32 *)(arg0 + 0x54)].v[1]) / (f32)(*(u32 *)(arg0 + 0xC) - 0x78);
+            ((T15FD28 *)D_00210BB0)[*(s32 *)(arg0 + 0x54)].v[2] += (c.z - ((T15FD28 *)D_00210BB0)[*(s32 *)(arg0 + 0x54)].v[2]) / (f32)(*(u32 *)(arg0 + 0xC) - 0x78);
+        }
+    }
+    if (*(u32 *)(arg0 + 0xC) == *(s32 *)(arg0 + 0x54) * 4 + 0x5A || *(u32 *)(arg0 + 0xC) == *(s32 *)(arg0 + 0x54) * 8 + 0x50) {
+        n = func_001E9C70() % 6;
+        d.v[2] = (f32)(func_001E9C70() & 0xFFFF) * 1.5258789e-05f * 6.2831855f + -3.1415927f;
+        D_00248880[0] = *(u32 *)(arg0 + 0xC);
+        D_00248880[1] = 10;
+        D_00248880[7] = 0;
+        D_002488A0[0] = 0.6f;
+        D_002488A0[1] = 0.05f;
+        D_002488A0[4] = 0.049087387f;
+        func_0017CC28(f.v, n, 1.0f);
+        func_0017CC28(&D_002488A0[5], *(s8 *)(D_0035B8E8 + ((T15FD28 *)D_00210BB0)[*(s32 *)(arg0 + 0x54)].b34 * 0x80), 1.5f);
+        e.v[2] = 0.75f;
+        e.v[0] = 0.75f;
+        func_00158AD8(0x21, 0xF, &c, &d, &e, &f);
+    }
+    if (*(u32 *)(arg0 + 0xC) < 0x50) {
+        D_00248880[0] = 1;
+        D_00248880[1] = 0;
+        D_00248880[7] = 0;
+        e.v[0] = e.v[1] = e.v[2] = (f32)((0x50 - *(u32 *)(arg0 + 0xC)) * (0x50 - *(u32 *)(arg0 + 0xC))) * 0.005;
+        f.v[0] = f.v[1] = f.v[2] = (f32)(0x50 - *(u32 *)(arg0 + 0xC)) / 80.0f * 255.0f;
+        func_00158AD8(0x22, 9, &c, &d, &e, &f);
+    }
+    if (*(u32 *)(arg0 + 0xC) < 0x3C) {
+        D_00248880[0] = 1;
+        D_00248880[1] = 0;
+        D_00248880[7] = 0;
+        e.v[0] = e.v[1] = e.v[2] = (f32)((0x3C - *(u32 *)(arg0 + 0xC)) * (0x3C - *(u32 *)(arg0 + 0xC))) * 0.01;
+        f.v[0] = f.v[1] = f.v[2] = (f32)(0x3C - *(u32 *)(arg0 + 0xC)) / 60.0f * 255.0f;
+        func_00158AD8(0x22, 9, &c, &d, &e, &f);
+    }
+}
 
 /* ER-098: by hand from the m2c draft (tools/m2c_bulk.py, recipes 2.20); names, types and offsets are Unconfirmed readings. */
 void func_001602A0(char *arg0) {
@@ -8132,8 +8195,6 @@ void func_00162698(void *arg0) {
     *(f32 *)((char *)arg0 + 0x78) = f * 0.000015258789f + 1.8f;
 }
 
-INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354E20);
-INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00354E28);
 
 /* ER-322: helper E: the three 0x48 / 0x44 / 0x40 stores written in each arm, so the game's two tails are not cross-
    jumped. The 0.02 literal takes the place of D_00354E30 (ruling 3.10; its INCLUDE_RODATA line dropped). Names,
@@ -33315,7 +33376,31 @@ void func_001A8DC8(char *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00150878", func_001A8F58);
+/* ER-423: by ER-423's helper from the placed sibling func_0019D380's source (recipes 2.123): three Vec4F run-time
+   initialisers (ruling 3.15's extension), count 5, flag bit 2. The double literals take the place of D_00355FF8 to
+   D_00356010 (ruling 3.10). Names, types and offsets are Unconfirmed readings; the locals' names are Unofficial. */
+void func_001A8F58(void *arg0, void *arg1, void *arg2, f32 fparg0) {
+    Vec4F a = { ((f32 *)arg2)[0], ((f32 *)arg2)[0], ((f32 *)arg2)[0], 1.0f };
+    Vec4F b = { ((f32 *)arg2)[1], ((f32 *)arg2)[1], ((f32 *)arg2)[1], 1.0f };
+    Vec4F c = { 128.0f, 128.0f, 128.0f, fparg0 };
+
+    D_00248880[0] = 1;
+    D_00248880[1] = 0;
+    D_00248880[7] = 0;
+    D_002488A0[1] = 0.0f;
+    D_002488A0[2] = 0.0f;
+    D_002488A0[3] = 0.0f;
+    ((f32 *)arg1)[2] = 3.1415927f - (f32)(u32)(D_0035B810 & 7) * 0.125 * 6.2831855f;
+    func_0017CC28(&c.x, 5, 1.0f);
+    func_00158AD8(0xD, 9, arg0, arg1, &b, &c);
+    D_00248880[0] = 1;
+    D_00248880[1] = 0;
+    D_00248880[7] = 0;
+    ((T248880F *)&D_00248880[7])->b2 |= 4;
+    ((f32 *)arg1)[2] = 3.1415927f - (f32)(u32)(D_0035B810 & 7) * 0.125 * 6.2831855f;
+    func_001CA048(&a, &a, 0.25f);
+    func_00158AD8(0x8B, 0xA, arg0, arg1, &a, &c);
+}
 
 extern s32 func_0017D7A8(void *, f32 *, f32 *, f32);
 
@@ -33572,10 +33657,6 @@ void func_001A9DF8(void *arg0) {
     }
 }
 
-INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00355FF8);
-INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00356000);
-INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00356008);
-INCLUDE_RODATA("asm/nonmatchings/text_00150878", D_00356010);
 
 /* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
 void func_001AA0F8(char *arg0) {

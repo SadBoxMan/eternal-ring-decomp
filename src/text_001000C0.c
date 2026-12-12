@@ -19119,7 +19119,115 @@ void func_00129F18(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001000C0", func_00129F78);
+typedef struct { float v[4]; } T129F78; 
+/* ER-423: ER-339's draft, finished by ER-423's helper (recipes 2.123): the colour word is one flat `|` chain stored to
+   both tables at once. The (s64) float casts are ruling 3.32's. m[4].v[3] is the game's own store at 0x4C($sp), one
+   row past m[3]. Names, types and offsets are Unconfirmed readings; T129F78 and the locals' names are Unofficial. */
+void func_00129F78(u32 arg0) {
+    T129F78 m[4];
+    float f;
+    float g;
+
+    m[4].v[3] = 1.0f;
+    m[3].v[3] = 1.0f;
+    m[2].v[3] = 1.0f;
+    m[1].v[3] = 1.0f;
+    switch (arg0) {
+    case 0:
+        f = 1.0f;
+        g = 255.0f;
+        m[0].v[2] = g;
+        m[0].v[1] = g;
+        m[0].v[0] = g;
+        m[1].v[2] = f;
+        m[1].v[1] = f;
+        m[1].v[0] = f;
+        m[2].v[2] = f;
+        m[2].v[1] = f;
+        m[2].v[0] = f;
+        m[3].v[2] = f;
+        m[3].v[1] = f;
+        m[3].v[0] = f;
+        break;
+    case 2:
+        f = 0.5f;
+        g = 0.0f;
+        m[0].v[2] = g;
+        m[0].v[1] = g;
+        m[0].v[0] = g;
+        m[1].v[2] = f;
+        m[1].v[1] = f;
+        m[1].v[0] = f;
+        m[2].v[2] = f;
+        m[2].v[1] = f;
+        m[2].v[0] = f;
+        m[3].v[2] = f;
+        m[3].v[1] = f;
+        m[3].v[0] = f;
+        break;
+    case 3:
+        f = 0.48f;
+        g = 0.0f;
+        m[0].v[2] = g;
+        m[0].v[1] = g;
+        m[0].v[0] = g;
+        m[1].v[2] = f;
+        m[1].v[1] = f;
+        m[1].v[0] = f;
+        m[2].v[2] = f;
+        m[2].v[1] = f;
+        m[2].v[0] = f;
+        m[3].v[2] = f;
+        m[3].v[1] = f;
+        m[3].v[0] = f;
+        break;
+    case 4:
+        f = 0.35f;
+        g = 0.0f;
+        m[0].v[2] = g;
+        m[0].v[1] = g;
+        m[0].v[0] = g;
+        m[1].v[2] = f;
+        m[1].v[1] = f;
+        m[1].v[0] = f;
+        m[2].v[2] = f;
+        m[2].v[1] = f;
+        m[2].v[0] = f;
+        m[3].v[2] = f;
+        m[3].v[1] = f;
+        m[3].v[0] = f;
+        break;
+    case 1:
+    case 5:
+        f = 1.0f;
+        g = 0.0f;
+        m[0].v[2] = g;
+        m[0].v[1] = g;
+        m[0].v[0] = g;
+        m[1].v[2] = f;
+        m[1].v[1] = f;
+        m[1].v[0] = f;
+        m[2].v[2] = f;
+        m[2].v[1] = f;
+        m[2].v[0] = f;
+        m[3].v[2] = f;
+        m[3].v[1] = f;
+        m[3].v[0] = f;
+        break;
+    default:
+        f = 0.0f;
+        m[0].v[2] = f;
+        m[0].v[1] = f;
+        m[0].v[0] = f;
+        break;
+    }
+    D_00202C00[0x1E] = D_00202C00[0] =
+        (s64)m[0].v[0] | ((s64)m[0].v[1] << 8) | ((s64)m[0].v[2] << 16) | ((s64)0x80 << 24) | ((s64)1 << 32);
+    D_00202E30[0x1E] = D_00202E30[0] = D_00202C00[0];
+    ((T129F78 *)D_001F58C0)[0] = m[1];
+    ((T129F78 *)D_001F58C0)[1] = m[2];
+    ((T129F78 *)D_001F58C0)[2] = m[3];
+}
 
 
 /* ER-081: by hand from the m2c draft; names, types and offsets are Unconfirmed readings. */
