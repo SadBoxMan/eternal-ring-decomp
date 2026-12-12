@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -3395,7 +3395,7 @@
     {
       "code": "ER-345",
       "title": "Basic launcher: rendering mode, window size, Fullscreen / Borderless / Windowed (LuciDin)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, medium",
       "waits_on": "Hardware at full speed, then sound (ER-105); with or after ER-218",
@@ -3746,10 +3746,10 @@
     {
       "code": "ER-384",
       "title": "Sound S1: Movie sound + the IOP memory fix (ER-105)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, high",
-      "waits_on": "build slot; after the speed cards",
+      "waits_on": "",
       "notes": "Filed by DISP-10, Mon 7 Dec 2026."
     },
     {
@@ -4061,7 +4061,7 @@
     {
       "code": "ER-420",
       "title": "HF raster part 2: pixel-disjoint entries side by side",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
@@ -4073,7 +4073,7 @@
       "status": "Queued",
       "track": "port",
       "model": "Opus, medium",
-      "waits_on": "",
+      "waits_on": "ER-420's live run",
       "notes": "ER-348 follow-up 3; decides ER-417."
     },
     {
@@ -4084,6 +4084,24 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "ER-348 follow-up 4; design first."
+    },
+    {
+      "code": "ER-419",
+      "title": "Input design: keyboard, mouse free-look, rebinding",
+      "status": "In progress",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "LuciDin 12 Dec: free-look option; left click attack, right click magic, wheel and 1-5 rings. Takes in ER-191."
+    },
+    {
+      "code": "ER-423",
+      "title": "Fable batch: the last 33 decomp functions",
+      "status": "In progress",
+      "track": "decomp",
+      "model": "Fable, high",
+      "waits_on": "",
+      "notes": "ER-362, 366, 372, 374, 329, 405, 410. Beside the port; the port comes first."
     }
   ]
 }
