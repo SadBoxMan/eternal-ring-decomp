@@ -4070,11 +4070,11 @@
     {
       "code": "ER-421",
       "title": "Beach and opening with patch 48: does the readback fit?",
-      "status": "Queued",
+      "status": "Waiting",
       "track": "port",
       "model": "Opus, medium",
-      "waits_on": "ER-420's live run",
-      "notes": "ER-348 follow-up 3; decides ER-417."
+      "waits_on": "the beach on a quiet PC",
+      "notes": "Opening's first view holds 60 with patch 49 (56.2 -> 60.0)."
     },
     {
       "code": "ER-422",
