@@ -4228,6 +4228,15 @@
       "model": "Opus, medium",
       "waits_on": "",
       "notes": "ER-420 follow-up 4."
+    },
+    {
+      "code": "ER-438",
+      "title": "Ask Vulkan for full subgroups",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
     }
   ]
 }
