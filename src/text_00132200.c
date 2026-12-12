@@ -156,11 +156,12 @@ void func_00132278(char *arg0) {
     }
 }
 
-extern void func_00132A08(void);
+extern void func_00132A08(char *, char *);
 
-/* ER-049: clone of func_0014A940, placed by tools/clones.py (callee name is the only change). Tail call (`j`); reading Unconfirmed. */
-void func_00132340(void) {
-    func_00132A08();
+/* ER-049: clone of func_0014A940, placed by tools/clones.py. Tail call (`j`); reading Unconfirmed.
+   ER-423: func_00132A08 is C now and takes two arguments, which this wrapper passes on as it received them. */
+void func_00132340(char *arg0, char *arg1) {
+    func_00132A08(arg0, arg1);
 }
 
 extern char D_0032FB98[];
@@ -363,7 +364,92 @@ void func_001329F0(void *arg0, void *arg1) {
     func_001321D8(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_00132200", func_00132A08);
+extern s32 D_0035B828;
+extern s32 D_0035B82C;
+extern s32 func_0012F808(void *, s32, s32, s32);
+extern void func_0012B208(void *, s32);
+/* ER-423: ER-351's draft, finished by ER-423's helper (recipes 2.123): the table pointer in the `max` line is read as
+   the pointer it is, so its load does not wait on the s32 store of `sel`. Names, types and offsets are Unconfirmed
+   readings; the locals' names are Unofficial. */
+void func_00132A08(char *arg0, char *arg1) {
+    char *t;
+    s32 sel;
+    s32 v;
+    s32 max;
+    s8 flag;
+
+    t = *(char **)(arg1 + 0xE4);
+    if (*(u8 *)(t + 0x100) == 0) {
+        return;
+    }
+    if (*(s16 *)(arg0 + 0x6E) == 0) {
+    arg0[8] = 0;
+    arg0[9] = 0;
+    arg0[0xA] = 0;
+    *(s32 *)(arg0 + 0x28) = *(u8 *)(*(char **)(arg1 + 0xE4) + 0x101);
+    *(f32 *)(arg0 + 0x30) = D_001FF340[0];
+    *(f32 *)(arg0 + 0x34) = D_001FF340[2];
+    *(s32 *)(arg0 + 0x2C) = 0;
+    *(f32 *)(arg0 + 0x38) = D_001FF340[4];
+    *(f32 *)(arg0 + 0x3C) = D_001FF340[5];
+    *(f32 *)(arg0 + 0x40) = D_001FF340[6];
+    (*(s16 *)(arg0 + 0x6E))++;
+        return;
+    }
+    sel = *(s32 *)(arg0 + 0x28);
+    flag = arg0[9];
+    if (func_0012F5F8(D_0035B828 & D_0035B82C, 0x40, 0x10, &sel, 1, 0, *(u8 *)(t + 0x100) - 1, 1) != 0) {
+        *(s32 *)(arg0 + 0x2C) = 0;
+        *(s32 *)(arg0 + 0x28) = sel;
+        arg0[8] = 0;
+    }
+    if (D_0035B830 & D_0035B834 & 0x8000) {
+        if (arg0[0xA] == 0) {
+            arg0[0xA] = 1;
+            *(f32 *)(arg0 + 0x30) = D_001FF340[0];
+            *(f32 *)(arg0 + 0x34) = D_001FF340[2];
+            *(f32 *)(arg0 + 0x38) = D_001FF340[4];
+            *(f32 *)(arg0 + 0x3C) = D_001FF340[5];
+            *(f32 *)(arg0 + 0x40) = D_001FF340[6];
+        } else {
+            arg0[0xA] = 0;
+        }
+    }
+    if (D_0035B828 & 0x8000) {
+        *(f32 *)(arg0 + 0x30) = D_001FF340[0];
+        *(f32 *)(arg0 + 0x34) = D_001FF340[2];
+        *(f32 *)(arg0 + 0x38) = D_001FF340[4];
+        *(f32 *)(arg0 + 0x3C) = D_001FF340[5];
+        *(f32 *)(arg0 + 0x40) = D_001FF340[6];
+    }
+    if (D_0035B828 & D_0035B82C & 0x2000) {
+        arg0[8] = 1;
+    }
+    if (D_0035B828 & D_0035B82C & 0xA0) {
+        arg0[8] = 0;
+    }
+    if (D_0035B828 & D_0035B82C & 0x1000) flag = !flag;
+    arg0[9] = flag;
+    *(s32 *)(arg0 + 0x28) = sel;
+    v = *(s32 *)(arg0 + 0x2C);
+    max = *(s32 *)(*(char **)(*(char **)(arg1 + 0xE4) + (sel << 2)) + 0xC);
+    if (arg0[8] != 0 || (D_0035B828 & 0x20)) {
+        v++;
+    } else if (D_0035B828 & 0x80) {
+        v--;
+        if (v < 0) {
+            v = flag ? max : 0;
+        }
+    }
+    if (max < v) {
+        v = flag ? 0 : max;
+    }
+    *(s32 *)(arg0 + 0x2C) = v;
+    func_0012F7E0(arg1, sel, flag);
+    func_0012F808(arg1, sel, v, flag);
+    func_0012B208(arg0, 0);
+    *(u8 *)(*(char **)arg0 + 0x147) = 0;
+}
 
 /* ER-060: drafted with m2c (tools/m2c_bulk.py --plain); names, types and offsets are Unconfirmed readings. */
 s32 func_00132CA0(void *arg0) {
