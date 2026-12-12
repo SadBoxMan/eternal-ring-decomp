@@ -4094,7 +4094,7 @@ extern s32 func_001C57C0(void *, void *, s32, s32);
 extern s32 func_001C6FE0();
 extern s32 func_001C7108();
 extern s32 func_001C8900(s32, s32, s32, s32 (*)(), s32);
-extern s32 func_001C8600(void *, s32, void *, s32);
+extern void func_001C8600(void *, s32, void *, s32);
 extern void func_001C6160(void *, void *, void *, s32);
 extern void func_001C5798(void);
 extern s32 func_001CFF60(void *);
@@ -4124,7 +4124,7 @@ void func_001C53D8(s32 arg0) {
     func_001C57C0(D_0034D120, ((T34D188 *)D_0034D188)->xC, 0xC000, 0x6000);
     func_001C8900((s32)D_0034D068, 0, 0, func_001C6FE0, (s32)((T34D188 *)D_0034D188)->x28);
     func_001C8900((s32)D_0034D068, 2, 0, func_001C7108, (s32)((T34D188 *)D_0034D188)->x28);
-    func_001C8600(D_0034D008, ((s32)((T34D188 *)D_0034D188)->x18 & 0xFFFFFFF) | 0x20000000, ((T34D188 *)D_0034D188)->x1C, 5);
+    ((s32 (*)())func_001C8600)(D_0034D008, ((s32)((T34D188 *)D_0034D188)->x18 & 0xFFFFFFF) | 0x20000000, ((T34D188 *)D_0034D188)->x1C, 5); /* ruling 3.22: func_001C8600 is void, defined later in this file */
     for (i = 0; i < ((T34D008 *)D_0034D008)->x10; i++) {
         func_001C6160(D_0034D020, ((T34D008 *)D_0034D008)->x4[i].x40[0], ((T34D008 *)D_0034D008)->x0[i].x0, 0);
         func_001C6160(D_0034D020, ((T34D008 *)D_0034D008)->x4[i].x40[1], ((T34D008 *)D_0034D008)->x0[i].x0, 1);
@@ -5612,7 +5612,24 @@ s32 func_001C8460(void *arg0, s64 *arg1) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001BE7A0", func_001C8600);
+/* ER-423: ER-284's draft, finished by ER-423's helper (recipes 2.123). Ruling 3.85: 3.44's volatile x8 / xC of T1C8678
+   in this function too (the typedef moved up from func_001C8678); the two volatile stores keep their source order,
+   which is the game's. Names, types and offsets are Unconfirmed readings. */
+typedef struct { s32 x0; char *x4; volatile s32 x8; volatile s32 xC; s32 x10; } T1C8678;
+
+void func_001C8600(void *arg0, s32 arg1, void *arg2, s32 arg3) {
+    T1C8678 *p = (T1C8678 *)arg0;
+    s32 i;
+
+    p->x0 = arg1;
+    p->x4 = (char *)arg2;
+    p->x10 = arg3;
+    p->xC = 0;
+    p->x8 = 0;
+    for (i = 0; i < arg3; i++) {
+        *(s32 *)((char *)arg2 + i * 0x85740) = 0;
+    }
+}
 
 /* ER-152: widened: func_001C56F0 passes one argument (in $a0), the empty body ignores it; type Unconfirmed. */
 void func_001C8648(void *arg0) {
@@ -5630,7 +5647,6 @@ s32 func_001C8660(void *arg0) {
 }
 
 /* ruling 3.44: x8 and xC volatile, for func_001C8678 only (read as shared with an interrupt handler, Unconfirmed) */
-typedef struct { s32 x0; char *x4; volatile s32 x8; volatile s32 xC; s32 x10; } T1C8678;
 
 /* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
 void func_001C8678(s32 *arg0) {
@@ -5658,7 +5674,16 @@ s32 func_001C8748(void *arg0) {
     return *(s32 *)((char *)arg0 + 0xC) == 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/text_001BE7A0", func_001C8758);
+/* ER-423: ER-284's draft, finished by ER-423's helper (recipes 2.123). Ruling 3.85: 3.44's volatile x8 / xC of T1C8678
+   in this function too. Names, types and offsets are Unconfirmed readings. */
+s32* func_001C8758(s32 *arg0) {
+    T1C8678 *p = (T1C8678 *)arg0;
+
+    if (func_001C8748(arg0) == 0) {
+        return (s32 *)(p->x4 + ((p->x8 - p->xC + p->x10) % p->x10) * 0x85740);
+    }
+    return 0;
+}
 
 /* ER-350: by hand from the asm (recipes 2.105). Names, types and offsets are Unconfirmed readings. */
 void func_001C87C0(void *arg0) {
