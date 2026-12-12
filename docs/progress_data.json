@@ -3746,11 +3746,11 @@
     {
       "code": "ER-384",
       "title": "Sound S1: Movie sound + the IOP memory fix (ER-105)",
-      "status": "Waiting",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high",
-      "waits_on": "LuciDin's listening run",
-      "notes": "Patch 50 approved: movies' sound equals the disc; IOP memory freed and reused."
+      "waits_on": "",
+      "notes": "Movies have sound: 'Sound right and in sync' (LuciDin). IOP memory freed and reused."
     },
     {
       "code": "ER-385",
@@ -4271,6 +4271,15 @@
       "status": "Queued",
       "track": "decomp",
       "model": "Opus, medium",
+      "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-443",
+      "title": "Sound through PC stalls",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
       "waits_on": "",
       "notes": ""
     }
