@@ -4115,10 +4115,10 @@
     {
       "code": "ER-425",
       "title": "Launcher window",
-      "status": "In progress",
+      "status": "Waiting",
       "track": "port",
       "model": "Opus, medium",
-      "waits_on": "",
+      "waits_on": "LuciDin's Play test",
       "notes": ""
     },
     {
@@ -4205,11 +4205,11 @@
     {
       "code": "ER-435",
       "title": "The look limit, up to 85 degrees",
-      "status": "In progress",
+      "status": "Waiting",
       "track": "port",
       "model": "Opus, high",
-      "waits_on": "",
-      "notes": ""
+      "waits_on": "LuciDin's live check",
+      "notes": "Patch 57: 57 to 85 degrees, off by default."
     },
     {
       "code": "ER-436",
