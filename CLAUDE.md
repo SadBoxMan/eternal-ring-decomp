@@ -27,6 +27,11 @@ these rules are relative to `Decomp`. Layout: `docs/dispatcher_handoff.md` "Repo
 - Work sessions never propose New-session cards. Follow-ups (task, files, done-when, model / effort / Ultracode) go
   in the completion message to the dispatcher and in the handoff queue; then tell LuciDin to return to the dispatcher.
 - Start message and completion message to the dispatcher, as described at the top of `docs/handoff.md`.
+- **One thing at a time for LuciDin** (LuciDin, 12 Dec 2026). A card that needs LuciDin (a question, a ruling, a live
+  run) sends the dispatcher `NEEDS LUCIDIN:` first (what, minutes, what stands still, its recommendation) and puts up
+  its question card only when the dispatcher gives it the turn: one open question card at a time in the project.
+  Meanwhile it works on, and never holds the PC or a build tree for an answer. Order and exceptions: item 9 at the top
+  of `docs/handoff.md`.
 - **Tracker after every card.** The tracker (`docs/progress_data.json`, shown by the Ringsmith Progress Tracker app) is
   updated after each session or card completes: the card updates its own item and any numbers it changed, and the
   dispatcher checks it in its closing commit (LuciDin, 17 Nov 2026).
