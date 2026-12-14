@@ -23,6 +23,7 @@ handoff note in one small commit, and offer the next card. Keep turns short.
 - **Model check.** A session cannot start above the dispatcher's own model and effort; run the dispatcher at the
   highest setting its cards need (Twinblade and Cordona ran theirs on Opus high for this reason). Each card stops at
   STEP 0 until the picker matches; tell LuciDin which setting to pick.
+- **Remote Control** (LuciDin, Mon 14 Dec 2026, 13:58, via the Overseer: "All CURRENT dispatchers should have Remote Control set to "on". Old dispatchers should have Remote Control turned off. Setting: Private"): at a hand-over the new dispatcher turns it on for itself (set_remote_control "self"; the app may ask LuciDin to approve), the outgoing one turns its own off. Work sessions: only when LuciDin asks.
 - **Pin.** Every new dispatcher pins itself in the sidebar at start, without asking (LuciDin, Mon 23 Nov 2026: "Always pin the DISP").
 - **Numbering.** Dispatchers are titled "Ringsmith DISP-##" (two digits: DISP-01, DISP-02, ...; LuciDin, 17 Nov 2026). Hand over at about **60%** context (LuciDin, Thu 26 Nov 2026, to DISP-06: "Raise your bar to 60% for context"; was 50%): the outgoing one writes a
   "STATE FOR A FRESH DISPATCHER" section here, starts the next DISP-##, confirms it is reachable by message, then updates the
