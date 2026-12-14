@@ -4196,11 +4196,11 @@
     {
       "code": "ER-434",
       "title": "Widescreen, design first",
-      "status": "In progress",
+      "status": "Waiting",
       "track": "port",
       "model": "Opus, medium",
-      "waits_on": "",
-      "notes": ""
+      "waits_on": "LuciDin's six answers",
+      "notes": "Design done, Recomp 96c5ac2 (docs/widescreen_design.md); nothing run in wide."
     },
     {
       "code": "ER-435",
@@ -4290,6 +4290,42 @@
       "track": "port",
       "model": "Opus, high",
       "waits_on": "",
+      "notes": ""
+    },
+    {
+      "code": "ER-445",
+      "title": "The wide view (16:9), first prototype",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "ER-427, best ER-428; LuciDin's answers",
+      "notes": ""
+    },
+    {
+      "code": "ER-446",
+      "title": "The 2D in the wide view",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "ER-445",
+      "notes": ""
+    },
+    {
+      "code": "ER-447",
+      "title": "Widescreen tour and corrections",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "ER-446",
+      "notes": ""
+    },
+    {
+      "code": "ER-448",
+      "title": "The wide view in the launcher",
+      "status": "Queued",
+      "track": "port",
+      "model": "Sonnet or Opus, medium",
+      "waits_on": "ER-445",
       "notes": ""
     }
   ]
