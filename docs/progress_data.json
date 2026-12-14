@@ -3764,11 +3764,11 @@
     {
       "code": "ER-386",
       "title": "Sound S3: The sound driver runs, still silent (ER-105)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "after ER-384; can swap with ER-385",
-      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+      "notes": "Recomp 2290ba2, patch 53, spike 70: the sound driver runs, still silent; LuciDin's two answers and the early-out default open."
     },
     {
       "code": "ER-387",
