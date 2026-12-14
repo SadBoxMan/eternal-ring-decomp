@@ -4142,11 +4142,11 @@
     {
       "code": "ER-428",
       "title": "Picture options: aspect, filter, vsync",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "ER-427",
-      "notes": ""
+      "notes": "Recomp 320b777, patch 60, spike 77. LuciDin: Yes, all right."
     },
     {
       "code": "ER-429",
