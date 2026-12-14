@@ -4133,11 +4133,11 @@
     {
       "code": "ER-427",
       "title": "Window modes and the settings reader in the game",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "a build tree; ER-429",
-      "notes": ""
+      "notes": "Recomp 5aff947, patch 55, spike 72. LuciDin: All looked right."
     },
     {
       "code": "ER-428",
