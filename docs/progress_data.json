@@ -3773,7 +3773,7 @@
     {
       "code": "ER-387",
       "title": "Sound S4: Music and effects (ER-105)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, high (xhigh if a voice fault resists)",
       "waits_on": "after ER-386; Q2, Q3",
