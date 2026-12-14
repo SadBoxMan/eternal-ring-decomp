@@ -4295,7 +4295,7 @@
     {
       "code": "ER-445",
       "title": "The wide view (16:9), first prototype",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "ER-427, best ER-428; LuciDin's answers",
