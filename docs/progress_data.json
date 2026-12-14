@@ -3773,11 +3773,11 @@
     {
       "code": "ER-387",
       "title": "Sound S4: Music and effects (ER-105)",
-      "status": "In progress",
+      "status": "Done",
       "track": "recomp",
       "model": "Opus, high (xhigh if a voice fault resists)",
       "waits_on": "after ER-386; Q2, Q3",
-      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+      "notes": "Recomp 6add0e6, patch 59, spike 76. LuciDin: Music and FX worked well, but voices didn't (ER-385)."
     },
     {
       "code": "ER-388",
