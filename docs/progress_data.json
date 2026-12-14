@@ -3755,7 +3755,7 @@
     {
       "code": "ER-385",
       "title": "Sound S2: Voice lines (ER-105)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "after ER-384",
