@@ -4142,7 +4142,7 @@
     {
       "code": "ER-428",
       "title": "Picture options: aspect, filter, vsync",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "ER-427",
