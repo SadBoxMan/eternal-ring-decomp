@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -4326,6 +4326,15 @@
       "track": "port",
       "model": "Sonnet or Opus, medium",
       "waits_on": "ER-445",
+      "notes": ""
+    },
+    {
+      "code": "ER-449",
+      "title": "Diagonal line across full-screen overlays (magic)",
+      "status": "Queued",
+      "track": "port",
+      "model": "Opus, high",
+      "waits_on": "low priority, if the week allows",
       "notes": ""
     }
   ]
