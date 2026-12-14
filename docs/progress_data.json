@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "note": "Read by tools/progress_tracker.py (format in docs/tracker.md). Only facts from the repo: a metric's total stays null ('not measured yet') until the split (ER-003) and the census (ER-004) give real counts; never write an estimate as a total. Every metric, milestone and task has a 'track': decomp, recomp, port, assets or other. Statuses: milestones and phase items use Not started / In progress / Complete; ER tasks use Queued / In progress / Waiting / Done.",
   "tracks": [
     {
@@ -3764,7 +3764,7 @@
     {
       "code": "ER-386",
       "title": "Sound S3: The sound driver runs, still silent (ER-105)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "after ER-384; can swap with ER-385",
@@ -4133,7 +4133,7 @@
     {
       "code": "ER-427",
       "title": "Window modes and the settings reader in the game",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "a build tree; ER-429",
@@ -4196,7 +4196,7 @@
     {
       "code": "ER-434",
       "title": "Widescreen, design first",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "",
