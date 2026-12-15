@@ -4345,6 +4345,15 @@
       "model": "Opus, high",
       "waits_on": "",
       "notes": "LuciDin, Tue 15 Dec 2026: the horizontal spinning cursor in most menus draws oddly in the port and in PCSX2; fix behind a new General Bugfixes switch."
+    },
+    {
+      "code": "ER-451",
+      "title": "Sound chip on in every run, muted at the speaker",
+      "status": "In progress",
+      "track": "port",
+      "model": "Opus, medium",
+      "waits_on": "",
+      "notes": "Started Tue 15 Dec 2026 on LuciDin's yes; tree 2, patch 63, spike 80; local_b0a6f4a5."
     }
   ]
 }
