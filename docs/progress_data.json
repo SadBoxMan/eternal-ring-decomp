@@ -1441,12 +1441,12 @@
     },
     {
       "code": "ER-127",
-      "title": "Recomp: cutscene start flicker",
+      "title": "Recomp: flicker before the opening cutscene and after the player's death",
       "status": "Queued",
       "track": "port",
-      "model": "Opus, medium",
+      "model": "Opus, high",
       "waits_on": "",
-      "notes": "Folded into ER-200 (24 Nov 2026)"
+      "notes": "LuciDin, Tue 15 Dec 2026: research the flicker before the opening in-game cutscene and after player death; step 1 asks whether PCSX2 shows it too."
     },
     {
       "code": "ER-128",
