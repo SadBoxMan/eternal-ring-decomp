@@ -4196,11 +4196,11 @@
     {
       "code": "ER-434",
       "title": "Widescreen, design first",
-      "status": "Waiting",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "LuciDin's six answers",
-      "notes": "Design done, Recomp 96c5ac2 (docs/widescreen_design.md); nothing run in wide."
+      "notes": "Design Sun 13 Dec (Recomp 96c5ac2); LuciDin's six answers Tue 15 Dec (8c30164, f00723e): wider view; HUD at corners by default, 4:3 middle opt-out; title/logos/movies 4:3; cutscenes wide; 16:9 first; every window mode; ER-445 before ER-218."
     },
     {
       "code": "ER-435",
