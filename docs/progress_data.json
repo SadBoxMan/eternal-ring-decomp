@@ -4295,11 +4295,11 @@
     {
       "code": "ER-445",
       "title": "The wide view (16:9), first prototype",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "ER-427, best ER-428; LuciDin's answers",
-      "notes": ""
+      "notes": "Tue 15 Dec 2026: Recomp 6e5d607, patch 62 (2d064404), spike 79; LuciDin's walks: 'All looked right'; 60 FPS but for 16 of 272 s. Tree 1 only so far."
     },
     {
       "code": "ER-446",
