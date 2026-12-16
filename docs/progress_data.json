@@ -4304,11 +4304,11 @@
     {
       "code": "ER-446",
       "title": "The 2D in the wide view",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "ER-445",
-      "notes": ""
+      "notes": "Wed 16 Dec 2026: Recomp ba35d4f, patch 65 (f06a9781), spike 82; HUD at the edges by default, 4:3 middle opt-out; title/logos/movies 4:3. Tree 1 only."
     },
     {
       "code": "ER-447",
