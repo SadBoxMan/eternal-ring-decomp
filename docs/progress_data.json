@@ -4358,11 +4358,11 @@
     {
       "code": "ER-452",
       "title": "Bring build trees 1 and 3 up to date (patches 53-63)",
-      "status": "In progress",
+      "status": "Done",
       "track": "port",
       "model": "Sonnet or Opus, low/medium",
       "waits_on": "",
-      "notes": ""
+      "notes": "Wed 16 Dec 2026: trees 1 and 3 hold 1-53, 55-57 (new), 59-63; Recomp 20570d1."
     },
     {
       "code": "ER-453",
