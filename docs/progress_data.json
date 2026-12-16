@@ -3782,7 +3782,7 @@
     {
       "code": "ER-388",
       "title": "Sound S5: Reverb and the rest (ER-105)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "recomp",
       "model": "Opus, high",
       "waits_on": "after ER-387",
@@ -4304,7 +4304,7 @@
     {
       "code": "ER-446",
       "title": "The 2D in the wide view",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Opus, medium",
       "waits_on": "ER-445",
@@ -4358,7 +4358,7 @@
     {
       "code": "ER-452",
       "title": "Bring build trees 1 and 3 up to date (patches 53-63)",
-      "status": "Queued",
+      "status": "In progress",
       "track": "port",
       "model": "Sonnet or Opus, low/medium",
       "waits_on": "",
