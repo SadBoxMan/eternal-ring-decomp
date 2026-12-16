@@ -4209,7 +4209,7 @@
       "track": "port",
       "model": "Opus, high",
       "waits_on": "LuciDin's live check",
-      "notes": "Patch 57: 57 to 85 degrees, off by default."
+      "notes": "Tue 15 Dec 2026: LuciDin's live check 17:25-17:27: 'Let's cap it at 75'; patch 57 now 25424b1e, Recomp 46fb4ae, spike 74.5. Open: the free-look-off run (recommended: close without)."
     },
     {
       "code": "ER-436",
