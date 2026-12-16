@@ -3782,11 +3782,11 @@
     {
       "code": "ER-388",
       "title": "Sound S5: Reverb and the rest (ER-105)",
-      "status": "In progress",
+      "status": "Waiting",
       "track": "recomp",
       "model": "Opus, high",
-      "waits_on": "after ER-387",
-      "notes": "Filed by DISP-10, Mon 7 Dec 2026."
+      "waits_on": "LuciDin's A/B listening in Waterfall Cavern",
+      "notes": "Wed 16 Dec 2026: Recomp f709696, patch 64 (4c50cce7), spike 81; the reverb built and proven offline; the A/B with LuciDin left."
     },
     {
       "code": "ER-389",
